@@ -15,15 +15,16 @@
 
 body{
     font-family:Arial, sans-serif;
-    background:#f1f5f9;
+    background:#f8fafc;
     color:#1e293b;
 }
 
 header{
-    background:linear-gradient(135deg,#075985,#2563eb,#7c3aed);
+    background:linear-gradient(135deg,#075985,#2563eb);
     color:white;
     padding:22px 15px;
     text-align:center;
+    border-bottom:5px solid #f59e0b;
 }
 
 header h1{
@@ -106,11 +107,13 @@ header p{
 }
 
 .page-title{
-    color:#1d4ed8;
-    font-size:25px;
+    color:#78350f;
+    background:linear-gradient(90deg,#fde68a,#fef3c7);
+    border-left:6px solid #f59e0b;
+    border-radius:8px;
+    font-size:24px;
     margin-bottom:18px;
-    padding-bottom:12px;
-    border-bottom:3px solid #bfdbfe;
+    padding:13px 16px;
 }
 
 .intro{
@@ -132,13 +135,20 @@ header p{
 }
 
 .note-box h3{
-    color:#0369a1;
+    color:#14532d;
+    background:#dcfce7;
+    border-left:5px solid #16a34a;
+    border-radius:6px;
+    padding:9px 12px;
     margin-bottom:10px;
-    font-size:19px;
+    font-size:18px;
 }
 
 .note-box h4{
-    color:#7c3aed;
+    color:#166534;
+    background:#f0fdf4;
+    border-left:3px solid #22c55e;
+    padding:7px 10px;
     margin:12px 0 6px;
 }
 
@@ -232,14 +242,42 @@ th{
     display:none;
 }
 
-.navigation{
+.topic-navigation{
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin:28px 0 12px;
+    padding-top:16px;
+    border-top:1px solid #e2e8f0;
+}
+.topic-navigation a{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:12px 17px;
+    border-radius:8px;
+    font-weight:bold;
+    text-align:center;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+.topic-navigation a.next-topic{
+    background:linear-gradient(135deg,#16a34a,#15803d);
+}
+.topic-navigation a.next-chapter{
+    background:linear-gradient(135deg,#7c3aed,#6d28d9);
+}
+.topic-navigation a:hover{
+    filter:brightness(.92);
+    transform:translateY(-2px);
+}
+.navigation{
+    display:flex;
+    justify-content:center;
     gap:10px;
-    margin:30px auto 10px;
+    margin:25px auto;
     max-width:1000px;
 }
-
 .navigation a{
     text-decoration:none;
     background:#2563eb;
@@ -248,10 +286,6 @@ th{
     border-radius:8px;
     font-weight:bold;
     text-align:center;
-}
-
-.navigation a:hover{
-    background:#1e40af;
 }
 
 @media(max-width:768px){
@@ -280,7 +314,7 @@ th{
         font-size:21px;
     }
 
-    .page-title{
+ .page-title{
         font-size:21px;
     }
 
@@ -289,9 +323,17 @@ th{
         font-size:13px;
     }
 
-    .navigation a{
+    .navigation a,
+    .topic-navigation a{
         font-size:13px;
         padding:11px;
+    }
+    .topic-navigation{
+        flex-wrap:wrap;
+    }
+    .topic-navigation a{
+        flex:1;
+        min-width:130px;
     }
 }
 
@@ -337,11 +379,11 @@ th{
 <div class="note-box">
     <h3>1. इंटरनेट क्या है?</h3>
     <div class="definition">
-        **परिभाषा:** इंटरनेट दुनिया भर के कंप्यूटरों और अन्य डिजिटल उपकरणों को आपस में जोड़ने वाला एक विशाल नेटवर्क है। इसे Network of Networks भी कहा जाता है।
+        <b>परिभाषा:</b> इंटरनेट दुनिया भर के कंप्यूटरों और अन्य डिजिटल उपकरणों को आपस में जोड़ने वाला एक विशाल नेटवर्क है। इसे Network of Networks भी कहा जाता है।
     </div>
     <p>इंटरनेट के माध्यम से हम एक स्थान से दूसरे स्थान पर जानकारी भेज और प्राप्त कर सकते हैं।</p>
     <div class="example">
-        **उदाहरण:** Google पर जानकारी खोजना, YouTube पर वीडियो देखना और ईमेल भेजना इंटरनेट के उपयोग हैं।
+        <b>उदाहरण:</b> Google पर जानकारी खोजना, YouTube पर वीडियो देखना और ईमेल भेजना इंटरनेट के उपयोग हैं।
     </div>
 </div>
 
@@ -399,9 +441,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखें:** इंटरनेट एक वैश्विक नेटवर्क है। इंटरनेट और WWW एक ही चीज नहीं हैं। WWW इंटरनेट पर उपलब्ध वेब पेजों और वेबसाइटों की सेवा है।
+    <b>याद रखें:</b> इंटरनेट एक वैश्विक नेटवर्क है। इंटरनेट और WWW एक ही चीज नहीं हैं। WWW इंटरनेट पर उपलब्ध वेब पेजों और वेबसाइटों की सेवा है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="computer.html">⬅ Back to Topics</a>
+    <a class="next-topic" href="#" onclick="showTopic(1,document.querySelectorAll('.topic-btn')[1]);return false;">Next Topic ➡</a>
+</div>
 </section>
 
 <!-- TOPIC 2 -->
@@ -416,10 +463,10 @@ th{
 <div class="note-box">
     <h3>1. Web Browser क्या है?</h3>
     <div class="definition">
-        **परिभाषा:** Web Browser एक सॉफ्टवेयर है जिसकी सहायता से हम इंटरनेट पर वेबसाइट और वेब पेज खोल तथा देख सकते हैं।
+        <b>परिभाषा:</b> Web Browser एक सॉफ्टवेयर है जिसकी सहायता से हम इंटरनेट पर वेबसाइट और वेब पेज खोल तथा देख सकते हैं।
     </div>
     <div class="example">
-        **उदाहरण:** Google Chrome, Mozilla Firefox, Microsoft Edge, Safari और Opera।
+        <b>उदाहरण:</b> Google Chrome, Mozilla Firefox, Microsoft Edge, Safari और Opera।
     </div>
 </div>
 
@@ -438,10 +485,10 @@ th{
 <div class="note-box">
     <h3>3. Search Engine क्या है?</h3>
     <div class="definition">
-        **परिभाषा:** Search Engine एक ऑनलाइन सेवा है जो इंटरनेट पर उपलब्ध जानकारी, वेबसाइटों, चित्रों और वीडियो को खोजने में सहायता करती है।
+        <b>परिभाषा:</b> Search Engine एक ऑनलाइन सेवा है जो इंटरनेट पर उपलब्ध जानकारी, वेबसाइटों, चित्रों और वीडियो को खोजने में सहायता करती है।
     </div>
     <div class="example">
-        **उदाहरण:** Google, Bing, Yahoo, DuckDuckGo और Baidu।
+        <b>उदाहरण:</b> Google, Bing, Yahoo, DuckDuckGo और Baidu।
     </div>
 </div>
 
@@ -470,7 +517,7 @@ th{
 <div class="note-box">
     <h3>6. URL क्या है?</h3>
     <div class="definition">
-        **URL (Uniform Resource Locator):** इंटरनेट पर किसी वेब पेज या संसाधन का पता URL कहलाता है।
+        <b>URL (Uniform Resource Locator):</b> इंटरनेट पर किसी वेब पेज या संसाधन का पता URL कहलाता है।
     </div>
     <div class="example">
         उदाहरण: https://www.google.com
@@ -493,9 +540,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखें:** Chrome एक Web Browser है, जबकि Google Search एक Search Engine है।
+    <b>याद रखें:</b> Chrome एक Web Browser है, जबकि Google Search एक Search Engine है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(0,document.querySelectorAll('.topic-btn')[0]);return false;">⬅ Previous Topic</a>
+    <a class="next-topic" href="#" onclick="showTopic(2,document.querySelectorAll('.topic-btn')[2]);return false;">Next Topic ➡</a>
+</div>
 </section>
 
 <!-- TOPIC 3 -->
@@ -510,7 +562,7 @@ th{
 <div class="note-box">
     <h3>1. Email क्या है?</h3>
     <div class="definition">
-        **Email (Electronic Mail):** इंटरनेट के माध्यम से इलेक्ट्रॉनिक रूप में संदेश भेजने और प्राप्त करने की प्रक्रिया को Email कहते हैं।
+        <b>Email (Electronic Mail):</b> इंटरनेट के माध्यम से इलेक्ट्रॉनिक रूप में संदेश भेजने और प्राप्त करने की प्रक्रिया को Email कहते हैं।
     </div>
     <div class="example">
         उदाहरण: किसी शिक्षक को पढ़ाई से संबंधित संदेश भेजना।
@@ -590,9 +642,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखें:** Email का पूरा नाम Electronic Mail है। CC का अर्थ Carbon Copy और BCC का अर्थ Blind Carbon Copy है।
+    <b>याद रखें:</b> Email का पूरा नाम Electronic Mail है। CC का अर्थ Carbon Copy और BCC का अर्थ Blind Carbon Copy है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(1,document.querySelectorAll('.topic-btn')[1]);return false;">⬅ Previous Topic</a>
+    <a class="next-topic" href="#" onclick="showTopic(3,document.querySelectorAll('.topic-btn')[3]);return false;">Next Topic ➡</a>
+</div>
 </section>
 
 <!-- TOPIC 4 -->
@@ -607,7 +664,7 @@ th{
 <div class="note-box">
     <h3>1. Computer Network क्या है?</h3>
     <div class="definition">
-        **परिभाषा:** दो या दो से अधिक कंप्यूटरों तथा डिजिटल उपकरणों का ऐसा समूह जो आपस में जुड़कर डेटा और संसाधन साझा करता है, Computer Network कहलाता है।
+        <b>परिभाषा:</b> दो या दो से अधिक कंप्यूटरों तथा डिजिटल उपकरणों का ऐसा समूह जो आपस में जुड़कर डेटा और संसाधन साझा करता है, Computer Network कहलाता है।
     </div>
     <div class="example">
         उदाहरण: स्कूल की कंप्यूटर लैब में जुड़े हुए कंप्यूटर।
@@ -617,7 +674,7 @@ th{
 <div class="note-box">
     <h3>2. LAN क्या है?</h3>
     <div class="definition">
-        **LAN (Local Area Network):** ऐसा नेटवर्क जो छोटे भौगोलिक क्षेत्र जैसे घर, स्कूल, ऑफिस या कंप्यूटर लैब में काम करता है।
+        <b>LAN (Local Area Network):</b> ऐसा नेटवर्क जो छोटे भौगोलिक क्षेत्र जैसे घर, स्कूल, ऑफिस या कंप्यूटर लैब में काम करता है।
     </div>
     <h4>विशेषताएँ</h4>
     <ul>
@@ -631,7 +688,7 @@ th{
 <div class="note-box">
     <h3>3. MAN क्या है?</h3>
     <div class="definition">
-        **MAN (Metropolitan Area Network):** ऐसा नेटवर्क जो किसी शहर या बड़े शहरी क्षेत्र में कई LAN को जोड़ सकता है।
+        <b>MAN (Metropolitan Area Network):</b> ऐसा नेटवर्क जो किसी शहर या बड़े शहरी क्षेत्र में कई LAN को जोड़ सकता है।
     </div>
     <h4>विशेषताएँ</h4>
     <ul>
@@ -645,7 +702,7 @@ th{
 <div class="note-box">
     <h3>4. WAN क्या है?</h3>
     <div class="definition">
-        **WAN (Wide Area Network):** ऐसा नेटवर्क जो बहुत बड़े भौगोलिक क्षेत्र, जैसे देश या पूरी दुनिया तक फैला हो सकता है।
+        <b>WAN (Wide Area Network):</b> ऐसा नेटवर्क जो बहुत बड़े भौगोलिक क्षेत्र, जैसे देश या पूरी दुनिया तक फैला हो सकता है।
     </div>
     <h4>विशेषताएँ</h4>
     <ul>
@@ -667,9 +724,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखने की ट्रिक:** LAN = Local, MAN = Metropolitan, WAN = Wide। क्षेत्र के हिसाब से LAN छोटा, MAN मध्यम और WAN सबसे बड़ा होता है।
+    <b>याद रखने की ट्रिक:</b> LAN = Local, MAN = Metropolitan, WAN = Wide। क्षेत्र के हिसाब से LAN छोटा, MAN मध्यम और WAN सबसे बड़ा होता है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(2,document.querySelectorAll('.topic-btn')[2]);return false;">⬅ Previous Topic</a>
+    <a class="next-topic" href="#" onclick="showTopic(4,document.querySelectorAll('.topic-btn')[4]);return false;">Next Topic ➡</a>
+</div>
 </section>
 
 <!-- TOPIC 5 -->
@@ -684,7 +746,7 @@ th{
 <div class="note-box">
     <h3>1. IP Address क्या है?</h3>
     <div class="definition">
-        **IP (Internet Protocol) Address:** नेटवर्क में किसी डिवाइस की पहचान करने और डेटा को सही स्थान तक पहुँचाने के लिए उपयोग किया जाने वाला तार्किक पता IP Address कहलाता है।
+        <b>IP (Internet Protocol) Address:</b> नेटवर्क में किसी डिवाइस की पहचान करने और डेटा को सही स्थान तक पहुँचाने के लिए उपयोग किया जाने वाला तार्किक पता IP Address कहलाता है।
     </div>
     <div class="example">
         IPv4 का उदाहरण: 192.168.1.1
@@ -740,9 +802,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखें:** IPv4 = 32 Bit और IPv6 = 128 Bit। IP का पूरा नाम Internet Protocol है।
+    <b>याद रखें:</b> IPv4 = 32 Bit और IPv6 = 128 Bit। IP का पूरा नाम Internet Protocol है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(3,document.querySelectorAll('.topic-btn')[3]);return false;">⬅ Previous Topic</a>
+    <a class="next-topic" href="#" onclick="showTopic(5,document.querySelectorAll('.topic-btn')[5]);return false;">Next Topic ➡</a>
+</div>
 </section>
 
 <!-- TOPIC 6 -->
@@ -757,7 +824,7 @@ th{
 <div class="note-box">
     <h3>1. Modem क्या है?</h3>
     <div class="definition">
-        **Modem (Modulator-Demodulator):** ऐसा उपकरण जो संचार माध्यम के अनुसार डिजिटल और एनालॉग संकेतों के बीच रूपांतरण करता है।
+        <b>Modem (Modulator-Demodulator):</b> ऐसा उपकरण जो संचार माध्यम के अनुसार डिजिटल और एनालॉग संकेतों के बीच रूपांतरण करता है।
     </div>
     <div class="example">उदाहरण: कुछ प्रकार के इंटरनेट कनेक्शन में उपयोग होने वाला Modem।</div>
 </div>
@@ -765,7 +832,7 @@ th{
 <div class="note-box">
     <h3>2. Router क्या है?</h3>
     <div class="definition">
-        **Router:** ऐसा नेटवर्क उपकरण जो अलग-अलग नेटवर्कों के बीच डेटा पैकेट को सही रास्ते से भेजने का काम करता है।
+        <b>Router:</b> ऐसा नेटवर्क उपकरण जो अलग-अलग नेटवर्कों के बीच डेटा पैकेट को सही रास्ते से भेजने का काम करता है।
     </div>
     <ul>
         <li>अलग-अलग नेटवर्क को जोड़ता है।</li>
@@ -777,7 +844,7 @@ th{
 <div class="note-box">
     <h3>3. Switch क्या है?</h3>
     <div class="definition">
-        **Switch:** LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह MAC Address की सहायता से डेटा को सही डिवाइस तक भेजता है।
+        <b>Switch:</b> LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह MAC Address की सहायता से डेटा को सही डिवाइस तक भेजता है।
     </div>
     <div class="example">उदाहरण: ऑफिस में कई कंप्यूटरों को एक नेटवर्क से जोड़ना।</div>
 </div>
@@ -785,7 +852,7 @@ th{
 <div class="note-box">
     <h3>4. Hub क्या है?</h3>
     <div class="definition">
-        **Hub:** LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह प्राप्त डेटा को अपने सभी जुड़े हुए पोर्टों पर भेजता है।
+        <b>Hub:</b> LAN में कई डिवाइसों को जोड़ने वाला उपकरण है। यह प्राप्त डेटा को अपने सभी जुड़े हुए पोर्टों पर भेजता है।
     </div>
     <div class="important">Hub सामान्यतः डेटा को सभी पोर्टों पर भेजता है, जबकि Switch सही गंतव्य डिवाइस तक डेटा भेजता है।</div>
 </div>
@@ -793,21 +860,21 @@ th{
 <div class="note-box">
     <h3>5. Repeater क्या है?</h3>
     <div class="definition">
-        **Repeater:** ऐसा उपकरण जो कमजोर नेटवर्क सिग्नल को दोबारा उत्पन्न करके उसकी पहुँच बढ़ाने में सहायता करता है।
+        <b>Repeater:</b> ऐसा उपकरण जो कमजोर नेटवर्क सिग्नल को दोबारा उत्पन्न करके उसकी पहुँच बढ़ाने में सहायता करता है।
     </div>
 </div>
 
 <div class="note-box">
     <h3>6. Bridge क्या है?</h3>
     <div class="definition">
-        **Bridge:** ऐसा नेटवर्क उपकरण जो दो LAN सेगमेंट को जोड़ता है और MAC Address के आधार पर डेटा को आगे भेजता है।
+        <b>Bridge:</b> ऐसा नेटवर्क उपकरण जो दो LAN सेगमेंट को जोड़ता है और MAC Address के आधार पर डेटा को आगे भेजता है।
     </div>
 </div>
 
 <div class="note-box">
     <h3>7. Network Interface Card (NIC)</h3>
     <div class="definition">
-        **NIC:** कंप्यूटर या अन्य डिवाइस को नेटवर्क से जोड़ने वाला हार्डवेयर घटक Network Interface Card कहलाता है।
+        <b>NIC:</b> कंप्यूटर या अन्य डिवाइस को नेटवर्क से जोड़ने वाला हार्डवेयर घटक Network Interface Card कहलाता है।
     </div>
     <ul>
         <li>इसे Network Adapter भी कहते हैं।</li>
@@ -831,9 +898,14 @@ th{
 </div>
 
 <div class="important">
-    **याद रखें:** Router नेटवर्कों को जोड़ता है, Switch LAN में डेटा सही डिवाइस तक भेजता है और Hub डेटा सभी जुड़े पोर्टों पर भेजता है।
+    <b>याद रखें:</b> Router नेटवर्कों को जोड़ता है, Switch LAN में डेटा सही डिवाइस तक भेजता है और Hub डेटा सभी जुड़े पोर्टों पर भेजता है।
 </div>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(4,document.querySelectorAll('.topic-btn')[4]);return false;">⬅ Previous Topic</a>
+    <a class="next-chapter" href="computer-chapter-07.html">Next Chapter ➡</a>
+</div>
 </section>
 
 <!-- MCQ TEST -->
@@ -1014,32 +1086,39 @@ th{
 
 </form>
 
+
+<div class="topic-navigation">
+    <a href="#" onclick="showTopic(5,document.querySelectorAll('.topic-btn')[5]);return false;">⬅ Back to Last Topic</a>
+    <a href="computer.html">Back to Topics</a>
+</div>
 </section>
 
 </main>
 </div>
 
-<!-- PREVIOUS / NEXT -->
-<div class="navigation">
-    <a href="computer-chapter-05.html">⬅ Previous Chapter</a>
-    <a href="computer-chapter-07.html">Next Chapter ➡</a>
-</div>
+<div class="navigation"><a href="computer.html">⬅ Back to Computer Topics</a></div>
 
 <script>
 function showTopic(index,button){
+    const sections = document.querySelectorAll(".topic-section");
+    const buttons = document.querySelectorAll(".topic-btn");
 
-    document.querySelectorAll(".topic-section").forEach(function(section){
+    if(index < 0 || index >= sections.length) return;
+
+    sections.forEach(function(section){
         section.classList.remove("active");
     });
 
-    document.querySelectorAll(".topic-btn").forEach(function(btn){
+    buttons.forEach(function(btn){
         btn.classList.remove("active");
     });
 
-    document.querySelectorAll(".topic-section")[index].classList.add("active");
+    sections[index].classList.add("active");
 
     if(button){
         button.classList.add("active");
+    } else if(buttons[index]){
+        buttons[index].classList.add("active");
     }
 
     document.getElementById("sidebar").classList.remove("show");
