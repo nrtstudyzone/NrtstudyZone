@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koel | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ecfdf5,#eff6ff,#f5f3ff);
+ color:#26334d;line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#064e3b,#059669,#0e7490);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:30px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#047857;color:white;border:none;
+ border-radius:10px;padding:9px 15px;
+ font-size:25px;cursor:pointer;
+ box-shadow:0 4px 12px #777;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;width:260px;height:100%;
+ background:linear-gradient(180deg,#064e3b,#047857);
+ padding:75px 18px 25px;overflow-y:auto;
+ z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#fde68a;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:10px 12px;margin:7px 0;
+ border-radius:9px;background:#ffffff20;
+}
+.sidebar a:hover{background:#a7f3d0;color:#064e3b}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:16px;box-shadow:0 5px 18px #00000012;
+ border-left:6px solid #10b981;
+}
+.card h2{color:#047857;margin-bottom:12px}
+.card h3{color:#0e7490;margin:12px 0 5px}
+.highlight{
+ background:#d1fae5;padding:14px;
+ border-radius:10px;margin:12px 0;
+}
+.blue{background:#dbeafe}
+.yellow{background:#fef3c7}
+.purple{background:#ede9fe}
+.word{
+ display:inline-block;background:#ecfdf5;
+ padding:5px 10px;border-radius:7px;
+ margin:4px;color:#047857;font-weight:bold;
+}
+.qa{
+ background:#f0fdfa;padding:13px;
+ border-radius:10px;margin:12px 0;
+}
+.qa b{color:#065f46}
+button{
+ background:linear-gradient(90deg,#059669,#0e7490);
+ color:white;border:none;padding:11px 20px;
+ border-radius:9px;cursor:pointer;font-size:15px;
+ margin:5px 3px;
+}
+.option{
+ display:block;background:#f3f4f6;
+ padding:10px;margin:7px 0;
+ border-radius:8px;cursor:pointer;
+}
+.option input{margin-right:8px}
+.correct{background:#bbf7d0!important;color:#166534}
+.wrong{background:#fecaca!important;color:#991b1b}
+#result{
+ font-size:18px;font-weight:bold;
+ margin-top:15px;padding:12px;border-radius:10px;
+}
+footer{
+ background:#064e3b;color:white;
+ text-align:center;padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .container{padding:10px}
+ .card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>🌿 Poetry 06 Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#poet">2. About the Poet</a>
+<a href="#theme">3. Central Theme</a>
+<a href="#summary">4. English Summary</a>
+<a href="#hindi">5. Hindi Explanation</a>
+<a href="#parts">6. Two Parts of Poem</a>
+<a href="#words">7. Word Meanings</a>
+<a href="#devices">8. Poetic Devices</a>
+<a href="#points">9. Important Points</a>
+<a href="#short">10. Short Questions</a>
+<a href="#long">11. Long Questions</a>
+<a href="#revision">12. Quick Revision</a>
+<a href="#quiz">13. MCQ Test</a>
+</nav>
+
+<header>
+<h1>🐦 Poetry 06 : Koel</h1>
+<p>Poet: Puran Singh</p>
+<p>NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+
+<p><b>Koel</b> is a beautiful poem written by Puran Singh. The poem describes the sweet voice of a koel bird and the deep emotions hidden in its song.</p>
+
+<p>The koel sings while hiding among the mango leaves. Its high-pitched voice awakens thousands of memories in the poet's heart.</p>
+
+<div class="highlight">
+<b>Main Idea:</b> The poem expresses love, longing, restlessness and the powerful effect of nature's beauty.
+</div>
+
+<p>The poet imagines that the koel's wings have been burnt by the fire of love. The bird is searching for its beloved and cannot find peace.</p>
+</section>
+
+<section class="card" id="poet">
+<h2>👨‍🏫 2. About the Poet</h2>
+
+<h3>Puran Singh</h3>
+
+<p>Puran Singh was an Indian poet and writer. He wrote poetry and prose and is remembered for his deep feelings, love of nature and spiritual ideas.</p>
+
+<div class="highlight blue">
+<b>Important Facts:</b>
+<ul>
+<li>Poet: Puran Singh</li>
+<li>Poem: Koel</li>
+<li>He was an Indian writer.</li>
+<li>His writing expresses nature and deep emotions.</li>
+<li>The poem is included in Bihar Board Class 10 English Panorama.</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="theme">
+<h2>💡 3. Central Theme</h2>
+
+<p>The central theme of the poem is <b>love, longing and restlessness</b>.</p>
+
+<p>The koel's song is full of intense emotions. It reminds the poet of many memories. The bird is restless because it is searching for its beloved.</p>
+
+<div class="highlight yellow">
+<b>Message of the Poem:</b>
+Love is a powerful feeling. It can make a person restless and deeply emotional. Nature and its beauty can awaken strong feelings in our hearts.
+</div>
+</section>
+
+<section class="card" id="summary">
+<h2>📖 4. Easy English Summary</h2>
+
+<p>The poem begins with the poet speaking to a koel. He wonders what has burnt its wings and why it looks both fresh and charred.</p>
+
+<p>The koel is hidden among the mango leaves, but its high-pitched song can be heard clearly. Its beautiful voice awakens thousands of memories in the poet's soul.</p>
+
+<p>The poet feels that the koel's restless song spreads sparks everywhere. In his imagination, even roses and the shades of mango trees seem to catch fire.</p>
+
+<p>In the second part, the koel answers that the fire of love has charred its wings and made it new. It is restless because it is searching for its beloved.</p>
+
+<p>The sight of mango blossoms increases its feelings. Its heart burns more brightly when it sees the green garden. Finally, the koel asks the silent leaves to speak.</p>
+
+<div class="highlight">
+<b>Conclusion:</b> The koel represents deep love and longing. Its song expresses emotions that cannot easily be described in words.
+</div>
+</section>
+
+<section class="card" id="hindi">
+<h2>🇮🇳 5. हिंदी में व्याख्या</h2>
+
+<h3>पहला भाग – कवि के सवाल</h3>
+
+<p>कविता के पहले भाग में कवि कोयल को संबोधित करता है। वह पूछता है कि ऐसा कौन-सा बिजली का प्रभाव पड़ा जिससे उसके पंख झुलस गए हैं। फिर भी वह इतनी ताजा और सुंदर कैसे दिखाई देती है?</p>
+
+<p>कोयल आम के पत्तों के बीच छिपकर गाती है। उसकी ऊँची और मधुर आवाज कवि के मन में हजारों पुरानी यादें जगा देती है।</p>
+
+<p>कवि को ऐसा लगता है कि कोयल के गीत से चिंगारियाँ निकल रही हैं। उसके गीत का प्रभाव इतना गहरा है कि कवि को गुलाब और आम के पेड़ों की छाया भी जलती हुई महसूस होती है।</p>
+
+<h3>दूसरा भाग – कोयल का जवाब</h3>
+
+<p>दूसरे भाग में कोयल जवाब देती है कि प्रेम की आग ने उसके पंखों को झुलसा दिया है और उसे एक नया रूप दिया है। वह अपने प्रिय को खोज रही है, इसलिए बेचैन है।</p>
+
+<p>आम के फूलों को देखकर उसकी बेचैनी और बढ़ जाती है। हरे-भरे बगीचे को देखकर उसके दिल में प्रेम की आग और तेज हो जाती है।</p>
+
+<p>कोयल की आत्मा अपने प्रिय को खोजती रहती है। वह बार-बार पूछती है कि उसका प्रिय कहाँ है। अंत में वह शांत पत्तों से बोलने की विनती करती है।</p>
+
+<div class="highlight">
+<b>कविता से सीख:</b>
+प्रेम एक गहरी भावना है। प्रकृति की सुंदरता हमारे मन में अनेक भावनाएँ और यादें जगा सकती है।
+</div>
+</section>
+
+<section class="card" id="parts">
+<h2>📚 6. Two Parts of the Poem</h2>
+
+<div class="highlight blue">
+<h3>Part I – The Poet's Questions</h3>
+<ul>
+<li>The poet asks what has burnt the koel's wings.</li>
+<li>The koel sings while hidden in mango leaves.</li>
+<li>Its high-pitched song awakens thousands of memories.</li>
+<li>The poet imagines that its song spreads fire everywhere.</li>
+</ul>
+</div>
+
+<div class="highlight purple">
+<h3>Part II – The Koel's Answer</h3>
+<ul>
+<li>The fire of love has charred its wings.</li>
+<li>Love has made the koel new.</li>
+<li>The koel is searching for its beloved.</li>
+<li>Mango blossoms increase its longing.</li>
+<li>Its soul asks where its beloved is.</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="words">
+<h2>📖 7. Word Meanings</h2>
+
+<p><span class="word">Lightning</span> बिजली की चमक</p>
+<p><span class="word">Singed</span> झुलसा हुआ</p>
+<p><span class="word">Charred</span> जला हुआ / काला पड़ा</p>
+<p><span class="word">Concealed</span> छिपा हुआ</p>
+<p><span class="word">Mango-leaves</span> आम के पत्ते</p>
+<p><span class="word">High-pitched</span> ऊँची आवाज वाला</p>
+<p><span class="word">Strains</span> मधुर धुनें</p>
+<p><span class="word">Restless</span> बेचैन</p>
+<p><span class="word">Spark</span> चिंगारी</p>
+<p><span class="word">Kindling</span> आग भड़काना</p>
+<p><span class="word">Roses</span> गुलाब</p>
+<p><span class="word">Shades</span> छाया</p>
+<p><span class="word">Anew</span> फिर से / नए रूप में</p>
+<p><span class="word">Beloved</span> प्रिय व्यक्ति</p>
+<p><span class="word">Blossoms</span> फूल</p>
+<p><span class="word">Flaming</span> जलती हुई</p>
+<p><span class="word">Soul</span> आत्मा</p>
+<p><span class="word">Thou</span> तुम</p>
+<p><span class="word">Thee</span> तुम्हें</p>
+<p><span class="word">Thy</span> तुम्हारा / तेरे</p>
+<p><span class="word">Art</span> हो / हैं</p>
+<p><span class="word">Singest</span> गाते हो</p>
+<p><span class="word">Lo!</span> देखो!</p>
+</section>
+
+<section class="card" id="devices">
+<h2>🎨 8. Poetic Devices</h2>
+
+<h3>1. Metaphor (रूपक)</h3>
+<p>The fire of love represents the intense feeling of love and longing.</p>
+
+<h3>2. Personification (मानवीकरण)</h3>
+<p>The poet speaks to the koel and asks the silent leaves to speak. Human qualities are given to nature.</p>
+
+<h3>3. Imagery (चित्रात्मकता)</h3>
+<p>The poet creates pictures of mango leaves, roses, gardens and fire through words.</p>
+
+<h3>4. Repetition (पुनरावृत्ति)</h3>
+<p>The repeated question about the koel's beloved shows its deep longing and restlessness.</p>
+
+<h3>5. Apostrophe (संबोधन)</h3>
+<p>The poet directly addresses the koel as if speaking to it.</p>
+
+<div class="highlight yellow">
+<b>Remember:</b> The fire in the poem is symbolic. It represents strong emotions and the power of love, not an actual fire.
+</div>
+</section>
+
+<section class="card" id="points">
+<h2>⭐ 9. Important Points for Exam</h2>
+
+<ul>
+<li>The poem is titled <b>Koel</b>.</li>
+<li>The poet is <b>Puran Singh</b>.</li>
+<li>The koel hides among the mango leaves.</li>
+<li>Its high-pitched song awakens a thousand memories.</li>
+<li>The poet imagines its song as a shower of sparks.</li>
+<li>The fire of love has charred the koel's wings.</li>
+<li>The koel is searching for its beloved.</li>
+<li>Mango blossoms increase its longing.</li>
+<li>The poem has two parts: the poet's questions and the koel's answer.</li>
+<li>The poem expresses love and restlessness.</li>
+</ul>
+</section>
+
+<section class="card" id="short">
+<h2>✍️ 10. Short Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Who wrote the poem 'Koel'?</b>
+<p>Ans. The poem 'Koel' was written by Puran Singh.</p>
+</div>
+
+<div class="qa">
+<b>Q2. What do 'thy' and 'art' stand for?</b>
+<p>Ans. 'Thy' means 'your' and 'art' means 'are'.</p>
+</div>
+
+<div class="qa">
+<b>Q3. What wakes a thousand memories in the poet's heart?</b>
+<p>Ans. The high-pitched strains of the koel's song wake a thousand memories in the poet's heart.</p>
+</div>
+
+<div class="qa">
+<b>Q4. What happens with the shades of mangoes?</b>
+<p>Ans. The shades of mangoes seem to burn because of the intense effect of the koel's song.</p>
+</div>
+
+<div class="qa">
+<b>Q5. What charred the wings of the koel?</b>
+<p>Ans. The fire of love charred the wings of the koel.</p>
+</div>
+
+<div class="qa">
+<b>Q6. Why is the koel restless?</b>
+<p>Ans. The koel is restless because it is searching for its beloved.</p>
+</div>
+
+<div class="qa">
+<b>Q7. What fires the koel?</b>
+<p>Ans. The sight of mango blossoms fires the koel.</p>
+</div>
+
+<div class="qa">
+<b>Q8. What does the flaming soul of the koel ask?</b>
+<p>Ans. The flaming soul of the koel asks, "Where is my Beloved?"</p>
+</div>
+
+<div class="qa">
+<b>Q9. What is the modern meaning of 'thou'?</b>
+<p>Ans. The modern meaning of 'thou' is 'you'.</p>
+</div>
+
+<div class="qa">
+<b>Q10. Where does the koel sing?</b>
+<p>Ans. The koel sings while concealed among the mango leaves.</p>
+</div>
+</section>
+
+<section class="card" id="long">
+<h2>📝 11. Long Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Give the summary of the poem 'Koel'.</b>
+<p>Ans. The poem 'Koel' is written by Puran Singh. In the first part, the poet asks the koel why its wings look burnt and how it remains fresh. The bird sings among the mango leaves and its high-pitched song awakens many memories. The poet imagines that its song spreads sparks and fire everywhere. In the second part, the koel explains that the fire of love has charred its wings and made it new. It is restless because it is searching for its beloved. The poem expresses love, longing and deep emotions.</p>
+</div>
+
+<div class="qa">
+<b>Q2. Why is the koel restless?</b>
+<p>Ans. The koel is restless because it is searching for its beloved. The fire of love has affected its heart deeply. The sight of mango blossoms increases its longing. Its soul repeatedly asks where its beloved is. This shows the intensity of its love and desire.</p>
+</div>
+
+<div class="qa">
+<b>Q3. What is the effect of the koel's song on the poet?</b>
+<p>Ans. The koel's high-pitched song deeply affects the poet. It awakens thousands of memories in his soul. The poet imagines that the song spreads sparks and sets roses and mango-tree shades on fire. This shows how powerful and emotional the song is.</p>
+</div>
+
+<div class="qa">
+<b>Q4. What does the koel symbolise in the poem?</b>
+<p>Ans. The koel symbolises deep love, longing and restlessness. Its song expresses intense emotions. Its search for its beloved represents the desire to meet someone deeply loved. Thus, the koel becomes a symbol of true love and emotional longing.</p>
+</div>
+
+<div class="qa">
+<b>Q5. Explain the expression 'The fire of love has charred my wings'.</b>
+<p>Ans. This expression means that the koel is deeply affected by love. The fire is not real; it represents the intensity of love and longing. Love has changed the koel and made it restless. It continues searching for its beloved.</p>
+</div>
+</section>
+
+<section class="card" id="revision">
+<h2>⚡ 12. Quick Revision</h2>
+
+<div class="highlight yellow">
+<h3>Remember These Facts</h3>
+<p><b>Poem:</b> Koel</p>
+<p><b>Poet:</b> Puran Singh</p>
+<p><b>Main Bird:</b> Koel</p>
+<p><b>Place:</b> Mango leaves</p>
+<p><b>Song:</b> High-pitched strains</p>
+<p><b>Main Feeling:</b> Love and longing</p>
+<p><b>Koel's Problem:</b> Searching for its beloved</p>
+<p><b>Fire:</b> Symbol of love</p>
+<p><b>Main Theme:</b> Love, nature and restlessness</p>
+</div>
+
+<div class="highlight blue">
+<b>Old English Words – Modern English</b>
+<p>Thou = You</p>
+<p>Thee = You</p>
+<p>Thy = Your</p>
+<p>Art = Are</p>
+<p>Singest = Sing</p>
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 13. MCQ Test</h2>
+<p>Choose the correct answer and click Submit Test.</p>
+
+<form id="quizForm">
+
+<div class="qa">
+<b>1. Who is the poet of 'Koel'?</b>
+<label class="option"><input type="radio" name="q1" value="a"> William Cowper</label>
+<label class="option"><input type="radio" name="q1" value="b"> Puran Singh</label>
+<label class="option"><input type="radio" name="q1" value="c"> Alexander Pope</label>
+<label class="option"><input type="radio" name="q1" value="d"> Vidyapati</label>
+</div>
+
+<div class="qa">
+<b>2. Where does the koel sing?</b>
+<label class="option"><input type="radio" name="q2" value="a"> In the river</label>
+<label class="option"><input type="radio" name="q2" value="b"> In the mango leaves</label>
+<label class="option"><input type="radio" name="q2" value="c"> In the house</label>
+<label class="option"><input type="radio" name="q2" value="d"> On the road</label>
+</div>
+
+<div class="qa">
+<b>3. What awakens a thousand memories?</b>
+<label class="option"><input type="radio" name="q3" value="a"> The wind</label>
+<label class="option"><input type="radio" name="q3" value="b"> The rain</label>
+<label class="option"><input type="radio" name="q3" value="c"> The koel's song</label>
+<label class="option"><input type="radio" name="q3" value="d"> The river</label>
+</div>
+
+<div class="qa">
+<b>4. What does 'thy' mean?</b>
+<label class="option"><input type="radio" name="q4" value="a"> My</label>
+<label class="option"><input type="radio" name="q4" value="b"> Your</label>
+<label class="option"><input type="radio" name="q4" value="c"> Our</label>
+<label class="option"><input type="radio" name="q4" value="d"> Their</label>
+</div>
+
+<div class="qa">
+<b>5. What charred the koel's wings?</b>
+<label class="option"><input type="radio" name="q5" value="a"> Sunlight</label>
+<label class="option"><input type="radio" name="q5" value="b"> Rain</label>
+<label class="option"><input type="radio" name="q5" value="c"> Fire of love</label>
+<label class="option"><input type="radio" name="q5" value="d"> Cold wind</label>
+</div>
+
+<div class="qa">
+<b>6. Why is the koel restless?</b>
+<label class="option"><input type="radio" name="q6" value="a"> It is hungry</label>
+<label class="option"><input type="radio" name="q6" value="b"> It is searching for its beloved</label>
+<label class="option"><input type="radio" name="q6" value="c"> It is sleepy</label>
+<label class="option"><input type="radio" name="q6" value="d"> It is afraid</label>
+</div>
+
+<div class="qa">
+<b>7. What increases the koel's longing?</b>
+<label class="option"><input type="radio" name="q7" value="a"> Mango blossoms</label>
+<label class="option"><input type="radio" name="q7" value="b"> Dry leaves</label>
+<label class="option"><input type="radio" name="q7" value="c"> Stones</label>
+<label class="option"><input type="radio" name="q7" value="d"> Snow</label>
+</div>
+
+<div class="qa">
+<b>8. What does 'art' mean?</b>
+<label class="option"><input type="radio" name="q8" value="a"> Was</label>
+<label class="option"><input type="radio" name="q8" value="b"> Are</label>
+<label class="option"><input type="radio" name="q8" value="c"> Is</label>
+<label class="option"><input type="radio" name="q8" value="d"> Were</label>
+</div>
+
+<div class="qa">
+<b>9. What does the koel's soul ask?</b>
+<label class="option"><input type="radio" name="q9" value="a"> Where is my home?</label>
+<label class="option"><input type="radio" name="q9" value="b"> Where is my food?</label>
+<label class="option"><input type="radio" name="q9" value="c"> Where is my beloved?</label>
+<label class="option"><input type="radio" name="q9" value="d"> Where is the river?</label>
+</div>
+
+<div class="qa">
+<b>10. What is the main theme of the poem?</b>
+<label class="option"><input type="radio" name="q10" value="a"> War</label>
+<label class="option"><input type="radio" name="q10" value="b"> Money</label>
+<label class="option"><input type="radio" name="q10" value="c"> Love and longing</label>
+<label class="option"><input type="radio" name="q10" value="d"> City life</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" onclick="resetQuiz()">Try Again</button>
+
+<div id="result"></div>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>🐦 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Keep Learning • Keep Growing</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+const answers={
+ q1:"b",q2:"b",q3:"c",q4:"b",q5:"c",
+ q6:"b",q7:"a",q8:"b",q9:"c",q10:"c"
+};
+
+function checkQuiz(){
+ let score=0;
+
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  let correctInput=document.querySelector('input[name="'+q+'"][value="'+answers[q]+'"]');
+
+  if(selected){
+   if(selected.value===answers[q]){
+    score++;
+   }else{
+    selected.parentElement.classList.add("wrong");
+   }
+  }
+  correctInput.parentElement.classList.add("correct");
+ }
+
+ let result=document.getElementById("result");
+ result.innerHTML="Your Score: "+score+" / 10";
+
+ if(score>=8){
+  result.style.background="#bbf7d0";
+  result.style.color="#166534";
+ }else if(score>=5){
+  result.style.background="#fef3c7";
+  result.style.color="#92400e";
+ }else{
+  result.style.background="#fecaca";
+  result.style.color="#991b1b";
+ }
+}
+
+function resetQuiz(){
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आपदा काल में वैकल्पिक संचार व्यवस्था | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover {
+    background: #283593;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. संचार का अर्थ एवं महत्व</a>
+    <a href="#topic2">2. सामान्य संचार व्यवस्था</a>
+    <a href="#topic3">3. आपदा में संचार बाधित होने के कारण</a>
+    <a href="#topic4">4. वैकल्पिक संचार व्यवस्था</a>
+    <a href="#topic5">5. रेडियो एवं वायरलेस संचार</a>
+    <a href="#topic6">6. उपग्रह एवं मोबाइल संचार</a>
+    <a href="#topic7">7. इंटरनेट एवं सोशल मीडिया की भूमिका</a>
+    <a href="#topic8">8. आपदा में सामुदायिक संचार</a>
+    <a href="#topic9">9. प्रभावी संचार के उपाय</a>
+    <a href="#topic10">10. अध्याय सारांश</a>
+    <a href="#topic11">11. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic12">12. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>आपदा काल में वैकल्पिक संचार व्यवस्था</h1>
+    <p>Class 10th | Disaster Management (आपदा प्रबंधन) | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. संचार का अर्थ एवं महत्व</h2>
+
+        <h3 class="yellow">संचार किसे कहते हैं?</h3>
+        <p>एक व्यक्ति से दूसरे व्यक्ति तक सूचना, विचार, संदेश या समाचार पहुँचाने की प्रक्रिया को संचार कहते हैं। संचार के माध्यम से लोग एक-दूसरे से संपर्क बनाए रखते हैं।</p>
+
+        <div class="note">
+            <b>उदाहरण:</b> मोबाइल फोन से बात करना, रेडियो पर समाचार सुनना, टीवी पर चेतावनी देखना और इंटरनेट से संदेश भेजना संचार के उदाहरण हैं।
+        </div>
+
+        <h3 class="yellow">आपदा के समय संचार का महत्व</h3>
+        <ol>
+            <li>आपदा की चेतावनी लोगों तक पहुँचाना।</li>
+            <li>लोगों को सुरक्षित स्थान पर जाने की सूचना देना।</li>
+            <li>बचाव एवं राहत दलों के बीच संपर्क बनाए रखना।</li>
+            <li>घायल और फँसे हुए लोगों की जानकारी देना।</li>
+            <li>सरकारी सहायता और राहत सामग्री का समन्वय करना।</li>
+        </ol>
+
+        <h3 class="yellow">संचार के प्रमुख प्रकार</h3>
+        <ul>
+            <li><b>मौखिक संचार:</b> बोलकर सूचना देना।</li>
+            <li><b>लिखित संचार:</b> पत्र, सूचना और संदेश के माध्यम से जानकारी देना।</li>
+            <li><b>दृश्य संचार:</b> संकेत, चित्र और चेतावनी बोर्ड के माध्यम से सूचना देना।</li>
+            <li><b>इलेक्ट्रॉनिक संचार:</b> मोबाइल, रेडियो, टीवी और इंटरनेट के माध्यम से सूचना देना।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. सामान्य संचार व्यवस्था</h2>
+
+        <h3 class="yellow">सामान्य संचार व्यवस्था का अर्थ</h3>
+        <p>रोजमर्रा के जीवन में सूचना और संदेशों का आदान-प्रदान करने के लिए उपयोग की जाने वाली व्यवस्था को सामान्य संचार व्यवस्था कहते हैं।</p>
+
+        <h3 class="yellow">सामान्य संचार के प्रमुख साधन</h3>
+        <table>
+            <tr>
+                <th>संचार साधन</th>
+                <th>उपयोग</th>
+            </tr>
+            <tr>
+                <td>मोबाइल फोन</td>
+                <td>बातचीत और संदेश भेजने के लिए।</td>
+            </tr>
+            <tr>
+                <td>टेलीफोन</td>
+                <td>आवाज के माध्यम से संपर्क करने के लिए।</td>
+            </tr>
+            <tr>
+                <td>रेडियो</td>
+                <td>समाचार और चेतावनी सुनने के लिए।</td>
+            </tr>
+            <tr>
+                <td>टेलीविजन</td>
+                <td>समाचार और दृश्य जानकारी प्राप्त करने के लिए।</td>
+            </tr>
+            <tr>
+                <td>इंटरनेट</td>
+                <td>ऑनलाइन सूचना और संदेशों के आदान-प्रदान के लिए।</td>
+            </tr>
+            <tr>
+                <td>समाचार पत्र</td>
+                <td>समाचार और जानकारी प्राप्त करने के लिए।</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">सामान्य संचार व्यवस्था की सीमाएँ</h3>
+        <ul>
+            <li>बिजली जाने पर कई उपकरण काम करना बंद कर सकते हैं।</li>
+            <li>मोबाइल टावर क्षतिग्रस्त होने पर नेटवर्क बाधित हो सकता है।</li>
+            <li>सड़कों के टूटने से संचार केंद्रों तक पहुँचना कठिन हो सकता है।</li>
+            <li>अत्यधिक भीड़ के कारण फोन नेटवर्क पर दबाव बढ़ सकता है।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. आपदा में संचार बाधित होने के कारण</h2>
+
+        <h3 class="yellow">आपदा के समय संचार क्यों बंद हो जाता है?</h3>
+        <p>भूकंप, बाढ़, चक्रवात और अन्य आपदाओं के कारण संचार व्यवस्था के साधन और उनसे जुड़े ढाँचे क्षतिग्रस्त हो सकते हैं। इससे सूचना का आदान-प्रदान प्रभावित होता है।</p>
+
+        <h3 class="yellow">प्रमुख कारण</h3>
+        <ol>
+            <li><b>बिजली आपूर्ति बाधित होना:</b> बिजली न होने से कई संचार उपकरण बंद हो जाते हैं।</li>
+            <li><b>मोबाइल टावर को नुकसान:</b> प्राकृतिक आपदा से मोबाइल नेटवर्क प्रभावित हो सकता है।</li>
+            <li><b>सड़क और पुल क्षतिग्रस्त होना:</b> संचार उपकरणों की मरम्मत और सहायता पहुँचाने में कठिनाई होती है।</li>
+            <li><b>इंटरनेट सेवा बंद होना:</b> केबल या नेटवर्क केंद्रों को नुकसान पहुँचने से इंटरनेट बाधित हो सकता है।</li>
+            <li><b>नेटवर्क पर अधिक दबाव:</b> एक साथ बहुत अधिक लोगों के फोन करने से नेटवर्क व्यस्त हो सकता है।</li>
+            <li><b>उपकरणों की खराबी:</b> बाढ़ या आग के कारण संचार उपकरण खराब हो सकते हैं।</li>
+        </ol>
+
+        <div class="important">
+            <b>महत्वपूर्ण:</b> आपदा के समय सामान्य संचार व्यवस्था बाधित होने पर वैकल्पिक संचार साधनों की आवश्यकता होती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. वैकल्पिक संचार व्यवस्था</h2>
+
+        <h3 class="yellow">वैकल्पिक संचार व्यवस्था का अर्थ</h3>
+        <p>जब सामान्य संचार साधन काम करना बंद कर देते हैं, तब सूचना और संदेश पहुँचाने के लिए उपयोग किए जाने वाले दूसरे साधनों को वैकल्पिक संचार व्यवस्था कहते हैं।</p>
+
+        <h3 class="yellow">वैकल्पिक संचार की आवश्यकता</h3>
+        <ul>
+            <li>आपदा के समय संपर्क बनाए रखना।</li>
+            <li>बचाव दलों तक जरूरी सूचना पहुँचाना।</li>
+            <li>प्रभावित क्षेत्रों की जानकारी प्राप्त करना।</li>
+            <li>राहत कार्यों का समन्वय करना।</li>
+            <li>लोगों तक चेतावनी पहुँचाना।</li>
+        </ul>
+
+        <h3 class="yellow">वैकल्पिक संचार के प्रमुख साधन</h3>
+        <ol>
+            <li>सामुदायिक और बैटरी से चलने वाला रेडियो।</li>
+            <li>वायरलेस संचार व्यवस्था।</li>
+            <li>उपग्रह फोन और उपग्रह आधारित संचार।</li>
+            <li>हैम रेडियो (Amateur Radio)।</li>
+            <li>लाउडस्पीकर और सार्वजनिक सूचना प्रणाली।</li>
+            <li>संदेशवाहक और स्थानीय स्वयंसेवक।</li>
+        </ol>
+
+        <div class="note">
+            <b>उदाहरण:</b> बाढ़ के समय यदि मोबाइल नेटवर्क बंद हो जाए, तो रेडियो, वायरलेस और स्थानीय प्रशासन के माध्यम से जरूरी सूचनाएँ पहुँचाई जा सकती हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. रेडियो एवं वायरलेस संचार</h2>
+
+        <h3 class="yellow">रेडियो संचार का अर्थ</h3>
+        <p>रेडियो तरंगों के माध्यम से आवाज और संदेशों को एक स्थान से दूसरे स्थान तक पहुँचाने की प्रक्रिया रेडियो संचार कहलाती है।</p>
+
+        <h3 class="yellow">आपदा में रेडियो का महत्व</h3>
+        <ul>
+            <li>बिजली या इंटरनेट बाधित होने पर बैटरी रेडियो उपयोगी हो सकता है।</li>
+            <li>सरकारी चेतावनी और मौसम संबंधी सूचना प्राप्त होती है।</li>
+            <li>बड़ी संख्या में लोगों तक एक साथ सूचना पहुँचाई जा सकती है।</li>
+            <li>दूर-दराज के क्षेत्रों में भी सूचना पहुँचाने में मदद मिलती है।</li>
+        </ul>
+
+        <h3 class="yellow">वायरलेस संचार क्या है?</h3>
+        <p>बिना तार के रेडियो तरंगों के माध्यम से संदेशों का आदान-प्रदान करना वायरलेस संचार कहलाता है।</p>
+
+        <h3 class="green">वायरलेस संचार के उपयोग</h3>
+        <ol>
+            <li>पुलिस और प्रशासन के बीच संपर्क।</li>
+            <li>बचाव दलों के बीच समन्वय।</li>
+            <li>आपदा प्रभावित क्षेत्रों से जानकारी प्राप्त करना।</li>
+            <li>राहत कार्यों की सूचना पहुँचाना।</li>
+        </ol>
+
+        <div class="info">
+            <b>याद रखें:</b> रेडियो और वायरलेस संचार आपदा के समय उपयोगी वैकल्पिक साधन हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. उपग्रह एवं मोबाइल संचार</h2>
+
+        <h3 class="yellow">उपग्रह संचार का अर्थ</h3>
+        <p>कृत्रिम उपग्रहों की सहायता से एक स्थान से दूसरे स्थान तक सूचना, आवाज और डेटा पहुँचाने की प्रक्रिया को उपग्रह संचार कहते हैं।</p>
+
+        <h3 class="yellow">आपदा में उपग्रह संचार का महत्व</h3>
+        <ul>
+            <li>दूर-दराज के क्षेत्रों से संपर्क स्थापित करने में सहायता।</li>
+            <li>मोबाइल नेटवर्क प्रभावित होने पर कुछ विशेष सेवाओं का विकल्प।</li>
+            <li>आपदा प्रभावित क्षेत्रों की जानकारी प्राप्त करना।</li>
+            <li>राहत एवं बचाव दलों के बीच संपर्क बनाए रखना।</li>
+        </ul>
+
+        <h3 class="yellow">मोबाइल संचार</h3>
+        <p>मोबाइल फोन और मोबाइल नेटवर्क के माध्यम से आवाज, संदेश और डेटा का आदान-प्रदान मोबाइल संचार कहलाता है।</p>
+
+        <h3 class="green">आपदा में मोबाइल का उपयोग</h3>
+        <ol>
+            <li>आपातकालीन नंबर पर संपर्क करना।</li>
+            <li>परिवार और परिचितों को अपनी स्थिति बताना।</li>
+            <li>आधिकारिक चेतावनी और सूचना प्राप्त करना।</li>
+            <li>जरूरत पड़ने पर अपना स्थान साझा करना।</li>
+        </ol>
+
+        <div class="important">
+            <b>सावधानी:</b> आपदा के समय मोबाइल का उपयोग आवश्यक संदेशों और आपातकालीन संपर्क के लिए करें। बैटरी बचाने के लिए अनावश्यक कॉल और इंटरनेट उपयोग कम रखें।
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. इंटरनेट एवं सोशल मीडिया की भूमिका</h2>
+
+        <h3 class="yellow">इंटरनेट का महत्व</h3>
+        <p>इंटरनेट के माध्यम से दुनिया भर की सूचनाएँ तेजी से प्राप्त और साझा की जा सकती हैं। आपदा के समय यह चेतावनी, राहत और सहायता संबंधी जानकारी पहुँचाने में उपयोगी होता है।</p>
+
+        <h3 class="yellow">आपदा में सोशल मीडिया के उपयोग</h3>
+        <ul>
+            <li>सरकारी चेतावनियाँ और सूचनाएँ साझा करना।</li>
+            <li>राहत शिविरों की जानकारी देना।</li>
+            <li>प्रभावित लोगों की सहायता के लिए जानकारी पहुँचाना।</li>
+            <li>बचाव और राहत कार्यों की सही जानकारी प्राप्त करना।</li>
+        </ul>
+
+        <h3 class="yellow">सोशल मीडिया के लाभ</h3>
+        <ol>
+            <li>सूचना तेजी से फैलती है।</li>
+            <li>दूर-दराज के लोगों से संपर्क हो सकता है।</li>
+            <li>राहत कार्यों का समन्वय आसान हो सकता है।</li>
+            <li>जरूरतमंद लोगों की जानकारी साझा की जा सकती है।</li>
+        </ol>
+
+        <h3 class="yellow">सोशल मीडिया में सावधानियाँ</h3>
+        <ul>
+            <li>बिना जाँच की गई खबर साझा न करें।</li>
+            <li>अफवाह और गलत सूचना से बचें।</li>
+            <li>केवल सरकारी और विश्वसनीय स्रोतों की चेतावनी पर भरोसा करें।</li>
+            <li>किसी प्रभावित व्यक्ति की निजी जानकारी बिना अनुमति साझा न करें।</li>
+        </ul>
+
+        <div class="important">
+            <b>याद रखें:</b> आपदा के समय गलत सूचना भी नुकसान पहुँचा सकती है। इसलिए किसी भी संदेश को साझा करने से पहले उसकी सत्यता जाँचें।
+        </div>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. आपदा में सामुदायिक संचार</h2>
+
+        <h3 class="yellow">सामुदायिक संचार का अर्थ</h3>
+        <p>किसी गाँव, मोहल्ले या समुदाय के लोगों के बीच आपदा संबंधी जानकारी और संदेशों का आदान-प्रदान सामुदायिक संचार कहलाता है।</p>
+
+        <h3 class="yellow">सामुदायिक संचार के साधन</h3>
+        <ul>
+            <li>लाउडस्पीकर और सार्वजनिक घोषणा।</li>
+            <li>स्थानीय रेडियो।</li>
+            <li>ग्राम पंचायत और स्थानीय प्रशासन।</li>
+            <li>विद्यालय और सामुदायिक केंद्र।</li>
+            <li>स्थानीय स्वयंसेवक और संदेशवाहक।</li>
+            <li>सूचना बोर्ड और चेतावनी संकेत।</li>
+        </ul>
+
+        <h3 class="yellow">सामुदायिक संचार का महत्व</h3>
+        <ol>
+            <li>गाँव और मोहल्ले के लोगों को समय पर चेतावनी देना।</li>
+            <li>बुजुर्गों, बच्चों और दिव्यांग लोगों तक सूचना पहुँचाना।</li>
+            <li>लोगों को सुरक्षित स्थान पर पहुँचाने में सहायता करना।</li>
+            <li>राहत सामग्री की आवश्यकता की जानकारी देना।</li>
+            <li>समुदाय में सहयोग और एकता बढ़ाना।</li>
+        </ol>
+
+        <div class="note">
+            <b>उदाहरण:</b> बाढ़ की चेतावनी मिलने पर ग्राम पंचायत लाउडस्पीकर के माध्यम से गाँव के लोगों को सुरक्षित स्थान पर जाने की सूचना दे सकती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. प्रभावी संचार के उपाय</h2>
+
+        <h3 class="yellow">आपदा के समय प्रभावी संचार कैसे करें?</h3>
+        <ol>
+            <li>सूचना स्पष्ट और सरल भाषा में दें।</li>
+            <li>संदेश में स्थान, खतरे और आवश्यक कार्रवाई का उल्लेख करें।</li>
+            <li>सही और विश्वसनीय जानकारी ही साझा करें।</li>
+            <li>एक से अधिक संचार माध्यमों का उपयोग करें।</li>
+            <li>जरूरतमंद लोगों तक सूचना पहुँचाना सुनिश्चित करें।</li>
+            <li>संचार व्यवस्था के लिए बैकअप योजना तैयार रखें।</li>
+        </ol>
+
+        <h3 class="yellow">संचार व्यवस्था को मजबूत करने के उपाय</h3>
+        <ul>
+            <li>आपातकालीन रेडियो और वायरलेस व्यवस्था उपलब्ध रखना।</li>
+            <li>संचार उपकरणों के लिए बैकअप बिजली की व्यवस्था करना।</li>
+            <li>स्थानीय स्वयंसेवकों को प्रशिक्षित करना।</li>
+            <li>समय-समय पर संचार व्यवस्था की जाँच करना।</li>
+            <li>आपदा से पहले लोगों को चेतावनी प्रणाली की जानकारी देना।</li>
+        </ul>
+
+        <h3 class="yellow">संचार के मुख्य नियम</h3>
+        <table>
+            <tr>
+                <th>नियम</th>
+                <th>महत्व</th>
+            </tr>
+            <tr>
+                <td>सही सूचना</td>
+                <td>भ्रम और अफवाह रोकना।</td>
+            </tr>
+            <tr>
+                <td>समय पर सूचना</td>
+                <td>लोगों को जल्दी सुरक्षित करना।</td>
+            </tr>
+            <tr>
+                <td>सरल भाषा</td>
+                <td>सभी लोगों को संदेश समझाना।</td>
+            </tr>
+            <tr>
+                <td>वैकल्पिक साधन</td>
+                <td>सामान्य व्यवस्था बंद होने पर संपर्क बनाए रखना।</td>
+            </tr>
+        </table>
+
+        <div class="info">
+            <b>अध्याय का मुख्य विचार:</b> प्रभावी संचार आपदा प्रबंधन का महत्वपूर्ण हिस्सा है। सही सूचना सही समय पर पहुँचने से जन-धन की हानि कम की जा सकती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 10 -->
+    <section class="topic" id="topic10">
+        <h2 class="module-title">10. अध्याय सारांश (Chapter Summary)</h2>
+
+        <ul>
+            <li>संचार का अर्थ सूचना और संदेशों का आदान-प्रदान करना है।</li>
+            <li>आपदा के समय संचार से चेतावनी और सहायता की जानकारी मिलती है।</li>
+            <li>बिजली, मोबाइल टावर और इंटरनेट की खराबी से संचार बाधित हो सकता है।</li>
+            <li>सामान्य संचार बंद होने पर वैकल्पिक संचार व्यवस्था की आवश्यकता होती है।</li>
+            <li>रेडियो और वायरलेस संचार महत्वपूर्ण वैकल्पिक साधन हैं।</li>
+            <li>उपग्रह संचार दूर-दराज के क्षेत्रों में संपर्क स्थापित करने में सहायक है।</li>
+            <li>इंटरनेट और सोशल मीडिया से सूचनाएँ तेजी से साझा की जा सकती हैं।</li>
+            <li>सामुदायिक संचार से गाँव और मोहल्ले के लोगों तक चेतावनी पहुँचती है।</li>
+            <li>गलत सूचना और अफवाहों से बचना चाहिए।</li>
+            <li>आपदा से पहले संचार की वैकल्पिक योजना तैयार रखनी चाहिए।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> आपदा के समय संचार व्यवस्था जीवन रक्षा, राहत और बचाव कार्यों को सफल बनाने में महत्वपूर्ण भूमिका निभाती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 11 -->
+    <section class="topic" id="topic11">
+        <h2 class="module-title">11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. संचार किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> एक व्यक्ति से दूसरे व्यक्ति तक सूचना, विचार और संदेश पहुँचाने की प्रक्रिया को संचार कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. आपदा के समय संचार का क्या महत्व है?</b></p>
+            <p><b>उत्तर:</b> संचार के माध्यम से आपदा की चेतावनी, बचाव और राहत संबंधी जानकारी लोगों तक पहुँचाई जाती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. सामान्य संचार व्यवस्था के चार साधन लिखिए।</b></p>
+            <p><b>उत्तर:</b> मोबाइल फोन, टेलीफोन, रेडियो और इंटरनेट सामान्य संचार व्यवस्था के प्रमुख साधन हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. आपदा के समय संचार व्यवस्था क्यों बाधित होती है?</b></p>
+            <p><b>उत्तर:</b> बिजली आपूर्ति बंद होने, मोबाइल टावर क्षतिग्रस्त होने, इंटरनेट सेवा बाधित होने और नेटवर्क पर अधिक दबाव पड़ने से संचार व्यवस्था प्रभावित होती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. वैकल्पिक संचार व्यवस्था क्या है?</b></p>
+            <p><b>उत्तर:</b> सामान्य संचार साधनों के काम न करने पर सूचना पहुँचाने के लिए उपयोग किए जाने वाले दूसरे साधनों को वैकल्पिक संचार व्यवस्था कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. वैकल्पिक संचार के चार साधन लिखिए।</b></p>
+            <p><b>उत्तर:</b> रेडियो, वायरलेस संचार, उपग्रह फोन और हैम रेडियो वैकल्पिक संचार के प्रमुख साधन हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. आपदा में रेडियो का क्या महत्व है?</b></p>
+            <p><b>उत्तर:</b> रेडियो से बिजली या इंटरनेट बाधित होने पर भी बैटरी की सहायता से सरकारी चेतावनी, समाचार और मौसम संबंधी जानकारी प्राप्त की जा सकती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. उपग्रह संचार क्या है?</b></p>
+            <p><b>उत्तर:</b> कृत्रिम उपग्रहों की सहायता से सूचना, आवाज और डेटा को एक स्थान से दूसरे स्थान तक पहुँचाने की प्रक्रिया उपग्रह संचार कहलाती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. आपदा में सोशल मीडिया की दो भूमिकाएँ लिखिए।</b></p>
+            <p><b>उत्तर:</b> सोशल मीडिया से सरकारी चेतावनी साझा की जा सकती है और राहत शिविरों तथा सहायता संबंधी जानकारी लोगों तक पहुँचाई जा सकती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. सामुदायिक संचार क्या है?</b></p>
+            <p><b>उत्तर:</b> गाँव, मोहल्ले या समुदाय के लोगों के बीच आपदा संबंधी सूचना और संदेशों का आदान-प्रदान सामुदायिक संचार कहलाता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 11. आपदा के समय अफवाहों से क्यों बचना चाहिए?</b></p>
+            <p><b>उत्तर:</b> अफवाहों से लोगों में भ्रम और डर फैल सकता है तथा बचाव कार्य प्रभावित हो सकते हैं। इसलिए केवल विश्वसनीय सूचना साझा करनी चाहिए।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 12. प्रभावी संचार के चार उपाय लिखिए।</b></p>
+            <p><b>उत्तर:</b> सरल भाषा में सूचना देना, सही जानकारी साझा करना, समय पर चेतावनी देना और एक से अधिक संचार माध्यमों का उपयोग करना प्रभावी संचार के उपाय हैं।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 12 -->
+    <section class="topic" id="topic12">
+        <h2 class="module-title">12. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>नीचे दिए गए प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करके अपना परिणाम देखें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <div class="navigation">
+        <a href="disaster10-chapter-04.html">⬅ Previous Chapter</a>
+        <a href="disaster10.html">All Chapters</a>
+        <a href="disaster10-chapter-06.html">Next Chapter ➜</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "सूचना और संदेशों के आदान-प्रदान की प्रक्रिया क्या कहलाती है?",
+        options: ["परिवहन", "संचार", "व्यापार", "उत्पादन"],
+        answer: 1
+    },
+    {
+        q: "आपदा के समय संचार का मुख्य उद्देश्य क्या है?",
+        options: [
+            "मनोरंजन करना",
+            "चेतावनी और जरूरी सूचना पहुँचाना",
+            "व्यापार बढ़ाना",
+            "समय बिताना"
+        ],
+        answer: 1
+    },
+    {
+        q: "सामान्य संचार व्यवस्था का उदाहरण कौन-सा है?",
+        options: ["मोबाइल फोन", "कुदाल", "हल", "ट्रैक्टर"],
+        answer: 0
+    },
+    {
+        q: "आपदा के समय वैकल्पिक संचार की आवश्यकता क्यों होती है?",
+        options: [
+            "सामान्य संचार बाधित होने पर",
+            "मनोरंजन के लिए",
+            "खेलने के लिए",
+            "यात्रा करने के लिए"
+        ],
+        answer: 0
+    },
+    {
+        q: "रेडियो संचार किसके माध्यम से होता है?",
+        options: ["पानी", "रेडियो तरंगें", "मिट्टी", "कागज"],
+        answer: 1
+    },
+    {
+        q: "उपग्रह संचार में किसका उपयोग होता है?",
+        options: ["कृत्रिम उपग्रह", "साइकिल", "रेलगाड़ी", "किताब"],
+        answer: 0
+    },
+    {
+        q: "आपदा में सोशल मीडिया का सही उपयोग क्या है?",
+        options: [
+            "अफवाह फैलाना",
+            "गलत खबर साझा करना",
+            "सत्यापित चेतावनी साझा करना",
+            "लोगों को डराना"
+        ],
+        answer: 2
+    },
+    {
+        q: "सामुदायिक संचार का उदाहरण क्या है?",
+        options: [
+            "ग्राम पंचायत द्वारा लाउडस्पीकर से सूचना देना",
+            "व्यक्तिगत डायरी लिखना",
+            "खेल खेलना",
+            "फिल्म देखना"
+        ],
+        answer: 0
+    },
+    {
+        q: "आपदा के समय किस प्रकार की सूचना साझा करनी चाहिए?",
+        options: [
+            "अफवाह",
+            "बिना जाँची खबर",
+            "विश्वसनीय और सही सूचना",
+            "काल्पनिक सूचना"
+        ],
+        answer: 2
+    },
+    {
+        q: "वैकल्पिक संचार व्यवस्था का मुख्य लाभ क्या है?",
+        options: [
+            "संपर्क बनाए रखना",
+            "बिजली बनाना",
+            "भोजन तैयार करना",
+            "सड़क बनाना"
+        ],
+        answer: 0
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

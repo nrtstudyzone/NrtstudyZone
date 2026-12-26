@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sources of Energy | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0fdf4;color:#263238;line-height:1.7}
+header{background:linear-gradient(135deg,#065f46,#059669,#0ea5e9);color:white;text-align:center;padding:35px 18px}
+header h1{font-size:27px;margin-bottom:8px}
+.menu-btn{position:fixed;top:15px;left:15px;z-index:1001;background:#065f46;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:22px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#064e3b;color:white;padding:65px 18px 25px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#a7f3d0;margin-bottom:15px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;border-radius:7px;margin:5px 0;background:#065f46}
+.sidebar a:hover{background:#0d9488}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:999}
+.overlay.active{display:block}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:15px;margin-bottom:22px;box-shadow:0 4px 15px #064e3b12;border-left:5px solid #059669}
+.card h2{color:#047857;margin-bottom:12px;font-size:22px}
+.card h3{color:#0e7490;margin:15px 0 8px}
+.card p{margin:8px 0}
+.card ul,.card ol{padding-left:25px}
+.definition{background:#dcfce7;border-left:4px solid #16a34a;padding:13px;border-radius:8px;margin:12px 0}
+.example{background:#e0f2fe;border-left:4px solid #0284c7;padding:14px;border-radius:8px;margin:12px 0}
+.warning{background:#fff7ed;border-left:4px solid #ea580c;padding:14px;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#dcfce7;color:#065f46}
+.quiz-question{background:#f0fdf4;padding:15px;margin:15px 0;border-radius:10px;border:1px solid #bbf7d0}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{display:block;padding:7px 9px;margin:5px 0;border-radius:6px;cursor:pointer}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn,.reset-btn{border:0;padding:12px 22px;border-radius:8px;color:white;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.submit-btn{background:#047857}
+.reset-btn{background:#475569}
+#result{font-weight:bold;font-size:18px;margin-top:15px}
+.chapter-navigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:white;padding:13px;border-radius:10px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{background:#064e3b;color:white;text-align:center;padding:20px;margin-top:35px}
+@media(max-width:600px){
+header h1{font-size:22px}
+.card{padding:16px}
+.chapter-navigation{flex-direction:column}
+.chapter-navigation a{width:100%}
+table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. ऊर्जा का परिचय</a>
+<a href="#goodsource">2. अच्छे ऊर्जा स्रोत</a>
+<a href="#types">3. ऊर्जा के प्रकार</a>
+<a href="#fossil">4. जीवाश्म ईंधन</a>
+<a href="#thermal">5. ताप विद्युत संयंत्र</a>
+<a href="#hydro">6. जल विद्युत ऊर्जा</a>
+<a href="#biomass">7. जैवमात्रा एवं बायोगैस</a>
+<a href="#wind">8. पवन ऊर्जा</a>
+<a href="#solar">9. सौर ऊर्जा</a>
+<a href="#other">10. ऊर्जा के अन्य स्रोत</a>
+<a href="#nuclear">11. नाभिकीय ऊर्जा</a>
+<a href="#comparison">12. ऊर्जा स्रोतों की तुलना</a>
+<a href="#environment">13. पर्यावरण पर प्रभाव</a>
+<a href="#questions">14. महत्त्वपूर्ण प्रश्न</a>
+<a href="#quiz">15. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 01 : Sources of Energy</h1>
+<p>ऊर्जा के स्रोत</p>
+<p>Class 10 Science | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. ऊर्जा का परिचय (Introduction to Energy)</h2>
+
+<div class="definition">
+<strong>ऊर्जा की परिभाषा:</strong> किसी वस्तु या पदार्थ की कार्य करने की क्षमता को ऊर्जा कहते हैं।
+</div>
+
+<p>हमारे दैनिक जीवन में ऊर्जा का बहुत महत्त्व है। खाना पकाने, वाहन चलाने, बिजली बनाने, मशीन चलाने और उद्योगों में ऊर्जा की आवश्यकता होती है।</p>
+
+<h3>ऊर्जा के कुछ सामान्य रूप</h3>
+<ul>
+<li>ऊष्मीय ऊर्जा (Heat Energy)</li>
+<li>प्रकाश ऊर्जा (Light Energy)</li>
+<li>विद्युत ऊर्जा (Electrical Energy)</li>
+<li>रासायनिक ऊर्जा (Chemical Energy)</li>
+<li>यांत्रिक ऊर्जा (Mechanical Energy)</li>
+<li>नाभिकीय ऊर्जा (Nuclear Energy)</li>
+</ul>
+
+<div class="definition">
+<strong>ऊर्जा संरक्षण का नियम:</strong> ऊर्जा न तो उत्पन्न की जा सकती है और न ही नष्ट की जा सकती है। इसे केवल एक रूप से दूसरे रूप में बदला जा सकता है।
+</div>
+
+<h3>उदाहरण</h3>
+<p>विद्युत बल्ब में विद्युत ऊर्जा, प्रकाश और ऊष्मा ऊर्जा में बदलती है।</p>
+<p>पंखे में विद्युत ऊर्जा, यांत्रिक ऊर्जा में बदलती है।</p>
+</section>
+
+<section class="card" id="goodsource">
+<h2>2. ऊर्जा के अच्छे स्रोत की विशेषताएँ</h2>
+
+<p>किसी ऊर्जा स्रोत को अच्छा स्रोत मानने के लिए उसमें कुछ विशेषताएँ होनी चाहिए।</p>
+
+<h3>अच्छे ऊर्जा स्रोत के गुण</h3>
+<ol>
+<li>यह आसानी से उपलब्ध होना चाहिए।</li>
+<li>इससे पर्याप्त मात्रा में ऊर्जा मिलनी चाहिए।</li>
+<li>इसे संग्रहित और परिवहन करना आसान होना चाहिए।</li>
+<li>इसकी लागत कम होनी चाहिए।</li>
+<li>इससे पर्यावरण को कम से कम नुकसान होना चाहिए।</li>
+<li>इसका उपयोग सुरक्षित होना चाहिए।</li>
+</ol>
+
+<div class="example">
+<strong>उदाहरण:</strong> सौर ऊर्जा एक उपयोगी ऊर्जा स्रोत है क्योंकि सूर्य का प्रकाश प्राकृतिक रूप से उपलब्ध है और इसके उपयोग के दौरान सीधे ईंधन जलाने की आवश्यकता नहीं होती।
+</div>
+</section>
+
+<section class="card" id="types">
+<h2>3. ऊर्जा के स्रोतों के प्रकार</h2>
+
+ऊर्जा के स्रोत मुख्य रूप से दो प्रकार के होते हैं:
+
+<h3>1. नवीकरणीय ऊर्जा स्रोत (Renewable Sources)</h3>
+<div class="definition">
+वे ऊर्जा स्रोत जो प्राकृतिक प्रक्रियाओं द्वारा लगातार या अपेक्षाकृत कम समय में फिर से उपलब्ध हो जाते हैं, नवीकरणीय ऊर्जा स्रोत कहलाते हैं।
+</div>
+
+उदाहरण:
+<ul>
+<li>सौर ऊर्जा</li>
+<li>पवन ऊर्जा</li>
+<li>जल ऊर्जा</li>
+<li>भूतापीय ऊर्जा</li>
+<li>ज्वारीय ऊर्जा</li>
+<li>बायोमास ऊर्जा</li>
+</ul>
+
+<h3>2. अनवीकरणीय ऊर्जा स्रोत (Non-Renewable Sources)</h3>
+<div class="definition">
+वे ऊर्जा स्रोत जिनके भंडार सीमित होते हैं और जिन्हें बनने में लाखों वर्ष लग सकते हैं, अनवीकरणीय ऊर्जा स्रोत कहलाते हैं।
+</div>
+
+उदाहरण:
+<ul>
+<li>कोयला</li>
+<li>पेट्रोलियम</li>
+<li>प्राकृतिक गैस</li>
+<li>यूरेनियम जैसे नाभिकीय ईंधन</li>
+</ul>
+
+<table>
+<tr><th>नवीकरणीय स्रोत</th><th>अनवीकरणीय स्रोत</th></tr>
+<tr><td>प्राकृतिक रूप से फिर उपलब्ध हो सकते हैं।</td><td>भंडार सीमित होते हैं।</td></tr>
+<tr><td>उदाहरण: सूर्य, हवा, जल।</td><td>उदाहरण: कोयला, पेट्रोलियम।</td></tr>
+<tr><td>अक्सर कम प्रत्यक्ष प्रदूषण करते हैं।</td><td>कई स्रोतों से प्रदूषण होता है।</td></tr>
+</table>
+</section>
+
+<section class="card" id="fossil">
+<h2>4. जीवाश्म ईंधन (Fossil Fuels)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> प्राचीन पौधों और जीवों के अवशेषों से लाखों वर्षों में बने ईंधन जीवाश्म ईंधन कहलाते हैं।
+</div>
+
+मुख्य जीवाश्म ईंधन:
+<ul>
+<li>कोयला (Coal)</li>
+<li>पेट्रोलियम (Petroleum)</li>
+<li>प्राकृतिक गैस (Natural Gas)</li>
+</ul>
+
+<h3>कोयला</h3>
+<p>कोयला एक ठोस जीवाश्म ईंधन है। इसका उपयोग बिजली उत्पादन और कुछ उद्योगों में किया जाता है।</p>
+
+<h3>पेट्रोलियम</h3>
+<p>पेट्रोलियम से पेट्रोल, डीजल, केरोसिन और अन्य उपयोगी पदार्थ प्राप्त किए जाते हैं।</p>
+
+<h3>प्राकृतिक गैस</h3>
+<p>प्राकृतिक गैस का उपयोग खाना पकाने, बिजली उत्पादन और उद्योगों में किया जाता है।</p>
+
+<h3>जीवाश्म ईंधन के नुकसान</h3>
+<ul>
+<li>इनके भंडार सीमित हैं।</li>
+<li>जलने पर कार्बन डाइऑक्साइड निकलती है।</li>
+<li>कुछ स्थितियों में सल्फर डाइऑक्साइड और नाइट्रोजन ऑक्साइड भी निकलते हैं।</li>
+<li>वायु प्रदूषण और जलवायु परिवर्तन में योगदान कर सकते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="thermal">
+<h2>5. ताप विद्युत संयंत्र (Thermal Power Plant)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> वह संयंत्र जहाँ कोयला, तेल या गैस जैसे ईंधन जलाकर ऊष्मा प्राप्त की जाती है और उससे बिजली बनाई जाती है, ताप विद्युत संयंत्र कहलाता है।
+</div>
+
+<h3>कार्य करने का सामान्य तरीका</h3>
+<ol>
+<li>ईंधन जलाकर पानी को गर्म किया जाता है।</li>
+<li>पानी से उच्च दाब वाली भाप बनती है।</li>
+<li>भाप टरबाइन को घुमाती है।</li>
+<li>टरबाइन जनित्र को चलाती है।</li>
+<li>जनित्र विद्युत ऊर्जा उत्पन्न करता है।</li>
+</ol>
+
+<div class="example">
+<strong>ऊर्जा परिवर्तन:</strong><br>
+रासायनिक ऊर्जा → ऊष्मीय ऊर्जा → यांत्रिक ऊर्जा → विद्युत ऊर्जा
+</div>
+
+<p>ताप विद्युत संयंत्रों में जीवाश्म ईंधन के उपयोग से वायु प्रदूषण और ग्रीनहाउस गैसों का उत्सर्जन हो सकता है।</p>
+</section>
+
+<section class="card" id="hydro">
+<h2>6. जल विद्युत ऊर्जा (Hydroelectric Energy)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> बहते या ऊँचाई पर जमा पानी की ऊर्जा से बिजली उत्पन्न करने की प्रक्रिया को जल विद्युत उत्पादन कहते हैं।
+</div>
+
+<h3>जल विद्युत संयंत्र कैसे काम करता है?</h3>
+<ol>
+<li>बाँध में ऊँचाई पर पानी जमा किया जाता है।</li>
+<li>पानी को नीचे की ओर प्रवाहित किया जाता है।</li>
+<li>पानी टरबाइन को घुमाता है।</li>
+<li>टरबाइन जनित्र को चलाती है।</li>
+<li>जनित्र बिजली उत्पन्न करता है।</li>
+</ol>
+
+<div class="example">
+<strong>ऊर्जा परिवर्तन:</strong><br>
+स्थितिज ऊर्जा → गतिज ऊर्जा → यांत्रिक ऊर्जा → विद्युत ऊर्जा
+</div>
+
+<h3>लाभ</h3>
+<ul>
+<li>यह नवीकरणीय ऊर्जा स्रोत है।</li>
+<li>बिजली उत्पादन के समय ईंधन जलाने की आवश्यकता नहीं होती।</li>
+<li>बाँध से सिंचाई और जल संग्रह में भी सहायता मिल सकती है।</li>
+</ul>
+
+<h3>हानियाँ</h3>
+<ul>
+<li>बाँध बनाने से बड़े क्षेत्र में भूमि डूब सकती है।</li>
+<li>लोगों और वन्य जीवों का विस्थापन हो सकता है।</li>
+<li>नदी के प्राकृतिक प्रवाह और पारिस्थितिकी पर प्रभाव पड़ सकता है।</li>
+</ul>
+</section>
+
+<section class="card" id="biomass">
+<h2>7. जैवमात्रा एवं बायोगैस (Biomass and Biogas)</h2>
+
+<h3>जैवमात्रा (Biomass)</h3>
+<div class="definition">
+पौधों और जीवों से प्राप्त जैविक पदार्थ, जिनका उपयोग ऊर्जा प्राप्त करने के लिए किया जा सकता है, जैवमात्रा कहलाते हैं।
+</div>
+
+उदाहरण:
+<ul>
+<li>लकड़ी</li>
+<li>फसल के अवशेष</li>
+<li>गोबर</li>
+<li>पत्तियाँ और अन्य जैविक कचरा</li>
+</ul>
+
+<h3>बायोगैस (Biogas)</h3>
+<div class="definition">
+गोबर और अन्य जैविक कचरे के ऑक्सीजन की अनुपस्थिति में अपघटन से बनने वाली गैस को बायोगैस कहते हैं।
+</div>
+
+<p>बायोगैस में मुख्य रूप से मीथेन होती है। इसमें कार्बन डाइऑक्साइड और कुछ अन्य गैसें भी हो सकती हैं।</p>
+
+<h3>बायोगैस के लाभ</h3>
+<ul>
+<li>खाना पकाने के लिए ईंधन मिलता है।</li>
+<li>जैविक कचरे का उपयोग होता है।</li>
+<li>बची हुई स्लरी का उपयोग जैविक खाद के रूप में किया जा सकता है।</li>
+<li>खुले में जैविक कचरा सड़ने से होने वाले कुछ प्रदूषण को कम किया जा सकता है।</li>
+</ul>
+
+<h3>लकड़ी और चारकोल</h3>
+<p>लकड़ी जलाने से ऊष्मा मिलती है। लकड़ी को सीमित ऑक्सीजन में गर्म करने पर चारकोल प्राप्त किया जा सकता है। चारकोल अपेक्षाकृत कम धुआँ पैदा कर सकता है, लेकिन इसके जलने से भी प्रदूषण होता है।</p>
+</section>
+
+<section class="card" id="wind">
+<h2>8. पवन ऊर्जा (Wind Energy)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> हवा की गति से प्राप्त ऊर्जा को पवन ऊर्जा कहते हैं।
+</div>
+
+<p>पवन चक्की में हवा के कारण ब्लेड घूमते हैं। इनकी गति से जनित्र चलाकर बिजली बनाई जा सकती है।</p>
+
+<h3>लाभ</h3>
+<ul>
+<li>यह नवीकरणीय ऊर्जा स्रोत है।</li>
+<li>बिजली उत्पादन के समय ईंधन जलाने की जरूरत नहीं होती।</li>
+<li>इससे सीधे धुआँ नहीं निकलता।</li>
+</ul>
+
+<h3>सीमाएँ</h3>
+<ul>
+<li>इसके लिए पर्याप्त और नियमित हवा चाहिए।</li>
+<li>पवन चक्कियों के लिए बड़े क्षेत्र की आवश्यकता हो सकती है।</li>
+<li>स्थापना और रखरखाव की लागत हो सकती है।</li>
+<li>कुछ स्थानों पर शोर और पक्षियों पर प्रभाव की समस्या हो सकती है।</li>
+</ul>
+</section>
+
+<section class="card" id="solar">
+<h2>9. सौर ऊर्जा (Solar Energy)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> सूर्य से प्राप्त ऊर्जा को सौर ऊर्जा कहते हैं।
+</div>
+
+<p>सूर्य पृथ्वी के लिए ऊर्जा का एक प्रमुख प्राकृतिक स्रोत है। सौर ऊर्जा का उपयोग कई तरीकों से किया जाता है।</p>
+
+<h3>सौर कुकर (Solar Cooker)</h3>
+<p>सौर कुकर सूर्य की किरणों से प्राप्त ऊष्मा का उपयोग करके भोजन पकाता है। कुछ सौर कुकर सूर्य के प्रकाश को परावर्तकों की सहायता से एक स्थान पर केंद्रित करते हैं।</p>
+
+<h3>सौर सेल (Solar Cell)</h3>
+<div class="definition">
+सौर सेल एक ऐसा उपकरण है जो प्रकाश ऊर्जा को सीधे विद्युत ऊर्जा में बदलता है।
+</div>
+
+<h3>सौर सेल के उपयोग</h3>
+<ul>
+<li>कैलकुलेटर</li>
+<li>सौर लालटेन</li>
+<li>सड़क की सौर लाइट</li>
+<li>सौर पैनल से बिजली उत्पादन</li>
+<li>दूरस्थ क्षेत्रों में बिजली की आपूर्ति</li>
+</ul>
+
+<h3>सौर ऊर्जा के लाभ</h3>
+<ul>
+<li>यह नवीकरणीय ऊर्जा स्रोत है।</li>
+<li>उपयोग के समय ईंधन जलाने की आवश्यकता नहीं होती।</li>
+<li>दूरस्थ क्षेत्रों में भी इसका उपयोग किया जा सकता है।</li>
+</ul>
+
+<h3>सीमाएँ</h3>
+<ul>
+<li>रात में सीधे सूर्य का प्रकाश उपलब्ध नहीं होता।</li>
+<li>बादल और मौसम बिजली उत्पादन को प्रभावित कर सकते हैं।</li>
+<li>ऊर्जा संग्रह करने के लिए बैटरी की जरूरत पड़ सकती है।</li>
+<li>शुरुआती स्थापना की लागत हो सकती है।</li>
+</ul>
+</section>
+
+<section class="card" id="other">
+<h2>10. ऊर्जा के अन्य स्रोत</h2>
+
+<h3>1. ज्वारीय ऊर्जा (Tidal Energy)</h3>
+<p>समुद्र में ज्वार-भाटा के कारण पानी के उठने और गिरने से प्राप्त ऊर्जा को ज्वारीय ऊर्जा कहते हैं।</p>
+
+<h3>2. तरंग ऊर्जा (Wave Energy)</h3>
+<p>समुद्र की लहरों की गति से प्राप्त ऊर्जा को तरंग ऊर्जा कहते हैं।</p>
+
+<h3>3. महासागरीय तापीय ऊर्जा (Ocean Thermal Energy)</h3>
+<p>समुद्र के सतही गर्म पानी और गहराई के ठंडे पानी के तापमान के अंतर का उपयोग करके प्राप्त ऊर्जा को महासागरीय तापीय ऊर्जा कहते हैं।</p>
+
+<h3>4. भूतापीय ऊर्जा (Geothermal Energy)</h3>
+<p>पृथ्वी के अंदर मौजूद प्राकृतिक ऊष्मा से प्राप्त ऊर्जा को भूतापीय ऊर्जा कहते हैं।</p>
+
+<h3>5. हाइड्रोजन ईंधन</h3>
+<p>हाइड्रोजन का उपयोग कुछ विशेष प्रणालियों में ऊर्जा प्राप्त करने के लिए किया जा सकता है। ईंधन सेल में हाइड्रोजन और ऑक्सीजन की रासायनिक अभिक्रिया से विद्युत ऊर्जा प्राप्त होती है।</p>
+
+<table>
+<tr><th>ऊर्जा स्रोत</th><th>मुख्य आधार</th></tr>
+<tr><td>ज्वारीय ऊर्जा</td><td>समुद्र का ज्वार-भाटा</td></tr>
+<tr><td>तरंग ऊर्जा</td><td>समुद्री लहरें</td></tr>
+<tr><td>महासागरीय तापीय ऊर्जा</td><td>पानी का तापमान अंतर</td></tr>
+<tr><td>भूतापीय ऊर्जा</td><td>पृथ्वी की आंतरिक ऊष्मा</td></tr>
+</table>
+</section>
+
+<section class="card" id="nuclear">
+<h2>11. नाभिकीय ऊर्जा (Nuclear Energy)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> परमाणु के नाभिक में होने वाले परिवर्तनों से प्राप्त ऊर्जा को नाभिकीय ऊर्जा कहते हैं।
+</div>
+
+<h3>नाभिकीय विखंडन (Nuclear Fission)</h3>
+<p>जब किसी भारी परमाणु का नाभिक टूटकर छोटे नाभिकों में बदलता है और ऊर्जा निकलती है, तो इस प्रक्रिया को नाभिकीय विखंडन कहते हैं।</p>
+
+<p>उदाहरण के रूप में यूरेनियम-235 के विखंडन से ऊर्जा प्राप्त की जा सकती है।</p>
+
+<h3>नाभिकीय संलयन (Nuclear Fusion)</h3>
+<p>जब दो हल्के नाभिक मिलकर एक भारी नाभिक बनाते हैं और ऊर्जा निकलती है, तो इसे नाभिकीय संलयन कहते हैं। सूर्य में ऊर्जा का मुख्य स्रोत नाभिकीय संलयन है।</p>
+
+<table>
+<tr><th>विखंडन</th><th>संलयन</th></tr>
+<tr><td>भारी नाभिक टूटता है।</td><td>हल्के नाभिक जुड़ते हैं।</td></tr>
+<tr><td>उदाहरण: यूरेनियम का विखंडन।</td><td>उदाहरण: सूर्य में हाइड्रोजन नाभिकों की संलयन प्रक्रियाएँ।</td></tr>
+</table>
+
+<h3>नाभिकीय ऊर्जा के लाभ</h3>
+<ul>
+<li>कम मात्रा में ईंधन से बहुत अधिक ऊर्जा प्राप्त हो सकती है।</li>
+<li>बिजली उत्पादन के दौरान जीवाश्म ईंधन जलाने की जरूरत नहीं होती।</li>
+</ul>
+
+<h3>सीमाएँ</h3>
+<ul>
+<li>रेडियोधर्मी अपशिष्ट का सुरक्षित प्रबंधन जरूरी है।</li>
+<li>संयंत्रों की स्थापना और सुरक्षा व्यवस्था महँगी होती है।</li>
+<li>दुर्घटना की स्थिति में गंभीर खतरे हो सकते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="comparison">
+<h2>12. विभिन्न ऊर्जा स्रोतों की तुलना</h2>
+
+<table>
+<tr><th>ऊर्जा स्रोत</th><th>नवीकरणीय?</th><th>मुख्य उपयोग या विशेषता</th></tr>
+<tr><td>सौर ऊर्जा</td><td>हाँ</td><td>सौर सेल, सौर कुकर</td></tr>
+<tr><td>पवन ऊर्जा</td><td>हाँ</td><td>पवन चक्की से बिजली</td></tr>
+<tr><td>जल ऊर्जा</td><td>हाँ</td><td>जल विद्युत संयंत्र</td></tr>
+<tr><td>कोयला</td><td>नहीं</td><td>ताप विद्युत उत्पादन</td></tr>
+<tr><td>पेट्रोलियम</td><td>नहीं</td><td>वाहनों में ईंधन</td></tr>
+<tr><td>बायोमास</td><td>सही प्रबंधन पर नवीकरणीय</td><td>बायोगैस और ऊष्मा</td></tr>
+<tr><td>नाभिकीय ईंधन</td><td>नहीं</td><td>नाभिकीय बिजली उत्पादन</td></tr>
+</table>
+
+<div class="definition">
+<strong>परीक्षा के लिए याद रखें:</strong> नवीकरणीय स्रोतों का उपयोग भी सही योजना और पर्यावरणीय प्रबंधन के साथ करना चाहिए। कोई भी ऊर्जा स्रोत हर परिस्थिति में पूरी तरह नुकसानरहित नहीं होता।
+</div>
+</section>
+
+<section class="card" id="environment">
+<h2>13. ऊर्जा स्रोतों का पर्यावरण पर प्रभाव</h2>
+
+<p>ऊर्जा उत्पादन और उपयोग से पर्यावरण पर सकारात्मक और नकारात्मक दोनों प्रकार के प्रभाव पड़ सकते हैं।</p>
+
+<h3>मुख्य पर्यावरणीय प्रभाव</h3>
+<ul>
+<li>जीवाश्म ईंधन जलने से वायु प्रदूषण हो सकता है।</li>
+<li>कार्बन डाइऑक्साइड जैसी ग्रीनहाउस गैसें जलवायु परिवर्तन में योगदान करती हैं।</li>
+<li>बड़े बाँधों से जंगल और प्राकृतिक आवास प्रभावित हो सकते हैं।</li>
+<li>कुछ ऊर्जा परियोजनाओं से भूमि और जल पर प्रभाव पड़ता है।</li>
+<li>नाभिकीय ऊर्जा से रेडियोधर्मी अपशिष्ट उत्पन्न हो सकता है।</li>
+</ul>
+
+<h3>ऊर्जा संरक्षण के उपाय</h3>
+<ol>
+<li>बिजली की अनावश्यक खपत रोकें।</li>
+<li>ऊर्जा-कुशल उपकरणों का उपयोग करें।</li>
+<li>जहाँ संभव हो, सौर ऊर्जा का उपयोग करें।</li>
+<li>सार्वजनिक परिवहन और साझा वाहन का उपयोग बढ़ाएँ।</li>
+<li>ऊर्जा स्रोतों का उपयोग सोच-समझकर करें।</li>
+</ol>
+</section>
+
+<section class="card" id="questions">
+<h2>14. महत्त्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. ऊर्जा किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> कार्य करने की क्षमता को ऊर्जा कहते हैं।</p>
+
+<h3>प्रश्न 2. नवीकरणीय ऊर्जा स्रोत क्या हैं?</h3>
+<p><strong>उत्तर:</strong> वे ऊर्जा स्रोत जो प्राकृतिक प्रक्रियाओं से फिर उपलब्ध हो सकते हैं, नवीकरणीय स्रोत कहलाते हैं। जैसे सौर ऊर्जा और पवन ऊर्जा।</p>
+
+<h3>प्रश्न 3. अनवीकरणीय ऊर्जा स्रोत क्या हैं?</h3>
+<p><strong>उत्तर:</strong> वे स्रोत जिनके भंडार सीमित होते हैं और बनने में बहुत लंबा समय लगता है, अनवीकरणीय स्रोत कहलाते हैं। जैसे कोयला और पेट्रोलियम।</p>
+
+<h3>प्रश्न 4. जीवाश्म ईंधन के दो उदाहरण दीजिए।</h3>
+<p><strong>उत्तर:</strong> कोयला और पेट्रोलियम जीवाश्म ईंधन के उदाहरण हैं।</p>
+
+<h3>प्रश्न 5. बायोगैस का मुख्य घटक क्या है?</h3>
+<p><strong>उत्तर:</strong> मीथेन बायोगैस का मुख्य घटक है।</p>
+
+<h3>प्रश्न 6. सौर सेल क्या है?</h3>
+<p><strong>उत्तर:</strong> सौर सेल वह उपकरण है जो प्रकाश ऊर्जा को सीधे विद्युत ऊर्जा में बदलता है।</p>
+
+<h3>प्रश्न 7. जल विद्युत ऊर्जा कैसे प्राप्त होती है?</h3>
+<p><strong>उत्तर:</strong> बहते या ऊँचाई पर जमा पानी से टरबाइन घुमाकर जनित्र द्वारा बिजली प्राप्त की जाती है।</p>
+
+<h3>प्रश्न 8. पवन ऊर्जा का एक लाभ लिखिए।</h3>
+<p><strong>उत्तर:</strong> पवन ऊर्जा नवीकरणीय है और बिजली उत्पादन के समय ईंधन जलाने की आवश्यकता नहीं होती।</p>
+
+<h3>प्रश्न 9. नाभिकीय विखंडन क्या है?</h3>
+<p><strong>उत्तर:</strong> भारी परमाणु नाभिक के टूटकर छोटे नाभिकों में बदलने और ऊर्जा निकलने की प्रक्रिया नाभिकीय विखंडन कहलाती है।</p>
+
+<h3>प्रश्न 10. सौर ऊर्जा की एक सीमा लिखिए।</h3>
+<p><strong>उत्तर:</strong> रात में सूर्य का प्रकाश उपलब्ध नहीं होता, इसलिए ऊर्जा संग्रह करने की व्यवस्था की जरूरत पड़ सकती है।</p>
+
+<h3>प्रश्न 11. अच्छे ऊर्जा स्रोत के दो गुण लिखिए।</h3>
+<p><strong>उत्तर:</strong> इससे पर्याप्त ऊर्जा मिलनी चाहिए और इसका उपयोग सुरक्षित तथा कम प्रदूषण वाला होना चाहिए।</p>
+
+<h3>प्रश्न 12. ऊर्जा संरक्षण का नियम क्या है?</h3>
+<p><strong>उत्तर:</strong> ऊर्जा न उत्पन्न की जा सकती है और न नष्ट की जा सकती है। यह केवल एक रूप से दूसरे रूप में बदलती है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>15. Chapter Test – 10 MCQ</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p>1. कार्य करने की क्षमता को क्या कहते हैं?</p>
+<label><input type="radio" name="q1" value="a"> बल</label>
+<label><input type="radio" name="q1" value="b"> ऊर्जा</label>
+<label><input type="radio" name="q1" value="c"> दाब</label>
+<label><input type="radio" name="q1" value="d"> वेग</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>2. इनमें से कौन-सा नवीकरणीय ऊर्जा स्रोत है?</p>
+<label><input type="radio" name="q2" value="a"> कोयला</label>
+<label><input type="radio" name="q2" value="b"> पेट्रोलियम</label>
+<label><input type="radio" name="q2" value="c"> सौर ऊर्जा</label>
+<label><input type="radio" name="q2" value="d"> प्राकृतिक गैस</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>3. बायोगैस का मुख्य घटक कौन-सा है?</p>
+<label><input type="radio" name="q3" value="a"> मीथेन</label>
+<label><input type="radio" name="q3" value="b"> ऑक्सीजन</label>
+<label><input type="radio" name="q3" value="c"> नाइट्रोजन</label>
+<label><input type="radio" name="q3" value="d"> हाइड्रोजन</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>4. सौर सेल किस ऊर्जा को विद्युत ऊर्जा में बदलता है?</p>
+<label><input type="radio" name="q4" value="a"> ध्वनि ऊर्जा</label>
+<label><input type="radio" name="q4" value="b"> यांत्रिक ऊर्जा</label>
+<label><input type="radio" name="q4" value="c"> रासायनिक ऊर्जा</label>
+<label><input type="radio" name="q4" value="d"> प्रकाश ऊर्जा</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>5. कोयला किस प्रकार का ऊर्जा स्रोत है?</p>
+<label><input type="radio" name="q5" value="a"> नवीकरणीय</label>
+<label><input type="radio" name="q5" value="b"> अनवीकरणीय</label>
+<label><input type="radio" name="q5" value="c"> सौर</label>
+<label><input type="radio" name="q5" value="d"> ज्वारीय</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>6. जल विद्युत संयंत्र में टरबाइन किससे घूमती है?</p>
+<label><input type="radio" name="q6" value="a"> कोयले से</label>
+<label><input type="radio" name="q6" value="b"> सूर्य के प्रकाश से</label>
+<label><input type="radio" name="q6" value="c"> बहते पानी से</label>
+<label><input type="radio" name="q6" value="d"> पेट्रोल से</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>7. सूर्य में ऊर्जा का मुख्य स्रोत क्या है?</p>
+<label><input type="radio" name="q7" value="a"> नाभिकीय संलयन</label>
+<label><input type="radio" name="q7" value="b"> नाभिकीय विखंडन</label>
+<label><input type="radio" name="q7" value="c"> कोयले का जलना</label>
+<label><input type="radio" name="q7" value="d"> रासायनिक बैटरी</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>8. पवन ऊर्जा किससे प्राप्त होती है?</p>
+<label><input type="radio" name="q8" value="a"> बहते पानी से</label>
+<label><input type="radio" name="q8" value="b"> सूर्य की ऊष्मा से</label>
+<label><input type="radio" name="q8" value="c"> कोयले से</label>
+<label><input type="radio" name="q8" value="d"> हवा की गति से</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>9. भारी परमाणु नाभिक के टूटने की प्रक्रिया क्या कहलाती है?</p>
+<label><input type="radio" name="q9" value="a"> नाभिकीय संलयन</label>
+<label><input type="radio" name="q9" value="b"> नाभिकीय विखंडन</label>
+<label><input type="radio" name="q9" value="c"> वाष्पीकरण</label>
+<label><input type="radio" name="q9" value="d"> संघनन</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>10. ऊर्जा संरक्षण के नियम के अनुसार ऊर्जा क्या होती है?</p>
+<label><input type="radio" name="q10" value="a"> हमेशा नष्ट होती है</label>
+<label><input type="radio" name="q10" value="b"> बिना कारण उत्पन्न होती है</label>
+<label><input type="radio" name="q10" value="c"> एक रूप से दूसरे रूप में बदलती है</label>
+<label><input type="radio" name="q10" value="d"> हमेशा समाप्त हो जाती है</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+<a href="energy10.html" class="preview-btn">⬅ Preview</a>
+<a href="energy10.html" class="home-btn">🏠 All Chapters</a>
+<a href="energy10-chapter-02.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<h3>NRT Study Zone</h3>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Class 10 Science | Energy & Environment</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+document.getElementById("overlay").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+document.getElementById("overlay").classList.remove("active");
+});
+});
+
+function checkQuiz(){
+const questions=document.querySelectorAll(".quiz-question");
+let score=0;
+let attempted=0;
+
+questions.forEach(question=>{
+const correct=question.dataset.answer;
+const selected=question.querySelector("input:checked");
+const labels=question.querySelectorAll("label");
+
+labels.forEach(label=>{
+label.classList.remove("correct-answer","wrong-answer");
+const input=label.querySelector("input");
+if(input.value===correct){
+label.classList.add("correct-answer");
+}
+});
+
+if(selected){
+attempted++;
+if(selected.value===correct){
+score++;
+}else{
+selected.parentElement.classList.add("wrong-answer");
+}
+}
+});
+
+document.getElementById("result").innerHTML=
+"आपका स्कोर: "+score+" / 10<br>"+
+"प्रयास किए गए प्रश्न: "+attempted+" / 10<br>"+
+(score>=8?"बहुत शानदार! 🌟":
+score>=5?"अच्छा प्रयास! 👍":"अभी और अभ्यास करें। 📚");
+}
+
+function resetQuiz(){
+document.getElementById("quizForm").reset();
+document.querySelectorAll(".quiz-question label").forEach(label=>{
+label.classList.remove("correct-answer","wrong-answer");
+});
+document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

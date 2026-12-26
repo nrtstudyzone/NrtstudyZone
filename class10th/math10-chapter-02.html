@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polynomials | Class 10 Mathematics | NRT Study Zone</title>
+
+<style>
+    .chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.preview-btn{
+    background:linear-gradient(135deg,#0891b2,#2563eb);
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.home-btn{
+    background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+
+@media(max-width:600px){
+    .chapter-navigation{
+        flex-direction:column;
+    }
+    .chapter-navigation a{
+        width:100%;
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#fff7ed;color:#26334d;line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#9d174d,#db2777,#7c3aed);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:29px}
+header p{margin-top:7px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#581c87;color:white;border:0;
+ border-radius:10px;padding:9px 15px;
+ font-size:25px;cursor:pointer;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;width:270px;
+ height:100%;background:#581c87;color:white;
+ padding:75px 18px 25px;overflow-y:auto;
+ z-index:1000;transition:.35s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#f9a8d4;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:9px 12px;margin:7px 0;
+ border-radius:8px;background:#ffffff15;
+}
+.sidebar a:hover{background:#f9a8d4;color:#581c87}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{
+ background:white;margin:20px 0;padding:22px;
+ border-radius:15px;border-left:6px solid #db2777;
+ box-shadow:0 4px 14px #00000012;
+}
+.card h2{color:#be185d;margin-bottom:12px}
+.card h3{color:#7c3aed;margin:13px 0 7px}
+.formula{
+ background:#fce7f3;color:#9d174d;
+ padding:13px;border-radius:9px;
+ margin:10px 0;font-weight:bold;text-align:center;
+}
+.example{
+ background:#f3e8ff;padding:13px;
+ border-left:4px solid #9333ea;
+ border-radius:8px;margin:10px 0;
+}
+.note{background:#fef3c7;padding:13px;border-radius:9px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#fce7f3;color:#9d174d}
+.quiz-question{
+ background:#fdf2f8;padding:15px;margin:15px 0;
+ border-radius:10px;border:1px solid #fbcfe8;
+}
+.quiz-question label{
+ display:block;padding:7px;margin:5px 0;
+ border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#b91c1c}
+.submit-btn{
+ background:#be185d;color:white;border:0;
+ padding:11px 22px;border-radius:8px;
+ font-size:16px;cursor:pointer;margin:8px 5px 0 0;
+}
+.result{font-weight:bold;margin-top:15px;font-size:18px}
+footer{
+ background:#581c87;color:white;text-align:center;
+ padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:6px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📗 Chapter 02 Topics</h3>
+<a href="#intro">Introduction</a>
+<a href="#meaning">Polynomial Meaning</a>
+<a href="#degree">Degree of Polynomial</a>
+<a href="#types">Types of Polynomials</a>
+<a href="#zero">Zeroes of Polynomial</a>
+<a href="#geometry">Geometrical Meaning</a>
+<a href="#relation">Relationship of Zeroes</a>
+<a href="#division">Division Algorithm</a>
+<a href="#formulas">Important Formulas</a>
+<a href="#examples">Solved Examples</a>
+<a href="#practice">Practice Questions</a>
+<a href="#quiz">MCQ Test</a>
+<a href="mathematics10.html">⬅ Back to Mathematics</a>
+</nav>
+
+<header>
+<h1>Chapter 02: Polynomials</h1>
+<p>बहुपद | Class 10 Bihar Board</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. Introduction (परिचय)</h2>
+<p>बीजगणित में चर और अचरों की सहायता से बनने वाले व्यंजकों का महत्वपूर्ण भाग बहुपद है।</p>
+<div class="example">
+उदाहरण: x + 2, x² + 3x + 2, 2x³ - 5x + 1 आदि।
+</div>
+</section>
+
+<section class="card" id="meaning">
+<h2>2. Polynomial Meaning (बहुपद की परिभाषा)</h2>
+<p>एक चर x में ऐसा बीजीय व्यंजक जिसमें x की घातें केवल 0 या धनात्मक पूर्णांक हों तथा गुणांक वास्तविक संख्याएँ हों, बहुपद कहलाता है।</p>
+
+<div class="formula">
+p(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₁x + a₀
+</div>
+
+<p>यहाँ n एक गैर-ऋणात्मक पूर्णांक है और aₙ ≠ 0 है।</p>
+
+<div class="example">
+<strong>बहुपद के उदाहरण:</strong><br>
+x² + 3x + 2<br>
+2x³ - 5x + 1<br>
+7x + 4
+</div>
+
+<div class="note">
+<strong>बहुपद नहीं हैं:</strong> 1/x, √x, x⁻² + 3 क्योंकि इनमें चर की घात ऋणात्मक या भिन्न है।
+</div>
+</section>
+
+<section class="card" id="degree">
+<h2>3. Degree of Polynomial (बहुपद की घात)</h2>
+<p>बहुपद में चर की सबसे बड़ी घात को उस बहुपद की घात कहते हैं, जिसका गुणांक शून्य न हो।</p>
+
+<div class="example">
+x² + 3x + 2 की घात = 2<br>
+5x³ + 2x² + 7 की घात = 3<br>
+7x + 4 की घात = 1<br>
+9 की घात = 0
+</div>
+
+<div class="note">
+शून्य बहुपद की घात परिभाषित नहीं होती।
+</div>
+</section>
+
+<section class="card" id="types">
+<h2>4. Types of Polynomials (बहुपद के प्रकार)</h2>
+
+<h3>1. स्थिर बहुपद (Constant Polynomial)</h3>
+<p>जिसमें चर नहीं होता।</p>
+<div class="formula">p(x) = 5</div>
+
+<h3>2. रैखिक बहुपद (Linear Polynomial)</h3>
+<p>जिसकी घात 1 होती है।</p>
+<div class="formula">p(x) = ax + b, a ≠ 0</div>
+
+<h3>3. द्विघात बहुपद (Quadratic Polynomial)</h3>
+<p>जिसकी घात 2 होती है।</p>
+<div class="formula">p(x) = ax² + bx + c, a ≠ 0</div>
+
+<h3>4. त्रिघात बहुपद (Cubic Polynomial)</h3>
+<p>जिसकी घात 3 होती है।</p>
+<div class="formula">p(x) = ax³ + bx² + cx + d, a ≠ 0</div>
+
+<table>
+<tr><th>बहुपद</th><th>घात</th></tr>
+<tr><td>4x + 3</td><td>1 (रैखिक)</td></tr>
+<tr><td>x² + 5x + 6</td><td>2 (द्विघात)</td></tr>
+<tr><td>x³ + 2x + 1</td><td>3 (त्रिघात)</td></tr>
+</table>
+</section>
+
+<section class="card" id="zero">
+<h2>5. Zeroes of Polynomial (बहुपद के शून्यक)</h2>
+<p>यदि किसी बहुपद p(x) में x = a रखने पर p(a) = 0 प्राप्त हो, तो a उस बहुपद का शून्यक कहलाता है।</p>
+
+<div class="formula">p(a) = 0</div>
+
+<div class="example">
+<strong>उदाहरण:</strong><br>
+p(x) = x - 5<br>
+p(5) = 5 - 5 = 0<br>
+अतः 5 इसका शून्यक है।
+</div>
+
+<div class="example">
+<strong>दूसरा उदाहरण:</strong><br>
+p(x) = x² - 5x + 6<br>
+p(2) = 4 - 10 + 6 = 0<br>
+p(3) = 9 - 15 + 6 = 0<br>
+अतः शून्यक 2 और 3 हैं।
+</div>
+</section>
+
+<section class="card" id="geometry">
+<h2>6. Geometrical Meaning of Zeroes</h2>
+<p>किसी बहुपद के शून्यक वे x-निर्देशांक होते हैं जहाँ उसका ग्राफ x-अक्ष को काटता है या स्पर्श करता है।</p>
+
+<h3>रेखीय बहुपद</h3>
+<p>रेखीय बहुपद का ग्राफ एक सीधी रेखा होता है। इसका एक शून्यक होता है।</p>
+
+<h3>द्विघात बहुपद</h3>
+<p>द्विघात बहुपद का ग्राफ परवलय होता है। इसके 0, 1 या 2 वास्तविक शून्यक हो सकते हैं।</p>
+
+<h3>त्रिघात बहुपद</h3>
+<p>त्रिघात बहुपद के अधिकतम 3 वास्तविक शून्यक हो सकते हैं।</p>
+
+<div class="note">
+किसी n घात वाले गैर-शून्य बहुपद के अधिकतम n वास्तविक शून्यक हो सकते हैं।
+</div>
+</section>
+
+<section class="card" id="relation">
+<h2>7. Relationship Between Zeroes and Coefficients</h2>
+<p>द्विघात बहुपद ax² + bx + c के शून्यक α और β हों, तो:</p>
+
+<div class="formula">α + β = -b/a</div>
+<div class="formula">α × β = c/a</div>
+
+<div class="example">
+<strong>उदाहरण:</strong><br>
+p(x) = x² - 5x + 6<br>
+यहाँ a = 1, b = -5, c = 6<br>
+<br>
+शून्यकों का योग = -(-5)/1 = 5<br>
+शून्यकों का गुणनफल = 6/1 = 6<br>
+<br>
+शून्यक 2 और 3 हैं।<br>
+योग = 2 + 3 = 5<br>
+गुणनफल = 2 × 3 = 6
+</div>
+
+<h3>त्रिघात बहुपद के लिए</h3>
+<p>यदि ax³ + bx² + cx + d के शून्यक α, β और γ हों, तो:</p>
+<div class="formula">α + β + γ = -b/a</div>
+<div class="formula">αβ + βγ + γα = c/a</div>
+<div class="formula">αβγ = -d/a</div>
+</section>
+
+<section class="card" id="division">
+<h2>8. Division Algorithm (विभाजन एल्गोरिथ्म)</h2>
+<p>यदि p(x) और g(x) दो बहुपद हैं तथा g(x) शून्य बहुपद नहीं है, तो:</p>
+
+<div class="formula">
+p(x) = g(x) × q(x) + r(x)
+</div>
+
+<p>जहाँ q(x) भागफल और r(x) शेषफल है। शेषफल शून्य बहुपद हो सकता है या उसकी घात g(x) की घात से कम होती है।</p>
+
+<div class="example">
+<strong>उदाहरण:</strong><br>
+p(x) = x² + 3x + 2<br>
+g(x) = x + 1<br><br>
+x² + 3x + 2 = (x + 1)(x + 2) + 0<br><br>
+भागफल = x + 2<br>
+शेषफल = 0
+</div>
+</section>
+
+<section class="card" id="formulas">
+<h2>9. Important Formulas</h2>
+
+<div class="formula">p(a) = 0 → a बहुपद का शून्यक है</div>
+<div class="formula">द्विघात शून्यकों का योग = -b/a</div>
+<div class="formula">द्विघात शून्यकों का गुणनफल = c/a</div>
+<div class="formula">α + β + γ = -b/a</div>
+<div class="formula">αβ + βγ + γα = c/a</div>
+<div class="formula">αβγ = -d/a</div>
+<div class="formula">p(x) = g(x)q(x) + r(x)</div>
+
+<div class="note">
+<strong>ध्यान दें:</strong> द्विघात और त्रिघात के सूत्रों में a शून्य नहीं होना चाहिए।
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>10. Solved Examples (हल सहित प्रश्न)</h2>
+
+<h3>प्रश्न 1: x² - 7x + 12 के शून्यक ज्ञात करें।</h3>
+<div class="example">
+x² - 7x + 12 = 0<br>
+x² - 3x - 4x + 12 = 0<br>
+x(x - 3) - 4(x - 3) = 0<br>
+(x - 3)(x - 4) = 0<br><br>
+x = 3 या x = 4<br>
+<b>उत्तर: 3 और 4</b>
+</div>
+
+<h3>प्रश्न 2: 2x² - 5x + 3 के शून्यकों का योग और गुणनफल निकालें।</h3>
+<div class="example">
+a = 2, b = -5, c = 3<br><br>
+योग = -b/a = -(-5)/2 = 5/2<br>
+गुणनफल = c/a = 3/2<br><br>
+<b>उत्तर: योग = 5/2, गुणनफल = 3/2</b>
+</div>
+
+<h3>प्रश्न 3: ऐसा द्विघात बहुपद बनाइए जिसके शून्यक 2 और 5 हों।</h3>
+<div class="example">
+बहुपद = x² - (शून्यकों का योग)x + शून्यकों का गुणनफल<br><br>
+= x² - (2 + 5)x + (2 × 5)<br>
+= x² - 7x + 10<br><br>
+<b>उत्तर: x² - 7x + 10</b>
+</div>
+
+<h3>प्रश्न 4: p(x) = x² + 2x + 1 का शून्यक ज्ञात करें।</h3>
+<div class="example">
+x² + 2x + 1 = 0<br>
+(x + 1)² = 0<br>
+x + 1 = 0<br>
+x = -1<br><br>
+<b>उत्तर: -1 (दोहरा शून्यक)</b>
+</div>
+</section>
+
+<section class="card" id="practice">
+<h2>11. Practice Questions (अभ्यास प्रश्न)</h2>
+<p>इन प्रश्नों को स्वयं हल करने का प्रयास करें।</p>
+<ol>
+<li>x² - 9x + 20 के शून्यक ज्ञात करें।</li>
+<li>2x² + 7x + 3 के शून्यकों का योग और गुणनफल निकालें।</li>
+<li>शून्यक 3 और 4 वाला द्विघात बहुपद बनाइए।</li>
+<li>5x³ + 2x² - 3 की घात बताइए।</li>
+<li>x² - 4 के शून्यक ज्ञात करें।</li>
+<li>p(x) = x - 7 का शून्यक ज्ञात करें।</li>
+<li>द्विघात बहुपद के शून्यकों का योग का सूत्र लिखें।</li>
+<li>बहुपद विभाजन एल्गोरिथ्म का सूत्र लिखें।</li>
+</ol>
+
+<div class="note">
+<strong>उत्तर मिलान:</strong><br>
+1. 4 और 5<br>
+2. योग = -7/2, गुणनफल = 3/2<br>
+3. x² - 7x + 12<br>
+4. 3<br>
+5. 2 और -2<br>
+6. 7<br>
+7. -b/a<br>
+8. p(x) = g(x)q(x) + r(x)
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. MCQ Test – Chapter 02</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+<p><b>Q1. x² + 3x + 2 की घात कितनी है?</b></p>
+<label><input type="radio" name="q1" value="a"> 1</label>
+<label><input type="radio" name="q1" value="b"> 2</label>
+<label><input type="radio" name="q1" value="c"> 3</label>
+<label><input type="radio" name="q1" value="d"> 0</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q2. रैखिक बहुपद की घात कितनी होती है?</b></p>
+<label><input type="radio" name="q2" value="a"> 1</label>
+<label><input type="radio" name="q2" value="b"> 2</label>
+<label><input type="radio" name="q2" value="c"> 3</label>
+<label><input type="radio" name="q2" value="d"> 4</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q3. x² - 5x + 6 के शून्यक कौन-से हैं?</b></p>
+<label><input type="radio" name="q3" value="a"> 1 और 6</label>
+<label><input type="radio" name="q3" value="b"> 2 और 3</label>
+<label><input type="radio" name="q3" value="c"> 3 और 4</label>
+<label><input type="radio" name="q3" value="d"> 2 और 4</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q4. द्विघात बहुपद के शून्यकों का योग क्या है?</b></p>
+<label><input type="radio" name="q4" value="a"> c/a</label>
+<label><input type="radio" name="q4" value="b"> b/a</label>
+<label><input type="radio" name="q4" value="c"> -b/a</label>
+<label><input type="radio" name="q4" value="d"> -c/a</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q5. द्विघात बहुपद के शून्यकों का गुणनफल क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> c/a</label>
+<label><input type="radio" name="q5" value="b"> -b/a</label>
+<label><input type="radio" name="q5" value="c"> b/a</label>
+<label><input type="radio" name="q5" value="d"> -c/a</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q6. निम्न में से कौन-सा बहुपद नहीं है?</b></p>
+<label><input type="radio" name="q6" value="a"> x² + 2x + 1</label>
+<label><input type="radio" name="q6" value="b"> 3x + 5</label>
+<label><input type="radio" name="q6" value="c"> 1/x + 2</label>
+<label><input type="radio" name="q6" value="d"> 7</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q7. स्थिर बहुपद 5 की घात क्या है?</b></p>
+<label><input type="radio" name="q7" value="a"> 1</label>
+<label><input type="radio" name="q7" value="b"> 2</label>
+<label><input type="radio" name="q7" value="c"> 0</label>
+<label><input type="radio" name="q7" value="d"> 3</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q8. p(3) = 0 है, तो 3 क्या कहलाएगा?</b></p>
+<label><input type="radio" name="q8" value="a"> गुणांक</label>
+<label><input type="radio" name="q8" value="b"> शून्यक</label>
+<label><input type="radio" name="q8" value="c"> घात</label>
+<label><input type="radio" name="q8" value="d"> भागफल</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q9. त्रिघात बहुपद के अधिकतम कितने वास्तविक शून्यक हो सकते हैं?</b></p>
+<label><input type="radio" name="q9" value="a"> 1</label>
+<label><input type="radio" name="q9" value="b"> 2</label>
+<label><input type="radio" name="q9" value="c"> 3</label>
+<label><input type="radio" name="q9" value="d"> 4</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q10. x² - 4 का एक शून्यक कौन-सा है?</b></p>
+<label><input type="radio" name="q10" value="a"> 1</label>
+<label><input type="radio" name="q10" value="b"> 2</label>
+<label><input type="radio" name="q10" value="c"> 3</label>
+<label><input type="radio" name="q10" value="d"> 4</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="submit-btn" onclick="resetQuiz()">Retry Test</button>
+<div class="result" id="result"></div>
+
+</form>
+</section>
+<!-- Chapter Navigation -->
+<div class="chapter-navigation">
+
+    <a href="math10-chapter-01.html" class="preview-btn">
+        ⬅ Preview
+    </a>
+
+    <a href="mathematics10.html" class="home-btn">
+        🏠 All Chapters
+    </a>
+
+    <a href="math10-chapter-03.html" class="next-btn">
+        Next Chapter ➜
+    </a>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Keep Learning, Keep Growing!</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+
+ const answers={
+ q1:"b",q2:"a",q3:"b",q4:"c",q5:"a",
+ q6:"c",q7:"c",q8:"b",q9:"c",q10:"b"
+ };
+
+ let score=0;
+ const questions=document.querySelectorAll(".quiz-question");
+
+ questions.forEach((question,index)=>{
+  const name="q"+(index+1);
+  const selected=document.querySelector('input[name="'+name+'"]:checked');
+
+  question.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===answers[name]){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==answers[name]){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===answers[name]){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "Your Score: "+score+" / 10"+
+ (score>=8?" 🎉 Excellent!":
+ score>=5?" 👍 Good Try!":" 📚 Keep Practising!");
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+ document.querySelectorAll(".quiz-question label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

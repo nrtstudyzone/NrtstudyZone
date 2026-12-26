@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कृषि | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f7fee7;color:#263445;line-height:1.75}
+header{background:linear-gradient(120deg,#3f6212,#15803d,#0f766e);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:27px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#365314;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow:auto;background:#1a2e05;color:white;padding:65px 15px 20px;transition:.3s;z-index:9}
+.sidebar.active{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;background:#ffffff18;padding:10px;margin:6px 0;border-radius:8px}
+.sidebar a:hover{background:#4d7c0f}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;border-left:6px solid #65a30d;box-shadow:0 4px 14px #00000010}
+.card h2{color:#3f6212;margin-top:0}
+.highlight{background:#ecfccb;padding:13px;border-radius:9px;border-left:4px solid #65a30d;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #d6d3d1;padding:10px;text-align:left}
+th{background:#ecfccb;color:#365314}
+.question{background:#f5f5f4;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{padding:11px 20px;border:0;border-radius:8px;color:white;background:#4d7c0f;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.reset-btn{background:#ea580c}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.preview{background:#0891b2}.home{background:#059669}.next{background:#7c3aed}
+footer{text-align:center;background:#1a2e05;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+<h2>🌾 Chapter Topics</h2>
+<a href="#intro">1. कृषि का परिचय</a>
+<a href="#importance">2. कृषि का महत्व</a>
+<a href="#types">3. कृषि के प्रकार</a>
+<a href="#seasons">4. फसलों के कृषि मौसम</a>
+<a href="#crops">5. प्रमुख खाद्यान्न फसलें</a>
+<a href="#cash">6. नकदी एवं अन्य फसलें</a>
+<a href="#conditions">7. फसलों की भौगोलिक दशाएँ</a>
+<a href="#revolution">8. हरित क्रांति</a>
+<a href="#problems">9. भारतीय कृषि की समस्याएँ</a>
+<a href="#improvement">10. कृषि सुधार के उपाय</a>
+<a href="#bihar">11. बिहार की कृषि</a>
+<a href="#questions">12. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">13. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 06 : कृषि</h1>
+<p>Agriculture</p>
+<p>📚 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. कृषि का परिचय</h2>
+<p>भूमि पर फसल उगाने, पशुपालन करने और उनसे उपयोगी उत्पाद प्राप्त करने की प्रक्रिया कृषि कहलाती है। भारत एक कृषि प्रधान देश है, जहाँ बड़ी संख्या में लोग प्रत्यक्ष या अप्रत्यक्ष रूप से कृषि पर निर्भर हैं।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> खेतों में अनाज, दालें, फल, सब्जियाँ और अन्य फसलें उगाना तथा पशुपालन करना कृषि के अंतर्गत आता है।
+</div>
+<p>भारत की जलवायु, मिट्टी, वर्षा और भौगोलिक परिस्थितियों में विविधता होने के कारण यहाँ अनेक प्रकार की फसलें उगाई जाती हैं।</p>
+</section>
+
+<section class="card" id="importance">
+<h2>2. भारतीय अर्थव्यवस्था में कृषि का महत्व</h2>
+<ul>
+<li>देश की बड़ी आबादी को रोजगार देती है।</li>
+<li>लोगों के लिए भोजन और खाद्यान्न उपलब्ध कराती है।</li>
+<li>कई उद्योगों को कच्चा माल देती है, जैसे कपास, जूट और गन्ना उद्योग।</li>
+<li>कृषि उत्पादों के निर्यात से विदेशी मुद्रा प्राप्त होती है।</li>
+<li>ग्रामीण अर्थव्यवस्था और बाजारों को मजबूत बनाती है।</li>
+<li>पशुपालन, मत्स्य पालन और खाद्य प्रसंस्करण जैसे कार्यों को बढ़ावा देती है।</li>
+</ul>
+</section>
+
+<section class="card" id="types">
+<h2>3. कृषि के प्रमुख प्रकार</h2>
+
+<h3>1. निर्वाह कृषि (Subsistence Farming)</h3>
+<p>जब किसान मुख्य रूप से अपने परिवार की जरूरतों को पूरा करने के लिए खेती करता है, तो उसे निर्वाह कृषि कहते हैं।</p>
+
+<h3>2. गहन निर्वाह कृषि</h3>
+<p>कम भूमि पर अधिक श्रम और अन्य साधनों का उपयोग करके अधिक उत्पादन प्राप्त करने का प्रयास किया जाता है।</p>
+
+<h3>3. वाणिज्यिक कृषि (Commercial Farming)</h3>
+<p>जब फसलें मुख्य रूप से बाजार में बेचने और लाभ कमाने के उद्देश्य से उगाई जाती हैं, तो उसे वाणिज्यिक कृषि कहते हैं।</p>
+
+<h3>4. रोपण कृषि (Plantation Farming)</h3>
+<p>बड़े क्षेत्र में एक मुख्य नकदी फसल को व्यवस्थित ढंग से उगाना रोपण कृषि कहलाता है। उदाहरण – चाय, कॉफी और रबर।</p>
+
+<h3>5. मिश्रित कृषि</h3>
+<p>जब फसल उत्पादन के साथ पशुपालन भी किया जाता है, तो उसे मिश्रित कृषि कहते हैं।</p>
+
+<h3>6. स्थानांतरणशील कृषि</h3>
+<p>कुछ क्षेत्रों में वनस्पति साफ करके सीमित समय तक खेती की जाती है और भूमि की उर्वरता घटने पर दूसरे स्थान पर खेती की जाती है। इसे स्थानांतरणशील कृषि कहते हैं।</p>
+</section>
+
+<section class="card" id="seasons">
+<h2>4. भारत में फसलों के कृषि मौसम</h2>
+<p>भारत में मुख्य रूप से तीन कृषि मौसम माने जाते हैं।</p>
+<table>
+<tr><th>मौसम</th><th>बुवाई का समय</th><th>कटाई का समय</th><th>प्रमुख फसलें</th></tr>
+<tr><td>खरीफ</td><td>मानसून के आरंभ में, सामान्यतः जून-जुलाई</td><td>सितंबर-अक्टूबर के आसपास</td><td>धान, मक्का, कपास, जूट</td></tr>
+<tr><td>रबी</td><td>सर्दियों की शुरुआत में, सामान्यतः अक्टूबर-दिसंबर</td><td>मार्च-अप्रैल के आसपास</td><td>गेहूँ, चना, मटर, सरसों</td></tr>
+<tr><td>जायद</td><td>रबी और खरीफ के बीच, सामान्यतः गर्मियों में</td><td>कुछ महीनों में</td><td>तरबूज, खरबूजा, खीरा, कुछ सब्जियाँ</td></tr>
+</table>
+<div class="highlight">
+<b>याद रखने की ट्रिक:</b><br>
+खरीफ – वर्षा ऋतु<br>
+रबी – शीत ऋतु<br>
+जायद – गर्मी के बीच का छोटा मौसम
+</div>
+</section>
+
+<section class="card" id="crops">
+<h2>5. भारत की प्रमुख खाद्यान्न फसलें</h2>
+
+<h3>1. चावल (Rice)</h3>
+<p>चावल भारत की प्रमुख खाद्यान्न फसलों में से एक है। इसे सामान्यतः अधिक तापमान, पर्याप्त नमी और पानी की आवश्यकता होती है।</p>
+<p><b>प्रमुख उत्पादक राज्य:</b> पश्चिम बंगाल, उत्तर प्रदेश, पंजाब, ओडिशा, छत्तीसगढ़, बिहार और आंध्र प्रदेश।</p>
+
+<h3>2. गेहूँ (Wheat)</h3>
+<p>गेहूँ रबी की प्रमुख फसल है। इसकी बुवाई ठंडे मौसम में और पकने के समय अपेक्षाकृत गर्म तथा शुष्क मौसम में होती है।</p>
+<p><b>प्रमुख उत्पादक राज्य:</b> उत्तर प्रदेश, मध्य प्रदेश, पंजाब, हरियाणा, राजस्थान और बिहार।</p>
+
+<h3>3. मोटे अनाज (Millets)</h3>
+<p>ज्वार, बाजरा और रागी जैसे अनाज मोटे अनाज कहलाते हैं। इनमें पोषक तत्व और रेशा पाया जाता है।</p>
+<ul>
+<li><b>ज्वार:</b> महाराष्ट्र, कर्नाटक और मध्य प्रदेश।</li>
+<li><b>बाजरा:</b> राजस्थान, गुजरात और हरियाणा।</li>
+<li><b>रागी:</b> कर्नाटक और तमिलनाडु।</li>
+</ul>
+
+<h3>4. मक्का (Maize)</h3>
+<p>मक्का का उपयोग भोजन, पशु आहार और उद्योगों में किया जाता है। इसे खरीफ तथा कुछ क्षेत्रों में अन्य मौसमों में भी उगाया जाता है।</p>
+
+<h3>5. दालें (Pulses)</h3>
+<p>चना, अरहर, मूँग, उड़द और मसूर प्रमुख दलहन फसलें हैं। ये प्रोटीन का महत्वपूर्ण स्रोत हैं। कई दलहनी पौधे मिट्टी में नाइट्रोजन की मात्रा बढ़ाने में भी सहायता करते हैं।</p>
+</section>
+
+<section class="card" id="cash">
+<h2>6. नकदी एवं अन्य प्रमुख फसलें</h2>
+
+<h3>1. गन्ना (Sugarcane)</h3>
+<p>गन्ना एक महत्वपूर्ण नकदी फसल है। इससे चीनी, गुड़ और शीरा बनाया जाता है। इसे गर्म जलवायु और पर्याप्त पानी की आवश्यकता होती है।</p>
+<p><b>प्रमुख उत्पादक राज्य:</b> उत्तर प्रदेश, महाराष्ट्र, कर्नाटक, तमिलनाडु और बिहार।</p>
+
+<h3>2. कपास (Cotton)</h3>
+<p>कपास से सूती वस्त्र उद्योग के लिए रेशा प्राप्त होता है। काली मिट्टी इसके लिए विशेष रूप से अनुकूल मानी जाती है।</p>
+<p><b>प्रमुख राज्य:</b> गुजरात, महाराष्ट्र, तेलंगाना, राजस्थान और पंजाब।</p>
+
+<h3>3. जूट (Jute)</h3>
+<p>जूट को सुनहरा रेशा भी कहा जाता है। इससे बोरे, रस्सियाँ और अन्य वस्तुएँ बनाई जाती हैं।</p>
+<p><b>प्रमुख राज्य:</b> पश्चिम बंगाल, बिहार, असम और ओडिशा।</p>
+
+<h3>4. चाय (Tea)</h3>
+<p>चाय एक रोपण फसल है। इसे गर्म और नम जलवायु तथा पर्याप्त वर्षा की आवश्यकता होती है।</p>
+<p><b>प्रमुख क्षेत्र:</b> असम, पश्चिम बंगाल के दार्जिलिंग क्षेत्र, तमिलनाडु और केरल।</p>
+
+<h3>5. कॉफी (Coffee)</h3>
+<p>भारत में कॉफी मुख्य रूप से दक्षिण भारत के पहाड़ी क्षेत्रों में उगाई जाती है।</p>
+<p><b>प्रमुख राज्य:</b> कर्नाटक, केरल और तमिलनाडु।</p>
+
+<h3>6. रबर (Rubber)</h3>
+<p>रबर गर्म और नम जलवायु में अच्छी तरह उगता है। इसका उपयोग टायर, ट्यूब और अनेक औद्योगिक वस्तुओं में होता है।</p>
+<p><b>प्रमुख राज्य:</b> केरल, तमिलनाडु और कर्नाटक।</p>
+
+<h3>7. तिलहन (Oilseeds)</h3>
+<p>सरसों, मूँगफली, सोयाबीन, सूरजमुखी और तिल प्रमुख तिलहन फसलें हैं। इनसे खाद्य तेल प्राप्त होता है।</p>
+</section>
+
+<section class="card" id="conditions">
+<h2>7. प्रमुख फसलों की भौगोलिक दशाएँ</h2>
+<table>
+<tr><th>फसल</th><th>मुख्य आवश्यकताएँ</th></tr>
+<tr><td>चावल</td><td>गर्म जलवायु, पर्याप्त वर्षा और पानी।</td></tr>
+<tr><td>गेहूँ</td><td>ठंडा बढ़वार मौसम और पकने के समय शुष्क मौसम।</td></tr>
+<tr><td>कपास</td><td>गर्म जलवायु, पाला रहित लंबा मौसम और उपयुक्त मिट्टी।</td></tr>
+<tr><td>जूट</td><td>गर्म और नम जलवायु तथा पर्याप्त वर्षा।</td></tr>
+<tr><td>चाय</td><td>गर्म-नम जलवायु, वर्षा और जल निकास वाली ढलानदार भूमि।</td></tr>
+<tr><td>गन्ना</td><td>लंबा गर्म मौसम और पर्याप्त पानी।</td></tr>
+<tr><td>बाजरा</td><td>गर्म और अपेक्षाकृत कम वर्षा वाले क्षेत्र।</td></tr>
+</table>
+</section>
+
+<section class="card" id="revolution">
+<h2>8. हरित क्रांति (Green Revolution)</h2>
+<p>कृषि उत्पादन बढ़ाने के लिए उन्नत बीजों, सिंचाई, रासायनिक उर्वरकों, कीटनाशकों और आधुनिक कृषि तकनीकों के उपयोग में हुई वृद्धि को हरित क्रांति कहा जाता है।</p>
+<h3>हरित क्रांति की प्रमुख विशेषताएँ</h3>
+<ul>
+<li>उच्च उपज देने वाली किस्मों के बीजों का उपयोग।</li>
+<li>सिंचाई सुविधाओं का विस्तार।</li>
+<li>रासायनिक उर्वरकों और कृषि तकनीकों का उपयोग।</li>
+<li>कृषि मशीनों का बढ़ता उपयोग।</li>
+<li>विशेष रूप से गेहूँ और चावल के उत्पादन में वृद्धि।</li>
+</ul>
+<h3>भारत में हरित क्रांति</h3>
+<p>भारत में हरित क्रांति का विस्तार मुख्य रूप से 1960 के दशक के मध्य से हुआ। डॉ. एम. एस. स्वामीनाथन को भारत में हरित क्रांति का जनक कहा जाता है।</p>
+<h3>हरित क्रांति के लाभ</h3>
+<ul>
+<li>खाद्यान्न उत्पादन में वृद्धि।</li>
+<li>खाद्यान्न की उपलब्धता में सुधार।</li>
+<li>कुछ क्षेत्रों में किसानों की आय में वृद्धि।</li>
+<li>खाद्यान्न आयात पर निर्भरता कम करने में सहायता।</li>
+</ul>
+<h3>कुछ चुनौतियाँ</h3>
+<ul>
+<li>रासायनिक उर्वरकों के अत्यधिक उपयोग से मिट्टी प्रभावित हो सकती है।</li>
+<li>अधिक सिंचाई से कुछ क्षेत्रों में जलभराव और लवणता बढ़ सकती है।</li>
+<li>भूजल का अत्यधिक दोहन हो सकता है।</li>
+<li>लाभ सभी क्षेत्रों और किसानों तक समान रूप से नहीं पहुँचे।</li>
+</ul>
+</section>
+
+<section class="card" id="problems">
+<h2>9. भारतीय कृषि की प्रमुख समस्याएँ</h2>
+<ol>
+<li>मानसून पर अधिक निर्भरता।</li>
+<li>छोटी और बिखरी हुई जोतें।</li>
+<li>कई क्षेत्रों में सिंचाई सुविधाओं की कमी।</li>
+<li>मिट्टी की उर्वरता में कमी और भूमि क्षरण।</li>
+<li>किसानों को उचित बाजार मूल्य न मिलना।</li>
+<li>भंडारण और परिवहन की सीमित सुविधाएँ।</li>
+<li>कीट, रोग और मौसम की अनिश्चितता।</li>
+<li>कृषि लागत में वृद्धि।</li>
+</ol>
+</section>
+
+<section class="card" id="improvement">
+<h2>10. कृषि सुधार के उपाय</h2>
+<ul>
+<li>सिंचाई सुविधाओं का विस्तार करना।</li>
+<li>मिट्टी की जाँच के अनुसार उर्वरकों का उपयोग करना।</li>
+<li>उन्नत और स्थानीय परिस्थितियों के अनुकूल बीज अपनाना।</li>
+<li>फसल चक्र और मिश्रित खेती को बढ़ावा देना।</li>
+<li>कृषि उत्पादों के लिए बेहतर भंडारण और बाजार उपलब्ध कराना।</li>
+<li>कृषि मशीनों और आधुनिक तकनीक का उचित उपयोग करना।</li>
+<li>जैविक खाद और टिकाऊ कृषि पद्धतियों को प्रोत्साहित करना।</li>
+<li>किसानों को मौसम और बाजार की सही जानकारी देना।</li>
+</ul>
+</section>
+
+<section class="card" id="bihar">
+<h2>11. बिहार की कृषि</h2>
+<p>बिहार की अर्थव्यवस्था में कृषि का महत्वपूर्ण स्थान है। यहाँ की उपजाऊ जलोढ़ मिट्टी और गंगा तथा उसकी सहायक नदियाँ कृषि के लिए उपयोगी हैं।</p>
+<h3>बिहार की प्रमुख फसलें</h3>
+<table>
+<tr><th>फसल</th><th>मुख्य विशेषता</th></tr>
+<tr><td>धान</td><td>राज्य की प्रमुख खरीफ फसल।</td></tr>
+<tr><td>गेहूँ</td><td>प्रमुख रबी खाद्यान्न फसल।</td></tr>
+<tr><td>मक्का</td><td>कई जिलों में खरीफ और रबी दोनों मौसमों में उगाया जाता है।</td></tr>
+<tr><td>गन्ना</td><td>विशेषकर उत्तर-पश्चिम बिहार के कुछ क्षेत्रों में महत्वपूर्ण।</td></tr>
+<tr><td>दलहन</td><td>चना, मसूर, अरहर और अन्य दालें।</td></tr>
+<tr><td>तिलहन</td><td>सरसों और अन्य तिलहन फसलें।</td></tr>
+</table>
+<h3>बिहार की प्रमुख कृषि विशेषताएँ</h3>
+<ul>
+<li>गंगा का मैदान कृषि के लिए उपजाऊ है।</li>
+<li>उत्तर बिहार में धान, मक्का और गन्ने की खेती महत्वपूर्ण है।</li>
+<li>दक्षिण बिहार में गेहूँ, दलहन और तिलहन की खेती होती है।</li>
+<li>लीची के लिए मुजफ्फरपुर प्रसिद्ध है।</li>
+<li>मखाना उत्पादन के लिए मिथिलांचल और उत्तर बिहार के जलक्षेत्र प्रसिद्ध हैं।</li>
+<li>बाढ़ और कुछ क्षेत्रों में सिंचाई की कमी कृषि की चुनौतियाँ हैं।</li>
+</ul>
+<h3>बिहार में कृषि सुधार की आवश्यकता</h3>
+<p>बेहतर सिंचाई, बाढ़ प्रबंधन, आधुनिक भंडारण, खाद्य प्रसंस्करण, बाजार सुविधा और टिकाऊ कृषि पद्धतियों से बिहार की कृषि को मजबूत बनाया जा सकता है।</p>
+</section>
+
+<section class="card" id="questions">
+<h2>12. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. कृषि किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> भूमि पर फसल उगाने और पशुपालन करके उपयोगी उत्पाद प्राप्त करने की प्रक्रिया कृषि कहलाती है।</p>
+
+<h3>प्रश्न 2. भारत में कृषि के तीन प्रमुख मौसम कौन-से हैं?</h3>
+<p><b>उत्तर:</b> खरीफ, रबी और जायद भारत के तीन प्रमुख कृषि मौसम हैं।</p>
+
+<h3>प्रश्न 3. खरीफ फसलें कब बोई जाती हैं?</h3>
+<p><b>उत्तर:</b> खरीफ फसलें सामान्यतः मानसून के आरंभ में जून-जुलाई के आसपास बोई जाती हैं।</p>
+
+<h3>प्रश्न 4. रबी की दो प्रमुख फसलें लिखिए।</h3>
+<p><b>उत्तर:</b> गेहूँ और चना रबी की प्रमुख फसलें हैं।</p>
+
+<h3>प्रश्न 5. जायद की दो फसलें बताइए।</h3>
+<p><b>उत्तर:</b> तरबूज और खरबूजा जायद की प्रमुख फसलें हैं।</p>
+
+<h3>प्रश्न 6. रोपण कृषि क्या है?</h3>
+<p><b>उत्तर:</b> बड़े क्षेत्र में एक मुख्य नकदी फसल को व्यवस्थित रूप से उगाना रोपण कृषि कहलाता है। चाय और कॉफी इसके उदाहरण हैं।</p>
+
+<h3>प्रश्न 7. जूट को सुनहरा रेशा क्यों कहते हैं?</h3>
+<p><b>उत्तर:</b> जूट का रंग सुनहरा होता है और इससे बोरे, रस्सियाँ तथा कई उपयोगी वस्तुएँ बनती हैं, इसलिए इसे सुनहरा रेशा कहा जाता है।</p>
+
+<h3>प्रश्न 8. हरित क्रांति क्या है?</h3>
+<p><b>उत्तर:</b> उन्नत बीज, सिंचाई, उर्वरक और आधुनिक कृषि तकनीक अपनाकर खाद्यान्न उत्पादन बढ़ाने की प्रक्रिया को हरित क्रांति कहते हैं।</p>
+
+<h3>प्रश्न 9. भारत में हरित क्रांति के जनक किसे कहा जाता है?</h3>
+<p><b>उत्तर:</b> डॉ. एम. एस. स्वामीनाथन को भारत में हरित क्रांति का जनक कहा जाता है।</p>
+
+<h3>प्रश्न 10. भारतीय कृषि की दो प्रमुख समस्याएँ लिखिए।</h3>
+<p><b>उत्तर:</b> मानसून पर निर्भरता और छोटी-बिखरी जोतें भारतीय कृषि की दो प्रमुख समस्याएँ हैं।</p>
+
+<h3>प्रश्न 11. बिहार की दो प्रमुख फसलें लिखिए।</h3>
+<p><b>उत्तर:</b> धान और गेहूँ बिहार की प्रमुख फसलें हैं।</p>
+
+<h3>प्रश्न 12. टिकाऊ कृषि का क्या अर्थ है?</h3>
+<p><b>उत्तर:</b> ऐसी कृषि पद्धति जिसमें मिट्टी, जल और पर्यावरण को सुरक्षित रखते हुए लंबे समय तक उत्पादन किया जाए, टिकाऊ कृषि कहलाती है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>13. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. भारत में मुख्य कृषि मौसम कितने हैं?</b></p>
+<label><input type="radio" name="q1" value="a"> दो</label>
+<label><input type="radio" name="q1" value="b"> तीन</label>
+<label><input type="radio" name="q1" value="c"> चार</label>
+<label><input type="radio" name="q1" value="d"> पाँच</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>2. गेहूँ किस मौसम की प्रमुख फसल है?</b></p>
+<label><input type="radio" name="q2" value="a"> रबी</label>
+<label><input type="radio" name="q2" value="b"> खरीफ</label>
+<label><input type="radio" name="q2" value="c"> जायद</label>
+<label><input type="radio" name="q2" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>3. धान सामान्यतः किस मौसम की फसल है?</b></p>
+<label><input type="radio" name="q3" value="a"> रबी</label>
+<label><input type="radio" name="q3" value="b"> जायद</label>
+<label><input type="radio" name="q3" value="c"> खरीफ</label>
+<label><input type="radio" name="q3" value="d"> शीतकालीन</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. जूट को किस नाम से जाना जाता है?</b></p>
+<label><input type="radio" name="q4" value="a"> सफेद रेशा</label>
+<label><input type="radio" name="q4" value="b"> काला रेशा</label>
+<label><input type="radio" name="q4" value="c"> नीला रेशा</label>
+<label><input type="radio" name="q4" value="d"> सुनहरा रेशा</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. भारत में हरित क्रांति के जनक किसे कहा जाता है?</b></p>
+<label><input type="radio" name="q5" value="a"> नॉर्मन बोरलॉग</label>
+<label><input type="radio" name="q5" value="b"> डॉ. एम. एस. स्वामीनाथन</label>
+<label><input type="radio" name="q5" value="c"> महात्मा गांधी</label>
+<label><input type="radio" name="q5" value="d"> डॉ. ए. पी. जे. अब्दुल कलाम</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>6. चाय किस प्रकार की कृषि का उदाहरण है?</b></p>
+<label><input type="radio" name="q6" value="a"> रोपण कृषि</label>
+<label><input type="radio" name="q6" value="b"> स्थानांतरणशील कृषि</label>
+<label><input type="radio" name="q6" value="c"> निर्वाह कृषि</label>
+<label><input type="radio" name="q6" value="d"> मिश्रित कृषि</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>7. निम्न में से कौन-सी जायद फसल है?</b></p>
+<label><input type="radio" name="q7" value="a"> गेहूँ</label>
+<label><input type="radio" name="q7" value="b"> सरसों</label>
+<label><input type="radio" name="q7" value="c"> तरबूज</label>
+<label><input type="radio" name="q7" value="d"> चना</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. कपास के लिए कौन-सी मिट्टी विशेष रूप से उपयुक्त मानी जाती है?</b></p>
+<label><input type="radio" name="q8" value="a"> मरुस्थलीय मिट्टी</label>
+<label><input type="radio" name="q8" value="b"> पर्वतीय मिट्टी</label>
+<label><input type="radio" name="q8" value="c"> जलोढ़ मिट्टी</label>
+<label><input type="radio" name="q8" value="d"> काली मिट्टी</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. मुजफ्फरपुर किस फल के लिए प्रसिद्ध है?</b></p>
+<label><input type="radio" name="q9" value="a"> आम</label>
+<label><input type="radio" name="q9" value="b"> लीची</label>
+<label><input type="radio" name="q9" value="c"> सेब</label>
+<label><input type="radio" name="q9" value="d"> संतरा</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>10. दालें किस पोषक तत्व का महत्वपूर्ण स्रोत हैं?</b></p>
+<label><input type="radio" name="q10" value="a"> प्रोटीन</label>
+<label><input type="radio" name="q10" value="b"> केवल वसा</label>
+<label><input type="radio" name="q10" value="c"> केवल पानी</label>
+<label><input type="radio" name="q10" value="d"> केवल चीनी</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a class="preview" href="geography10-chapter-05.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a class="next" href="geography10-chapter-07.html">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+function checkQuiz(){
+let questions=document.querySelectorAll(".question");
+let score=0,attempted=0;
+questions.forEach(question=>{
+question.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let correct=question.dataset.answer;
+let selected=question.querySelector("input:checked");
+question.querySelectorAll("label").forEach(label=>{
+let input=label.querySelector("input");
+if(input.value===correct)label.classList.add("correct");
+});
+if(selected){
+attempted++;
+if(selected.value===correct)score++;
+else selected.parentElement.classList.add("wrong");
+}
+});
+let result=document.getElementById("result");
+result.className="result";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10<br>प्रयास किए गए प्रश्न: "+attempted+"/10<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तर देखकर दोबारा अभ्यास करें।");
+}
+function resetQuiz(){
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.innerHTML="";
+result.className="";
+}
+</script>
+</body>
+</html>

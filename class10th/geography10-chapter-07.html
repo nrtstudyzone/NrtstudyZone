@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 07 - निर्माण उद्योग | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f4f7ff;color:#243047;line-height:1.7}
+header{background:linear-gradient(120deg,#7c2d12,#ea580c,#f59e0b);color:white;padding:27px 18px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;border:0;background:#7c2d12;color:white;padding:10px 14px;border-radius:8px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#fff;z-index:1000;padding:65px 15px 20px;overflow-y:auto;box-shadow:3px 0 15px #0002;transition:.3s}
+.sidebar.active{left:0}
+.sidebar h3{color:#c2410c}
+.sidebar a{display:block;text-decoration:none;color:#374151;padding:10px;margin:5px 0;background:#fff7ed;border-radius:8px}
+.sidebar a:hover{background:#fed7aa}
+.container{max-width:1050px;margin:22px auto;padding:0 14px}
+.card{background:white;margin:18px 0;padding:21px;border-radius:15px;box-shadow:0 4px 14px #0000000c;border-left:5px solid #ea580c}
+.card h2{color:#c2410c;margin-top:0}
+.card h3{color:#9a3412}
+.highlight{background:#fff7ed;padding:13px;border-radius:9px;border-left:4px solid #f59e0b}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #fed7aa;padding:10px;text-align:left}
+th{background:#ffedd5;color:#9a3412}
+.formula{background:#fef3c7;padding:12px;border-radius:8px;font-weight:bold}
+.question{padding:13px;background:#fff7ed;border-radius:10px;margin:12px 0}
+.question label{display:block;padding:7px;margin:5px 0;border-radius:6px;cursor:pointer}
+.question label.correct{background:#bbf7d0;color:#14532d}
+.question label.wrong{background:#fecaca;color:#991b1b}
+.result{font-weight:bold;margin:15px 0;padding:12px;border-radius:8px}
+button.action{background:#c2410c;color:white;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;margin:5px}
+.navigation{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:28px 0}
+.navigation a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:white;background:linear-gradient(120deg,#c2410c,#ea580c);padding:13px;border-radius:9px;font-weight:bold}
+.navigation a.home{background:linear-gradient(120deg,#047857,#0d9488)}
+.completion{background:linear-gradient(120deg,#ffedd5,#fef3c7);padding:25px;border-radius:15px;text-align:center;border:2px solid #fb923c}
+footer{text-align:center;padding:20px;background:#7c2d12;color:white;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}table{font-size:13px}.navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. निर्माण उद्योग का परिचय</a>
+<a href="#importance">2. उद्योगों का महत्व</a>
+<a href="#classification">3. उद्योगों का वर्गीकरण</a>
+<a href="#factors">4. उद्योगों की स्थापना के कारक</a>
+<a href="#agro">5. कृषि आधारित उद्योग</a>
+<a href="#mineral">6. खनिज आधारित उद्योग</a>
+<a href="#major">7. प्रमुख उद्योग</a>
+<a href="#distribution">8. उद्योगों का वितरण</a>
+<a href="#problems">9. उद्योगों की समस्याएँ</a>
+<a href="#environment">10. उद्योग एवं पर्यावरण</a>
+<a href="#bihar">11. बिहार के प्रमुख उद्योग</a>
+<a href="#questions">12. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">13. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 07 : निर्माण उद्योग</h1>
+<p>Manufacturing Industries | Class 10 Geography</p>
+<p>🌟 NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<main class="container">
+
+<section class="card" id="intro">
+<h2>📘 1. निर्माण उद्योग का परिचय</h2>
+<p><b>निर्माण उद्योग (Manufacturing Industry)</b> वह उद्योग है जिसमें कच्चे माल को मशीनों, श्रमिकों और तकनीक की सहायता से उपयोगी तैयार वस्तुओं में बदला जाता है।</p>
+<div class="highlight">
+<b>उदाहरण:</b> कपास से कपड़ा बनाना, गन्ने से चीनी बनाना, लौह अयस्क से लोहा और इस्पात बनाना।
+</div>
+<h3>कच्चा माल और तैयार माल</h3>
+<ul>
+<li><b>कच्चा माल:</b> वह सामग्री जिससे वस्तु बनाई जाती है। जैसे – कपास, गन्ना, लौह अयस्क।</li>
+<li><b>तैयार माल:</b> निर्माण प्रक्रिया के बाद प्राप्त उपयोगी वस्तु। जैसे – कपड़ा, चीनी, इस्पात।</li>
+</ul>
+<p class="formula">कच्चा माल → निर्माण प्रक्रिया → तैयार वस्तु</p>
+</section>
+
+<section class="card" id="importance">
+<h2>🏭 2. निर्माण उद्योगों का महत्व</h2>
+<ol>
+<li>देश की आर्थिक प्रगति में सहायता करता है।</li>
+<li>लोगों को रोजगार उपलब्ध कराता है।</li>
+<li>कृषि और अन्य क्षेत्रों को मशीनें तथा उपकरण देता है।</li>
+<li>कच्चे माल का मूल्य बढ़ाता है।</li>
+<li>देश के निर्यात और विदेशी मुद्रा में योगदान देता है।</li>
+<li>आधुनिक तकनीक और आधारभूत सुविधाओं के विकास को बढ़ावा देता है।</li>
+<li>लोगों के जीवन स्तर को बेहतर बनाने में सहायता करता है।</li>
+</ol>
+<div class="highlight"><b>याद रखें:</b> कृषि और उद्योग एक-दूसरे के पूरक हैं। कृषि उद्योगों को कच्चा माल देती है और उद्योग कृषि को मशीनें, खाद तथा उपकरण उपलब्ध कराते हैं।</div>
+</section>
+
+<section class="card" id="classification">
+<h2>📂 3. उद्योगों का वर्गीकरण</h2>
+<h3>(A) कच्चे माल के आधार पर</h3>
+<table>
+<tr><th>उद्योग</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>कृषि आधारित</td><td>कृषि उत्पादों पर निर्भर</td><td>सूती वस्त्र, चीनी, जूट</td></tr>
+<tr><td>खनिज आधारित</td><td>खनिज पदार्थों पर निर्भर</td><td>लोहा-इस्पात, सीमेंट</td></tr>
+<tr><td>वन आधारित</td><td>वनों से प्राप्त सामग्री पर निर्भर</td><td>कागज, फर्नीचर</td></tr>
+<tr><td>समुद्र आधारित</td><td>समुद्री संसाधनों पर निर्भर</td><td>मछली प्रसंस्करण</td></tr>
+</table>
+
+<h3>(B) स्वामित्व के आधार पर</h3>
+<table>
+<tr><th>प्रकार</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>सार्वजनिक क्षेत्र</td><td>सरकार के स्वामित्व वाले</td><td>SAIL</td></tr>
+<tr><td>निजी क्षेत्र</td><td>व्यक्तियों या निजी कंपनियों के</td><td>Tata Steel</td></tr>
+<tr><td>संयुक्त क्षेत्र</td><td>सरकार और निजी क्षेत्र दोनों के</td><td>संयुक्त उद्यम</td></tr>
+<tr><td>सहकारी क्षेत्र</td><td>सदस्यों के सहयोग से चलने वाले</td><td>सहकारी चीनी मिलें</td></tr>
+</table>
+
+<h3>(C) आकार के आधार पर</h3>
+<ul>
+<li><b>कुटीर उद्योग:</b> घर या छोटे स्तर पर कम पूँजी से चलने वाले उद्योग।</li>
+<li><b>लघु उद्योग:</b> सीमित पूँजी और छोटे स्तर पर चलने वाले उद्योग।</li>
+<li><b>बड़े उद्योग:</b> अधिक पूँजी, मशीनों और श्रमिकों से चलने वाले उद्योग।</li>
+</ul>
+
+<h3>(D) उत्पादन के आधार पर</h3>
+<ul>
+<li><b>आधारभूत उद्योग:</b> दूसरे उद्योगों के लिए आवश्यक सामग्री बनाते हैं। जैसे – लोहा-इस्पात।</li>
+<li><b>उपभोक्ता उद्योग:</b> सीधे लोगों के उपयोग की वस्तुएँ बनाते हैं। जैसे – साबुन, कपड़े।</li>
+</ul>
+</section>
+
+<section class="card" id="factors">
+<h2>📍 4. उद्योगों की स्थापना के प्रमुख कारक</h2>
+<p>किसी स्थान पर उद्योग स्थापित करने के लिए कई बातों का ध्यान रखा जाता है।</p>
+<ol>
+<li><b>कच्चा माल:</b> उद्योग के लिए आवश्यक सामग्री आसानी से मिलनी चाहिए।</li>
+<li><b>श्रमिक:</b> कुशल और अकुशल श्रमिक उपलब्ध होने चाहिए।</li>
+<li><b>पूँजी:</b> मशीन, भवन और अन्य सुविधाओं के लिए धन चाहिए।</li>
+<li><b>ऊर्जा:</b> बिजली और ईंधन की उपलब्धता जरूरी है।</li>
+<li><b>परिवहन:</b> सड़क, रेल और बंदरगाह जैसी सुविधाएँ होनी चाहिए।</li>
+<li><b>बाजार:</b> तैयार वस्तुओं को बेचने के लिए बाजार चाहिए।</li>
+<li><b>जल:</b> अनेक उद्योगों में पानी की आवश्यकता होती है।</li>
+<li><b>सरकारी नीतियाँ:</b> सरकारी सहायता और औद्योगिक नीतियाँ भी प्रभाव डालती हैं।</li>
+</ol>
+<div class="highlight"><b>उदाहरण:</b> सूती वस्त्र उद्योग के लिए कपास, श्रमिक, बिजली, परिवहन और बाजार महत्वपूर्ण हैं।</div>
+</section>
+
+<section class="card" id="agro">
+<h2>🌾 5. कृषि आधारित उद्योग</h2>
+<p>वे उद्योग जो कृषि से प्राप्त कच्चे माल का उपयोग करते हैं, कृषि आधारित उद्योग कहलाते हैं।</p>
+<h3>1. सूती वस्त्र उद्योग</h3>
+<ul>
+<li>यह भारत का प्रमुख पारंपरिक उद्योग है।</li>
+<li>इसमें कपास से धागा और कपड़ा बनाया जाता है।</li>
+<li>मुंबई, अहमदाबाद, सूरत और कोयंबटूर प्रमुख केंद्र हैं।</li>
+<li>कपास, श्रमिक, बिजली, पूँजी और बाजार इसकी स्थापना के प्रमुख कारक हैं।</li>
+</ul>
+<h3>2. जूट उद्योग</h3>
+<ul>
+<li>जूट से बोरे, रस्सियाँ, चटाइयाँ और अन्य वस्तुएँ बनाई जाती हैं।</li>
+<li>पश्चिम बंगाल में हुगली नदी के किनारे जूट उद्योग का प्रमुख संकेंद्रण है।</li>
+<li>जूट के लिए गर्म और नम जलवायु उपयोगी होती है।</li>
+</ul>
+<h3>3. चीनी उद्योग</h3>
+<ul>
+<li>इसमें गन्ने से चीनी बनाई जाती है।</li>
+<li>उत्तर प्रदेश, महाराष्ट्र और कर्नाटक प्रमुख उत्पादक राज्यों में हैं।</li>
+<li>गन्ना जल्दी खराब होने वाला कच्चा माल है, इसलिए मिलें गन्ना उत्पादक क्षेत्रों के पास लगाई जाती हैं।</li>
+</ul>
+<h3>4. खाद्य प्रसंस्करण उद्योग</h3>
+<p>इसमें फल, सब्जियों, दूध और अनाज को प्रसंस्कृत करके उपयोगी खाद्य पदार्थ बनाए जाते हैं।</p>
+</section>
+
+<section class="card" id="mineral">
+<h2>⛏️ 6. खनिज आधारित उद्योग</h2>
+<p>वे उद्योग जो खनिजों को कच्चे माल के रूप में उपयोग करते हैं, खनिज आधारित उद्योग कहलाते हैं।</p>
+<h3>1. लोहा एवं इस्पात उद्योग</h3>
+<ul>
+<li>इसे आधारभूत उद्योग कहा जाता है।</li>
+<li>इसमें लौह अयस्क, कोकिंग कोयला और चूना पत्थर प्रमुख कच्चे माल हैं।</li>
+<li>इस्पात का उपयोग भवन, पुल, रेल, मशीन और वाहन बनाने में होता है।</li>
+<li>प्रमुख केंद्र: जमशेदपुर, बोकारो, भिलाई, राउरकेला और दुर्गापुर।</li>
+</ul>
+<h3>2. सीमेंट उद्योग</h3>
+<ul>
+<li>सीमेंट निर्माण में चूना पत्थर, मिट्टी और जिप्सम का उपयोग होता है।</li>
+<li>इसका उपयोग भवन, सड़क, पुल और बाँध निर्माण में होता है।</li>
+</ul>
+<h3>3. एल्युमिनियम उद्योग</h3>
+<ul>
+<li>एल्युमिनियम का मुख्य अयस्क बॉक्साइट है।</li>
+<li>यह हल्की धातु है और बिजली की अच्छी सुचालक है।</li>
+<li>इसका उपयोग विमान, वाहन, बिजली के तार और बर्तनों में होता है।</li>
+</ul>
+<h3>4. रासायनिक उद्योग</h3>
+<p>इसमें उर्वरक, दवाइयाँ, रंग, साबुन, प्लास्टिक और अनेक रासायनिक पदार्थ बनाए जाते हैं।</p>
+</section>
+
+<section class="card" id="major">
+<h2>🏢 7. भारत के प्रमुख उद्योग</h2>
+<table>
+<tr><th>उद्योग</th><th>प्रमुख केंद्र / क्षेत्र</th></tr>
+<tr><td>सूती वस्त्र</td><td>मुंबई, अहमदाबाद, सूरत, कोयंबटूर</td></tr>
+<tr><td>जूट</td><td>हुगली क्षेत्र, पश्चिम बंगाल</td></tr>
+<tr><td>लोहा एवं इस्पात</td><td>जमशेदपुर, बोकारो, भिलाई, राउरकेला</td></tr>
+<tr><td>चीनी</td><td>उत्तर प्रदेश, महाराष्ट्र, कर्नाटक</td></tr>
+<tr><td>सीमेंट</td><td>राजस्थान, मध्य प्रदेश, छत्तीसगढ़, गुजरात</td></tr>
+<tr><td>ऑटोमोबाइल</td><td>चेन्नई, पुणे, गुरुग्राम, मानेसर</td></tr>
+<tr><td>सूचना प्रौद्योगिकी</td><td>बेंगलुरु, हैदराबाद, पुणे, नोएडा</td></tr>
+</table>
+<div class="highlight">ध्यान दें: ये प्रमुख औद्योगिक केंद्रों के उदाहरण हैं। उद्योगों का स्थान और उत्पादन समय के साथ बदल सकता है।</div>
+</section>
+
+<section class="card" id="distribution">
+<h2>🗺️ 8. भारत में उद्योगों का वितरण</h2>
+<p>भारत में उद्योग समान रूप से वितरित नहीं हैं। कुछ क्षेत्रों में कच्चा माल, ऊर्जा, परिवहन और बाजार की बेहतर उपलब्धता के कारण उद्योग अधिक विकसित हुए हैं।</p>
+<ul>
+<li><b>पूर्वी भारत:</b> झारखंड, पश्चिम बंगाल, ओडिशा और छत्तीसगढ़ में खनिज आधारित उद्योगों का विकास हुआ है।</li>
+<li><b>पश्चिमी भारत:</b> महाराष्ट्र और गुजरात में वस्त्र, रसायन तथा अन्य उद्योग विकसित हैं।</li>
+<li><b>दक्षिण भारत:</b> तमिलनाडु, कर्नाटक और तेलंगाना में वस्त्र, वाहन और सूचना प्रौद्योगिकी उद्योग हैं।</li>
+<li><b>उत्तरी भारत:</b> उत्तर प्रदेश, हरियाणा और पंजाब में खाद्य प्रसंस्करण, वस्त्र और अन्य उद्योग हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="problems">
+<h2>⚠️ 9. भारतीय उद्योगों की प्रमुख समस्याएँ</h2>
+<ol>
+<li>कई क्षेत्रों में बिजली की अनियमित आपूर्ति।</li>
+<li>पुरानी मशीनों और तकनीक का उपयोग।</li>
+<li>परिवहन और आधारभूत सुविधाओं की कमी।</li>
+<li>कच्चे माल की कीमतों में उतार-चढ़ाव।</li>
+<li>पूँजी और कुशल श्रमिकों की कमी।</li>
+<li>अंतरराष्ट्रीय बाजार में प्रतिस्पर्धा।</li>
+<li>औद्योगिक प्रदूषण और पर्यावरण संबंधी चुनौतियाँ।</li>
+</ol>
+<h3>समाधान</h3>
+<ul>
+<li>आधुनिक तकनीक और मशीनों का उपयोग।</li>
+<li>बिजली तथा परिवहन सुविधाओं में सुधार।</li>
+<li>कौशल प्रशिक्षण और शिक्षा।</li>
+<li>अनुसंधान और नवाचार को बढ़ावा।</li>
+<li>पर्यावरण के अनुकूल उत्पादन प्रक्रिया अपनाना।</li>
+</ul>
+</section>
+
+<section class="card" id="environment">
+<h2>🌱 10. उद्योग एवं पर्यावरण</h2>
+<p>उद्योगों से आर्थिक विकास होता है, लेकिन उचित प्रबंधन न होने पर पर्यावरण पर बुरा प्रभाव पड़ सकता है।</p>
+<h3>प्रदूषण के प्रकार</h3>
+<ul>
+<li><b>वायु प्रदूषण:</b> धुआँ और हानिकारक गैसें वायु को प्रदूषित करती हैं।</li>
+<li><b>जल प्रदूषण:</b> बिना उपचार का औद्योगिक अपशिष्ट जल को दूषित कर सकता है।</li>
+<li><b>ध्वनि प्रदूषण:</b> मशीनों और भारी उपकरणों से तेज आवाज उत्पन्न हो सकती है।</li>
+<li><b>भूमि प्रदूषण:</b> ठोस औद्योगिक कचरे के अनुचित निपटान से भूमि प्रभावित होती है।</li>
+</ul>
+<h3>प्रदूषण रोकने के उपाय</h3>
+<ol>
+<li>धुएँ को नियंत्रित करने के लिए उचित फिल्टर और उपकरण लगाना।</li>
+<li>गंदे पानी को उपचारित करके ही बाहर छोड़ना।</li>
+<li>कचरे का सही निपटान और पुनर्चक्रण करना।</li>
+<li>ऊर्जा की बचत और स्वच्छ ऊर्जा का उपयोग करना।</li>
+<li>कारखानों के आसपास हरित क्षेत्र विकसित करना।</li>
+</ol>
+<div class="highlight"><b>याद रखें:</b> सतत औद्योगिक विकास का अर्थ है ऐसा विकास जिसमें वर्तमान आवश्यकताएँ पूरी हों और भविष्य की पीढ़ियों के संसाधन भी सुरक्षित रहें।</div>
+</section>
+
+<section class="card" id="bihar">
+<h2>📍 11. बिहार के प्रमुख उद्योग</h2>
+<p>बिहार में कृषि आधारित, खाद्य प्रसंस्करण, चीनी, वस्त्र, चमड़ा और अन्य प्रकार के उद्योग पाए जाते हैं।</p>
+<table>
+<tr><th>उद्योग / क्षेत्र</th><th>प्रमुख स्थान या उदाहरण</th></tr>
+<tr><td>चीनी उद्योग</td><td>पश्चिम चंपारण, पूर्वी चंपारण, गोपालगंज आदि</td></tr>
+<tr><td>खाद्य प्रसंस्करण</td><td>मक्का, चावल, फल और सब्जियों पर आधारित इकाइयाँ</td></tr>
+<tr><td>रेशम उद्योग</td><td>भागलपुर</td></tr>
+<tr><td>चमड़ा उद्योग</td><td>विभिन्न औद्योगिक क्षेत्रों में इकाइयाँ</td></tr>
+<tr><td>बरौनी औद्योगिक क्षेत्र</td><td>तेल शोधन और संबंधित उद्योग</td></tr>
+</table>
+<h3>बिहार में उद्योगों के विकास की संभावनाएँ</h3>
+<ul>
+<li>कृषि आधारित उद्योगों का विस्तार।</li>
+<li>मक्का, मखाना, लीची और अन्य उत्पादों का प्रसंस्करण।</li>
+<li>हस्तशिल्प और रेशम उद्योग को बढ़ावा।</li>
+<li>बेहतर परिवहन, बिजली और निवेश की व्यवस्था।</li>
+</ul>
+</section>
+
+<section class="card" id="questions">
+<h2>📝 12. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+<div class="question"><b>प्रश्न 1. निर्माण उद्योग किसे कहते हैं?</b><p>उत्तर: जिस उद्योग में कच्चे माल को मशीनों और तकनीक की सहायता से उपयोगी तैयार वस्तुओं में बदला जाता है, उसे निर्माण उद्योग कहते हैं।</p></div>
+<div class="question"><b>प्रश्न 2. कृषि आधारित उद्योग क्या हैं?</b><p>उत्तर: जिन उद्योगों में कृषि उत्पादों को कच्चे माल के रूप में उपयोग किया जाता है, वे कृषि आधारित उद्योग हैं। जैसे – चीनी और सूती वस्त्र उद्योग।</p></div>
+<div class="question"><b>प्रश्न 3. खनिज आधारित उद्योग क्या हैं?</b><p>उत्तर: जिन उद्योगों में खनिज पदार्थ कच्चे माल के रूप में उपयोग होते हैं, वे खनिज आधारित उद्योग कहलाते हैं।</p></div>
+<div class="question"><b>प्रश्न 4. लोहा-इस्पात उद्योग को आधारभूत उद्योग क्यों कहते हैं?</b><p>उत्तर: क्योंकि यह अनेक दूसरे उद्योगों को मशीनें, उपकरण और निर्माण सामग्री उपलब्ध कराता है।</p></div>
+<div class="question"><b>प्रश्न 5. उद्योगों की स्थापना के चार कारक लिखिए।</b><p>उत्तर: कच्चा माल, श्रमिक, पूँजी और परिवहन उद्योगों की स्थापना के प्रमुख कारक हैं।</p></div>
+<div class="question"><b>प्रश्न 6. जूट उद्योग का प्रमुख क्षेत्र कौन-सा है?</b><p>उत्तर: पश्चिम बंगाल में हुगली नदी के किनारे जूट उद्योग का प्रमुख संकेंद्रण है।</p></div>
+<div class="question"><b>प्रश्न 7. चीनी मिलें गन्ना उत्पादक क्षेत्रों के पास क्यों लगाई जाती हैं?</b><p>उत्तर: गन्ना जल्दी खराब होने वाला कच्चा माल है और दूर ले जाने पर उसकी गुणवत्ता प्रभावित हो सकती है।</p></div>
+<div class="question"><b>प्रश्न 8. सार्वजनिक क्षेत्र के उद्योग क्या हैं?</b><p>उत्तर: जिन उद्योगों का स्वामित्व और नियंत्रण मुख्य रूप से सरकार के पास होता है, वे सार्वजनिक क्षेत्र के उद्योग कहलाते हैं।</p></div>
+<div class="question"><b>प्रश्न 9. उद्योगों से होने वाले दो लाभ लिखिए।</b><p>उत्तर: रोजगार के अवसर बढ़ते हैं और देश की अर्थव्यवस्था तथा निर्यात को बढ़ावा मिलता है।</p></div>
+<div class="question"><b>प्रश्न 10. उद्योगों से कौन-कौन से प्रदूषण हो सकते हैं?</b><p>उत्तर: वायु, जल, ध्वनि और भूमि प्रदूषण हो सकते हैं।</p></div>
+<div class="question"><b>प्रश्न 11. उद्योगों में प्रदूषण कैसे कम किया जा सकता है?</b><p>उत्तर: अपशिष्ट जल का उपचार, धुएँ पर नियंत्रण, कचरे का पुनर्चक्रण और स्वच्छ ऊर्जा के उपयोग से प्रदूषण कम किया जा सकता है।</p></div>
+<div class="question"><b>प्रश्न 12. बिहार का भागलपुर किस उद्योग के लिए प्रसिद्ध है?</b><p>उत्तर: भागलपुर रेशम उद्योग के लिए प्रसिद्ध है।</p></div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 13. अपना ज्ञान जाँचें – MCQ टेस्ट</h2>
+<p>सभी 10 प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+<form id="quizForm">
+<div class="question" data-answer="b">
+<b>1. कच्चे माल को तैयार वस्तु में बदलने की प्रक्रिया किससे संबंधित है?</b>
+<label><input type="radio" name="q1" value="a"> कृषि</label>
+<label><input type="radio" name="q1" value="b"> निर्माण उद्योग</label>
+<label><input type="radio" name="q1" value="c"> व्यापार</label>
+<label><input type="radio" name="q1" value="d"> परिवहन</label>
+</div>
+<div class="question" data-answer="c">
+<b>2. लोहा-इस्पात उद्योग किस प्रकार का उद्योग है?</b>
+<label><input type="radio" name="q2" value="a"> वन आधारित</label>
+<label><input type="radio" name="q2" value="b"> समुद्र आधारित</label>
+<label><input type="radio" name="q2" value="c"> खनिज आधारित</label>
+<label><input type="radio" name="q2" value="d"> कुटीर उद्योग</label>
+</div>
+<div class="question" data-answer="a">
+<b>3. जूट उद्योग का प्रमुख संकेंद्रण किस नदी के किनारे है?</b>
+<label><input type="radio" name="q3" value="a"> हुगली</label>
+<label><input type="radio" name="q3" value="b"> गंगा</label>
+<label><input type="radio" name="q3" value="c"> नर्मदा</label>
+<label><input type="radio" name="q3" value="d"> गोदावरी</label>
+</div>
+<div class="question" data-answer="d">
+<b>4. भागलपुर किस उद्योग के लिए प्रसिद्ध है?</b>
+<label><input type="radio" name="q4" value="a"> लोहा</label>
+<label><input type="radio" name="q4" value="b"> सीमेंट</label>
+<label><input type="radio" name="q4" value="c"> जूट</label>
+<label><input type="radio" name="q4" value="d"> रेशम</label>
+</div>
+<div class="question" data-answer="b">
+<b>5. बॉक्साइट किस धातु का प्रमुख अयस्क है?</b>
+<label><input type="radio" name="q5" value="a"> लोहा</label>
+<label><input type="radio" name="q5" value="b"> एल्युमिनियम</label>
+<label><input type="radio" name="q5" value="c"> ताँबा</label>
+<label><input type="radio" name="q5" value="d"> सोना</label>
+</div>
+<div class="question" data-answer="c">
+<b>6. सरकार के स्वामित्व वाले उद्योग किस क्षेत्र में आते हैं?</b>
+<label><input type="radio" name="q6" value="a"> निजी क्षेत्र</label>
+<label><input type="radio" name="q6" value="b"> सहकारी क्षेत्र</label>
+<label><input type="radio" name="q6" value="c"> सार्वजनिक क्षेत्र</label>
+<label><input type="radio" name="q6" value="d"> घरेलू क्षेत्र</label>
+</div>
+<div class="question" data-answer="a">
+<b>7. चीनी उद्योग का प्रमुख कच्चा माल क्या है?</b>
+<label><input type="radio" name="q7" value="a"> गन्ना</label>
+<label><input type="radio" name="q7" value="b"> कपास</label>
+<label><input type="radio" name="q7" value="c"> जूट</label>
+<label><input type="radio" name="q7" value="d"> लौह अयस्क</label>
+</div>
+<div class="question" data-answer="d">
+<b>8. इनमें से कौन-सा उद्योग कृषि आधारित है?</b>
+<label><input type="radio" name="q8" value="a"> सीमेंट</label>
+<label><input type="radio" name="q8" value="b"> लोहा-इस्पात</label>
+<label><input type="radio" name="q8" value="c"> एल्युमिनियम</label>
+<label><input type="radio" name="q8" value="d"> सूती वस्त्र</label>
+</div>
+<div class="question" data-answer="b">
+<b>9. उद्योगों से होने वाला जल प्रदूषण कम करने का सही उपाय क्या है?</b>
+<label><input type="radio" name="q9" value="a"> गंदा पानी नदी में छोड़ना</label>
+<label><input type="radio" name="q9" value="b"> अपशिष्ट जल का उपचार करना</label>
+<label><input type="radio" name="q9" value="c"> कचरा खुले में फेंकना</label>
+<label><input type="radio" name="q9" value="d"> पानी का अधिक उपयोग करना</label>
+</div>
+<div class="question" data-answer="c">
+<b>10. लोहा-इस्पात उद्योग को क्या कहा जाता है?</b>
+<label><input type="radio" name="q10" value="a"> कुटीर उद्योग</label>
+<label><input type="radio" name="q10" value="b"> समुद्र आधारित उद्योग</label>
+<label><input type="radio" name="q10" value="c"> आधारभूत उद्योग</label>
+<label><input type="radio" name="q10" value="d"> वन आधारित उद्योग</label>
+</div>
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="action" onclick="resetQuiz()">Reset Test</button>
+<div id="result" class="result"></div>
+</form>
+</section>
+
+<div class="navigation">
+<a href="geography10-chapter-06.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a href="geography10-chapter-08.html">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Keep Learning, Keep Growing! 📚</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(a=>{
+ a.addEventListener("click",()=>document.getElementById("sidebar").classList.remove("active"));
+});
+function checkQuiz(){
+ let questions=document.querySelectorAll("#quizForm .question[data-answer]");
+ let score=0;
+ questions.forEach((q,index)=>{
+  let selected=q.querySelector("input:checked");
+  let correct=q.dataset.answer;
+  q.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+   let input=label.querySelector("input");
+   if(input.value===correct) label.classList.add("correct");
+   if(selected && input===selected && input.value!==correct) label.classList.add("wrong");
+  });
+  if(selected && selected.value===correct) score++;
+ });
+ let result=document.getElementById("result");
+ result.textContent="आपका स्कोर: "+score+" / "+questions.length;
+ result.style.background=score>=7?"#bbf7d0":"#ffedd5";
+ result.style.color=score>=7?"#14532d":"#9a3412";
+}
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+ document.querySelectorAll("#quizForm label").forEach(l=>l.classList.remove("correct","wrong"));
+ document.getElementById("result").textContent="";
+}
+</script>
+</body>
+</html>

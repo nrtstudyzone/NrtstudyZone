@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 05 - Arithmetic Progressions | NRT Study Zone</title>
+
+<style>
+    .completion-box{
+    margin:35px 0;
+    padding:28px 20px;
+    text-align:center;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ede9fe,#dbeafe,#cffafe);
+    border:2px solid #8b5cf6;
+    box-shadow:0 8px 22px #0002;
+}
+
+.completion-box h2{
+    color:#5b21b6;
+    margin-bottom:12px;
+    font-size:25px;
+}
+
+.completion-box p{
+    color:#334155;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.completion-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.completion-buttons a{
+    display:inline-block;
+    padding:13px 22px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.back-topic-btn{
+    background:linear-gradient(135deg,#2563eb,#0891b2);
+}
+
+.continue-geometry-btn{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.completion-buttons a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 15px #0003;
+}
+
+@media(max-width:600px){
+    .completion-buttons{
+        flex-direction:column;
+    }
+    .completion-buttons a{
+        width:100%;
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f3ff;
+    color:#302b45;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#4c1d95,#7c3aed,#c084fc);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+header h1{font-size:27px}
+header p{margin-top:8px}
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#5b21b6;
+    color:white;
+    border:none;
+    padding:9px 14px;
+    border-radius:9px;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #0003;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:#4c1d95;
+    padding:75px 15px 20px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#e9d5ff;
+    text-align:center;
+    margin-bottom:15px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    background:#6d28d9;
+    padding:10px 13px;
+    border-radius:8px;
+    margin:8px 0;
+}
+.sidebar a:hover{background:#9333ea}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:22px;
+    box-shadow:0 4px 14px #4c1d9515;
+    border-left:5px solid #8b5cf6;
+}
+.card h2{
+    color:#6d28d9;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{
+    color:#7c3aed;
+    margin:14px 0 7px;
+}
+.formula{
+    background:#ede9fe;
+    border:1px solid #c4b5fd;
+    color:#5b21b6;
+    padding:14px;
+    border-radius:10px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
+}
+.example{
+    background:#f5f3ff;
+    border-left:5px solid #a78bfa;
+    padding:15px;
+    border-radius:9px;
+    margin:12px 0;
+}
+.note{
+    background:#fffbeb;
+    border-left:5px solid #f59e0b;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.answer{color:#15803d;font-weight:bold}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+.quiz-question{
+    background:#f5f3ff;
+    border:1px solid #ddd6fe;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+    display:block;
+    padding:7px 10px;
+    margin:5px 0;
+    border-radius:6px;
+    cursor:pointer;
+    background:white;
+    border:1px solid #d1d5db;
+}
+.quiz-question input{margin-right:8px}
+.quiz-question label.correct{
+    background:#dcfce7;
+    border-color:#16a34a;
+    color:#166534;
+}
+.quiz-question label.wrong{
+    background:#fee2e2;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+.submit-btn{
+    background:#7c3aed;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+.result{
+    margin-top:15px;
+    font-size:19px;
+    font-weight:bold;
+}
+footer{
+    background:#4c1d95;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro" onclick="toggleMenu()">01. परिचय</a>
+    <a href="#meaning" onclick="toggleMenu()">02. समांतर श्रेढ़ी</a>
+    <a href="#common" onclick="toggleMenu()">03. सार्व अंतर</a>
+    <a href="#terms" onclick="toggleMenu()">04. पद और पदों की संख्या</a>
+    <a href="#nth" onclick="toggleMenu()">05. nवाँ पद</a>
+    <a href="#sum" onclick="toggleMenu()">06. n पदों का योग</a>
+    <a href="#examples" onclick="toggleMenu()">07. हल किए उदाहरण</a>
+    <a href="#word" onclick="toggleMenu()">08. दैनिक जीवन के प्रश्न</a>
+    <a href="#formulas" onclick="toggleMenu()">09. महत्वपूर्ण सूत्र</a>
+    <a href="#practice" onclick="toggleMenu()">10. अभ्यास प्रश्न</a>
+    <a href="#quiz" onclick="toggleMenu()">11. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 05: Arithmetic Progressions</h1>
+    <p>समांतर श्रेढ़ी</p>
+    <p>Class 10 Mathematics | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>📘 1. परिचय (Introduction)</h2>
+    <p>जब संख्याओं की किसी श्रेणी में लगातार दो पदों का अंतर हमेशा समान रहता है, तो उसे समांतर श्रेढ़ी कहते हैं।</p>
+
+    <div class="formula">2, 4, 6, 8, 10, 12, ...</div>
+
+    <p>इस श्रेणी में हर अगला पद पिछले पद से 2 अधिक है। इसलिए यह एक समांतर श्रेढ़ी है।</p>
+
+    <div class="note">
+        <b>याद रखें:</b> समांतर श्रेढ़ी को अंग्रेजी में Arithmetic Progression (AP) कहते हैं।
+    </div>
+</section>
+
+<section class="card" id="meaning">
+    <h2>📗 2. समांतर श्रेढ़ी क्या है?</h2>
+    <p>ऐसी संख्या श्रेणी जिसमें प्रत्येक पद के बाद आने वाला पद एक निश्चित संख्या जोड़कर या घटाकर प्राप्त होता है, समांतर श्रेढ़ी कहलाती है।</p>
+
+    <h3>समांतर श्रेढ़ी के उदाहरण</h3>
+    <div class="example">
+        <p>1. 2, 4, 6, 8, 10, ...</p>
+        <p>2. 5, 10, 15, 20, 25, ...</p>
+        <p>3. 20, 17, 14, 11, 8, ...</p>
+        <p>4. 3, 3, 3, 3, 3, ...</p>
+    </div>
+
+    <h3>समांतर श्रेढ़ी नहीं है</h3>
+    <div class="example">
+        <p>1, 2, 4, 8, 16, ...</p>
+        <p>इसमें लगातार पदों का अंतर समान नहीं है। इसलिए यह AP नहीं है।</p>
+    </div>
+</section>
+
+<section class="card" id="common">
+    <h2>📙 3. सार्व अंतर (Common Difference)</h2>
+    <p>समांतर श्रेढ़ी में किसी पद और उससे ठीक पहले वाले पद के अंतर को सार्व अंतर कहते हैं। इसे d से दर्शाते हैं।</p>
+
+    <div class="formula">d = दूसरा पद - पहला पद</div>
+    <div class="formula">d = a₂ - a₁</div>
+
+    <h3>उदाहरण 1</h3>
+    <div class="example">
+        <p>श्रेढ़ी: 3, 7, 11, 15, 19, ...</p>
+        <p>d = 7 - 3 = 4</p>
+        <p class="answer">सार्व अंतर = 4</p>
+    </div>
+
+    <h3>उदाहरण 2</h3>
+    <div class="example">
+        <p>श्रेढ़ी: 20, 15, 10, 5, 0, ...</p>
+        <p>d = 15 - 20 = -5</p>
+        <p class="answer">सार्व अंतर = -5</p>
+    </div>
+
+    <div class="note">
+        <b>ध्यान दें:</b> सार्व अंतर धनात्मक, ऋणात्मक या शून्य हो सकता है।
+    </div>
+</section>
+
+<section class="card" id="terms">
+    <h2>📕 4. पद और पदों की संख्या</h2>
+    <p>समांतर श्रेढ़ी की संख्याओं को पद कहते हैं।</p>
+
+    <div class="formula">
+        a, a + d, a + 2d, a + 3d, ...
+    </div>
+
+    <ul>
+        <li>a = प्रथम पद</li>
+        <li>d = सार्व अंतर</li>
+        <li>n = पदों की संख्या</li>
+        <li>l = अंतिम पद</li>
+    </ul>
+
+    <div class="example">
+        <h3>उदाहरण</h3>
+        <p>श्रेढ़ी: 4, 8, 12, 16, 20</p>
+        <p>प्रथम पद = 4</p>
+        <p>अंतिम पद = 20</p>
+        <p>पदों की संख्या = 5</p>
+        <p>सार्व अंतर = 4</p>
+    </div>
+</section>
+
+<section class="card" id="nth">
+    <h2>📒 5. nवाँ पद (nth Term)</h2>
+    <p>समांतर श्रेढ़ी के किसी भी पद का मान ज्ञात करने के लिए nवें पद का सूत्र प्रयोग करते हैं।</p>
+
+    <div class="formula">aₙ = a + (n - 1)d</div>
+
+    <p>जहाँ:</p>
+    <ul>
+        <li>aₙ = nवाँ पद</li>
+        <li>a = प्रथम पद</li>
+        <li>n = पद की संख्या</li>
+        <li>d = सार्व अंतर</li>
+    </ul>
+
+    <div class="example">
+        <h3>उदाहरण 1: 10वाँ पद ज्ञात करें</h3>
+        <p>श्रेढ़ी: 2, 5, 8, 11, ...</p>
+        <p>a = 2, d = 3, n = 10</p>
+        <p>aₙ = a + (n - 1)d</p>
+        <p>a₁₀ = 2 + (10 - 1) × 3</p>
+        <p>= 2 + 27</p>
+        <p class="answer">10वाँ पद = 29</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2: 15वाँ पद ज्ञात करें</h3>
+        <p>श्रेढ़ी: 20, 17, 14, 11, ...</p>
+        <p>a = 20, d = -3, n = 15</p>
+        <p>a₁₅ = 20 + (15 - 1) × (-3)</p>
+        <p>= 20 - 42</p>
+        <p class="answer">15वाँ पद = -22</p>
+    </div>
+</section>
+
+<section class="card" id="sum">
+    <h2>📐 6. n पदों का योग (Sum of n Terms)</h2>
+    <p>समांतर श्रेढ़ी के पहले n पदों का योग ज्ञात करने के लिए निम्न सूत्र प्रयोग करते हैं:</p>
+
+    <div class="formula">Sₙ = n/2 [2a + (n - 1)d]</div>
+
+    <p>यदि अंतिम पद l दिया हो, तो:</p>
+
+    <div class="formula">Sₙ = n/2 (a + l)</div>
+
+    <div class="example">
+        <h3>उदाहरण 1: पहले 10 पदों का योग</h3>
+        <p>श्रेढ़ी: 2, 4, 6, 8, ...</p>
+        <p>a = 2, d = 2, n = 10</p>
+        <p>Sₙ = n/2 [2a + (n - 1)d]</p>
+        <p>S₁₀ = 10/2 [2×2 + (10 - 1)×2]</p>
+        <p>= 5 [4 + 18]</p>
+        <p>= 5 × 22</p>
+        <p class="answer">योग = 110</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2: पहले 5 पदों का योग</h3>
+        <p>श्रेढ़ी: 3, 6, 9, 12, 15</p>
+        <p>a = 3, l = 15, n = 5</p>
+        <p>Sₙ = n/2 (a + l)</p>
+        <p>S₅ = 5/2 (3 + 15)</p>
+        <p>= 5/2 × 18</p>
+        <p class="answer">योग = 45</p>
+    </div>
+</section>
+
+<section class="card" id="examples">
+    <h2>✍️ 7. हल किए गए उदाहरण (Solved Examples)</h2>
+
+    <div class="example">
+        <h3>उदाहरण 1: सार्व अंतर ज्ञात करें</h3>
+        <p>श्रेढ़ी: 7, 12, 17, 22, ...</p>
+        <p>d = 12 - 7</p>
+        <p class="answer">उत्तर: d = 5</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2: 20वाँ पद ज्ञात करें</h3>
+        <p>श्रेढ़ी: 5, 8, 11, 14, ...</p>
+        <p>a = 5, d = 3, n = 20</p>
+        <p>a₂₀ = 5 + (20 - 1) × 3</p>
+        <p>= 5 + 57</p>
+        <p class="answer">उत्तर: 62</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 3: पहले 15 पदों का योग</h3>
+        <p>श्रेढ़ी: 1, 3, 5, 7, ...</p>
+        <p>a = 1, d = 2, n = 15</p>
+        <p>S₁₅ = 15/2 [2×1 + (15 - 1)×2]</p>
+        <p>= 15/2 [2 + 28]</p>
+        <p>= 15/2 × 30</p>
+        <p class="answer">उत्तर: 225</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 4: पदों की संख्या ज्ञात करें</h3>
+        <p>श्रेढ़ी: 3, 7, 11, 15, ..., 39</p>
+        <p>a = 3, d = 4, अंतिम पद l = 39</p>
+        <p>l = a + (n - 1)d</p>
+        <p>39 = 3 + (n - 1) × 4</p>
+        <p>36 = 4(n - 1)</p>
+        <p>9 = n - 1</p>
+        <p class="answer">उत्तर: n = 10 पद</p>
+    </div>
+</section>
+
+<section class="card" id="word">
+    <h2>🏫 8. दैनिक जीवन के प्रश्न (Word Problems)</h2>
+
+    <div class="example">
+        <h3>उदाहरण 1</h3>
+        <p>एक विद्यार्थी पहले दिन 5 पेज पढ़ता है और हर अगले दिन पिछले दिन से 2 पेज अधिक पढ़ता है। वह 10वें दिन कितने पेज पढ़ेगा?</p>
+        <p>a = 5, d = 2, n = 10</p>
+        <p>a₁₀ = 5 + (10 - 1) × 2</p>
+        <p>= 5 + 18</p>
+        <p class="answer">उत्तर: 10वें दिन 23 पेज पढ़ेगा।</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2</h3>
+        <p>एक व्यक्ति पहले महीने ₹100 बचाता है और हर अगले महीने ₹50 अधिक बचाता है। 6वें महीने वह कितने रुपये बचाएगा?</p>
+        <p>a = 100, d = 50, n = 6</p>
+        <p>a₆ = 100 + (6 - 1) × 50</p>
+        <p>= 100 + 250</p>
+        <p class="answer">उत्तर: ₹350</p>
+    </div>
+</section>
+
+<section class="card" id="formulas">
+    <h2>⭐ 9. महत्वपूर्ण सूत्र (Important Formulas)</h2>
+
+    <div class="formula">d = a₂ - a₁</div>
+    <p>सार्व अंतर।</p>
+
+    <div class="formula">aₙ = a + (n - 1)d</div>
+    <p>nवाँ पद।</p>
+
+    <div class="formula">l = a + (n - 1)d</div>
+    <p>अंतिम पद।</p>
+
+    <div class="formula">Sₙ = n/2 [2a + (n - 1)d]</div>
+    <p>पहले n पदों का योग।</p>
+
+    <div class="formula">Sₙ = n/2 (a + l)</div>
+    <p>अंतिम पद ज्ञात होने पर योग।</p>
+
+    <div class="note">
+        यहाँ a = प्रथम पद, d = सार्व अंतर, n = पदों की संख्या और l = अंतिम पद।
+    </div>
+</section>
+
+<section class="card" id="practice">
+    <h2>📝 10. अभ्यास प्रश्न (Practice Questions)</h2>
+    <ol>
+        <li>श्रेढ़ी 4, 9, 14, 19, ... का सार्व अंतर ज्ञात करें।</li>
+        <li>श्रेढ़ी 3, 6, 9, 12, ... का 20वाँ पद ज्ञात करें।</li>
+        <li>श्रेढ़ी 5, 10, 15, 20, ... के पहले 10 पदों का योग ज्ञात करें।</li>
+        <li>श्रेढ़ी 2, 5, 8, 11, ..., 29 में पदों की संख्या ज्ञात करें।</li>
+        <li>श्रेढ़ी 30, 25, 20, 15, ... का 12वाँ पद ज्ञात करें।</li>
+        <li>पहले 20 प्राकृतिक संख्याओं का योग ज्ञात करें।</li>
+    </ol>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🎯 11. MCQ टेस्ट (10 Questions)</h2>
+    <p>सभी प्रश्नों के उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question" data-answer="b">
+            <p>1. समांतर श्रेढ़ी को अंग्रेजी में क्या कहते हैं?</p>
+            <label><input type="radio" name="q1" value="a"> Geometric Progression</label>
+            <label><input type="radio" name="q1" value="b"> Arithmetic Progression</label>
+            <label><input type="radio" name="q1" value="c"> Number System</label>
+            <label><input type="radio" name="q1" value="d"> Algebra</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>2. समांतर श्रेढ़ी में सार्व अंतर को किस अक्षर से दर्शाते हैं?</p>
+            <label><input type="radio" name="q2" value="a"> a</label>
+            <label><input type="radio" name="q2" value="b"> n</label>
+            <label><input type="radio" name="q2" value="c"> d</label>
+            <label><input type="radio" name="q2" value="d"> l</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>3. 2, 5, 8, 11, ... का सार्व अंतर क्या है?</p>
+            <label><input type="radio" name="q3" value="a"> 3</label>
+            <label><input type="radio" name="q3" value="b"> 2</label>
+            <label><input type="radio" name="q3" value="c"> 5</label>
+            <label><input type="radio" name="q3" value="d"> 4</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>4. समांतर श्रेढ़ी के nवें पद का सूत्र क्या है?</p>
+            <label><input type="radio" name="q4" value="a"> a + nd</label>
+            <label><input type="radio" name="q4" value="b"> a + (n - 1)d</label>
+            <label><input type="radio" name="q4" value="c"> a - nd</label>
+            <label><input type="radio" name="q4" value="d"> n(a + d)</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>5. 5, 10, 15, 20, ... का 5वाँ पद क्या है?</p>
+            <label><input type="radio" name="q5" value="a"> 20</label>
+            <label><input type="radio" name="q5" value="b"> 15</label>
+            <label><input type="radio" name="q5" value="c"> 25</label>
+            <label><input type="radio" name="q5" value="d"> 30</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>6. पहले n पदों के योग का सूत्र क्या है?</p>
+            <label><input type="radio" name="q6" value="a"> n/2 [2a + (n - 1)d]</label>
+            <label><input type="radio" name="q6" value="b"> a + (n - 1)d</label>
+            <label><input type="radio" name="q6" value="c"> n × d</label>
+            <label><input type="radio" name="q6" value="d"> a × d</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>7. 10, 10, 10, 10, ... का सार्व अंतर क्या है?</p>
+            <label><input type="radio" name="q7" value="a"> 10</label>
+            <label><input type="radio" name="q7" value="b"> 0</label>
+            <label><input type="radio" name="q7" value="c"> 1</label>
+            <label><input type="radio" name="q7" value="d"> -10</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>8. 20, 15, 10, 5, ... का सार्व अंतर क्या है?</p>
+            <label><input type="radio" name="q8" value="a"> 5</label>
+            <label><input type="radio" name="q8" value="b"> 10</label>
+            <label><input type="radio" name="q8" value="c"> -5</label>
+            <label><input type="radio" name="q8" value="d"> -10</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>9. 1, 3, 5, 7, ... के पहले 5 पदों का योग क्या है?</p>
+            <label><input type="radio" name="q9" value="a"> 25</label>
+            <label><input type="radio" name="q9" value="b"> 20</label>
+            <label><input type="radio" name="q9" value="c"> 15</label>
+            <label><input type="radio" name="q9" value="d"> 30</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>10. समांतर श्रेढ़ी में लगातार पदों का अंतर कैसा होता है?</p>
+            <label><input type="radio" name="q10" value="a"> अलग-अलग</label>
+            <label><input type="radio" name="q10" value="b"> हमेशा शून्य</label>
+            <label><input type="radio" name="q10" value="c"> हमेशा धनात्मक</label>
+            <label><input type="radio" name="q10" value="d"> समान</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <div class="result" id="result"></div>
+    </form>
+</section>
+<!-- Number System Completion Message -->
+<div class="completion-box">
+
+    <h2>🎉 Congratulations!</h2>
+
+    <p>
+        बहुत-बहुत बधाई! आपने <b>Number System & Algebra</b>
+        के सभी 5 Chapters सफलतापूर्वक पूरे कर लिए हैं।
+        <br>
+        आपकी मेहनत शानदार है! अब Geometry की पढ़ाई शुरू करें।
+    </p>
+
+    <div class="completion-buttons">
+
+        <a href="mathematics10.html" class="back-topic-btn">
+            ⬅ Back to Topics
+        </a>
+
+        <a href="math10-geometry-chapter-01.html"
+           class="continue-geometry-btn">
+            Continue Geometry ➜
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Mathematics - Chapter 05</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    let questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach(function(question){
+        let correctAnswer = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label){
+            label.classList.remove("correct","wrong");
+            let input = label.querySelector("input");
+
+            if(input.value === correctAnswer){
+                label.classList.add("correct");
+            }
+
+            if(selected && input.checked && input.value !== correctAnswer){
+                label.classList.add("wrong");
+            }
+        });
+
+        if(selected && selected.value === correctAnswer){
+            score++;
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / 10" +
+        (score >= 7 ? " 🎉 बहुत अच्छा!" : " 👍 अभ्यास जारी रखें!");
+}
+</script>
+
+</body>
+</html>

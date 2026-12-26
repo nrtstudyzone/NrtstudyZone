@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जल संसाधन | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#ecfeff;color:#263445;line-height:1.75}
+header{background:linear-gradient(120deg,#0369a1,#0d9488);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:27px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#075985;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow:auto;background:#083344;color:white;padding:65px 15px 20px;transition:.3s;z-index:9}
+.sidebar.active{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;background:#ffffff18;padding:10px;margin:6px 0;border-radius:8px}
+.sidebar a:hover{background:#0891b2}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;border-left:6px solid #0891b2;box-shadow:0 4px 14px #00000010}
+.card h2{color:#0369a1;margin-top:0}
+.highlight{background:#cffafe;padding:13px;border-radius:9px;border-left:4px solid #0891b2;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#cffafe;color:#155e75}
+.question{background:#f1f5f9;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{padding:11px 20px;border:0;border-radius:8px;color:white;background:#0891b2;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.reset-btn{background:#ea580c}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.preview{background:#0891b2}.home{background:#059669}.next{background:#7c3aed}
+footer{text-align:center;background:#083344;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+<h2>📚 Chapter Topics</h2>
+<a href="#intro">1. जल संसाधन का परिचय</a>
+<a href="#importance">2. जल का महत्व</a>
+<a href="#sources">3. जल के स्रोत</a>
+<a href="#distribution">4. जल का वितरण</a>
+<a href="#scarcity">5. जल संकट</a>
+<a href="#dams">6. बाँध एवं बहुउद्देशीय परियोजनाएँ</a>
+<a href="#advantages">7. बाँधों के लाभ एवं समस्याएँ</a>
+<a href="#rainwater">8. वर्षा जल संचयन</a>
+<a href="#conservation">9. जल संरक्षण</a>
+<a href="#irrigation">10. सिंचाई के तरीके</a>
+<a href="#bihar">11. बिहार के जल संसाधन</a>
+<a href="#questions">12. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">13. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 03 : जल संसाधन</h1>
+<p>Water Resources</p>
+<p>📚 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. जल संसाधन का परिचय</h2>
+<p>जल प्रकृति का एक महत्वपूर्ण संसाधन है। पृथ्वी पर जीवन का अस्तित्व जल के बिना संभव नहीं है। मनुष्य, पशु-पक्षी और पेड़-पौधे सभी जल पर निर्भर हैं।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> नदियों, झीलों, तालाबों, वर्षा और भूमिगत जल से प्राप्त होने वाला पानी जल संसाधन कहलाता है।
+</div>
+<p>पृथ्वी की सतह का लगभग 71% भाग जल से ढका है, लेकिन इसमें से अधिकांश जल खारा है। मीठे जल का केवल एक छोटा हिस्सा ही आसानी से उपयोग के लिए उपलब्ध है।</p>
+</section>
+
+<section class="card" id="importance">
+<h2>2. जल का महत्व</h2>
+<ul>
+<li><b>पीने के लिए:</b> मानव और जीव-जंतुओं के जीवन के लिए आवश्यक।</li>
+<li><b>कृषि के लिए:</b> फसलों की सिंचाई में उपयोग।</li>
+<li><b>उद्योगों में:</b> उत्पादन, सफाई और शीतलन के लिए।</li>
+<li><b>ऊर्जा उत्पादन:</b> जलविद्युत बनाने में उपयोग।</li>
+<li><b>घरेलू कार्य:</b> खाना बनाने, सफाई और नहाने के लिए।</li>
+<li><b>पर्यावरण:</b> नदियों, झीलों और आर्द्रभूमियों के पारिस्थितिकी तंत्र को बनाए रखने में मदद।</li>
+</ul>
+</section>
+
+<section class="card" id="sources">
+<h2>3. जल के प्रमुख स्रोत</h2>
+<table>
+<tr><th>स्रोत</th><th>विवरण</th></tr>
+<tr><td>वर्षा</td><td>जल चक्र का मुख्य आधार और मीठे जल का महत्वपूर्ण स्रोत।</td></tr>
+<tr><td>नदियाँ</td><td>सिंचाई, पेयजल और अन्य कार्यों में उपयोगी।</td></tr>
+<tr><td>झीलें एवं तालाब</td><td>जल संग्रह और स्थानीय आवश्यकताओं के लिए उपयोगी।</td></tr>
+<tr><td>भूमिगत जल</td><td>कुएँ, नलकूप और हैंडपंप के माध्यम से प्राप्त।</td></tr>
+<tr><td>हिमनद</td><td>बर्फ के विशाल भंडार, जिनसे कई नदियों को जल मिलता है।</td></tr>
+<tr><td>जलाशय</td><td>बाँधों आदि से बनाया गया जल संग्रह क्षेत्र।</td></tr>
+</table>
+</section>
+
+<section class="card" id="distribution">
+<h2>4. पृथ्वी पर जल का वितरण</h2>
+<p>पृथ्वी पर उपलब्ध कुल जल का लगभग 97.5% खारा जल और लगभग 2.5% मीठा जल माना जाता है। मीठे जल का बड़ा हिस्सा हिमनदों और भूमिगत जल में जमा है।</p>
+<table>
+<tr><th>जल का प्रकार</th><th>मुख्य विशेषता</th></tr>
+<tr><td>खारा जल</td><td>महासागरों और समुद्रों में पाया जाता है।</td></tr>
+<tr><td>मीठा जल</td><td>नदियों, झीलों, हिमनदों और भूमिगत जल में मिलता है।</td></tr>
+<tr><td>सतही जल</td><td>नदियों, तालाबों और झीलों में उपलब्ध जल।</td></tr>
+<tr><td>भूमिगत जल</td><td>भूमि के नीचे चट्टानों और मिट्टी के रिक्त स्थानों में संग्रहित जल।</td></tr>
+</table>
+<div class="highlight">
+मीठा जल कुल जल का बहुत छोटा हिस्सा है। इसलिए जल का संरक्षण अत्यंत आवश्यक है।
+</div>
+</section>
+
+<section class="card" id="scarcity">
+<h2>5. जल संकट (Water Scarcity)</h2>
+<p>जब किसी क्षेत्र में लोगों की आवश्यकता के अनुसार पर्याप्त स्वच्छ जल उपलब्ध नहीं होता, तो इसे जल संकट कहते हैं।</p>
+<h3>जल संकट के प्रमुख कारण</h3>
+<ol>
+<li>जनसंख्या में वृद्धि।</li>
+<li>कृषि और उद्योगों में जल की बढ़ती माँग।</li>
+<li>भूमिगत जल का अत्यधिक दोहन।</li>
+<li>नदियों और तालाबों का प्रदूषण।</li>
+<li>वर्षा का असमान वितरण।</li>
+<li>वनों की कटाई और जलवायु परिवर्तन के प्रभाव।</li>
+<li>जल का अनावश्यक अपव्यय।</li>
+</ol>
+<h3>जल संकट के प्रभाव</h3>
+<ul>
+<li>पीने के पानी की कमी।</li>
+<li>कृषि उत्पादन में गिरावट।</li>
+<li>स्वच्छता और स्वास्थ्य संबंधी समस्याएँ।</li>
+<li>पशुओं और प्राकृतिक पर्यावरण पर प्रभाव।</li>
+<li>कुछ क्षेत्रों में जल को लेकर विवाद।</li>
+</ul>
+</section>
+
+<section class="card" id="dams">
+<h2>6. बाँध एवं बहुउद्देशीय नदी परियोजनाएँ</h2>
+<p>नदी के पानी को रोककर संग्रह करने के लिए नदी पर बनाई गई बड़ी संरचना को बाँध कहते हैं।</p>
+<p>जब किसी नदी घाटी परियोजना से सिंचाई, बिजली उत्पादन, बाढ़ नियंत्रण और पेयजल जैसी कई सुविधाएँ प्राप्त होती हैं, तो उसे <b>बहुउद्देशीय नदी परियोजना</b> कहते हैं।</p>
+<h3>भारत की प्रमुख बहुउद्देशीय परियोजनाएँ</h3>
+<table>
+<tr><th>परियोजना</th><th>नदी</th><th>क्षेत्र</th></tr>
+<tr><td>भाखड़ा-नांगल</td><td>सतलुज</td><td>हिमाचल प्रदेश एवं पंजाब क्षेत्र</td></tr>
+<tr><td>हीराकुंड</td><td>महानदी</td><td>ओडिशा</td></tr>
+<tr><td>दामोदर घाटी</td><td>दामोदर</td><td>झारखंड एवं पश्चिम बंगाल</td></tr>
+<tr><td>टिहरी</td><td>भागीरथी</td><td>उत्तराखंड</td></tr>
+<tr><td>नागार्जुन सागर</td><td>कृष्णा</td><td>तेलंगाना एवं आंध्र प्रदेश क्षेत्र</td></tr>
+</table>
+</section>
+
+<section class="card" id="advantages">
+<h2>7. बाँधों के लाभ एवं समस्याएँ</h2>
+<h3>बाँधों के लाभ</h3>
+<ul>
+<li>कृषि के लिए सिंचाई का पानी उपलब्ध कराना।</li>
+<li>जलविद्युत उत्पादन में सहायता।</li>
+<li>कुछ क्षेत्रों में बाढ़ नियंत्रण और जल प्रबंधन।</li>
+<li>पेयजल और औद्योगिक जल उपलब्ध कराना।</li>
+<li>मछली पालन और अन्य गतिविधियों में सहायता।</li>
+</ul>
+<h3>बाँधों से जुड़ी समस्याएँ</h3>
+<ul>
+<li>बाँध के जलाशय के कारण कुछ क्षेत्रों में लोगों का विस्थापन हो सकता है।</li>
+<li>वन और प्राकृतिक आवास डूब सकते हैं।</li>
+<li>नदी के प्राकृतिक प्रवाह और जलीय जीवों पर प्रभाव पड़ सकता है।</li>
+<li>गाद जमा होने से जलाशय की क्षमता घट सकती है।</li>
+<li>परियोजनाओं से जुड़े सामाजिक और पर्यावरणीय विवाद हो सकते हैं।</li>
+</ul>
+<div class="highlight">
+बाँधों के लाभ के साथ-साथ उनके सामाजिक और पर्यावरणीय प्रभावों का भी ध्यान रखना आवश्यक है।
+</div>
+</section>
+
+<section class="card" id="rainwater">
+<h2>8. वर्षा जल संचयन (Rainwater Harvesting)</h2>
+<p>वर्षा के पानी को एकत्र करके भविष्य में उपयोग करने या जमीन के अंदर पहुँचाकर भूमिगत जल बढ़ाने की प्रक्रिया को वर्षा जल संचयन कहते हैं।</p>
+<h3>वर्षा जल संचयन की सामान्य विधियाँ</h3>
+<ul>
+<li><b>छत से जल संचयन:</b> छत पर गिरने वाले वर्षा जल को पाइप द्वारा टंकी या संग्रह स्थान तक पहुँचाना।</li>
+<li><b>रिचार्ज पिट:</b> वर्षा जल को जमीन में रिसने के लिए उपयुक्त गड्ढे या संरचना बनाना।</li>
+<li><b>तालाब:</b> वर्षा जल को तालाबों में जमा करना।</li>
+<li><b>चेक डैम:</b> छोटे अवरोध बनाकर पानी के बहाव को धीमा करना।</li>
+</ul>
+<h3>वर्षा जल संचयन के लाभ</h3>
+<ul>
+<li>भूमिगत जल स्तर बढ़ाने में मदद।</li>
+<li>जल की उपलब्धता में सुधार।</li>
+<li>वर्षा के पानी का उपयोगी संग्रह।</li>
+<li>तेज बहाव और मिट्टी के कटाव को कम करने में सहायता।</li>
+</ul>
+</section>
+
+<section class="card" id="conservation">
+<h2>9. जल संरक्षण के उपाय</h2>
+<ol>
+<li>नल खुला न छोड़ें और पानी बर्बाद न करें।</li>
+<li>वर्षा जल संचयन अपनाएँ।</li>
+<li>तालाबों और पारंपरिक जलस्रोतों का संरक्षण करें।</li>
+<li>खेतों में टपक और फव्वारा सिंचाई को बढ़ावा दें।</li>
+<li>नदियों और जलाशयों में कचरा न डालें।</li>
+<li>भूमिगत जल का संतुलित उपयोग करें।</li>
+<li>पेड़ लगाएँ और जलग्रहण क्षेत्रों की रक्षा करें।</li>
+</ol>
+<div class="highlight">
+<b>याद रखें:</b> जल बचाना केवल सरकार का काम नहीं है। प्रत्येक व्यक्ति को जल संरक्षण में योगदान देना चाहिए।
+</div>
+</section>
+
+<section class="card" id="irrigation">
+<h2>10. सिंचाई के प्रमुख तरीके</h2>
+<p>फसलों को आवश्यकतानुसार कृत्रिम रूप से पानी पहुँचाने की प्रक्रिया सिंचाई कहलाती है।</p>
+<table>
+<tr><th>विधि</th><th>विवरण</th></tr>
+<tr><td>नहर सिंचाई</td><td>नदियों या जलाशयों से नहरों द्वारा खेतों तक पानी पहुँचाना।</td></tr>
+<tr><td>कुआँ एवं नलकूप</td><td>भूमिगत जल को निकालकर खेतों में पहुँचाना।</td></tr>
+<tr><td>टपक सिंचाई</td><td>पानी को बूंद-बूंद करके पौधों की जड़ों तक पहुँचाना।</td></tr>
+<tr><td>फव्वारा सिंचाई</td><td>पानी को फुहार के रूप में खेतों पर छिड़कना।</td></tr>
+</table>
+</section>
+
+<section class="card" id="bihar">
+<h2>11. बिहार के जल संसाधन</h2>
+<p>बिहार में अनेक नदियाँ, तालाब, नहरें और भूमिगत जल के स्रोत पाए जाते हैं। राज्य की कृषि और जनजीवन में इनका विशेष महत्व है।</p>
+<h3>बिहार की प्रमुख नदियाँ</h3>
+<ul>
+<li><b>गंगा:</b> बिहार के मैदानी भाग को दो प्रमुख हिस्सों में बाँटती है।</li>
+<li><b>गंडक:</b> उत्तर-पश्चिम बिहार के लिए महत्वपूर्ण नदी।</li>
+<li><b>कोसी:</b> उत्तर बिहार की प्रमुख नदी, जिसे ऐतिहासिक रूप से बाढ़ की समस्या से जोड़ा जाता है।</li>
+<li><b>बागमती:</b> उत्तर बिहार की महत्वपूर्ण नदी।</li>
+<li><b>सोन:</b> गंगा की प्रमुख दक्षिणी सहायक नदी।</li>
+<li><b>पुनपुन:</b> दक्षिण बिहार की महत्वपूर्ण नदी।</li>
+</ul>
+<h3>बिहार में जल का उपयोग</h3>
+<ul>
+<li>धान, गेहूँ, मक्का और अन्य फसलों की सिंचाई।</li>
+<li>पीने और घरेलू आवश्यकताओं की पूर्ति।</li>
+<li>पशुपालन और मत्स्य पालन।</li>
+<li>कुछ क्षेत्रों में नहरों और नलकूपों द्वारा सिंचाई।</li>
+</ul>
+<h3>बिहार में जल संबंधी चुनौतियाँ</h3>
+<ul>
+<li>उत्तर बिहार के कई क्षेत्रों में बाढ़ की समस्या।</li>
+<li>दक्षिण बिहार के कुछ क्षेत्रों में गर्मियों में जल की कमी।</li>
+<li>कुछ स्थानों पर भूमिगत जल का अत्यधिक उपयोग।</li>
+<li>नदियों और तालाबों का प्रदूषण।</li>
+</ul>
+</section>
+
+<section class="card" id="questions">
+<h2>12. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. जल संसाधन किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> नदियों, झीलों, तालाबों, वर्षा और भूमिगत जल जैसे उपयोगी जल स्रोतों को जल संसाधन कहते हैं।</p>
+
+<h3>प्रश्न 2. पृथ्वी का लगभग कितना भाग जल से ढका है?</h3>
+<p><b>उत्तर:</b> पृथ्वी की सतह का लगभग 71% भाग जल से ढका है।</p>
+
+<h3>प्रश्न 3. जल संकट क्या है?</h3>
+<p><b>उत्तर:</b> जब किसी क्षेत्र में आवश्यकता के अनुसार पर्याप्त स्वच्छ जल उपलब्ध नहीं होता, तो उसे जल संकट कहते हैं।</p>
+
+<h3>प्रश्न 4. जल संकट के दो कारण लिखिए।</h3>
+<p><b>उत्तर:</b> जनसंख्या वृद्धि और भूमिगत जल का अत्यधिक दोहन जल संकट के प्रमुख कारण हैं।</p>
+
+<h3>प्रश्न 5. बाँध किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> नदी के पानी को रोककर संग्रह करने के लिए बनाई गई बड़ी संरचना बाँध कहलाती है।</p>
+
+<h3>प्रश्न 6. बहुउद्देशीय नदी परियोजना क्या है?</h3>
+<p><b>उत्तर:</b> ऐसी नदी परियोजना जिससे सिंचाई, बिजली उत्पादन, बाढ़ नियंत्रण और पेयजल जैसी अनेक सुविधाएँ प्राप्त होती हैं, बहुउद्देशीय नदी परियोजना कहलाती है।</p>
+
+<h3>प्रश्न 7. वर्षा जल संचयन क्या है?</h3>
+<p><b>उत्तर:</b> वर्षा के पानी को एकत्र करके उपयोग करने या भूमिगत जल को बढ़ाने की प्रक्रिया वर्षा जल संचयन कहलाती है।</p>
+
+<h3>प्रश्न 8. टपक सिंचाई क्या है?</h3>
+<p><b>उत्तर:</b> ऐसी सिंचाई विधि जिसमें पानी बूंद-बूंद करके पौधों की जड़ों तक पहुँचाया जाता है, टपक सिंचाई कहलाती है।</p>
+
+<h3>प्रश्न 9. जल संरक्षण के चार उपाय लिखिए।</h3>
+<p><b>उत्तर:</b> वर्षा जल संचयन, जल का सीमित उपयोग, तालाबों का संरक्षण और टपक सिंचाई जल संरक्षण के प्रमुख उपाय हैं।</p>
+
+<h3>प्रश्न 10. बाँधों से होने वाली दो समस्याएँ लिखिए।</h3>
+<p><b>उत्तर:</b> लोगों का विस्थापन तथा प्राकृतिक आवास और नदी के पारिस्थितिकी तंत्र पर प्रभाव बाँधों की दो प्रमुख समस्याएँ हैं।</p>
+
+<h3>प्रश्न 11. बिहार की चार प्रमुख नदियों के नाम लिखिए।</h3>
+<p><b>उत्तर:</b> गंगा, गंडक, कोसी और सोन बिहार की प्रमुख नदियों में शामिल हैं।</p>
+
+<h3>प्रश्न 12. जल संरक्षण क्यों आवश्यक है?</h3>
+<p><b>उत्तर:</b> स्वच्छ मीठा जल सीमित है और जीवन, कृषि तथा उद्योगों के लिए आवश्यक है। इसलिए वर्तमान और भविष्य की जरूरतों के लिए जल संरक्षण जरूरी है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>13. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="c">
+<p><b>1. पृथ्वी की सतह का लगभग कितना भाग जल से ढका है?</b></p>
+<label><input type="radio" name="q1" value="a"> 21%</label>
+<label><input type="radio" name="q1" value="b"> 51%</label>
+<label><input type="radio" name="q1" value="c"> 71%</label>
+<label><input type="radio" name="q1" value="d"> 91%</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>2. पृथ्वी पर सबसे अधिक जल कहाँ पाया जाता है?</b></p>
+<label><input type="radio" name="q2" value="a"> नदियों में</label>
+<label><input type="radio" name="q2" value="b"> महासागरों में</label>
+<label><input type="radio" name="q2" value="c"> तालाबों में</label>
+<label><input type="radio" name="q2" value="d"> कुओं में</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. नदी के पानी को रोकने वाली संरचना क्या कहलाती है?</b></p>
+<label><input type="radio" name="q3" value="a"> बाँध</label>
+<label><input type="radio" name="q3" value="b"> पुल</label>
+<label><input type="radio" name="q3" value="c"> सड़क</label>
+<label><input type="radio" name="q3" value="d"> सुरंग</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. वर्षा के पानी को एकत्र करने की प्रक्रिया क्या कहलाती है?</b></p>
+<label><input type="radio" name="q4" value="a"> वाष्पीकरण</label>
+<label><input type="radio" name="q4" value="b"> संघनन</label>
+<label><input type="radio" name="q4" value="c"> प्रदूषण</label>
+<label><input type="radio" name="q4" value="d"> वर्षा जल संचयन</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>5. टपक सिंचाई में पानी कैसे दिया जाता है?</b></p>
+<label><input type="radio" name="q5" value="a"> बाढ़ के रूप में</label>
+<label><input type="radio" name="q5" value="b"> तेज बहाव से</label>
+<label><input type="radio" name="q5" value="c"> बूंद-बूंद करके</label>
+<label><input type="radio" name="q5" value="d"> केवल वर्षा से</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>6. हीराकुंड बाँध किस नदी पर बनाया गया है?</b></p>
+<label><input type="radio" name="q6" value="a"> महानदी</label>
+<label><input type="radio" name="q6" value="b"> गंगा</label>
+<label><input type="radio" name="q6" value="c"> यमुना</label>
+<label><input type="radio" name="q6" value="d"> कोसी</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>7. निम्नलिखित में से बिहार की प्रमुख नदी कौन-सी है?</b></p>
+<label><input type="radio" name="q7" value="a"> नर्मदा</label>
+<label><input type="radio" name="q7" value="b"> गंडक</label>
+<label><input type="radio" name="q7" value="c"> कावेरी</label>
+<label><input type="radio" name="q7" value="d"> ताप्ती</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. जल संकट का एक प्रमुख कारण क्या है?</b></p>
+<label><input type="radio" name="q8" value="a"> वृक्षारोपण</label>
+<label><input type="radio" name="q8" value="b"> वर्षा जल संचयन</label>
+<label><input type="radio" name="q8" value="c"> जल संरक्षण</label>
+<label><input type="radio" name="q8" value="d"> भूमिगत जल का अत्यधिक दोहन</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>9. बाँधों का एक प्रमुख लाभ क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> वनों की कटाई</label>
+<label><input type="radio" name="q9" value="b"> जल प्रदूषण बढ़ाना</label>
+<label><input type="radio" name="q9" value="c"> सिंचाई और जलविद्युत में सहायता</label>
+<label><input type="radio" name="q9" value="d"> जल की बर्बादी</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>10. जल संरक्षण का सही उपाय कौन-सा है?</b></p>
+<label><input type="radio" name="q10" value="a"> वर्षा जल संचयन</label>
+<label><input type="radio" name="q10" value="b"> नल खुला छोड़ना</label>
+<label><input type="radio" name="q10" value="c"> जलस्रोतों में कचरा डालना</label>
+<label><input type="radio" name="q10" value="d"> पानी का अनावश्यक उपयोग</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a class="preview" href="geography10-chapter-02.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a class="next" href="geography10-chapter-04.html">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+function checkQuiz(){
+let questions=document.querySelectorAll(".question");
+let score=0,attempted=0;
+questions.forEach(question=>{
+question.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let correct=question.dataset.answer;
+let selected=question.querySelector("input:checked");
+question.querySelectorAll("label").forEach(label=>{
+let input=label.querySelector("input");
+if(input.value===correct)label.classList.add("correct");
+});
+if(selected){
+attempted++;
+if(selected.value===correct)score++;
+else selected.parentElement.classList.add("wrong");
+}
+});
+let result=document.getElementById("result");
+result.className="result";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10<br>प्रयास किए गए प्रश्न: "+attempted+"/10<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तर देखकर दोबारा अभ्यास करें।");
+}
+function resetQuiz(){
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.innerHTML="";
+result.className="";
+}
+</script>
+</body>
+</html>

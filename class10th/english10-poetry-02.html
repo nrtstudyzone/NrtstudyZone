@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ode on Solitude | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#f5eaff,#e0f2fe,#fce7f3);
+    color:#292344;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#581c87,#9333ea,#ec4899);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+    box-shadow:0 4px 15px #0002;
+}
+header h1{font-size:27px}
+header p{font-size:14px;margin-top:5px}
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#7e22ce;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #0003;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:linear-gradient(180deg,#3b0764,#7e22ce,#be185d);
+    color:white;
+    padding:70px 18px 25px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+    box-shadow:4px 0 15px #0003;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    text-align:center;
+    margin-bottom:18px;
+    color:#fef08a;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 12px;
+    margin:7px 0;
+    background:#ffffff20;
+    border-radius:9px;
+    transition:.2s;
+}
+.sidebar a:hover{
+    background:#fce7f3;
+    color:#581c87;
+    transform:translateX(5px);
+}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    margin:20px 0;
+    padding:22px;
+    border-radius:16px;
+    box-shadow:0 5px 18px #581c8715;
+    border-left:6px solid #a855f7;
+}
+.card h2{
+    color:#7e22ce;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{color:#db2777;margin:12px 0 6px}
+.highlight{
+    background:linear-gradient(100deg,#f3e8ff,#fce7f3);
+    padding:13px;
+    border-radius:10px;
+    margin:12px 0;
+}
+.word{
+    background:#f5f3ff;
+    padding:12px;
+    margin:9px 0;
+    border-radius:9px;
+    border-left:4px solid #a855f7;
+}
+.qa{
+    background:#fff1f7;
+    padding:13px;
+    margin:12px 0;
+    border-radius:10px;
+}
+.qa b{color:#9d174d}
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+.quiz-question{
+    background:#f8f5ff;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+    border:1px solid #e9d5ff;
+}
+.quiz-question p{
+    font-weight:bold;
+    color:#581c87;
+    margin-bottom:8px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px 10px;
+    margin:6px 0;
+    background:white;
+    border:1px solid #ddd6fe;
+    border-radius:7px;
+    cursor:pointer;
+}
+.quiz-question label:hover{background:#f3e8ff}
+.quiz-question input{margin-right:7px}
+.correct-answer{
+    background:#dcfce7!important;
+    border-color:#16a34a!important;
+}
+.wrong-answer{
+    background:#fee2e2!important;
+    border-color:#dc2626!important;
+}
+.submit-btn{
+    background:linear-gradient(100deg,#7e22ce,#db2777);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:9px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+.result{
+    margin-top:15px;
+    padding:13px;
+    background:#f3e8ff;
+    border-radius:10px;
+    font-weight:bold;
+    display:none;
+}
+.back{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background:#581c87;
+    padding:10px 20px;
+    border-radius:9px;
+    margin:20px 0;
+}
+footer{
+    background:#3b0764;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Poetry Topics</h3>
+    <a href="#intro" onclick="toggleMenu()">🌸 Introduction</a>
+    <a href="#poet" onclick="toggleMenu()">✍️ About the Poet</a>
+    <a href="#theme" onclick="toggleMenu()">💡 Central Theme</a>
+    <a href="#summary" onclick="toggleMenu()">📖 Summary</a>
+    <a href="#hindi" onclick="toggleMenu()">🇮🇳 Hindi Explanation</a>
+    <a href="#life" onclick="toggleMenu()">🌿 Simple Life</a>
+    <a href="#words" onclick="toggleMenu()">🔤 Word Meanings</a>
+    <a href="#features" onclick="toggleMenu()">🎨 Poetic Features</a>
+    <a href="#points" onclick="toggleMenu()">⭐ Important Points</a>
+    <a href="#short" onclick="toggleMenu()">❓ Short Questions</a>
+    <a href="#long" onclick="toggleMenu()">📝 Long Questions</a>
+    <a href="#revision" onclick="toggleMenu()">⚡ Quick Revision</a>
+    <a href="#quiz" onclick="toggleMenu()">🧠 Online MCQ Test</a>
+</nav>
+
+<header>
+    <h1>🌸 ODE ON SOLITUDE 🌸</h1>
+    <p>Poetry 02 | Class 10 Bihar Board English</p>
+    <p>NRT DIGITAL CLASSROOM</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>🌸 1. Introduction</h2>
+    <p><b>Ode on Solitude</b> is a beautiful poem written by Alexander Pope. In this poem, the poet describes the qualities of a happy and peaceful life.</p>
+    <div class="highlight">
+        <b>सरल शब्दों में:</b> इस कविता में कवि बताता है कि सच्ची खुशी धन-दौलत या प्रसिद्धि में नहीं, बल्कि संतोष, शांति और सादगी से भरे जीवन में होती है।
+    </div>
+</section>
+
+<section class="card" id="poet">
+    <h2>✍️ 2. About the Poet</h2>
+    <h3>Alexander Pope (1688–1744)</h3>
+    <p>Alexander Pope was a famous English poet and satirist. He is known for his clear language, wit and beautiful poetic style.</p>
+    <div class="highlight">
+        <b>याद रखें:</b>
+        <ul>
+            <li>Name: Alexander Pope</li>
+            <li>Born: 1688</li>
+            <li>Died: 1744</li>
+            <li>Nationality: English</li>
+            <li>Famous for: Poetry and Satire</li>
+        </ul>
+    </div>
+</section>
+
+<section class="card" id="theme">
+    <h2>💡 3. Central Theme</h2>
+    <p>The central theme of the poem is the value of a simple, peaceful and contented life.</p>
+    <p>The poet believes that a person can be happy with basic needs, good health, peace of mind and freedom from unnecessary worries.</p>
+    <div class="highlight">
+        <b>कविता का मुख्य संदेश:</b><br>
+        कम इच्छाएँ रखकर संतोष से जीना ही सुखी जीवन का रास्ता है।
+    </div>
+</section>
+
+<section class="card" id="summary">
+    <h2>📖 4. Summary in Easy English</h2>
+    <p>The poet describes an ideal happy man who lives a simple life in his own land. He has enough land to meet his needs. He gets milk from his cattle, food from his fields and clothes from his sheep.</p>
+    <p>He enjoys the shade of trees in summer and warmth from fire in winter. He is healthy, peaceful and satisfied with what he has.</p>
+    <p>He spends his days quietly. He enjoys reading, recreation and peaceful thinking. He does not run after wealth, fame or public attention.</p>
+    <p>Finally, the poet wishes to live and die peacefully, without becoming famous or disturbing anyone.</p>
+    <div class="highlight">
+        <b>Summary in one line:</b><br>
+        A simple life with contentment and peace is better than a life full of wealth and worries.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>🇮🇳 5. हिंदी में पूरी व्याख्या</h2>
+
+    <h3>🌱 एक सुखी मनुष्य का जीवन</h3>
+    <p>कवि एक ऐसे मनुष्य की कल्पना करता है जो अपनी थोड़ी-सी जमीन में खुश रहता है। उसे अपनी जरूरतों के लिए दूसरों पर निर्भर नहीं रहना पड़ता। उसके पास भोजन, दूध और कपड़ों की व्यवस्था अपने ही साधनों से होती है।</p>
+
+    <h3>🌳 प्रकृति का आनंद</h3>
+    <p>गर्मी में उसे पेड़ों की छाया मिलती है और सर्दी में आग से गर्मी मिलती है। वह प्रकृति के बीच शांतिपूर्वक जीवन बिताता है।</p>
+
+    <h3>😊 मन की शांति</h3>
+    <p>उस व्यक्ति के पास अच्छा स्वास्थ्य और मन की शांति है। वह अपने जीवन से संतुष्ट रहता है। उसे अधिक धन या प्रसिद्धि की लालसा नहीं है।</p>
+
+    <h3>📚 पढ़ाई और मनोरंजन</h3>
+    <p>वह अपने खाली समय में पढ़ता है, मनोरंजन करता है और शांत मन से विचार करता है। उसका जीवन चिंता और दिखावे से दूर है।</p>
+
+    <h3>🕊️ शांत जीवन और मृत्यु</h3>
+    <p>कवि चाहता है कि उसका जीवन भी इसी तरह शांत रहे। वह बिना प्रसिद्धि के जीवन बिताना और बिना शोर-शराबे के दुनिया से विदा होना चाहता है।</p>
+
+    <div class="highlight">
+        <b>पूरी कविता का सार:</b><br>
+        मनुष्य को अपनी जरूरतों में संतुष्ट रहना चाहिए। सच्चा सुख शांति, स्वास्थ्य, प्रकृति और संतोष में है।
+    </div>
+</section>
+
+<section class="card" id="life">
+    <h2>🌿 6. A Simple and Happy Life</h2>
+    <p>The poet presents the following qualities of an ideal life:</p>
+    <ul>
+        <li>Having enough resources for basic needs.</li>
+        <li>Enjoying nature and fresh air.</li>
+        <li>Being healthy and peaceful.</li>
+        <li>Living without unnecessary worries.</li>
+        <li>Enjoying study and recreation.</li>
+        <li>Being satisfied instead of running after fame.</li>
+    </ul>
+    <div class="highlight">
+        <b>सीख:</b> जीवन में हर समय अधिक पाने की इच्छा रखने के बजाय जो है, उसकी कद्र करनी चाहिए।
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>🔤 7. Word Meanings</h2>
+    <div class="word"><b>Paternal:</b> पैतृक / पिता से मिला हुआ</div>
+    <div class="word"><b>Content:</b> संतुष्ट</div>
+    <div class="word"><b>Native:</b> अपना / जन्मस्थान से संबंधित</div>
+    <div class="word"><b>Herds:</b> पशुओं का झुंड</div>
+    <div class="word"><b>Attire:</b> कपड़े / पोशाक</div>
+    <div class="word"><b>Flocks:</b> भेड़ों का झुंड</div>
+    <div class="word"><b>Recreation:</b> मनोरंजन</div>
+    <div class="word"><b>Meditation:</b> ध्यान / चिंतन</div>
+    <div class="word"><b>Unlamented:</b> जिसके लिए शोक न किया जाए</div>
+    <div class="word"><b>Unconcernedly:</b> बिना चिंता के</div>
+    <div class="word"><b>Solitude:</b> एकांत</div>
+    <div class="word"><b>Ode:</b> प्रशंसा में लिखी गई कविता</div>
+</section>
+
+<section class="card" id="features">
+    <h2>🎨 8. Poetic Features</h2>
+    <ul>
+        <li><b>Genre:</b> Ode (Lyric Poem)</li>
+        <li><b>Language:</b> Simple and descriptive</li>
+        <li><b>Tone:</b> Peaceful and thoughtful</li>
+        <li><b>Imagery:</b> Nature, fields, trees and rural life</li>
+        <li><b>Message:</b> Contentment brings happiness.</li>
+    </ul>
+</section>
+
+<section class="card" id="points">
+    <h2>⭐ 9. Important Points for Exam</h2>
+    <ul>
+        <li>The poem is written by Alexander Pope.</li>
+        <li>It describes the life of a happy and contented person.</li>
+        <li>The ideal person lives a simple rural life.</li>
+        <li>He enjoys good health and peace of mind.</li>
+        <li>He likes study and recreation.</li>
+        <li>He does not desire fame or public attention.</li>
+        <li>The poem teaches the value of simplicity and satisfaction.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>❓ 10. Short Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. Who is the poet of "Ode on Solitude"?</b>
+        <p>Ans. Alexander Pope is the poet of "Ode on Solitude".</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. What is the central idea of the poem?</b>
+        <p>Ans. The central idea is that a simple and peaceful life brings true happiness.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. What does the happy man get from his herds?</b>
+        <p>Ans. He gets milk from his herds.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q4. What does he get from his fields?</b>
+        <p>Ans. He gets bread from his fields.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q5. What does he enjoy in summer?</b>
+        <p>Ans. He enjoys the shade of trees in summer.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q6. What does he enjoy in winter?</b>
+        <p>Ans. He enjoys warmth from the fire in winter.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q7. What are the two important qualities of the happy man?</b>
+        <p>Ans. Good health and peace of mind are two important qualities.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q8. What does the poet wish for?</b>
+        <p>Ans. The poet wishes for a quiet, simple and peaceful life.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q9. What is meant by solitude?</b>
+        <p>Ans. Solitude means the state of being alone or living in peace.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q10. Does the happy man run after fame?</b>
+        <p>Ans. No, he is satisfied with his simple life and does not run after fame.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>📝 11. Long Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. Describe the life of the happy man in the poem.</b>
+        <p>Ans. The happy man lives a simple and peaceful life. He has enough land and basic resources. He gets milk from his herds, food from his fields and clothes from his flocks. He enjoys the shade of trees in summer and warmth in winter. He is healthy, satisfied and free from unnecessary worries. He enjoys reading and recreation. He does not desire wealth or fame. His life is an example of contentment and happiness.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. What message does Alexander Pope give through this poem?</b>
+        <p>Ans. Alexander Pope gives the message that true happiness does not depend on wealth, fame or luxury. A person can be happy with simple living, good health, peace of mind and satisfaction. We should avoid unnecessary desires and learn to appreciate what we have. The poem teaches us to live a calm and contented life.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. Why does the poet prefer a quiet life?</b>
+        <p>Ans. The poet prefers a quiet life because it gives him peace of mind and freedom from unnecessary worries. He does not want public attention or fame. He wishes to spend his days peacefully and leave the world without noise or public display. For him, inner peace is more valuable than popularity.</p>
+    </div>
+</section>
+
+<section class="card" id="revision">
+    <h2>⚡ 12. Quick Revision</h2>
+    <div class="highlight">
+        <h3>One-Minute Revision</h3>
+        <ul>
+            <li><b>Poem:</b> Ode on Solitude</li>
+            <li><b>Poet:</b> Alexander Pope</li>
+            <li><b>Main idea:</b> Simple and peaceful life</li>
+            <li><b>Herds:</b> Milk</li>
+            <li><b>Fields:</b> Bread</li>
+            <li><b>Flocks:</b> Clothing</li>
+            <li><b>Summer:</b> Shade</li>
+            <li><b>Winter:</b> Warmth</li>
+            <li><b>Message:</b> Contentment is happiness.</li>
+        </ul>
+    </div>
+    <p><b>Exam Tip:</b> Poet's name, central idea, qualities of the happy man and message of the poem जरूर याद करें।</p>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🧠 13. Online MCQ Test</h2>
+    <p>अपनी तैयारी जाँचने के लिए सभी प्रश्नों के सही उत्तर चुनें।</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question" data-answer="b">
+            <p>1. Who wrote "Ode on Solitude"?</p>
+            <label><input type="radio" name="q1" value="a"> William Cowper</label>
+            <label><input type="radio" name="q1" value="b"> Alexander Pope</label>
+            <label><input type="radio" name="q1" value="c"> John Keats</label>
+            <label><input type="radio" name="q1" value="d"> Wordsworth</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>2. What is the main theme of the poem?</p>
+            <label><input type="radio" name="q2" value="a"> Simple and peaceful life</label>
+            <label><input type="radio" name="q2" value="b"> War and victory</label>
+            <label><input type="radio" name="q2" value="c"> City life</label>
+            <label><input type="radio" name="q2" value="d"> Wealth and power</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>3. What does the happy man get from his herds?</p>
+            <label><input type="radio" name="q3" value="a"> Clothes</label>
+            <label><input type="radio" name="q3" value="b"> Bread</label>
+            <label><input type="radio" name="q3" value="c"> Milk</label>
+            <label><input type="radio" name="q3" value="d"> Money</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>4. What does he get from his fields?</p>
+            <label><input type="radio" name="q4" value="a"> Milk</label>
+            <label><input type="radio" name="q4" value="b"> Bread</label>
+            <label><input type="radio" name="q4" value="c"> Clothes</label>
+            <label><input type="radio" name="q4" value="d"> Books</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>5. What does "Solitude" mean?</p>
+            <label><input type="radio" name="q5" value="a"> Happiness</label>
+            <label><input type="radio" name="q5" value="b"> Wealth</label>
+            <label><input type="radio" name="q5" value="c"> Anger</label>
+            <label><input type="radio" name="q5" value="d"> Being alone</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>6. What does the happy man enjoy in summer?</p>
+            <label><input type="radio" name="q6" value="a"> Shade of trees</label>
+            <label><input type="radio" name="q6" value="b"> Snowfall</label>
+            <label><input type="radio" name="q6" value="c"> Heavy rain</label>
+            <label><input type="radio" name="q6" value="d"> City lights</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>7. What does "Recreation" mean?</p>
+            <label><input type="radio" name="q7" value="a"> Work</label>
+            <label><input type="radio" name="q7" value="b"> Worry</label>
+            <label><input type="radio" name="q7" value="c"> Entertainment</label>
+            <label><input type="radio" name="q7" value="d"> Illness</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>8. Which quality does the happy man have?</p>
+            <label><input type="radio" name="q8" value="a"> Greed</label>
+            <label><input type="radio" name="q8" value="b"> Contentment</label>
+            <label><input type="radio" name="q8" value="c"> Jealousy</label>
+            <label><input type="radio" name="q8" value="d"> Pride</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>9. What is the tone of the poem?</p>
+            <label><input type="radio" name="q9" value="a"> Angry</label>
+            <label><input type="radio" name="q9" value="b"> Frightening</label>
+            <label><input type="radio" name="q9" value="c"> Humorous</label>
+            <label><input type="radio" name="q9" value="d"> Peaceful</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>10. What does the poem teach us?</p>
+            <label><input type="radio" name="q10" value="a"> Satisfaction brings happiness</label>
+            <label><input type="radio" name="q10" value="b"> Fame is everything</label>
+            <label><input type="radio" name="q10" value="c"> Money solves everything</label>
+            <label><input type="radio" name="q10" value="d"> Life is only competition</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</section>
+
+<center>
+    <a class="back" href="english10.html">⬅ Back to English</a>
+</center>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach((question)=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){ 
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="block";
+    result.innerHTML=
+        "🎉 Your Score: "+score+" / "+questions.length+
+        "<br>Attempted: "+attempted+" / "+questions.length+
+        (score>=8?"<br>Excellent! बहुत अच्छा! 🌟":
+        score>=5?"<br>Good! थोड़ा और अभ्यास करें। 👍":
+        "<br>फिर से Notes पढ़ें और कोशिश करें। 💪");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="none";
+    result.innerHTML="";
+}
+</script>
+
+</body>
+</html>

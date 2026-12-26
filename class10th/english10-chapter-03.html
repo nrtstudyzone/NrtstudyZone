@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gillu | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#fdf2f8;
+    color:#26334d;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#701a75,#c026d3,#ec4899);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px}
+header p{font-size:14px}
+.layout{
+    display:flex;max-width:1200px;margin:20px auto;
+    padding:0 12px;gap:18px;align-items:flex-start;
+}
+.sidebar{
+    width:255px;min-width:255px;background:#701a75;
+    color:white;border-radius:13px;padding:15px;
+    position:sticky;top:12px;
+    max-height:calc(100vh - 24px);overflow-y:auto;
+}
+.sidebar-head{
+    display:flex;justify-content:space-between;
+    align-items:center;padding:5px 3px 14px;
+    border-bottom:1px solid #e879f9;
+}
+.sidebar-head h3{color:white;margin:0;font-size:17px}
+.menu-btn{
+    border:0;background:#86198f;color:white;
+    font-size:23px;padding:2px 10px;
+    border-radius:6px;cursor:pointer;
+}
+.topic-list{margin-top:12px}
+.topic-list a{
+    display:flex;align-items:center;gap:9px;
+    color:#fae8ff;text-decoration:none;padding:9px 10px;
+    margin:4px 0;border-radius:7px;font-size:14px;
+}
+.topic-list a:hover,.topic-list a.active{
+    background:#e879f9;color:#4a044e;
+}
+.main-content{flex:1;min-width:0}
+.card{
+    background:white;margin:0 0 18px;padding:20px;
+    border-radius:14px;border-left:6px solid #c026d3;
+    box-shadow:0 4px 14px #00000012;
+    scroll-margin-top:15px;
+}
+h2{color:#a21caf;font-size:22px;margin-bottom:12px}
+h3{color:#db2777;margin:15px 0 7px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+.highlight{
+    background:#fae8ff;padding:13px;border-radius:9px;
+    margin:12px 0;border-left:4px solid #c026d3;
+}
+.meaning{
+    background:#fdf4ff;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #f0abfc;
+}
+.word-table{width:100%;border-collapse:collapse;margin:12px 0}
+.word-table th,.word-table td{
+    border:1px solid #f0abfc;padding:9px;text-align:left;
+}
+.word-table th{background:#fae8ff;color:#86198f}
+.question{
+    background:#fff7fb;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #f5c2e7;
+}
+.answer{color:#86198f;font-weight:bold;margin-top:7px}
+.option{display:block;margin:5px 0;cursor:pointer}
+.result{
+    background:#fae8ff;padding:15px;border-radius:10px;
+    margin-top:15px;font-weight:bold;
+}
+.btn{
+    display:inline-block;background:#c026d3;color:white;
+    padding:10px 15px;border-radius:8px;border:0;
+    font-weight:bold;cursor:pointer;margin:5px 3px;
+}
+.btn:hover{background:#86198f}
+.back{
+    display:inline-block;margin:20px 0;padding:12px 24px;
+    background:#a21caf;color:white;text-decoration:none;
+    border-radius:10px;font-weight:bold;
+}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:700px){
+    .layout{display:block}
+    .sidebar{
+        position:relative;top:0;width:100%;
+        min-width:0;max-height:none;margin-bottom:15px;
+    }
+    .topic-list{display:none;max-height:300px;overflow-y:auto}
+    .sidebar.open .topic-list{display:block}
+    .card{padding:15px}
+    h2{font-size:20px}
+    header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📙 NRT DIGITAL CLASSROOM</h1>
+    <p>Class 10th | Bihar Board | English – Panorama Part-II</p>
+    <h2 style="color:white;margin-top:10px">Chapter 03: Gillu</h2>
+    <p>Writer – Mahadevi Verma</p>
+</header>
+
+<div class="layout">
+
+<!-- LEFT SIDE TOPIC NAVIGATION -->
+<aside class="sidebar open" id="sidebar">
+    <div class="sidebar-head">
+        <h3>📂 Chapter Topics</h3>
+        <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    </div>
+
+    <nav class="topic-list">
+        <a href="#intro" onclick="selectTopic(this)">📄 Introduction</a>
+        <a href="#writer" onclick="selectTopic(this)">📄 Writer Introduction</a>
+        <a href="#summary" onclick="selectTopic(this)">📄 English Summary</a>
+        <a href="#hindi" onclick="selectTopic(this)">📄 Hindi Explanation</a>
+        <a href="#characters" onclick="selectTopic(this)">📄 Character Sketch</a>
+        <a href="#words" onclick="selectTopic(this)">📄 Word Meanings</a>
+        <a href="#points" onclick="selectTopic(this)">📄 Important Points</a>
+        <a href="#short" onclick="selectTopic(this)">📄 Short Questions</a>
+        <a href="#long" onclick="selectTopic(this)">📄 Long Questions</a>
+        <a href="#revision" onclick="selectTopic(this)">📄 Quick Revision</a>
+        <a href="#quiz" onclick="selectTopic(this)">📄 MCQ Test</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+
+<section class="card" id="intro">
+    <h2>1. Introduction of the Chapter</h2>
+    <p>
+        <b>Gillu</b> is a beautiful and emotional lesson written by
+        <b>Mahadevi Verma</b>. It tells the story of a tiny baby squirrel
+        and the loving relationship between the squirrel and the writer.
+    </p>
+    <p>
+        One day, the writer finds an injured baby squirrel near a flowerpot.
+        She takes it to her room, treats its wounds and takes care of it.
+        Slowly, the squirrel becomes healthy and becomes a beloved member
+        of her family.
+    </p>
+    <p>
+        The story describes Gillu's playful habits, affection, freedom
+        and final farewell.
+    </p>
+    <div class="highlight">
+        <b>Central Idea:</b> We should show love, kindness and compassion
+        towards animals. Animals also have feelings and deserve care
+        and freedom.
+    </div>
+</section>
+
+<section class="card" id="writer">
+    <h2>2. About the Writer – Mahadevi Verma</h2>
+    <p>
+        Mahadevi Verma (1907–1987) was a famous Hindi poetess and writer.
+        She was one of the leading figures of the Chhayavad movement
+        in Hindi literature.
+    </p>
+    <p>
+        She was known for her sensitive writing and deep love for
+        animals and nature. Her famous works include Yama, Nihar,
+        Deep Shikha and Mera Parivar.
+    </p>
+    <ul>
+        <li><b>Name:</b> Mahadevi Verma</li>
+        <li><b>Born:</b> 1907</li>
+        <li><b>Died:</b> 1987</li>
+        <li><b>Literary Movement:</b> Chhayavad</li>
+        <li><b>Famous Work:</b> Yama</li>
+        <li><b>Lesson:</b> Gillu</li>
+    </ul>
+    <div class="highlight">
+        <b>Remember:</b> Mahadevi Verma was a leading Hindi poetess
+        of the Chhayavad period.
+    </div>
+</section>
+
+<section class="card" id="summary">
+    <h2>3. Summary in Easy English</h2>
+
+    <h3>Finding the Injured Squirrel</h3>
+    <p>
+        One morning, Mahadevi Verma saw two crows near some flowerpots
+        in her verandah. She noticed a tiny baby squirrel lying between
+        a flowerpot and the wall. It had fallen from its nest and had
+        been attacked by the crows. It had two wounds.
+    </p>
+
+    <h3>Taking Care of the Squirrel</h3>
+    <p>
+        Other people thought that the little squirrel would not survive.
+        But the writer decided to save it. She cleaned its wounds with
+        cotton wool and applied penicillin ointment. She tried to feed
+        it milk with a thin cotton wick. After several hours, she managed
+        to give it a drop of water. On the third day, the squirrel
+        became better.
+    </p>
+
+    <h3>Naming Gillu</h3>
+    <p>
+        After three or four months, the squirrel became healthy and
+        beautiful. The writer named it Gillu. She made a small home
+        for it in a flower basket lined with cotton wool and hung
+        it near the window.
+    </p>
+
+    <h3>Gillu's Playful Nature</h3>
+    <p>
+        Gillu loved to attract the writer's attention when she was
+        writing. He would climb up the curtains and come down quickly.
+        Sometimes he would stand on the table and watch her with
+        bright eyes.
+    </p>
+
+    <h3>Gillu's Food and Freedom</h3>
+    <p>
+        Gillu liked to eat biscuits and kaju (cashew nuts). Whenever
+        he was hungry, he made a soft sound like "chik-chik".
+        The writer noticed that Gillu often looked outside through
+        the window. She understood that he wanted freedom, so she
+        made a small opening in the wire mesh.
+    </p>
+
+    <h3>Gillu's Love for the Writer</h3>
+    <p>
+        Gillu became very close to the writer. When she was injured
+        in a motor car accident and stayed in the hospital, Gillu
+        hardly ate anything. When she returned, she found his swing
+        full of kaju. During her illness, Gillu sat near her head
+        and gently touched her forehead and hair.
+    </p>
+
+    <h3>Gillu's Last Days</h3>
+    <p>
+        Gillu enjoyed staying close to the writer during hot summer
+        afternoons. He sometimes rested on a surahi (earthen water pot)
+        to remain cool. After about two years, Gillu became weak.
+        One night, he came to the writer's bed and held her finger
+        with his tiny cold claws. Soon, he passed away.
+    </p>
+
+    <h3>Final Farewell</h3>
+    <p>
+        The writer buried Gillu under the Sonjuhi creeper. Later,
+        when the Sonjuhi creeper bloomed with yellow flowers, the
+        writer felt that Gillu's memory was still alive.
+    </p>
+
+    <div class="highlight">
+        <b>Summary in One Line:</b>
+        Gillu is the touching story of love, kindness and friendship
+        between a woman and a little squirrel.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>4. हिंदी में सरल व्याख्या</h2>
+
+    <div class="meaning">
+        <h3>भाग 1 – घायल गिलहरी का मिलना</h3>
+        <p>
+            एक सुबह महादेवी वर्मा अपने बरामदे में गईं। वहाँ उन्होंने
+            दो कौवों को फूलों के गमलों के पास देखा। उनकी नजर एक छोटी
+            गिलहरी पर पड़ी, जो गमले और दीवार के बीच घायल अवस्था में
+            पड़ी थी। वह अपने घोंसले से गिर गई थी और कौवों ने उसे
+            घायल कर दिया था।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 2 – गिलहरी की देखभाल</h3>
+        <p>
+            सभी लोगों को लगा कि गिलहरी का बच्चा जीवित नहीं बचेगा।
+            लेकिन लेखिका ने उसे बचाने का निर्णय लिया। उन्होंने
+            रुई से उसके घाव साफ किए और उन पर Penicillin Ointment
+            लगाया। कई घंटों की कोशिश के बाद वे उसे पानी की एक बूंद
+            पिला सकीं। तीसरे दिन उसकी हालत सुधरने लगी।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 3 – गिल्लू नाम रखना</h3>
+        <p>
+            तीन-चार महीनों में गिलहरी स्वस्थ और सुंदर हो गई।
+            लेखिका ने उसका नाम गिल्लू रख दिया। उसके रहने के लिए
+            रुई से भरी एक हल्की फूलों की टोकरी खिड़की पर टाँग दी।
+            यही उसका घर बन गया।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 4 – गिल्लू की शरारतें</h3>
+        <p>
+            जब लेखिका लिखने बैठती थीं, तब गिल्लू उनका ध्यान अपनी
+            ओर खींचना चाहता था। वह पर्दों पर तेजी से ऊपर चढ़ता
+            और नीचे उतरता था। कभी-कभी वह मेज पर बैठकर लेखिका
+            की गतिविधियों को देखता रहता था।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 5 – भोजन और आजादी</h3>
+        <p>
+            गिल्लू को काजू बहुत पसंद था। भूख लगने पर वह
+            "चिक-चिक" की आवाज करता था। वह खिड़की से बाहर की
+            दुनिया को देखता रहता था। लेखिका समझ गईं कि उसे
+            आजादी चाहिए। इसलिए उन्होंने तार की जाली में एक
+            छोटा रास्ता बना दिया।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 6 – लेखिका के प्रति प्रेम</h3>
+        <p>
+            एक कार दुर्घटना में घायल होने के कारण लेखिका को
+            कुछ दिन अस्पताल में रहना पड़ा। उनकी अनुपस्थिति में
+            गिल्लू ने काजू खाना भी बहुत कम कर दिया। जब लेखिका
+            वापस आईं, तो गिल्लू उनके सिरहाने बैठकर उनके माथे
+            और बालों को धीरे-धीरे छूता था।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 7 – गिल्लू की मृत्यु</h3>
+        <p>
+            लगभग दो वर्ष बाद गिल्लू का जीवन समाप्त होने लगा।
+            एक रात वह लेखिका के बिस्तर पर आया और अपनी ठंडी
+            छोटी पंजियों से उनकी उँगली पकड़ ली। इसके बाद
+            उसकी मृत्यु हो गई।
+        </p>
+        <p>
+            लेखिका ने उसे सोनजुही की लता के नीचे दफना दिया।
+            बाद में जब उस लता में पीले फूल खिले, तो लेखिका को
+            गिल्लू की याद आई।
+        </p>
+    </div>
+
+    <div class="highlight">
+        <b>पाठ की सीख:</b> हमें पशु-पक्षियों के प्रति दया और प्रेम
+        रखना चाहिए। उन्हें भी आजादी और सम्मान से जीने का अधिकार है।
+    </div>
+</section>
+
+<section class="card" id="characters">
+    <h2>5. Character Sketch</h2>
+
+    <div class="meaning">
+        <h3>1. Mahadevi Verma</h3>
+        <p>
+            Mahadevi Verma is the narrator of the story. She is kind,
+            caring and compassionate. She saves the injured squirrel,
+            treats its wounds and gives it a loving home. She also
+            understands Gillu's need for freedom.
+        </p>
+        <p><b>Qualities:</b> Kind, loving, helpful and sensitive.</p>
+    </div>
+
+    <div class="meaning">
+        <h3>2. Gillu</h3>
+        <p>
+            Gillu is a tiny baby squirrel. He is playful, intelligent
+            and affectionate. He loves kaju and enjoys staying near
+            the writer. He shows his affection when the writer is ill.
+        </p>
+        <p><b>Qualities:</b> Playful, clever, loving and friendly.</p>
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>6. Important Word Meanings</h2>
+    <table class="word-table">
+        <tr><th>English Word</th><th>Hindi Meaning</th></tr>
+        <tr><td>Verandah</td><td>बरामदा</td></tr>
+        <tr><td>Unexpectedly</td><td>अचानक</td></tr>
+        <tr><td>Flowerpot</td><td>फूलों का गमला</td></tr>
+        <tr><td>Squirrel</td><td>गिलहरी</td></tr>
+        <tr><td>Wound</td><td>घाव</td></tr>
+        <tr><td>Assault</td><td>हमला</td></tr>
+        <tr><td>Motionless</td><td>बिना हिले-डुले</td></tr>
+        <tr><td>Gently</td><td>धीरे से</td></tr>
+        <tr><td>Penicillin</td><td>एक प्रकार की दवा</td></tr>
+        <tr><td>Ointment</td><td>मरहम</td></tr>
+        <tr><td>Survive</td><td>जीवित रहना</td></tr>
+        <tr><td>Claws</td><td>पंजे</td></tr>
+        <tr><td>Basket</td><td>टोकरी</td></tr>
+        <tr><td>Antics</td><td>शरारतें</td></tr>
+        <tr><td>Attention</td><td>ध्यान</td></tr>
+        <tr><td>Radiant</td><td>चमकदार</td></tr>
+        <tr><td>Twittering</td><td>चहचहाना</td></tr>
+        <tr><td>Freedom</td><td>आजादी</td></tr>
+        <tr><td>Hospitalised</td><td>अस्पताल में भर्ती</td></tr>
+        <tr><td>Forehead</td><td>माथा</td></tr>
+        <tr><td>Surahi</td><td>सुराही</td></tr>
+        <tr><td>Creeper</td><td>लता / बेल</td></tr>
+        <tr><td>Farewell</td><td>विदाई</td></tr>
+        <tr><td>Compassion</td><td>करुणा / दया</td></tr>
+    </table>
+</section>
+
+<section class="card" id="points">
+    <h2>7. Important Points to Remember</h2>
+    <ul>
+        <li>The writer of Gillu is Mahadevi Verma.</li>
+        <li>Gillu is a baby squirrel.</li>
+        <li>The writer found Gillu in her verandah.</li>
+        <li>Two crows had attacked the little squirrel.</li>
+        <li>The writer applied Penicillin ointment to its wounds.</li>
+        <li>She named the squirrel Gillu.</li>
+        <li>Gillu lived in a cotton-lined flower basket.</li>
+        <li>His favourite food was kaju.</li>
+        <li>He made a "chik-chik" sound when hungry.</li>
+        <li>The writer made an opening in the wire mesh for his freedom.</li>
+        <li>Gillu showed affection when the writer was in hospital.</li>
+        <li>He liked to rest on a surahi during summer.</li>
+        <li>He was buried under the Sonjuhi creeper.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>8. Short Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. Who is the writer of "Gillu"?</b>
+        <p class="answer">Answer: Mahadevi Verma is the writer of "Gillu".</p>
+    </div>
+
+    <div class="question">
+        <b>Q2. What is Gillu?</b>
+        <p class="answer">Answer: Gillu is a baby squirrel.</p>
+    </div>
+
+    <div class="question">
+        <b>Q3. Where did the writer find Gillu?</b>
+        <p class="answer">Answer: The writer found Gillu in her verandah near a flowerpot.</p>
+    </div>
+
+    <div class="question">
+        <b>Q4. How many crows attacked Gillu?</b>
+        <p class="answer">Answer: Two crows attacked Gillu.</p>
+    </div>
+
+    <div class="question">
+        <b>Q5. Which ointment did the writer apply to Gillu's wounds?</b>
+        <p class="answer">Answer: She applied Penicillin ointment to his wounds.</p>
+    </div>
+
+    <div class="question">
+        <b>Q6. Who gave the squirrel the name Gillu?</b>
+        <p class="answer">Answer: Mahadevi Verma gave the squirrel the name Gillu.</p>
+    </div>
+
+    <div class="question">
+        <b>Q7. Where did Gillu live?</b>
+        <p class="answer">Answer: Gillu lived in a cotton-lined flower basket hung near the window.</p>
+    </div>
+
+    <div class="question">
+        <b>Q8. What was Gillu's favourite food?</b>
+        <p class="answer">Answer: Gillu's favourite food was kaju (cashew nuts).</p>
+    </div>
+
+    <div class="question">
+        <b>Q9. What sound did Gillu make when hungry?</b>
+        <p class="answer">Answer: He made a "chik-chik" sound when hungry.</p>
+    </div>
+
+    <div class="question">
+        <b>Q10. Why did the writer make an opening in the wire mesh?</b>
+        <p class="answer">Answer: She made an opening so that Gillu could go outside and enjoy freedom.</p>
+    </div>
+
+    <div class="question">
+        <b>Q11. Why was the writer admitted to the hospital?</b>
+        <p class="answer">Answer: She was admitted to the hospital after a motor car accident.</p>
+    </div>
+
+    <div class="question">
+        <b>Q12. Where was Gillu buried?</b>
+        <p class="answer">Answer: Gillu was buried under the Sonjuhi creeper.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>9. Long Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. How did Mahadevi Verma save the life of Gillu?</b>
+        <p class="answer">
+            Answer: One morning, Mahadevi Verma found a tiny baby
+            squirrel lying injured near a flowerpot. Two crows had
+            attacked it. Although other people thought it would not
+            survive, she took it to her room. She cleaned its wounds
+            with cotton wool and applied Penicillin ointment.
+            She also tried to feed it milk and water. With her
+            continuous care, Gillu became healthy.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q2. Describe the relationship between Gillu and the writer.</b>
+        <p class="answer">
+            Answer: Gillu and the writer shared a close and loving
+            relationship. The writer rescued Gillu and cared for him
+            like a family member. Gillu loved to stay near her and
+            attract her attention. He liked kaju and often sat near
+            her plate. When she was in the hospital, he hardly ate
+            anything. This shows his deep affection for her.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q3. How did Gillu show his playful nature?</b>
+        <p class="answer">
+            Answer: Gillu was very playful and active. Whenever the
+            writer sat down to write, he tried to attract her attention.
+            He climbed up the curtains and quickly came down.
+            Sometimes he stood on the table and watched her activities.
+            He also enjoyed moving around the room and playing.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q4. How did Gillu show his love when the writer was ill?</b>
+        <p class="answer">
+            Answer: The writer was injured in a motor car accident
+            and had to stay in the hospital. During her absence,
+            Gillu hardly ate his favourite kaju. When she returned,
+            she found his swing full of kaju. During her illness,
+            Gillu sat near her head and gently touched her forehead
+            and hair. This showed his love and concern for her.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q5. Describe the last days of Gillu.</b>
+        <p class="answer">
+            Answer: Gillu lived with the writer for about two years.
+            As his life came to an end, he stopped eating and going
+            outside. One night, he came to the writer's bed and
+            held her finger with his tiny cold claws. Soon, he died.
+            The writer buried him under the Sonjuhi creeper.
+            The flowers that bloomed there later reminded her of Gillu.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q6. What is the message of the lesson "Gillu"?</b>
+        <p class="answer">
+            Answer: The lesson teaches us to love and care for animals.
+            Animals also have feelings and can develop deep bonds
+            with human beings. We should treat them with kindness
+            and understand their need for freedom. The story teaches
+            compassion, friendship and respect for all living beings.
+        </p>
+    </div>
+</section>
+
+<section class="card" id="revision">
+    <h2>10. Quick Revision</h2>
+    <ul>
+        <li><b>Chapter:</b> Gillu</li>
+        <li><b>Writer:</b> Mahadevi Verma</li>
+        <li><b>Literary Movement:</b> Chhayavad</li>
+        <li><b>Main Character:</b> Gillu, a baby squirrel</li>
+        <li><b>Found At:</b> Verandah near a flowerpot</li>
+        <li><b>Attacked By:</b> Two crows</li>
+        <li><b>Medicine:</b> Penicillin ointment</li>
+        <li><b>Favourite Food:</b> Kaju</li>
+        <li><b>Hunger Sound:</b> Chik-chik</li>
+        <li><b>Home:</b> Cotton-lined flower basket</li>
+        <li><b>Summer Resting Place:</b> Surahi</li>
+        <li><b>Burial Place:</b> Under the Sonjuhi creeper</li>
+        <li><b>Main Message:</b> Love and kindness towards animals.</li>
+    </ul>
+
+    <div class="highlight">
+        <b>Exam Tip:</b> Remember the writer's name, the two crows,
+        Penicillin ointment, Gillu's favourite food, the hospital
+        incident and the Sonjuhi creeper.
+    </div>
+</section>
+
+<section class="card" id="quiz">
+    <h2>11. Online MCQ Test</h2>
+    <p>Choose the correct answer and click Submit Test.</p>
+
+    <div id="quizBox">
+
+        <div class="question">
+            <b>1. Who wrote "Gillu"?</b>
+            <label class="option"><input type="radio" name="q1" value="a"> Joan Lexau</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Mahadevi Verma</label>
+            <label class="option"><input type="radio" name="q1" value="c"> R. C. Hutchinson</label>
+        </div>
+
+        <div class="question">
+            <b>2. Gillu was a ______.</b>
+            <label class="option"><input type="radio" name="q2" value="a"> Cat</label>
+            <label class="option"><input type="radio" name="q2" value="b"> Rabbit</label>
+            <label class="option"><input type="radio" name="q2" value="c"> Squirrel</label>
+        </div>
+
+        <div class="question">
+            <b>3. How many crows attacked Gillu?</b>
+            <label class="option"><input type="radio" name="q3" value="a"> Two</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Three</label>
+            <label class="option"><input type="radio" name="q3" value="c"> Four</label>
+        </div>
+
+        <div class="question">
+            <b>4. Where was Gillu found?</b>
+            <label class="option"><input type="radio" name="q4" value="a"> In a garden pond</label>
+            <label class="option"><input type="radio" name="q4" value="b"> Near a flowerpot</label>
+            <label class="option"><input type="radio" name="q4" value="c"> On a tree</label>
+        </div>
+
+        <div class="question">
+            <b>5. Which ointment was applied to Gillu's wounds?</b>
+            <label class="option"><input type="radio" name="q5" value="a"> Penicillin</label>
+            <label class="option"><input type="radio" name="q5" value="b"> Iodine</label>
+            <label class="option"><input type="radio" name="q5" value="c"> Cream</label>
+        </div>
+
+        <div class="question">
+            <b>6. What was Gillu's favourite food?</b>
+            <label class="option"><input type="radio" name="q6" value="a"> Rice</label>
+            <label class="option"><input type="radio" name="q6" value="b"> Bread</label>
+            <label class="option"><input type="radio" name="q6" value="c"> Kaju</label>
+        </div>
+
+        <div class="question">
+            <b>7. What sound did Gillu make when hungry?</b>
+            <label class="option"><input type="radio" name="q7" value="a"> Meow-meow</label>
+            <label class="option"><input type="radio" name="q7" value="b"> Chik-chik</label>
+            <label class="option"><input type="radio" name="q7" value="c"> Bow-wow</label>
+        </div>
+
+        <div class="question">
+            <b>8. Why did the writer make an opening in the wire mesh?</b>
+            <label class="option"><input type="radio" name="q8" value="a"> To give Gillu freedom</label>
+            <label class="option"><input type="radio" name="q8" value="b"> To close the window</label>
+            <label class="option"><input type="radio" name="q8" value="c"> To keep birds away</label>
+        </div>
+
+        <div class="question">
+            <b>9. Where did Gillu rest during summer afternoons?</b>
+            <label class="option"><input type="radio" name="q9" value="a"> On a chair</label>
+            <label class="option"><input type="radio" name="q9" value="b"> On a surahi</label>
+            <label class="option"><input type="radio" name="q9" value="c"> In a cupboard</label>
+        </div>
+
+        <div class="question">
+            <b>10. Where was Gillu buried?</b>
+            <label class="option"><input type="radio" name="q10" value="a"> Under a mango tree</label>
+            <label class="option"><input type="radio" name="q10" value="b"> Near a flowerpot</label>
+            <label class="option"><input type="radio" name="q10" value="c"> Under the Sonjuhi creeper</label>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="checkQuiz()">✅ Submit Test</button>
+    <button class="btn" onclick="resetQuiz()">🔄 Reset Test</button>
+
+    <div class="result" id="result">
+        Your result will appear here.
+    </div>
+</section>
+
+<div style="text-align:center">
+    <a class="back" href="english10.html">⬅ Back to English Chapters</a>
+</div>
+
+</main>
+</div>
+
+<footer>
+    © NRT Study Zone | Class 10 Bihar Board English
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function selectTopic(link){
+    document.querySelectorAll(".topic-list a").forEach(a=>{
+        a.classList.remove("active");
+    });
+    link.classList.add("active");
+
+    if(window.innerWidth<=700){
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+function checkQuiz(){
+    const answers={
+        q1:"b",q2:"c",q3:"a",q4:"b",q5:"a",
+        q6:"c",q7:"b",q8:"a",q9:"b",q10:"c"
+    };
+
+    let score=0;
+    let attempted=0;
+
+    for(let q in answers){
+        const selected=document.querySelector(
+            'input[name="'+q+'"]:checked'
+        );
+
+        if(selected){
+            attempted++;
+            if(selected.value===answers[q]){
+                score++;
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML=
+        "Total Questions: 10<br>"+
+        "Attempted: "+attempted+"<br>"+
+        "Correct Answers: "+score+"<br>"+
+        "Wrong Answers: "+(attempted-score)+"<br>"+
+        "Your Score: "+score+"/10";
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quizBox input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.getElementById("result").innerHTML=
+        "Your result will appear here.";
+}
+</script>
+
+</body>
+</html>

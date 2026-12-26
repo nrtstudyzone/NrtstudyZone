@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>खनिज एवं ऊर्जा संसाधन | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#fff7ed;color:#292524;line-height:1.75}
+header{background:linear-gradient(120deg,#9a3412,#b45309,#7c2d12);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:26px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#9a3412;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow:auto;background:#431407;color:white;padding:65px 15px 20px;transition:.3s;z-index:9}
+.sidebar.active{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;background:#ffffff18;padding:10px;margin:6px 0;border-radius:8px}
+.sidebar a:hover{background:#c2410c}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;border-left:6px solid #ea580c;box-shadow:0 4px 14px #00000010}
+.card h2{color:#9a3412;margin-top:0}
+.highlight{background:#ffedd5;padding:13px;border-radius:9px;border-left:4px solid #ea580c;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #d6d3d1;padding:10px;text-align:left}
+th{background:#ffedd5;color:#7c2d12}
+.question{background:#f5f5f4;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{padding:11px 20px;border:0;border-radius:8px;color:white;background:#ea580c;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.reset-btn{background:#57534e}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.preview{background:#0891b2}.home{background:#059669}.next{background:#7c3aed}
+footer{text-align:center;background:#431407;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+<h2>⛏️ Chapter Topics</h2>
+<a href="#intro">1. खनिज का परिचय</a>
+<a href="#types">2. खनिजों के प्रकार</a>
+<a href="#distribution">3. खनिजों का वितरण</a>
+<a href="#iron">4. लौह खनिज</a>
+<a href="#nonferrous">5. अलौह खनिज</a>
+<a href="#nonmetal">6. अधात्विक खनिज</a>
+<a href="#mining">7. खनन के तरीके</a>
+<a href="#energy">8. ऊर्जा संसाधन</a>
+<a href="#conventional">9. परंपरागत ऊर्जा</a>
+<a href="#nonconventional">10. गैर-परंपरागत ऊर्जा</a>
+<a href="#conservation">11. संरक्षण</a>
+<a href="#bihar">12. बिहार के खनिज एवं ऊर्जा</a>
+<a href="#questions">13. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">14. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 05 : खनिज एवं ऊर्जा संसाधन</h1>
+<p>Minerals and Energy Resources</p>
+<p>📚 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. खनिज का परिचय</h2>
+<p>खनिज प्राकृतिक रूप से पृथ्वी की सतह या उसके अंदर पाए जाने वाले निश्चित रासायनिक संरचना और विशिष्ट गुणों वाले पदार्थ हैं। इनका निर्माण प्राकृतिक भूगर्भीय प्रक्रियाओं से होता है।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> पृथ्वी से प्राकृतिक रूप से प्राप्त उपयोगी पदार्थ, जैसे लोहा, ताँबा, बॉक्साइट और अभ्रक, खनिज कहलाते हैं।
+</div>
+<p>खनिज उद्योग, परिवहन, निर्माण, कृषि और आधुनिक तकनीक के लिए महत्वपूर्ण हैं।</p>
+</section>
+
+<section class="card" id="types">
+<h2>2. खनिजों के प्रकार</h2>
+<h3>मुख्य वर्गीकरण</h3>
+<table>
+<tr><th>प्रकार</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>धात्विक खनिज</td><td>जिनसे धातुएँ प्राप्त की जाती हैं।</td><td>लोहा, ताँबा, बॉक्साइट</td></tr>
+<tr><td>अधात्विक खनिज</td><td>जिनसे धातु प्राप्त नहीं होती।</td><td>अभ्रक, चूना पत्थर, जिप्सम</td></tr>
+<tr><td>ऊर्जा खनिज</td><td>ऊर्जा उत्पादन में उपयोग होने वाले खनिज।</td><td>कोयला, पेट्रोलियम, प्राकृतिक गैस</td></tr>
+</table>
+<h3>धात्विक खनिजों के दो प्रकार</h3>
+<ul>
+<li><b>लौह खनिज:</b> जिनमें लोहा पाया जाता है, जैसे लौह अयस्क और मैंगनीज।</li>
+<li><b>अलौह खनिज:</b> जिनमें लोहा मुख्य धातु नहीं होता, जैसे ताँबा, बॉक्साइट और सीसा।</li>
+</ul>
+</section>
+
+<section class="card" id="distribution">
+<h2>3. भारत में खनिजों का वितरण</h2>
+<p>भारत में खनिज संसाधनों का वितरण समान नहीं है। कुछ क्षेत्रों में खनिजों के बड़े भंडार मिलते हैं, जबकि अन्य क्षेत्रों में इनकी उपलब्धता कम है।</p>
+<table>
+<tr><th>क्षेत्र</th><th>प्रमुख खनिज</th></tr>
+<tr><td>झारखंड</td><td>कोयला, लौह अयस्क, ताँबा, अभ्रक</td></tr>
+<tr><td>ओडिशा</td><td>लौह अयस्क, बॉक्साइट, क्रोमाइट</td></tr>
+<tr><td>छत्तीसगढ़</td><td>लौह अयस्क, कोयला, बॉक्साइट</td></tr>
+<tr><td>कर्नाटक</td><td>लौह अयस्क, सोना, मैंगनीज</td></tr>
+<tr><td>राजस्थान</td><td>जस्ता, सीसा, ताँबा, संगमरमर</td></tr>
+<tr><td>मध्य प्रदेश</td><td>हीरा, चूना पत्थर, मैंगनीज</td></tr>
+</table>
+<div class="highlight">
+खनिजों का वितरण भूगर्भीय संरचना और चट्टानों के प्रकार पर निर्भर करता है।
+</div>
+</section>
+
+<section class="card" id="iron">
+<h2>4. लौह खनिज (Ferrous Minerals)</h2>
+<p>वे खनिज जिनमें लोहा पाया जाता है, लौह खनिज कहलाते हैं। ये इस्पात उद्योग और मशीन निर्माण के लिए महत्वपूर्ण हैं।</p>
+<h3>प्रमुख लौह खनिज</h3>
+<ul>
+<li><b>लौह अयस्क:</b> इससे लोहा प्राप्त किया जाता है। इसके प्रमुख प्रकार हेमेटाइट और मैग्नेटाइट हैं।</li>
+<li><b>मैंगनीज:</b> इस्पात को मजबूत बनाने और मिश्रधातु बनाने में उपयोगी।</li>
+</ul>
+<h3>लौह अयस्क के प्रमुख क्षेत्र</h3>
+<ul>
+<li>ओडिशा – क्योंझर और सुंदरगढ़ क्षेत्र।</li>
+<li>झारखंड – सिंहभूम क्षेत्र।</li>
+<li>छत्तीसगढ़ – बैलाडीला क्षेत्र।</li>
+<li>कर्नाटक – बल्लारी और आसपास के क्षेत्र।</li>
+</ul>
+</section>
+
+<section class="card" id="nonferrous">
+<h2>5. अलौह खनिज (Non-Ferrous Minerals)</h2>
+<p>वे धात्विक खनिज जिनमें लोहा मुख्य धातु नहीं होता, अलौह खनिज कहलाते हैं।</p>
+<table>
+<tr><th>खनिज</th><th>प्रमुख उपयोग</th><th>प्रमुख क्षेत्र</th></tr>
+<tr><td>ताँबा</td><td>बिजली के तार, मशीनें और उपकरण</td><td>राजस्थान, मध्य प्रदेश, झारखंड</td></tr>
+<tr><td>बॉक्साइट</td><td>एल्युमिनियम निर्माण</td><td>ओडिशा, झारखंड, गुजरात</td></tr>
+<tr><td>सोना</td><td>आभूषण और इलेक्ट्रॉनिक उपकरण</td><td>कर्नाटक</td></tr>
+<tr><td>सीसा-जस्ता</td><td>बैटरी और मिश्रधातु</td><td>राजस्थान</td></tr>
+</table>
+</section>
+
+<section class="card" id="nonmetal">
+<h2>6. अधात्विक खनिज (Non-Metallic Minerals)</h2>
+<p>वे खनिज जिनसे धातु प्राप्त नहीं होती, अधात्विक खनिज कहलाते हैं।</p>
+<table>
+<tr><th>खनिज</th><th>उपयोग</th></tr>
+<tr><td>अभ्रक</td><td>विद्युत उपकरणों में विद्युतरोधी पदार्थ के रूप में।</td></tr>
+<tr><td>चूना पत्थर</td><td>सीमेंट उद्योग और निर्माण कार्यों में।</td></tr>
+<tr><td>जिप्सम</td><td>सीमेंट, प्लास्टर और कृषि में।</td></tr>
+<tr><td>डोलोमाइट</td><td>लौह-इस्पात और अन्य उद्योगों में।</td></tr>
+</table>
+</section>
+
+<section class="card" id="mining">
+<h2>7. खनन के तरीके</h2>
+<p>पृथ्वी से खनिजों को निकालने की प्रक्रिया खनन कहलाती है। खनिजों की गहराई और स्थिति के आधार पर अलग-अलग विधियाँ अपनाई जाती हैं।</p>
+<ol>
+<li><b>खुली खदान खनन:</b> जब खनिज पृथ्वी की सतह के पास होते हैं, तो ऊपर की मिट्टी और चट्टान हटाकर खनिज निकाले जाते हैं।</li>
+<li><b>भूमिगत खनन:</b> जब खनिज गहराई में होते हैं, तो सुरंगों और भूमिगत मार्गों के माध्यम से उन्हें निकाला जाता है।</li>
+<li><b>ड्रिलिंग:</b> पेट्रोलियम और प्राकृतिक गैस जैसे संसाधनों को निकालने में कुएँ जैसी संरचनाओं का उपयोग किया जाता है।</li>
+</ol>
+<h3>खनन के पर्यावरणीय प्रभाव</h3>
+<ul>
+<li>भूमि और वनस्पति को नुकसान।</li>
+<li>धूल और वायु प्रदूषण।</li>
+<li>जलस्रोतों का प्रदूषण।</li>
+<li>भूमि का क्षरण और प्राकृतिक आवास का नुकसान।</li>
+</ul>
+</section>
+
+<section class="card" id="energy">
+<h2>8. ऊर्जा संसाधन</h2>
+<p>वे प्राकृतिक स्रोत जिनसे उपयोगी ऊर्जा प्राप्त होती है, ऊर्जा संसाधन कहलाते हैं। ऊर्जा का उपयोग घरों, उद्योगों, परिवहन और कृषि में होता है।</p>
+<h3>ऊर्जा संसाधनों के दो मुख्य वर्ग</h3>
+<ul>
+<li><b>परंपरागत ऊर्जा स्रोत:</b> लंबे समय से सामान्य रूप से उपयोग किए जा रहे स्रोत, जैसे कोयला, पेट्रोलियम और प्राकृतिक गैस।</li>
+<li><b>गैर-परंपरागत ऊर्जा स्रोत:</b> सौर, पवन और ज्वारीय ऊर्जा जैसे वैकल्पिक स्रोत।</li>
+</ul>
+</section>
+
+<section class="card" id="conventional">
+<h2>9. परंपरागत ऊर्जा स्रोत</h2>
+<h3>1. कोयला</h3>
+<p>कोयला एक जीवाश्म ईंधन है। इसका उपयोग बिजली उत्पादन, उद्योगों और कुछ घरेलू कार्यों में किया जाता है।</p>
+<p><b>प्रमुख क्षेत्र:</b> झारखंड, ओडिशा, छत्तीसगढ़, पश्चिम बंगाल और मध्य प्रदेश।</p>
+<h3>2. पेट्रोलियम</h3>
+<p>पेट्रोलियम को खनिज तेल भी कहते हैं। इससे पेट्रोल, डीजल, केरोसिन और अन्य उत्पाद प्राप्त होते हैं।</p>
+<p><b>प्रमुख क्षेत्र:</b> मुंबई हाई, असम और गुजरात।</p>
+<h3>3. प्राकृतिक गैस</h3>
+<p>प्राकृतिक गैस एक अपेक्षाकृत स्वच्छ जीवाश्म ईंधन है। इसका उपयोग बिजली, उर्वरक और घरेलू ईंधन के रूप में होता है।</p>
+<h3>4. जलविद्युत</h3>
+<p>बहते या ऊँचाई से गिरते पानी की ऊर्जा से बिजली बनाई जाती है। इसे जलविद्युत कहते हैं।</p>
+<h3>5. परमाणु ऊर्जा</h3>
+<p>यूरेनियम और थोरियम जैसे तत्वों के परमाणु नाभिक से प्राप्त ऊर्जा का उपयोग परमाणु बिजलीघरों में किया जाता है।</p>
+</section>
+
+<section class="card" id="nonconventional">
+<h2>10. गैर-परंपरागत ऊर्जा स्रोत</h2>
+<table>
+<tr><th>ऊर्जा स्रोत</th><th>कैसे प्राप्त होती है?</th><th>लाभ</th></tr>
+<tr><td>सौर ऊर्जा</td><td>सूर्य के प्रकाश और ऊष्मा से।</td><td>नवीकरणीय और प्रदूषण कम।</td></tr>
+<tr><td>पवन ऊर्जा</td><td>हवा की गति से टरबाइन चलाकर।</td><td>ईंधन की आवश्यकता नहीं।</td></tr>
+<tr><td>जैव ऊर्जा</td><td>गोबर, कृषि अवशेष और जैविक पदार्थों से।</td><td>जैविक कचरे का उपयोग।</td></tr>
+<tr><td>भूतापीय ऊर्जा</td><td>पृथ्वी के अंदर की ऊष्मा से।</td><td>कुछ क्षेत्रों में निरंतर ऊर्जा।</td></tr>
+<tr><td>ज्वारीय ऊर्जा</td><td>समुद्र में ज्वार-भाटा की गति से।</td><td>नवीकरणीय ऊर्जा स्रोत।</td></tr>
+</table>
+<div class="highlight">
+सौर और पवन ऊर्जा जैसे स्रोतों का उपयोग बढ़ाने से जीवाश्म ईंधनों पर निर्भरता और प्रदूषण कम करने में मदद मिल सकती है।
+</div>
+</section>
+
+<section class="card" id="conservation">
+<h2>11. खनिज एवं ऊर्जा संसाधनों का संरक्षण</h2>
+<p>खनिज और जीवाश्म ईंधन सीमित संसाधन हैं। इनके निर्माण में बहुत लंबा भूवैज्ञानिक समय लगता है। इसलिए इनका समझदारी से उपयोग करना आवश्यक है।</p>
+<h3>संरक्षण के उपाय</h3>
+<ol>
+<li>खनिजों का योजनाबद्ध और संतुलित उपयोग करना।</li>
+<li>धातुओं का पुनर्चक्रण (Recycling) करना।</li>
+<li>ऊर्जा की बर्बादी रोकना।</li>
+<li>सार्वजनिक परिवहन और ऊर्जा-कुशल साधनों को बढ़ावा देना।</li>
+<li>सौर और पवन ऊर्जा का उपयोग बढ़ाना।</li>
+<li>उद्योगों में ऊर्जा-कुशल तकनीक अपनाना।</li>
+<li>वन और पर्यावरण की रक्षा करना।</li>
+</ol>
+</section>
+
+<section class="card" id="bihar">
+<h2>12. बिहार के खनिज एवं ऊर्जा संसाधन</h2>
+<p>बिहार के वर्तमान राज्य क्षेत्र में खनिज संसाधन सीमित हैं। झारखंड के अलग राज्य बनने के बाद कई बड़े खनिज क्षेत्र बिहार से अलग हो गए।</p>
+<h3>बिहार में पाए जाने वाले प्रमुख खनिज</h3>
+<ul>
+<li><b>चूना पत्थर:</b> रोहतास और कैमूर क्षेत्र में पाया जाता है।</li>
+<li><b>पाइराइट:</b> रोहतास क्षेत्र में इसके भंडार पाए जाते हैं।</li>
+<li><b>सिलिका बालू:</b> कुछ नदी घाटियों और अन्य क्षेत्रों में मिलता है।</li>
+<li><b>निर्माण सामग्री:</b> पत्थर, बालू और मिट्टी का उपयोग निर्माण कार्यों में होता है।</li>
+</ul>
+<h3>बिहार के ऊर्जा संसाधन</h3>
+<ul>
+<li>राज्य में ताप विद्युत उत्पादन के लिए कोयले का उपयोग किया जाता है।</li>
+<li>सौर ऊर्जा की संभावनाएँ बढ़ रही हैं।</li>
+<li>कृषि अवशेष और जैविक पदार्थों से जैव ऊर्जा प्राप्त की जा सकती है।</li>
+</ul>
+<div class="highlight">
+<b>ध्यान दें:</b> झारखंड के बड़े कोयला और लौह अयस्क क्षेत्र वर्तमान बिहार राज्य का हिस्सा नहीं हैं। पुराने भौगोलिक विवरणों में बिहार और झारखंड को कभी-कभी संयुक्त रूप से बताया जाता है।
+</div>
+</section>
+
+<section class="card" id="questions">
+<h2>13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. खनिज किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> प्राकृतिक रूप से पृथ्वी में पाए जाने वाले निश्चित रासायनिक संरचना और विशिष्ट गुणों वाले पदार्थ खनिज कहलाते हैं।</p>
+
+<h3>प्रश्न 2. खनिजों के मुख्य प्रकार कौन-कौन से हैं?</h3>
+<p><b>उत्तर:</b> खनिजों के मुख्य प्रकार धात्विक, अधात्विक और ऊर्जा खनिज हैं।</p>
+
+<h3>प्रश्न 3. लौह खनिज क्या हैं?</h3>
+<p><b>उत्तर:</b> जिन खनिजों में लोहा पाया जाता है, वे लौह खनिज कहलाते हैं। उदाहरण – लौह अयस्क और मैंगनीज।</p>
+
+<h3>प्रश्न 4. बॉक्साइट का उपयोग किसमें होता है?</h3>
+<p><b>उत्तर:</b> बॉक्साइट से एल्युमिनियम प्राप्त किया जाता है।</p>
+
+<h3>प्रश्न 5. अभ्रक का उपयोग कहाँ होता है?</h3>
+<p><b>उत्तर:</b> अभ्रक का उपयोग विद्युत उपकरणों में विद्युतरोधी पदार्थ के रूप में किया जाता है।</p>
+
+<h3>प्रश्न 6. खनन किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> पृथ्वी से खनिजों को निकालने की प्रक्रिया खनन कहलाती है।</p>
+
+<h3>प्रश्न 7. ऊर्जा संसाधन क्या हैं?</h3>
+<p><b>उत्तर:</b> जिन प्राकृतिक स्रोतों से उपयोगी ऊर्जा प्राप्त होती है, उन्हें ऊर्जा संसाधन कहते हैं।</p>
+
+<h3>प्रश्न 8. परंपरागत ऊर्जा के दो उदाहरण दीजिए।</h3>
+<p><b>उत्तर:</b> कोयला और पेट्रोलियम परंपरागत ऊर्जा के उदाहरण हैं।</p>
+
+<h3>प्रश्न 9. गैर-परंपरागत ऊर्जा के चार उदाहरण दीजिए।</h3>
+<p><b>उत्तर:</b> सौर ऊर्जा, पवन ऊर्जा, ज्वारीय ऊर्जा और भूतापीय ऊर्जा इसके उदाहरण हैं।</p>
+
+<h3>प्रश्न 10. जलविद्युत किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> बहते या ऊँचाई से गिरते पानी की ऊर्जा से बनाई गई बिजली जलविद्युत कहलाती है।</p>
+
+<h3>प्रश्न 11. खनिज संसाधनों का संरक्षण क्यों जरूरी है?</h3>
+<p><b>उत्तर:</b> खनिज सीमित हैं और इनके निर्माण में बहुत लंबा समय लगता है। इसलिए भविष्य की आवश्यकताओं के लिए इनका संरक्षण जरूरी है।</p>
+
+<h3>प्रश्न 12. बिहार के दो प्रमुख खनिज क्षेत्रों के नाम लिखिए।</h3>
+<p><b>उत्तर:</b> रोहतास और कैमूर बिहार के महत्वपूर्ण खनिज क्षेत्रों में शामिल हैं।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>14. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. बॉक्साइट से कौन-सी धातु प्राप्त होती है?</b></p>
+<label><input type="radio" name="q1" value="a"> लोहा</label>
+<label><input type="radio" name="q1" value="b"> एल्युमिनियम</label>
+<label><input type="radio" name="q1" value="c"> ताँबा</label>
+<label><input type="radio" name="q1" value="d"> सोना</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>2. अभ्रक का प्रमुख उपयोग किसमें होता है?</b></p>
+<label><input type="radio" name="q2" value="a"> खाद्य पदार्थ</label>
+<label><input type="radio" name="q2" value="b"> कपड़ा</label>
+<label><input type="radio" name="q2" value="c"> विद्युतरोधी पदार्थ</label>
+<label><input type="radio" name="q2" value="d"> ईंधन</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. निम्नलिखित में से कौन लौह खनिज है?</b></p>
+<label><input type="radio" name="q3" value="a"> लौह अयस्क</label>
+<label><input type="radio" name="q3" value="b"> अभ्रक</label>
+<label><input type="radio" name="q3" value="c"> चूना पत्थर</label>
+<label><input type="radio" name="q3" value="d"> जिप्सम</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. भारत में हीराकुंड बाँध किस नदी पर है?</b></p>
+<label><input type="radio" name="q4" value="a"> गंगा</label>
+<label><input type="radio" name="q4" value="b"> नर्मदा</label>
+<label><input type="radio" name="q4" value="c"> सोन</label>
+<label><input type="radio" name="q4" value="d"> महानदी</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. इनमें से कौन जीवाश्म ईंधन है?</b></p>
+<label><input type="radio" name="q5" value="a"> सौर ऊर्जा</label>
+<label><input type="radio" name="q5" value="b"> कोयला</label>
+<label><input type="radio" name="q5" value="c"> पवन ऊर्जा</label>
+<label><input type="radio" name="q5" value="d"> ज्वारीय ऊर्जा</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>6. सौर ऊर्जा का मुख्य स्रोत क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> चंद्रमा</label>
+<label><input type="radio" name="q6" value="b"> समुद्र</label>
+<label><input type="radio" name="q6" value="c"> सूर्य</label>
+<label><input type="radio" name="q6" value="d"> कोयला</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>7. पेट्रोलियम को किस नाम से भी जाना जाता है?</b></p>
+<label><input type="radio" name="q7" value="a"> खनिज तेल</label>
+<label><input type="radio" name="q7" value="b"> जैव खाद</label>
+<label><input type="radio" name="q7" value="c"> धातु अयस्क</label>
+<label><input type="radio" name="q7" value="d"> चूना पत्थर</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. पवन ऊर्जा किससे प्राप्त होती है?</b></p>
+<label><input type="radio" name="q8" value="a"> बहते पानी से</label>
+<label><input type="radio" name="q8" value="b"> सूर्य की गर्मी से</label>
+<label><input type="radio" name="q8" value="c"> कोयले से</label>
+<label><input type="radio" name="q8" value="d"> हवा की गति से</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. बिहार में चूना पत्थर के लिए कौन-सा क्षेत्र जाना जाता है?</b></p>
+<label><input type="radio" name="q9" value="a"> पूर्णिया</label>
+<label><input type="radio" name="q9" value="b"> रोहतास</label>
+<label><input type="radio" name="q9" value="c"> कटिहार</label>
+<label><input type="radio" name="q9" value="d"> अररिया</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>10. खनिजों का पुनर्चक्रण किसमें सहायता करता है?</b></p>
+<label><input type="radio" name="q10" value="a"> खनिजों की बर्बादी</label>
+<label><input type="radio" name="q10" value="b"> प्रदूषण बढ़ाने</label>
+<label><input type="radio" name="q10" value="c"> संसाधनों के संरक्षण</label>
+<label><input type="radio" name="q10" value="d"> ऊर्जा की बर्बादी</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a class="preview" href="geography10-chapter-04.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a class="next" href="geography10-chapter-06.html">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+function checkQuiz(){
+let questions=document.querySelectorAll(".question");
+let score=0,attempted=0;
+questions.forEach(question=>{
+question.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let correct=question.dataset.answer;
+let selected=question.querySelector("input:checked");
+question.querySelectorAll("label").forEach(label=>{
+let input=label.querySelector("input");
+if(input.value===correct)label.classList.add("correct");
+});
+if(selected){
+attempted++;
+if(selected.value===correct)score++;
+else selected.parentElement.classList.add("wrong");
+}
+});
+let result=document.getElementById("result");
+result.className="result";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10<br>प्रयास किए गए प्रश्न: "+attempted+"/10<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तर देखकर दोबारा अभ्यास करें।");
+}
+function resetQuiz(){
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.innerHTML="";
+result.className="";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinner Than a Crescent | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#f3e8ff,#fce7f3,#e0f2fe);
+    color:#292344;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(120deg,#581c87,#9333ea,#db2777);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+    box-shadow:0 4px 15px #0002;
+}
+header h1{font-size:27px}
+header p{font-size:14px;margin-top:5px}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#7e22ce;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #0003;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:linear-gradient(180deg,#3b0764,#7e22ce,#be185d);
+    color:white;
+    padding:70px 18px 25px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+    box-shadow:4px 0 15px #0003;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    text-align:center;
+    margin-bottom:18px;
+    color:#fef08a;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 12px;
+    margin:7px 0;
+    background:#ffffff20;
+    border-radius:9px;
+    transition:.2s;
+}
+.sidebar a:hover{
+    background:#fce7f3;
+    color:#581c87;
+    transform:translateX(5px);
+}
+
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    margin:20px 0;
+    padding:22px;
+    border-radius:16px;
+    box-shadow:0 5px 18px #581c8715;
+    border-left:6px solid #a855f7;
+}
+.card h2{
+    color:#7e22ce;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{color:#db2777;margin:12px 0 6px}
+
+.highlight{
+    background:linear-gradient(100deg,#f3e8ff,#fce7f3);
+    padding:13px;
+    border-radius:10px;
+    margin:12px 0;
+}
+.word{
+    background:#f5f3ff;
+    padding:12px;
+    margin:9px 0;
+    border-radius:9px;
+    border-left:4px solid #a855f7;
+}
+.qa{
+    background:#fff1f7;
+    padding:13px;
+    margin:12px 0;
+    border-radius:10px;
+}
+.qa b{color:#9d174d}
+
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+
+.quiz-question{
+    background:#f8f5ff;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+    border:1px solid #e9d5ff;
+}
+.quiz-question p{
+    font-weight:bold;
+    color:#581c87;
+    margin-bottom:8px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px 10px;
+    margin:6px 0;
+    background:white;
+    border:1px solid #ddd6fe;
+    border-radius:7px;
+    cursor:pointer;
+}
+.quiz-question label:hover{background:#f3e8ff}
+.quiz-question input{margin-right:7px}
+
+.correct-answer{
+    background:#dcfce7!important;
+    border-color:#16a34a!important;
+}
+.wrong-answer{
+    background:#fee2e2!important;
+    border-color:#dc2626!important;
+}
+
+.submit-btn{
+    background:linear-gradient(100deg,#7e22ce,#db2777);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:9px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px 5px 0 0;
+}
+.result{
+    margin-top:15px;
+    padding:13px;
+    background:#f3e8ff;
+    border-radius:10px;
+    font-weight:bold;
+    display:none;
+}
+.back{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background:#581c87;
+    padding:10px 20px;
+    border-radius:9px;
+    margin:20px 0;
+}
+footer{
+    background:#3b0764;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Poetry Topics</h3>
+    <a href="#intro" onclick="toggleMenu()">🌸 Introduction</a>
+    <a href="#poet" onclick="toggleMenu()">✍️ About the Poet</a>
+    <a href="#background" onclick="toggleMenu()">📖 Background</a>
+    <a href="#theme" onclick="toggleMenu()">💡 Central Theme</a>
+    <a href="#summary" onclick="toggleMenu()">📝 Easy English Summary</a>
+    <a href="#hindi" onclick="toggleMenu()">🇮🇳 Hindi Explanation</a>
+    <a href="#characters" onclick="toggleMenu()">👥 Characters</a>
+    <a href="#crescent" onclick="toggleMenu()">🌙 Crescent Meaning</a>
+    <a href="#words" onclick="toggleMenu()">🔤 Word Meanings</a>
+    <a href="#features" onclick="toggleMenu()">🎨 Poetic Devices</a>
+    <a href="#points" onclick="toggleMenu()">⭐ Important Points</a>
+    <a href="#short" onclick="toggleMenu()">❓ Short Questions</a>
+    <a href="#long" onclick="toggleMenu()">📝 Long Questions</a>
+    <a href="#revision" onclick="toggleMenu()">⚡ Quick Revision</a>
+    <a href="#quiz" onclick="toggleMenu()">🧠 Online MCQ Test</a>
+</nav>
+
+<header>
+    <h1>🌙 THINNER THAN A CRESCENT 🌙</h1>
+    <p>Poetry 04 | Class 10 Bihar Board English</p>
+    <p>NRT DIGITAL CLASSROOM</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>🌸 1. Introduction</h2>
+    <p><b>Thinner Than a Crescent</b> is a beautiful poem by Vidyapati. It describes the deep pain of Radha because she is separated from Lord Krishna.</p>
+    <p>Radha's friend tells Krishna about Radha's condition. She explains that Radha cries a lot, remains confused and becomes weaker every day.</p>
+    <div class="highlight">
+        <b>सरल शब्दों में:</b><br>
+        यह कविता राधा के विरह-दुख को दिखाती है। कृष्ण से दूर रहने के कारण राधा बहुत दुखी है। उसकी सहेली कृष्ण को उसकी हालत बताती है।
+    </div>
+</section>
+
+<section class="card" id="poet">
+    <h2>✍️ 2. About the Poet</h2>
+    <h3>Vidyapati</h3>
+    <p>Vidyapati was a famous poet of Maithili literature. He was born in Bisapi village in Madhubani district of North Bihar.</p>
+    <p>He is popularly known as <b>Maithil Kokil</b>, which means the Cuckoo of Mithila. His love songs mainly describe Radha and Krishna and the pain of separation.</p>
+    <div class="highlight">
+        <b>याद रखें:</b>
+        <ul>
+            <li>Poet: Vidyapati</li>
+            <li>Language: Maithili</li>
+            <li>Birthplace: Bisapi, Madhubani, Bihar</li>
+            <li>Popular title: Maithil Kokil</li>
+            <li>Main subject: Radha and Krishna's love</li>
+        </ul>
+    </div>
+</section>
+
+<section class="card" id="background">
+    <h2>📖 3. Background of the Poem</h2>
+    <p>The poem is presented as a report from Radha's friend to Lord Krishna, also called Madhava.</p>
+    <p>Krishna has not met Radha for some time. Radha feels very sad because of his absence. Her health begins to decline. Her worried friend runs to Krishna to tell him what is happening.</p>
+    <div class="highlight">
+        <b>कविता की परिस्थिति:</b><br>
+        राधा कृष्ण से मिलने के लिए व्याकुल है। उसकी सहेली कृष्ण के पास जाकर राधा की बिगड़ती हालत का समाचार देती है।
+    </div>
+</section>
+
+<section class="card" id="theme">
+    <h2>💡 4. Central Theme</h2>
+    <p>The central theme of the poem is the pain of separation and the depth of true love.</p>
+    <p>Radha loves Krishna deeply. His absence causes her great sadness. Her friend is worried and wants Krishna to return to her.</p>
+    <div class="highlight">
+        <b>मुख्य संदेश:</b><br>
+        सच्चा प्रेम बहुत गहरा होता है। प्रिय व्यक्ति से बिछड़ने पर मनुष्य को गहरा दुख हो सकता है। सच्ची मित्रता में दूसरे की परेशानी को समझना और सहायता करना भी शामिल है।
+    </div>
+</section>
+
+<section class="card" id="summary">
+    <h2>📝 5. Summary in Easy English</h2>
+    <p>The poem describes Radha's painful condition because she is separated from Krishna. She cries so much that her tears seem to have carved a river. She sits beside it, thinking sadly about her situation.</p>
+    <p>When someone asks Radha a question, she gives an unrelated answer. Her mind is completely occupied with thoughts of Krishna. Her friends hope that she will become happy again, but sometimes they also lose hope.</p>
+    <p>One of Radha's friends runs to Madhava, another name for Krishna. She tells him that Radha is becoming thinner and weaker every day.</p>
+    <p>Radha has become thinner than the crescent moon in the sky. Her friend wants Krishna to understand the seriousness of her condition and meet her soon.</p>
+    <div class="highlight">
+        <b>Summary in one line:</b><br>
+        The poem presents Radha's suffering in separation from Krishna through the report of her worried friend.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>🇮🇳 6. हिंदी में पूरी व्याख्या</h2>
+
+    <h3>😢 राधा के आँसू</h3>
+    <p>कविता में बताया गया है कि राधा कृष्ण से दूर होने के कारण बहुत रोती है। उसके आँसू इतने अधिक हैं कि कवि कल्पना करता है कि मानो उन आँसुओं ने एक नदी बना दी हो। वह नदी के किनारे बैठकर दुखी मन से सोचती रहती है।</p>
+
+    <h3>💭 दुख और उलझन</h3>
+    <p>राधा का मन कृष्ण की यादों में खोया रहता है। जब कोई उससे एक बात पूछता है, तो वह किसी दूसरी बात का उत्तर देती है। इससे पता चलता है कि वह कितनी दुखी और मानसिक रूप से परेशान है।</p>
+
+    <h3>🤝 सहेलियों की चिंता</h3>
+    <p>राधा की सहेलियाँ चाहती हैं कि वह फिर से खुश हो जाए। उन्हें उम्मीद है कि उसकी खुशी लौट सकती है। लेकिन कभी-कभी उसकी हालत देखकर वे भी निराश हो जाती हैं।</p>
+
+    <h3>🏃 कृष्ण को बुलाने जाना</h3>
+    <p>राधा की एक सहेली कृष्ण के पास दौड़कर जाती है। वह उन्हें माधव कहकर पुकारती है और राधा की हालत बताती है। वह चाहती है कि कृष्ण जल्दी राधा से मिलने आएँ।</p>
+
+    <h3>🌙 चाँद से भी पतली राधा</h3>
+    <p>सहेली बताती है कि राधा हर दिन कमजोर होती जा रही है। उसकी हालत इतनी खराब हो गई है कि उसे आकाश में दिखाई देने वाले पतले चाँद से भी अधिक पतला बताया गया है।</p>
+
+    <div class="highlight">
+        <b>पूरी कविता का सार:</b><br>
+        राधा कृष्ण के विरह में दुखी है। उसकी सहेली उसकी खराब होती हालत देखकर कृष्ण को बुलाने जाती है। कविता में प्रेम, विरह और मित्रता की भावना दिखाई गई है।
+    </div>
+</section>
+
+<section class="card" id="characters">
+    <h2>👥 7. Important Characters</h2>
+
+    <div class="word">
+        <b>1. Radha:</b><br>
+        Krishna से दूर होने के कारण दुखी है। वह बहुत रोती है और दिन-प्रतिदिन कमजोर होती जाती है।
+    </div>
+
+    <div class="word">
+        <b>2. Radha's Friend:</b><br>
+        वह कविता की वक्ता है। वह Radha की हालत बताने के लिए Krishna के पास जाती है।
+    </div>
+
+    <div class="word">
+        <b>3. Madhava (Krishna):</b><br>
+        वह Radha के प्रिय हैं। Radha की सहेली उनसे मिलने और Radha की मदद करने की विनती करती है।
+    </div>
+
+    <div class="highlight">
+        <b>Exam Point:</b><br>
+        कविता में बोलने वाली Radha की सहेली है, स्वयं Radha नहीं।
+    </div>
+</section>
+
+<section class="card" id="crescent">
+    <h2>🌙 8. Meaning of Crescent</h2>
+    <p><b>Crescent</b> means the thin curved shape of the moon.</p>
+    <p>The poet compares Radha's declining health with the thin crescent moon. Radha is becoming weaker and thinner because of her sadness.</p>
+
+    <div class="highlight">
+        <h3>इस तुलना का अर्थ</h3>
+        <p>जैसे चाँद का पतला आकार बहुत नाजुक दिखाई देता है, वैसे ही राधा की हालत भी बहुत कमजोर हो गई है। यह तुलना उसके दुख की गंभीरता बताती है।</p>
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>🔤 9. Word Meanings</h2>
+    <div class="word"><b>Crescent:</b> अर्धचंद्र / पतला चाँद</div>
+    <div class="word"><b>Carved:</b> काटकर आकार बनाना</div>
+    <div class="word"><b>River:</b> नदी</div>
+    <div class="word"><b>Broods:</b> दुखी होकर लगातार सोचना</div>
+    <div class="word"><b>Bank:</b> नदी का किनारा</div>
+    <div class="word"><b>Hurt:</b> आहत / दुखी</div>
+    <div class="word"><b>Confused:</b> उलझन में</div>
+    <div class="word"><b>Banish:</b> दूर करना / निकाल देना</div>
+    <div class="word"><b>Cease:</b> रुकना / बंद करना</div>
+    <div class="word"><b>Joy:</b> खुशी</div>
+    <div class="word"><b>Madhava:</b> भगवान कृष्ण का एक नाम</div>
+    <div class="word"><b>Separation:</b> बिछड़ना / विरह</div>
+    <div class="word"><b>Thinner:</b> अधिक पतला</div>
+    <div class="word"><b>Report:</b> समाचार / जानकारी देना</div>
+    <div class="word"><b>Worried:</b> चिंतित</div>
+</section>
+
+<section class="card" id="features">
+    <h2>🎨 10. Poetic Devices</h2>
+
+    <h3>1. Metaphor (रूपक)</h3>
+    <p>The poet uses the crescent moon to express Radha's declining physical condition.</p>
+
+    <h3>2. Hyperbole (अतिशयोक्ति)</h3>
+    <p>The description of Radha's tears carving a river is an exaggeration used to show the depth of her sorrow.</p>
+
+    <h3>3. Imagery (चित्रात्मकता)</h3>
+    <p>The river of tears and the thin crescent moon create strong pictures in the reader's mind.</p>
+
+    <h3>4. Repetition (पुनरावृत्ति)</h3>
+    <p>The repeated use of the idea of becoming thinner emphasizes Radha's declining condition.</p>
+
+    <div class="highlight">
+        <b>Exam Point:</b><br>
+        Hyperbole and imagery are important poetic features of this poem.
+    </div>
+</section>
+
+<section class="card" id="points">
+    <h2>⭐ 11. Important Points for Exam</h2>
+    <ul>
+        <li>The poem is written by Vidyapati.</li>
+        <li>Vidyapati is known as Maithil Kokil.</li>
+        <li>The poem is translated from Maithili.</li>
+        <li>Radha is separated from Krishna.</li>
+        <li>Radha's friend is the speaker of the poem.</li>
+        <li>The friend reports Radha's condition to Madhava.</li>
+        <li>Radha cries so much that her tears seem to form a river.</li>
+        <li>Radha gives unrelated answers to questions.</li>
+        <li>Radha's friends hope that her happiness will return.</li>
+        <li>Radha becomes thinner than the crescent moon.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>❓ 12. Short Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. Who is the poet of "Thinner Than a Crescent"?</b>
+        <p>Ans. Vidyapati is the poet of "Thinner Than a Crescent".</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. Where was Vidyapati born?</b>
+        <p>Ans. Vidyapati was born in Bisapi village in Madhubani district of Bihar.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. What is Vidyapati popularly known as?</b>
+        <p>Ans. He is popularly known as Maithil Kokil.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q4. Why is Radha crying?</b>
+        <p>Ans. Radha is crying because she is separated from Lord Krishna.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q5. Which two feelings of Radha are mentioned by her friend?</b>
+        <p>Ans. Her friend mentions that Radha is hurt and confused.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q6. To whom does the friend make a report?</b>
+        <p>Ans. The friend makes a report to Lord Krishna, also called Madhava.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q7. What do Radha's friends believe?</b>
+        <p>Ans. They believe that Radha's joy may come again.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q8. Why did Radha's friend run to Lord Krishna?</b>
+        <p>Ans. She ran to tell Krishna about Radha's worsening condition.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q9. What does "Madhava" refer to?</b>
+        <p>Ans. Madhava is another name for Lord Krishna.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q10. What does the crescent moon suggest?</b>
+        <p>Ans. It suggests Radha's declining health and weakness.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>📝 13. Long Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. Describe Radha's condition as reported by her friend.</b>
+        <p>Ans. Radha is deeply sad because she has been separated from Krishna. She cries so much that her tears seem to form a river. She sits beside it and thinks sadly. When someone asks her a question, she gives an unrelated answer. Her friends are worried about her. She is becoming thinner and weaker every day. Her friend runs to Krishna to report her condition.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. Why is Radha's friend worried?</b>
+        <p>Ans. Radha's friend is worried because Radha is suffering from the pain of separation from Krishna. She cries continuously, remains confused and is becoming weaker day by day. Her friend fears that her condition may become worse. Therefore, she runs to Krishna and asks him to understand Radha's condition.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. Explain the significance of the title "Thinner Than a Crescent".</b>
+        <p>Ans. The title refers to the condition of Radha. A crescent is the thin, curved shape of the moon. Radha is becoming so weak and thin because of her sadness that her friend compares her with the crescent moon. This comparison shows the depth of Radha's suffering and the urgency of the situation.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q4. What is the central idea of the poem?</b>
+        <p>Ans. The poem describes the pain of separation through Radha's suffering. She loves Krishna deeply and cannot bear his absence. Her friend reports her condition to Krishna. The poem highlights deep love, emotional suffering and the caring nature of friendship.</p>
+    </div>
+</section>
+
+<section class="card" id="revision">
+    <h2>⚡ 14. Quick Revision</h2>
+    <div class="highlight">
+        <h3>One-Minute Revision</h3>
+        <ul>
+            <li><b>Poem:</b> Thinner Than a Crescent</li>
+            <li><b>Poet:</b> Vidyapati</li>
+            <li><b>Popular Title:</b> Maithil Kokil</li>
+            <li><b>Main Characters:</b> Radha, her friend and Krishna</li>
+            <li><b>Speaker:</b> Radha's friend</li>
+            <li><b>Madhava:</b> Lord Krishna</li>
+            <li><b>Radha's Condition:</b> Hurt and confused</li>
+            <li><b>Crescent:</b> Thin curved moon</li>
+            <li><b>Main Theme:</b> Pain of separation</li>
+            <li><b>Poetic Features:</b> Hyperbole and imagery</li>
+        </ul>
+    </div>
+    <p><b>Exam Tip:</b> Poet's name, Radha's condition, the speaker, Madhava and the meaning of the title जरूर याद करें।</p>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🧠 15. Online MCQ Test</h2>
+    <p>सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question" data-answer="b">
+            <p>1. Who wrote "Thinner Than a Crescent"?</p>
+            <label><input type="radio" name="q1" value="a"> Alexander Pope</label>
+            <label><input type="radio" name="q1" value="b"> Vidyapati</label>
+            <label><input type="radio" name="q1" value="c"> William Cowper</label>
+            <label><input type="radio" name="q1" value="d"> Durga Prasad Panda</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>2. What is Vidyapati known as?</p>
+            <label><input type="radio" name="q2" value="a"> Maithil Kokil</label>
+            <label><input type="radio" name="q2" value="b"> Madhava</label>
+            <label><input type="radio" name="q2" value="c"> Maithil Raja</label>
+            <label><input type="radio" name="q2" value="d"> Great King</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>3. Why is Radha crying?</p>
+            <label><input type="radio" name="q3" value="a"> She is hungry</label>
+            <label><input type="radio" name="q3" value="b"> She is angry with her friends</label>
+            <label><input type="radio" name="q3" value="c"> She is separated from Krishna</label>
+            <label><input type="radio" name="q3" value="d"> She has lost her home</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>4. Who is the speaker in the poem?</p>
+            <label><input type="radio" name="q4" value="a"> Radha</label>
+            <label><input type="radio" name="q4" value="b"> Radha's friend</label>
+            <label><input type="radio" name="q4" value="c"> Krishna</label>
+            <label><input type="radio" name="q4" value="d"> Vidyapati</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>5. To whom does the friend make a report?</p>
+            <label><input type="radio" name="q5" value="a"> Radha</label>
+            <label><input type="radio" name="q5" value="b"> Her mother</label>
+            <label><input type="radio" name="q5" value="c"> Her friends</label>
+            <label><input type="radio" name="q5" value="d"> Lord Krishna</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>6. What does "Madhava" mean?</p>
+            <label><input type="radio" name="q6" value="a"> Lord Krishna</label>
+            <label><input type="radio" name="q6" value="b"> Lord Shiva</label>
+            <label><input type="radio" name="q6" value="c"> Lord Rama</label>
+            <label><input type="radio" name="q6" value="d"> A poet</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>7. What does "Crescent" mean?</p>
+            <label><input type="radio" name="q7" value="a"> Full moon</label>
+            <label><input type="radio" name="q7" value="b"> Sun</label>
+            <label><input type="radio" name="q7" value="c"> Thin curved moon</label>
+            <label><input type="radio" name="q7" value="d"> Star</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>8. What does "Broods" mean?</p>
+            <label><input type="radio" name="q8" value="a"> Laughs happily</label>
+            <label><input type="radio" name="q8" value="b"> Thinks sadly</label>
+            <label><input type="radio" name="q8" value="c"> Sings loudly</label>
+            <label><input type="radio" name="q8" value="d"> Runs quickly</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>9. Where was Vidyapati born?</p>
+            <label><input type="radio" name="q9" value="a"> Patna</label>
+            <label><input type="radio" name="q9" value="b"> Delhi</label>
+            <label><input type="radio" name="q9" value="c"> Kolkata</label>
+            <label><input type="radio" name="q9" value="d"> Bisapi, Madhubani</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>10. What is the main theme of the poem?</p>
+            <label><input type="radio" name="q10" value="a"> Pain of separation</label>
+            <label><input type="radio" name="q10" value="b"> War and victory</label>
+            <label><input type="radio" name="q10" value="c"> City life</label>
+            <label><input type="radio" name="q10" value="d"> Wealth and fame</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</section>
+
+<center>
+    <a class="back" href="english10.html">⬅ Back to English</a>
+</center>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="block";
+    result.innerHTML=
+        "🎉 Your Score: "+score+" / "+questions.length+
+        "<br>Attempted: "+attempted+" / "+questions.length+
+        (score>=8?"<br>Excellent! बहुत अच्छा! 🌟":
+        score>=5?"<br>Good! थोड़ा और अभ्यास करें। 👍":
+        "<br>Notes फिर से पढ़ें और कोशिश करें। 💪");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="none";
+    result.innerHTML="";
+}
+</script>
+
+</body>
+</html>

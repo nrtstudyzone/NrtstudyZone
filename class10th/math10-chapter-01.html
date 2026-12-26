@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Numbers | Class 10 Mathematics | NRT Study Zone</title>
+
+<style>
+    .chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.preview-btn{
+    background:linear-gradient(135deg,#0891b2,#2563eb);
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.home-btn{
+    background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+
+@media(max-width:600px){
+    .chapter-navigation{
+        flex-direction:column;
+    }
+    .chapter-navigation a{
+        width:100%;
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f0f9ff;
+ color:#26334d;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#075985,#2563eb,#7c3aed);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:29px}
+header p{margin-top:7px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;
+ z-index:1001;background:#172554;color:white;
+ border:0;border-radius:10px;
+ padding:9px 15px;font-size:25px;cursor:pointer;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;
+ width:270px;height:100%;
+ background:#172554;color:white;
+ padding:75px 18px 25px;
+ overflow-y:auto;z-index:1000;
+ transition:.35s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#67e8f9;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:9px 12px;margin:7px 0;
+ border-radius:8px;background:#ffffff12;
+}
+.sidebar a:hover{background:#38bdf8;color:#172554}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{
+ background:white;margin:20px 0;padding:22px;
+ border-radius:15px;
+ border-left:6px solid #0ea5e9;
+ box-shadow:0 4px 14px #00000012;
+}
+.card h2{color:#0369a1;margin-bottom:12px}
+.card h3{color:#7c3aed;margin:13px 0 7px}
+.formula{
+ background:#ede9fe;color:#4c1d95;
+ padding:13px;border-radius:9px;
+ margin:10px 0;font-weight:bold;
+ text-align:center;
+}
+.example{
+ background:#ecfeff;padding:13px;
+ border-left:4px solid #06b6d4;
+ border-radius:8px;margin:10px 0;
+}
+.note{
+ background:#fef3c7;padding:13px;
+ border-radius:9px;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#dbeafe;color:#1e40af}
+.quiz-question{
+ background:#f8fafc;padding:15px;
+ margin:15px 0;border-radius:10px;
+ border:1px solid #e2e8f0;
+}
+.quiz-question label{
+ display:block;padding:7px;margin:5px 0;
+ border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#b91c1c}
+.submit-btn{
+ background:#2563eb;color:white;border:0;
+ padding:11px 22px;border-radius:8px;
+ font-size:16px;cursor:pointer;margin:8px 5px 0 0;
+}
+.result{font-weight:bold;margin-top:15px;font-size:18px}
+footer{
+ background:#172554;color:white;text-align:center;
+ padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:6px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📘 Chapter 01 Topics</h3>
+<a href="#intro">Introduction</a>
+<a href="#types">Types of Numbers</a>
+<a href="#euclid">Euclid's Division Lemma</a>
+<a href="#hcf">HCF by Euclid Algorithm</a>
+<a href="#prime">Prime Factorisation</a>
+<a href="#irrational">Irrational Numbers</a>
+<a href="#decimal">Decimal Expansion</a>
+<a href="#formulas">Important Formulas</a>
+<a href="#examples">Solved Examples</a>
+<a href="#practice">Practice Questions</a>
+<a href="#quiz">MCQ Test</a>
+<a href="mathematics10.html">⬅ Back to Mathematics</a>
+</nav>
+
+<header>
+<h1>Chapter 01: Real Numbers</h1>
+<p>वास्तविक संख्याएँ | Class 10 Bihar Board</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. Introduction (परिचय)</h2>
+<p>संख्याओं का वह समूह जिसमें परिमेय और अपरिमेय दोनों संख्याएँ शामिल होती हैं, वास्तविक संख्याएँ कहलाती हैं।</p>
+
+<div class="formula">
+वास्तविक संख्याएँ = परिमेय संख्याएँ + अपरिमेय संख्याएँ
+</div>
+
+<div class="example">
+उदाहरण: 2, -5, 1/2, 0.75, √2, √3, π आदि वास्तविक संख्याएँ हैं।
+</div>
+</section>
+
+<section class="card" id="types">
+<h2>2. Types of Numbers (संख्याओं के प्रकार)</h2>
+
+<h3>1. प्राकृतिक संख्याएँ (Natural Numbers)</h3>
+<p>गिनती की संख्याएँ प्राकृतिक संख्याएँ कहलाती हैं।</p>
+<div class="formula">N = {1, 2, 3, 4, 5, ...}</div>
+
+<h3>2. पूर्ण संख्याएँ (Whole Numbers)</h3>
+<p>प्राकृतिक संख्याओं में शून्य जोड़ने पर पूर्ण संख्याएँ मिलती हैं।</p>
+<div class="formula">W = {0, 1, 2, 3, 4, ...}</div>
+
+<h3>3. पूर्णांक (Integers)</h3>
+<p>धनात्मक, ऋणात्मक और शून्य वाली संख्याएँ पूर्णांक कहलाती हैं।</p>
+<div class="formula">Z = {..., -3, -2, -1, 0, 1, 2, 3, ...}</div>
+
+<h3>4. परिमेय संख्याएँ (Rational Numbers)</h3>
+<p>जो संख्या p/q के रूप में लिखी जा सके, जहाँ p और q पूर्णांक हों तथा q ≠ 0 हो।</p>
+<div class="formula">p/q, जहाँ q ≠ 0</div>
+<div class="example">उदाहरण: 2/3, -5/7, 4, 0.5</div>
+
+<h3>5. अपरिमेय संख्याएँ (Irrational Numbers)</h3>
+<p>जो संख्या p/q के रूप में नहीं लिखी जा सकती, वह अपरिमेय संख्या कहलाती है।</p>
+<div class="example">उदाहरण: √2, √3, √5, π</div>
+
+<h3>6. वास्तविक संख्याएँ (Real Numbers)</h3>
+<p>सभी परिमेय और अपरिमेय संख्याओं का समूह वास्तविक संख्याएँ कहलाता है।</p>
+</section>
+
+<section class="card" id="euclid">
+<h2>3. Euclid's Division Lemma</h2>
+<p>यूक्लिड विभाजन प्रमेय के अनुसार, दो धनात्मक पूर्णांकों a और b के लिए ऐसी अद्वितीय संख्याएँ q और r होती हैं कि:</p>
+
+<div class="formula">a = bq + r, जहाँ 0 ≤ r &lt; b</div>
+
+<p>यहाँ:</p>
+<ul>
+<li>a = भाज्य (Dividend)</li>
+<li>b = भाजक (Divisor)</li>
+<li>q = भागफल (Quotient)</li>
+<li>r = शेषफल (Remainder)</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> 17 को 5 से भाग दीजिए।<br>
+17 = 5 × 3 + 2<br>
+यहाँ भागफल = 3 और शेषफल = 2।
+</div>
+</section>
+
+<section class="card" id="hcf">
+<h2>4. HCF by Euclid's Division Algorithm</h2>
+<p>HCF वह सबसे बड़ी संख्या है जो दी गई संख्याओं को पूरी तरह विभाजित करती है।</p>
+
+<h3>हल करने की विधि</h3>
+<ol>
+<li>बड़ी संख्या को छोटी संख्या से भाग दें।</li>
+<li>यदि शेषफल शून्य नहीं है, तो पिछले भाजक को शेषफल से भाग दें।</li>
+<li>यह प्रक्रिया शेषफल शून्य आने तक दोहराएँ।</li>
+<li>अंतिम गैर-शून्य शेषफल ही HCF होगा।</li>
+</ol>
+
+<div class="example">
+<strong>उदाहरण: 135 और 225 का HCF निकालें।</strong><br><br>
+225 = 135 × 1 + 90<br>
+135 = 90 × 1 + 45<br>
+90 = 45 × 2 + 0<br><br>
+अतः <b>HCF = 45</b>
+</div>
+</section>
+
+<section class="card" id="prime">
+<h2>5. Fundamental Theorem of Arithmetic</h2>
+<p>प्रत्येक संयुक्त संख्या को अभाज्य संख्याओं के गुणनफल के रूप में अद्वितीय तरीके से लिखा जा सकता है (अभाज्य गुणनखंडों के क्रम को छोड़कर)।</p>
+
+<div class="example">
+<strong>उदाहरण: 60 का अभाज्य गुणनखंड कीजिए।</strong><br><br>
+60 = 2 × 30<br>
+= 2 × 2 × 15<br>
+= 2 × 2 × 3 × 5<br><br>
+<div class="formula">60 = 2² × 3 × 5</div>
+</div>
+
+<h3>HCF और LCM का संबंध</h3>
+दो धनात्मक पूर्णांकों के लिए:
+
+<div class="formula">
+HCF × LCM = पहली संख्या × दूसरी संख्या
+</div>
+
+<div class="example">
+<strong>उदाहरण:</strong> 12 और 18 का HCF = 6 तथा LCM = 36।<br>
+6 × 36 = 12 × 18 = 216
+</div>
+</section>
+
+<section class="card" id="irrational">
+<h2>6. Irrational Numbers (अपरिमेय संख्याएँ)</h2>
+<p>ऐसी संख्याएँ जिन्हें p/q के रूप में व्यक्त नहीं किया जा सकता, अपरिमेय संख्याएँ कहलाती हैं।</p>
+
+<h3>उदाहरण: √2 एक अपरिमेय संख्या है।</h3>
+<p>मान लेते हैं कि √2 = p/q, जहाँ p और q सह-अभाज्य धनात्मक पूर्णांक हैं।</p>
+
+<div class="example">
+√2 = p/q<br>
+2 = p²/q²<br>
+p² = 2q²<br><br>
+इससे p² सम है, इसलिए p भी सम होगा।<br>
+मान लें p = 2k।<br><br>
+4k² = 2q²<br>
+q² = 2k²<br><br>
+इससे q भी सम होगा।<br>
+अर्थात p और q दोनों सम हैं। यह इस बात के विरुद्ध है कि वे सह-अभाज्य हैं।<br><br>
+अतः हमारी मान्यता गलत है और <b>√2 अपरिमेय है।</b>
+</div>
+
+<div class="note">
+<strong>याद रखें:</strong> √2, √3 और √5 अपरिमेय संख्याएँ हैं। लेकिन √4 = 2 एक परिमेय संख्या है।
+</div>
+</section>
+
+<section class="card" id="decimal">
+<h2>7. Decimal Expansion (दशमलव प्रसार)</h2>
+<p>परिमेय संख्याओं का दशमलव प्रसार दो प्रकार का होता है:</p>
+
+<h3>1. सांत दशमलव (Terminating Decimal)</h3>
+<p>जिस दशमलव का अंत हो जाता है।</p>
+<div class="example">
+1/2 = 0.5<br>
+3/4 = 0.75<br>
+7/8 = 0.875
+</div>
+
+<h3>2. असांत आवर्ती दशमलव (Non-Terminating Recurring Decimal)</h3>
+<p>जिस दशमलव का अंत नहीं होता, लेकिन अंकों का एक समूह बार-बार दोहराता है।</p>
+<div class="example">
+1/3 = 0.3333...<br>
+2/11 = 0.181818...
+</div>
+
+<h3>महत्वपूर्ण नियम</h3>
+<p>यदि p/q सरलतम रूप में है और q का अभाज्य गुणनखंड केवल 2 और 5 हैं, तो दशमलव प्रसार सांत होगा।</p>
+
+<div class="formula">
+q = 2ᵐ × 5ⁿ
+</div>
+
+<p>यदि q में 2 और 5 के अलावा कोई अन्य अभाज्य गुणनखंड है, तो दशमलव प्रसार असांत आवर्ती होगा।</p>
+
+<div class="example">
+<strong>उदाहरण 1:</strong> 7/20<br>
+20 = 2² × 5<br>
+इसलिए दशमलव सांत है। 7/20 = 0.35<br><br>
+
+<strong>उदाहरण 2:</strong> 5/6<br>
+6 = 2 × 3<br>
+इसमें 3 भी है, इसलिए दशमलव असांत आवर्ती है।<br>
+5/6 = 0.8333...
+</div>
+</section>
+
+<section class="card" id="formulas">
+<h2>8. Important Formulas & Facts</h2>
+
+<div class="formula">a = bq + r, 0 ≤ r &lt; b</div>
+<div class="formula">HCF × LCM = दो संख्याओं का गुणनफल</div>
+<div class="formula">√a × √a = a (a ≥ 0)</div>
+<div class="formula">यदि q = 2ᵐ × 5ⁿ, तो p/q का दशमलव सांत होगा (सरलतम रूप में)।</div>
+
+<ul>
+<li>सबसे छोटी अभाज्य संख्या = 2</li>
+<li>2 एकमात्र सम अभाज्य संख्या है।</li>
+<li>1 न तो अभाज्य है और न ही भाज्य।</li>
+<li>हर पूर्णांक एक परिमेय संख्या है।</li>
+<li>हर परिमेय संख्या वास्तविक संख्या है।</li>
+</ul>
+</section>
+
+<section class="card" id="examples">
+<h2>9. Solved Examples (हल सहित उदाहरण)</h2>
+
+<h3>प्रश्न 1: 96 और 404 का HCF निकालें।</h3>
+<div class="example">
+404 = 96 × 4 + 20<br>
+96 = 20 × 4 + 16<br>
+20 = 16 × 1 + 4<br>
+16 = 4 × 4 + 0<br><br>
+<b>उत्तर: HCF = 4</b>
+</div>
+
+<h3>प्रश्न 2: 72 का अभाज्य गुणनखंड कीजिए।</h3>
+<div class="example">
+72 = 2 × 36<br>
+= 2 × 2 × 18<br>
+= 2 × 2 × 2 × 9<br>
+= 2³ × 3²<br><br>
+<b>उत्तर: 72 = 2³ × 3²</b>
+</div>
+
+<h3>प्रश्न 3: क्या 13/125 का दशमलव प्रसार सांत होगा?</h3>
+<div class="example">
+125 = 5³<br>
+हर का अभाज्य गुणनखंड केवल 5 है।<br>
+अतः दशमलव प्रसार सांत होगा।<br>
+13/125 = 0.104<br><br>
+<b>उत्तर: हाँ, सांत दशमलव।</b>
+</div>
+
+<h3>प्रश्न 4: क्या 7/15 का दशमलव प्रसार सांत होगा?</h3>
+<div class="example">
+15 = 3 × 5<br>
+हर में 3 भी है।<br>
+अतः दशमलव प्रसार असांत आवर्ती होगा।<br><br>
+<b>उत्तर: नहीं, यह असांत आवर्ती है।</b>
+</div>
+</section>
+
+<section class="card" id="practice">
+<h2>10. Practice Questions (अभ्यास प्रश्न)</h2>
+<p>पहले स्वयं हल करने का प्रयास करें।</p>
+<ol>
+<li>135 और 225 का HCF निकालिए।</li>
+<li>156 का अभाज्य गुणनखंड कीजिए।</li>
+<li>क्या 17/40 का दशमलव प्रसार सांत होगा?</li>
+<li>क्या 13/30 का दशमलव प्रसार सांत होगा?</li>
+<li>Euclid's Division Lemma का सूत्र लिखिए।</li>
+<li>√3 परिमेय है या अपरिमेय?</li>
+<li>1 अभाज्य संख्या क्यों नहीं है?</li>
+<li>24 और 36 का HCF तथा LCM निकालिए।</li>
+</ol>
+
+<div class="note">
+<strong>उत्तर जाँचने के लिए:</strong><br>
+1. 45<br>
+2. 2² × 3 × 13<br>
+3. हाँ, सांत (0.425)<br>
+4. नहीं, असांत आवर्ती<br>
+5. a = bq + r, 0 ≤ r &lt; b<br>
+6. अपरिमेय<br>
+7. क्योंकि इसका केवल एक धनात्मक गुणनखंड है।<br>
+8. HCF = 12, LCM = 72
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>11. MCQ Test – Chapter 01</h2>
+<p>सही विकल्प चुनें और Submit Test दबाएँ।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+<p><b>Q1. सबसे छोटी अभाज्य संख्या कौन-सी है?</b></p>
+<label><input type="radio" name="q1" value="a"> 1</label>
+<label><input type="radio" name="q1" value="b"> 2</label>
+<label><input type="radio" name="q1" value="c"> 3</label>
+<label><input type="radio" name="q1" value="d"> 0</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q2. 1 किस प्रकार की संख्या है?</b></p>
+<label><input type="radio" name="q2" value="a"> अभाज्य</label>
+<label><input type="radio" name="q2" value="b"> भाज्य</label>
+<label><input type="radio" name="q2" value="c"> न अभाज्य, न भाज्य</label>
+<label><input type="radio" name="q2" value="d"> अपरिमेय</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q3. √2 कैसी संख्या है?</b></p>
+<label><input type="radio" name="q3" value="a"> परिमेय</label>
+<label><input type="radio" name="q3" value="b"> अपरिमेय</label>
+<label><input type="radio" name="q3" value="c"> पूर्णांक</label>
+<label><input type="radio" name="q3" value="d"> प्राकृतिक</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q4. Euclid's Division Lemma का सही रूप कौन-सा है?</b></p>
+<label><input type="radio" name="q4" value="a"> a = b + q</label>
+<label><input type="radio" name="q4" value="b"> a = bq + r</label>
+<label><input type="radio" name="q4" value="c"> a = q - r</label>
+<label><input type="radio" name="q4" value="d"> a = br</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q5. 60 का अभाज्य गुणनखंड कौन-सा है?</b></p>
+<label><input type="radio" name="q5" value="a"> 2² × 3 × 5</label>
+<label><input type="radio" name="q5" value="b"> 2 × 3 × 5</label>
+<label><input type="radio" name="q5" value="c"> 2³ × 5</label>
+<label><input type="radio" name="q5" value="d"> 3 × 20</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q6. 1/8 का दशमलव प्रसार कैसा है?</b></p>
+<label><input type="radio" name="q6" value="a"> असांत</label>
+<label><input type="radio" name="q6" value="b"> सांत</label>
+<label><input type="radio" name="q6" value="c"> अपरिमेय</label>
+<label><input type="radio" name="q6" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q7. 2 और 5 के अलावा अन्य अभाज्य गुणनखंड होने पर सरलतम p/q का दशमलव प्रसार कैसा होगा?</b></p>
+<label><input type="radio" name="q7" value="a"> सांत</label>
+<label><input type="radio" name="q7" value="b"> असांत आवर्ती</label>
+<label><input type="radio" name="q7" value="c"> पूर्णांक</label>
+<label><input type="radio" name="q7" value="d"> प्राकृतिक</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q8. 12 और 18 का HCF कितना है?</b></p>
+<label><input type="radio" name="q8" value="a"> 2</label>
+<label><input type="radio" name="q8" value="b"> 3</label>
+<label><input type="radio" name="q8" value="c"> 6</label>
+<label><input type="radio" name="q8" value="d"> 9</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q9. 2 किस प्रकार की संख्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> सम अभाज्य संख्या</label>
+<label><input type="radio" name="q9" value="b"> विषम अभाज्य संख्या</label>
+<label><input type="radio" name="q9" value="c"> भाज्य संख्या</label>
+<label><input type="radio" name="q9" value="d"> अपरिमेय संख्या</label>
+</div>
+
+<div class="quiz-question">
+<p><b>Q10. दो संख्याओं के HCF और LCM का गुणनफल किसके बराबर होता है?</b></p>
+<label><input type="radio" name="q10" value="a"> उनका योग</label>
+<label><input type="radio" name="q10" value="b"> उनका अंतर</label>
+<label><input type="radio" name="q10" value="c"> उनका गुणनफल</label>
+<label><input type="radio" name="q10" value="d"> उनका भागफल</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="submit-btn" onclick="resetQuiz()">Retry Test</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+<!-- Chapter Navigation -->
+<div class="chapter-navigation">
+
+    <a href="mathematics10.html" class="preview-btn">
+        ⬅ Preview
+    </a>
+
+    <a href="mathematics10.html" class="home-btn">
+        🏠 All Chapters
+    </a>
+
+    <a href="math10-chapter-02.html" class="next-btn">
+        Next Chapter ➜
+    </a>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Keep Learning, Keep Growing!</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+
+ const answers={
+ q1:"b",q2:"c",q3:"b",q4:"b",q5:"a",
+ q6:"b",q7:"b",q8:"c",q9:"a",q10:"c"
+ };
+
+ let score=0;
+ const questions=document.querySelectorAll(".quiz-question");
+
+ questions.forEach((question,index)=>{
+  const name="q"+(index+1);
+  const selected=document.querySelector('input[name="'+name+'"]:checked');
+
+  question.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===answers[name]){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==answers[name]){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===answers[name]){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "Your Score: "+score+" / 10"+
+ (score>=8?" 🎉 Excellent!":
+ score>=5?" 👍 Good Try!":" 📚 Keep Practising!");
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+ document.querySelectorAll(".quiz-question label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

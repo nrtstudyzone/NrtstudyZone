@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active and Passive Voice | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f8f5ff;
+    color:#30264b;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(120deg,#581c87,#9333ea,#ec4899);
+    color:white;
+    text-align:center;
+    padding:45px 20px;
+}
+
+header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:15px;
+}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#7e22ce;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    font-size:23px;
+    cursor:pointer;
+    box-shadow:0 3px 12px #0003;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    background:linear-gradient(180deg,#3b0764,#7e22ce,#be185d);
+    padding:75px 18px 25px;
+    overflow-y:auto;
+    transition:0.35s;
+    z-index:1000;
+    box-shadow:4px 0 15px #0003;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.sidebar h3{
+    color:white;
+    text-align:center;
+    margin-bottom:18px;
+    border-bottom:1px solid #ffffff66;
+    padding-bottom:12px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 13px;
+    margin:7px 0;
+    border-radius:8px;
+    background:#ffffff18;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#fce7f3;
+    color:#581c87;
+    padding-left:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:22px;
+}
+
+.card{
+    background:white;
+    padding:23px;
+    margin:22px 0;
+    border-radius:15px;
+    box-shadow:0 4px 15px #6b21a81a;
+    border-left:6px solid #a855f7;
+}
+
+.card h2{
+    color:#7e22ce;
+    margin-bottom:12px;
+    font-size:22px;
+}
+
+.card h3{
+    color:#be185d;
+    margin:15px 0 8px;
+}
+
+.highlight{
+    background:#f3e8ff;
+    padding:13px;
+    border-radius:10px;
+    margin:12px 0;
+}
+
+.example{
+    background:#fdf2f8;
+    border-left:4px solid #ec4899;
+    padding:12px;
+    margin:12px 0;
+    border-radius:7px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+    background:white;
+}
+
+th,td{
+    border:1px solid #e9d5ff;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#7e22ce;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#faf5ff;
+}
+
+.note{
+    background:#fff7ed;
+    border-left:5px solid #f97316;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+.question{
+    background:#faf5ff;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+    border:1px solid #e9d5ff;
+}
+
+.question label{
+    display:block;
+    padding:6px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.question label.correct{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.question label.wrong{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.question input{
+    margin-right:8px;
+}
+
+.submit-btn{
+    background:linear-gradient(120deg,#7e22ce,#db2777);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:12px;
+}
+
+.result{
+    font-weight:bold;
+    margin-top:15px;
+    font-size:18px;
+    color:#7e22ce;
+}
+
+.back-btn{
+    display:inline-block;
+    background:#581c87;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:8px;
+    margin:15px 0 25px;
+}
+
+footer{
+    background:#3b0764;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:23px;}
+    .container{padding:13px;}
+    .card{padding:16px;}
+    table{font-size:13px;}
+    th,td{padding:7px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro" onclick="closeMenu()">1. Introduction</a>
+    <a href="#meaning" onclick="closeMenu()">2. Meaning of Voice</a>
+    <a href="#active" onclick="closeMenu()">3. Active Voice</a>
+    <a href="#passive" onclick="closeMenu()">4. Passive Voice</a>
+    <a href="#difference" onclick="closeMenu()">5. Difference</a>
+    <a href="#structure" onclick="closeMenu()">6. Basic Structure</a>
+    <a href="#tense" onclick="closeMenu()">7. Tense-wise Rules</a>
+    <a href="#rules" onclick="closeMenu()">8. Conversion Rules</a>
+    <a href="#pronoun" onclick="closeMenu()">9. Pronoun Changes</a>
+    <a href="#examples" onclick="closeMenu()">10. Examples</a>
+    <a href="#practice" onclick="closeMenu()">11. Practice Questions</a>
+    <a href="#quiz" onclick="closeMenu()">12. MCQ Test</a>
+</nav>
+
+<header>
+    <h1>Chapter 05: Active and Passive Voice</h1>
+    <p>English Grammar | NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>🌟 1. Introduction</h2>
+    <p>English Grammar में Voice एक महत्वपूर्ण topic है। Voice से पता चलता है कि वाक्य में Subject स्वयं काम कर रहा है या उस पर काम किया जा रहा है।</p>
+
+    <div class="highlight">
+        <b>Example:</b><br>
+        Ram writes a letter. (राम एक पत्र लिखता है।)<br>
+        A letter is written by Ram. (एक पत्र राम द्वारा लिखा जाता है।)
+    </div>
+
+    <p>इन दोनों वाक्यों का अर्थ लगभग समान है, लेकिन इनकी sentence structure अलग है।</p>
+</section>
+
+<section class="card" id="meaning">
+    <h2>📖 2. Meaning of Voice (Voice का अर्थ)</h2>
+    <p>Voice is the form of a verb that shows whether the subject does the action or receives the action.</p>
+
+    <p><b>हिंदी में:</b> Verb के जिस रूप से पता चलता है कि Subject काम करता है या उस पर काम होता है, उसे Voice कहते हैं।</p>
+
+    <h3>Types of Voice</h3>
+    <div class="highlight">
+        1. Active Voice (कर्तृवाच्य)<br>
+        2. Passive Voice (कर्मवाच्य)
+    </div>
+</section>
+
+<section class="card" id="active">
+    <h2>🟣 3. Active Voice (कर्तृवाच्य)</h2>
+    <p>जब Subject स्वयं कोई कार्य करता है, तो वाक्य Active Voice में होता है।</p>
+
+    <div class="highlight">
+        <b>Structure:</b><br>
+        Subject + Verb + Object
+    </div>
+
+    <div class="example">
+        1. Ram reads a book.<br>
+        2. She writes a letter.<br>
+        3. They play cricket.<br>
+        4. The teacher teaches English.
+    </div>
+
+    <p>इन सभी वाक्यों में Subject स्वयं काम कर रहा है। इसलिए ये Active Voice हैं।</p>
+</section>
+
+<section class="card" id="passive">
+    <h2>🌸 4. Passive Voice (कर्मवाच्य)</h2>
+    <p>जब वाक्य में Subject के बजाय Object पर अधिक ध्यान दिया जाता है और उस पर कार्य होने की बात बताई जाती है, तो वाक्य Passive Voice में होता है।</p>
+
+    <div class="highlight">
+        <b>Basic Structure:</b><br>
+        Object + Helping Verb + V3 + (by + Subject)
+    </div>
+
+    <div class="example">
+        Active: Ram reads a book.<br>
+        Passive: A book is read by Ram.
+    </div>
+
+    <div class="example">
+        Active: She writes a letter.<br>
+        Passive: A letter is written by her.
+    </div>
+
+    <div class="note">
+        <b>याद रखें:</b> Passive Voice में Main Verb की Third Form (V3) का प्रयोग होता है।
+    </div>
+</section>
+
+<section class="card" id="difference">
+    <h2>⚖️ 5. Difference Between Active and Passive Voice</h2>
+
+    <table>
+        <tr>
+            <th>Active Voice</th>
+            <th>Passive Voice</th>
+        </tr>
+        <tr>
+            <td>Subject पहले आता है।</td>
+            <td>Object पहले आता है।</td>
+        </tr>
+        <tr>
+            <td>Subject काम करता है।</td>
+            <td>Subject पर काम होता है।</td>
+        </tr>
+        <tr>
+            <td>Verb का सामान्य रूप प्रयोग होता है।</td>
+            <td>Be verb + V3 प्रयोग होता है।</td>
+        </tr>
+        <tr>
+            <td>Ram cleans the room.</td>
+            <td>The room is cleaned by Ram.</td>
+        </tr>
+    </table>
+</section>
+
+<section class="card" id="structure">
+    <h2>🧩 6. Basic Structure of Passive Voice</h2>
+
+    <div class="highlight">
+        <h3>Active Voice</h3>
+        Subject + Verb + Object
+    </div>
+
+    <div class="highlight">
+        <h3>Passive Voice</h3>
+        Object + Helping Verb + V3 + by + Subject
+    </div>
+
+    <p><b>Example:</b></p>
+    <div class="example">
+        Active: Mohan helps Sohan.<br><br>
+        Subject = Mohan<br>
+        Verb = helps<br>
+        Object = Sohan<br><br>
+        Passive: Sohan is helped by Mohan.
+    </div>
+</section>
+
+<section class="card" id="tense">
+    <h2>📚 7. Tense-wise Conversion Rules</h2>
+    <p>Passive Voice बनाते समय Tense के अनुसार Helping Verb बदलती है। Main Verb हमेशा V3 में रहती है।</p>
+
+    <h3>Present Tense</h3>
+    <table>
+        <tr>
+            <th>Tense</th>
+            <th>Passive Structure</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Simple Present</td>
+            <td>is/am/are + V3</td>
+            <td>A song is sung.</td>
+        </tr>
+        <tr>
+            <td>Present Continuous</td>
+            <td>is/am/are + being + V3</td>
+            <td>A song is being sung.</td>
+        </tr>
+        <tr>
+            <td>Present Perfect</td>
+            <td>has/have + been + V3</td>
+            <td>A song has been sung.</td>
+        </tr>
+    </table>
+
+    <h3>Past Tense</h3>
+    <table>
+        <tr>
+            <th>Tense</th>
+            <th>Passive Structure</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Simple Past</td>
+            <td>was/were + V3</td>
+            <td>A song was sung.</td>
+        </tr>
+        <tr>
+            <td>Past Continuous</td>
+            <td>was/were + being + V3</td>
+            <td>A song was being sung.</td>
+        </tr>
+        <tr>
+            <td>Past Perfect</td>
+            <td>had + been + V3</td>
+            <td>A song had been sung.</td>
+        </tr>
+    </table>
+
+    <h3>Future Tense</h3>
+    <table>
+        <tr>
+            <th>Tense</th>
+            <th>Passive Structure</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Simple Future</td>
+            <td>will + be + V3</td>
+            <td>A song will be sung.</td>
+        </tr>
+    </table>
+
+    <h3>Modal Verbs</h3>
+    <table>
+        <tr>
+            <th>Active Tense</th>
+            <th>Passive Structure</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Can</td>
+            <td>can + be + V3</td>
+            <td>It can be done.</td>
+        </tr>
+        <tr>
+            <td>May</td>
+            <td>may + be + V3</td>
+            <td>It may be done.</td>
+        </tr>
+        <tr>
+            <td>Should</td>
+            <td>should + be + V3</td>
+            <td>It should be done.</td>
+        </tr>
+        <tr>
+            <td>Must</td>
+            <td>must + be + V3</td>
+            <td>It must be done.</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <b>ध्यान दें:</b> सामान्यतः Present Perfect Continuous, Past Perfect Continuous, Future Continuous और Future Perfect Continuous के Passive रूप स्कूल स्तर पर प्रचलित नहीं हैं। हर Tense का Passive बनाना आवश्यक या स्वाभाविक नहीं होता।
+    </div>
+</section>
+
+<section class="card" id="rules">
+    <h2>📌 8. Important Rules of Conversion</h2>
+
+    <h3>Rule 1: Object को Subject बनाएं</h3>
+    <p>Active Voice के Object को Passive Voice में शुरुआत में लिखते हैं।</p>
+    <div class="example">
+        Active: Ram eats an apple.<br>
+        Passive: An apple is eaten by Ram.
+    </div>
+
+    <h3>Rule 2: Helping Verb का सही प्रयोग करें</h3>
+    <p>Tense के अनुसार is, am, are, was, were, been या being का प्रयोग करें।</p>
+
+    <h3>Rule 3: Main Verb की Third Form लगाएं</h3>
+    <div class="example">
+        write → written<br>
+        eat → eaten<br>
+        make → made<br>
+        see → seen<br>
+        do → done
+    </div>
+
+    <h3>Rule 4: Subject को by के बाद लिखें</h3>
+    <div class="example">
+        Active: She helps me.<br>
+        Passive: I am helped by her.
+    </div>
+
+    <h3>Rule 5: Pronoun बदलें</h3>
+    <p>जब Subject को by के बाद लिखते हैं, तो उसके अनुसार Pronoun का रूप बदलता है।</p>
+
+    <h3>Rule 6: हर वाक्य का Passive नहीं बनता</h3>
+    <p>सामान्यतः केवल उन्हीं Active sentences का Passive बनता है जिनमें Object हो और Verb का Passive रूप बन सकता हो।</p>
+
+    <div class="note">
+        जैसे: He sleeps. इसका सामान्य Passive Voice नहीं बनता, क्योंकि इसमें Object नहीं है।
+    </div>
+</section>
+
+<section class="card" id="pronoun">
+    <h2>🔤 9. Pronoun Changes</h2>
+
+    <table>
+        <tr>
+            <th>Active Subject</th>
+            <th>Passive में by के बाद</th>
+        </tr>
+        <tr><td>I</td><td>me</td></tr>
+        <tr><td>We</td><td>us</td></tr>
+        <tr><td>He</td><td>him</td></tr>
+        <tr><td>She</td><td>her</td></tr>
+        <tr><td>They</td><td>them</td></tr>
+        <tr><td>You</td><td>you</td></tr>
+        <tr><td>It</td><td>it</td></tr>
+    </table>
+
+    <div class="example">
+        Active: He teaches me.<br>
+        Passive: I am taught by him.
+    </div>
+</section>
+
+<section class="card" id="examples">
+    <h2>✍️ 10. Important Examples</h2>
+
+    <div class="example">
+        1. Active: She cooks food.<br>
+        Passive: Food is cooked by her.
+    </div>
+
+    <div class="example">
+        2. Active: They are playing football.<br>
+        Passive: Football is being played by them.
+    </div>
+
+    <div class="example">
+        3. Active: He wrote a letter.<br>
+        Passive: A letter was written by him.
+    </div>
+
+    <div class="example">
+        4. Active: The police caught the thief.<br>
+        Passive: The thief was caught by the police.
+    </div>
+
+    <div class="example">
+        5. Active: She has completed the work.<br>
+        Passive: The work has been completed by her.
+    </div>
+
+    <div class="example">
+        6. Active: They will build a house.<br>
+        Passive: A house will be built by them.
+    </div>
+
+    <div class="example">
+        7. Active: You can solve this question.<br>
+        Passive: This question can be solved by you.
+    </div>
+
+    <div class="example">
+        8. Active: Open the door.<br>
+        Passive: Let the door be opened.
+    </div>
+
+    <div class="example">
+        9. Active: Do not waste water.<br>
+        Passive: Let water not be wasted.
+    </div>
+
+    <div class="example">
+        10. Active: Who wrote this book?<br>
+        Passive: By whom was this book written?
+    </div>
+</section>
+
+<section class="card" id="practice">
+    <h2>📝 11. Practice Questions</h2>
+    <p>नीचे दिए गए वाक्यों को Passive Voice में बदलने का प्रयास करें।</p>
+
+    <ol>
+        <li>Ram reads a newspaper.</li>
+        <li>She is singing a song.</li>
+        <li>They played cricket.</li>
+        <li>He has written a letter.</li>
+        <li>My mother cooks food.</li>
+        <li>The teacher praised the boy.</li>
+        <li>We will help the poor.</li>
+        <li>You can do this work.</li>
+        <li>Someone has stolen my pen.</li>
+        <li>Close the window.</li>
+    </ol>
+
+    <details>
+        <summary style="cursor:pointer;color:#7e22ce;font-weight:bold;padding:10px;">
+            📖 Show Answers
+        </summary>
+        <div class="highlight">
+            1. A newspaper is read by Ram.<br>
+            2. A song is being sung by her.<br>
+            3. Cricket was played by them.<br>
+            4. A letter has been written by him.<br>
+            5. Food is cooked by my mother.<br>
+            6. The boy was praised by the teacher.<br>
+            7. The poor will be helped by us.<br>
+            8. This work can be done by you.<br>
+            9. My pen has been stolen.<br>
+            10. Let the window be closed.
+        </div>
+    </details>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🎯 12. Chapter Test – 10 MCQ</h2>
+    <p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+    <form id="quizForm">
+
+        <div class="question" data-answer="b">
+            <p><b>1. Voice कितने प्रकार के होते हैं?</b></p>
+            <label><input type="radio" name="q1" value="a"> One</label>
+            <label><input type="radio" name="q1" value="b"> Two</label>
+            <label><input type="radio" name="q1" value="c"> Three</label>
+            <label><input type="radio" name="q1" value="d"> Four</label>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p><b>2. Passive Voice में Main Verb की कौन-सी form आती है?</b></p>
+            <label><input type="radio" name="q2" value="a"> V1</label>
+            <label><input type="radio" name="q2" value="b"> V2</label>
+            <label><input type="radio" name="q2" value="c"> V3</label>
+            <label><input type="radio" name="q2" value="d"> V4</label>
+        </div>
+
+        <div class="question" data-answer="a">
+            <p><b>3. Active Voice का सही Structure क्या है?</b></p>
+            <label><input type="radio" name="q3" value="a"> Subject + Verb + Object</label>
+            <label><input type="radio" name="q3" value="b"> Object + Verb + Subject</label>
+            <label><input type="radio" name="q3" value="c"> Verb + Object + Subject</label>
+            <label><input type="radio" name="q3" value="d"> Object + Subject + Verb</label>
+        </div>
+
+        <div class="question" data-answer="b">
+            <p><b>4. Simple Present Passive में कौन-सी Helping Verb आती है?</b></p>
+            <label><input type="radio" name="q4" value="a"> was/were</label>
+            <label><input type="radio" name="q4" value="b"> is/am/are</label>
+            <label><input type="radio" name="q4" value="c"> has/have</label>
+            <label><input type="radio" name="q4" value="d"> had</label>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p><b>5. "He writes a letter." का Passive क्या होगा?</b></p>
+            <label><input type="radio" name="q5" value="a"> A letter was written by him.</label>
+            <label><input type="radio" name="q5" value="b"> A letter has written by him.</label>
+            <label><input type="radio" name="q5" value="c"> A letter is written by him.</label>
+            <label><input type="radio" name="q5" value="d"> A letter is writing by him.</label>
+        </div>
+
+        <div class="question" data-answer="a">
+            <p><b>6. "She helps me." का Passive क्या होगा?</b></p>
+            <label><input type="radio" name="q6" value="a"> I am helped by her.</label>
+            <label><input type="radio" name="q6" value="b"> I is helped by she.</label>
+            <label><input type="radio" name="q6" value="c"> Me is helped by her.</label>
+            <label><input type="radio" name="q6" value="d"> I was help by her.</label>
+        </div>
+
+        <div class="question" data-answer="d">
+            <p><b>7. "They played football." का Passive क्या होगा?</b></p>
+            <label><input type="radio" name="q7" value="a"> Football is played by them.</label>
+            <label><input type="radio" name="q7" value="b"> Football has played by them.</label>
+            <label><input type="radio" name="q7" value="c"> Football is being played by them.</label>
+            <label><input type="radio" name="q7" value="d"> Football was played by them.</label>
+        </div>
+
+        <div class="question" data-answer="b">
+            <p><b>8. "Can" का Passive Structure क्या है?</b></p>
+            <label><input type="radio" name="q8" value="a"> can + V3</label>
+            <label><input type="radio" name="q8" value="b"> can + be + V3</label>
+            <label><input type="radio" name="q8" value="c"> can + being + V3</label>
+            <label><input type="radio" name="q8" value="d"> can + been + V3</label>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p><b>9. "He sleeps." का सामान्य Passive क्यों नहीं बनता?</b></p>
+            <label><input type="radio" name="q9" value="a"> इसमें Subject नहीं है।</label>
+            <label><input type="radio" name="q9" value="b"> इसमें Verb नहीं है।</label>
+            <label><input type="radio" name="q9" value="c"> इसमें Object नहीं है।</label>
+            <label><input type="radio" name="q9" value="d"> इसमें Tense नहीं है।</label>
+        </div>
+
+        <div class="question" data-answer="a">
+            <p><b>10. "She has completed the work." का Passive क्या होगा?</b></p>
+            <label><input type="radio" name="q10" value="a"> The work has been completed by her.</label>
+            <label><input type="radio" name="q10" value="b"> The work is completed by her.</label>
+            <label><input type="radio" name="q10" value="c"> The work was completed by her.</label>
+            <label><input type="radio" name="q10" value="d"> The work has completed by her.</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+
+        <div class="result" id="result"></div>
+    </form>
+</section>
+
+<a href="english10.html" class="back-btn">⬅ Back to English</a>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions = document.querySelectorAll(".question");
+    let score = 0;
+
+    questions.forEach((question,index)=>{
+        const correct = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const labels = question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct","wrong");
+            const input = label.querySelector("input");
+
+            if(input.value === correct){
+                label.classList.add("correct");
+            }
+
+            if(selected && input === selected && input.value !== correct){
+                label.classList.add("wrong");
+            }
+        });
+
+        if(selected && selected.value === correct){
+            score++;
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 10 " +
+        (score >= 8 ? "🎉 Excellent!" :
+        score >= 5 ? "👍 Good Try!" : "📚 Keep Practising!");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

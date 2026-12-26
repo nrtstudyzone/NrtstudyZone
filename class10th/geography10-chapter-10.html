@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 - मानचित्र अध्ययन | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#fff;color:#303846;line-height:1.7}
+header{text-align:center;padding:25px 15px;border-bottom:3px solid #e5e7eb}
+header h1{color:#263b61;margin:0;font-size:25px}
+header p{color:#64748b;margin:5px}
+.container{max-width:1050px;margin:auto;padding:20px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#243b65;color:white;border:0;padding:10px 14px;border-radius:7px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:white;z-index:1000;padding:65px 15px 20px;overflow-y:auto;box-shadow:3px 0 15px #0002;transition:.3s}
+.sidebar.active{left:0}
+.sidebar h3{color:#243b65}
+.sidebar a{display:block;text-decoration:none;color:#334155;padding:9px 11px;margin:5px 0;background:#f1f5f9;border-radius:6px}
+.sidebar a:hover{background:#dbeafe}
+.module-title{font-size:23px;color:#243b65;border-left:5px solid #64748b;padding-left:12px;margin:20px 0}
+.topic{margin:25px 0}
+.yellow{background:#facc15;color:#543b00;padding:9px 12px;font-weight:bold;border-radius:3px;margin-bottom:12px}
+.green{background:#86d66b;color:#17451a;padding:8px 12px;font-weight:bold;border-radius:3px;margin:15px 0 8px}
+.note{padding:0 10px;margin:8px 0}
+.note ul,.note ol{padding-left:25px}
+.note li{margin:5px 0}
+.example{background:#f0f9ff;border-left:4px solid #38bdf8;padding:10px 13px;margin:12px 0;border-radius:4px}
+.important{background:#fff7ed;border-left:4px solid #f59e0b;padding:10px 13px;margin:12px 0;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #d1d5db;padding:9px;text-align:left}
+th{background:#e2e8f0;color:#243b65}
+hr{border:0;border-top:1px solid #d1d5db;margin:25px 0}
+.question{border:1px solid #e2e8f0;padding:12px;margin:12px 0;border-radius:6px}
+.question label{display:block;padding:5px;margin:4px 0;cursor:pointer;border-radius:4px}
+.question label.correct{background:#bbf7d0;color:#14532d}
+.question label.wrong{background:#fecaca;color:#991b1b}
+.action{background:#243b65;color:white;border:0;padding:10px 17px;border-radius:6px;cursor:pointer;margin:5px}
+.result{padding:12px;margin-top:12px;font-weight:bold;border-radius:6px}
+.navigation{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:30px 0}
+.navigation a{flex:1;min-width:145px;text-align:center;padding:12px;text-decoration:none;color:white;background:#2563eb;border-radius:7px;font-weight:bold}
+.navigation a.home{background:#059669}
+.completion{background:#ecfdf5;border:2px solid #16a34a;padding:20px;border-radius:10px;text-align:center;margin:30px 0}
+.completion h2{color:#166534}
+.completion a{display:inline-block;background:#15803d;color:white;padding:10px 15px;text-decoration:none;border-radius:7px;margin:6px}
+footer{background:#243b65;color:white;text-align:center;padding:18px;margin-top:25px}
+@media(max-width:600px){
+header h1{font-size:21px}
+.container{padding:13px}
+.module-title{font-size:20px}
+table{font-size:13px}
+.navigation{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. मानचित्र का परिचय</a>
+<a href="#elements">2. मानचित्र के तत्व</a>
+<a href="#types">3. मानचित्र के प्रकार</a>
+<a href="#india">4. भारत का सामान्य मानचित्र</a>
+<a href="#rivers">5. भारत की प्रमुख नदियाँ</a>
+<a href="#mountains">6. पर्वत एवं पठार</a>
+<a href="#resources">7. खनिज एवं ऊर्जा क्षेत्र</a>
+<a href="#agriculture">8. कृषि क्षेत्र</a>
+<a href="#bihar">9. बिहार का मानचित्र</a>
+<a href="#directions">10. दिशा एवं पैमाना</a>
+<a href="#practice">11. मानचित्र अभ्यास</a>
+<a href="#questions">12. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">13. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 10 : मानचित्र अध्ययन</h1>
+<p>Map Study</p>
+<p><b>NRT Study Zone | Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<div class="module-title">📘 Module 10: मानचित्र अध्ययन (Map Study)</div>
+
+<section class="topic" id="intro">
+<div class="yellow">1. Introduction to Map (मानचित्र का परिचय)</div>
+<div class="note">
+<p><b>मानचित्र:</b> पृथ्वी की पूरी सतह या उसके किसी भाग का समतल कागज पर निश्चित पैमाने के अनुसार बनाया गया चित्र मानचित्र कहलाता है।</p>
+<div class="green">मानचित्र का महत्व</div>
+<ul>
+<li>स्थान की स्थिति जानने में सहायता करता है।</li>
+<li>नदियों, पर्वतों और मैदानों को समझने में उपयोगी है।</li>
+<li>सड़क और रेल मार्ग पहचानने में मदद करता है।</li>
+<li>कृषि, उद्योग और खनिज क्षेत्रों की जानकारी देता है।</li>
+<li>यात्रा और भौगोलिक अध्ययन में उपयोगी है।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> भारत का राजनीतिक मानचित्र राज्यों और उनकी सीमाओं को दिखाता है।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="elements">
+<div class="yellow">2. Elements of Map (मानचित्र के प्रमुख तत्व)</div>
+<div class="note">
+<div class="green">मानचित्र के मुख्य तत्व</div>
+<ol>
+<li><b>शीर्षक (Title):</b> मानचित्र किस विषय से संबंधित है, यह बताता है।</li>
+<li><b>दिशा (Direction):</b> उत्तर, दक्षिण, पूर्व और पश्चिम की जानकारी देता है।</li>
+<li><b>पैमाना (Scale):</b> मानचित्र की दूरी और वास्तविक दूरी का अनुपात बताता है।</li>
+<li><b>प्रतीक (Symbols):</b> विभिन्न स्थानों और वस्तुओं को चिह्नों से दिखाते हैं।</li>
+<li><b>सूचकांक (Index/Legend):</b> मानचित्र में दिए गए प्रतीकों का अर्थ समझाता है।</li>
+</ol>
+<div class="green">चार मुख्य दिशाएँ</div>
+<table>
+<tr><th>दिशा</th><th>अंग्रेजी नाम</th></tr>
+<tr><td>उत्तर</td><td>North</td></tr>
+<tr><td>दक्षिण</td><td>South</td></tr>
+<tr><td>पूर्व</td><td>East</td></tr>
+<tr><td>पश्चिम</td><td>West</td></tr>
+</table>
+<div class="important"><b>याद रखें:</b> सामान्य मानचित्र में ऊपर की ओर उत्तर दिशा दिखाई जाती है, जब तक अलग से कोई दिशा न बताई गई हो।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="types">
+<div class="yellow">3. Types of Maps (मानचित्र के प्रकार)</div>
+<div class="note">
+<div class="green">1. राजनीतिक मानचित्र (Political Map)</div>
+<p>इसमें देश, राज्य, जिले, शहर और सीमाएँ दिखाई जाती हैं।</p>
+
+<div class="green">2. भौतिक मानचित्र (Physical Map)</div>
+<p>इसमें पर्वत, पठार, मैदान, नदियाँ और समुद्र दिखाए जाते हैं।</p>
+
+<div class="green">3. विषयगत मानचित्र (Thematic Map)</div>
+<p>किसी विशेष विषय जैसे वर्षा, जनसंख्या, कृषि या खनिज का वितरण दिखाता है।</p>
+
+<div class="green">4. स्थलाकृतिक मानचित्र (Topographical Map)</div>
+<p>इसमें भूमि की ऊँचाई, ढाल, नदियों और अन्य भौतिक विशेषताओं का विस्तृत विवरण होता है।</p>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="india">
+<div class="yellow">4. Important Places on India Map (भारत के मानचित्र के महत्वपूर्ण स्थान)</div>
+<div class="note">
+<p>भारत के मानचित्र में राज्यों, केंद्रशासित प्रदेशों, प्रमुख शहरों और भौगोलिक क्षेत्रों की स्थिति पहचानना आवश्यक है।</p>
+
+<div class="green">प्रमुख महानगर</div>
+<table>
+<tr><th>शहर</th><th>राज्य</th></tr>
+<tr><td>नई दिल्ली</td><td>दिल्ली</td></tr>
+<tr><td>मुंबई</td><td>महाराष्ट्र</td></tr>
+<tr><td>कोलकाता</td><td>पश्चिम बंगाल</td></tr>
+<tr><td>चेन्नई</td><td>तमिलनाडु</td></tr>
+<tr><td>बेंगलुरु</td><td>कर्नाटक</td></tr>
+<tr><td>हैदराबाद</td><td>तेलंगाना</td></tr>
+</table>
+
+<div class="green">भारत के पड़ोसी देश</div>
+<ul>
+<li>उत्तर-पश्चिम में पाकिस्तान और अफगानिस्तान।</li>
+<li>उत्तर में चीन, नेपाल और भूटान।</li>
+<li>पूर्व में बांग्लादेश और म्यांमार।</li>
+<li>दक्षिण में समुद्र के पार श्रीलंका और मालदीव।</li>
+</ul>
+
+<div class="green">भारत के प्रमुख भौगोलिक क्षेत्र</div>
+<ol>
+<li>हिमालय पर्वतीय क्षेत्र</li>
+<li>उत्तरी विशाल मैदान</li>
+<li>प्रायद्वीपीय पठार</li>
+<li>भारतीय मरुस्थल</li>
+<li>तटीय मैदान</li>
+<li>द्वीप समूह</li>
+</ol>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="rivers">
+<div class="yellow">5. Major Rivers of India (भारत की प्रमुख नदियाँ)</div>
+<div class="note">
+<p>भारत की नदियाँ सिंचाई, पेयजल, जलविद्युत और परिवहन के लिए महत्वपूर्ण हैं।</p>
+<div class="green">हिमालयी नदियाँ</div>
+<ul>
+<li><b>गंगा:</b> उत्तराखंड से निकलकर उत्तर भारत के मैदानों से बहती है।</li>
+<li><b>यमुना:</b> यमुनोत्री हिमनद क्षेत्र से निकलती है और प्रयागराज में गंगा से मिलती है।</li>
+<li><b>ब्रह्मपुत्र:</b> तिब्बत से निकलकर भारत के उत्तर-पूर्वी भाग में बहती है।</li>
+</ul>
+<div class="green">प्रायद्वीपीय नदियाँ</div>
+<ul>
+<li><b>गोदावरी:</b> प्रायद्वीपीय भारत की सबसे लंबी नदी।</li>
+<li><b>कृष्णा:</b> महाराष्ट्र से निकलकर पूर्व की ओर बहती है।</li>
+<li><b>कावेरी:</b> दक्षिण भारत की प्रमुख नदी।</li>
+<li><b>नर्मदा:</b> पश्चिम की ओर बहकर अरब सागर में मिलती है।</li>
+<li><b>ताप्ती:</b> पश्चिम की ओर बहने वाली प्रमुख नदी।</li>
+<li><b>महानदी:</b> छत्तीसगढ़ और ओडिशा क्षेत्र से होकर बहती है।</li>
+</ul>
+<div class="important"><b>मानचित्र अभ्यास:</b> गंगा, यमुना, ब्रह्मपुत्र, नर्मदा, गोदावरी, कृष्णा और कावेरी को भारत के मानचित्र पर पहचानें।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="mountains">
+<div class="yellow">6. Mountains and Plateaus (पर्वत एवं पठार)</div>
+<div class="note">
+<div class="green">प्रमुख पर्वत श्रृंखलाएँ</div>
+<ul>
+<li><b>हिमालय:</b> भारत के उत्तरी भाग में फैला है।</li>
+<li><b>अरावली:</b> राजस्थान और आसपास के क्षेत्रों में स्थित है।</li>
+<li><b>विंध्य:</b> मध्य भारत की प्रमुख पर्वत श्रृंखला।</li>
+<li><b>सतपुड़ा:</b> मध्य भारत में स्थित है।</li>
+<li><b>पश्चिमी घाट:</b> भारत के पश्चिमी तट के समानांतर फैले हैं।</li>
+<li><b>पूर्वी घाट:</b> भारत के पूर्वी तट के पास फैले हैं।</li>
+</ul>
+<div class="green">प्रमुख पठार</div>
+<ul>
+<li>दक्कन का पठार</li>
+<li>मालवा का पठार</li>
+<li>छोटानागपुर का पठार</li>
+<li>मेघालय का पठार</li>
+</ul>
+<div class="example"><b>याद रखें:</b> छोटानागपुर का पठार खनिज संसाधनों के लिए प्रसिद्ध है।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="resources">
+<div class="yellow">7. Minerals and Energy Areas (खनिज एवं ऊर्जा क्षेत्र)</div>
+<div class="note">
+<div class="green">प्रमुख खनिज क्षेत्र</div>
+<table>
+<tr><th>खनिज</th><th>प्रमुख क्षेत्र</th></tr>
+<tr><td>कोयला</td><td>झारखंड, ओडिशा, छत्तीसगढ़, पश्चिम बंगाल</td></tr>
+<tr><td>लौह अयस्क</td><td>ओडिशा, झारखंड, छत्तीसगढ़, कर्नाटक</td></tr>
+<tr><td>बॉक्साइट</td><td>ओडिशा, झारखंड, छत्तीसगढ़, गुजरात</td></tr>
+<tr><td>मैंगनीज</td><td>ओडिशा, महाराष्ट्र, मध्य प्रदेश, कर्नाटक</td></tr>
+<tr><td>पेट्रोलियम</td><td>असम, गुजरात, मुंबई हाई, राजस्थान</td></tr>
+</table>
+
+<div class="green">प्रमुख ऊर्जा परियोजनाएँ</div>
+<ul>
+<li>भाखड़ा नांगल – सतलुज नदी</li>
+<li>हीराकुंड – महानदी</li>
+<li>दामोदर घाटी परियोजना – दामोदर नदी क्षेत्र</li>
+<li>टिहरी बाँध – भागीरथी नदी</li>
+<li>नागार्जुन सागर – कृष्णा नदी</li>
+</ul>
+<div class="important"><b>ध्यान दें:</b> मानचित्र में खनिज और परियोजनाओं की स्थिति को राज्य तथा नदी के आधार पर पहचानने का अभ्यास करें।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="agriculture">
+<div class="yellow">8. Agricultural Regions (भारत के प्रमुख कृषि क्षेत्र)</div>
+<div class="note">
+<table>
+<tr><th>फसल</th><th>प्रमुख उत्पादक राज्य</th></tr>
+<tr><td>चावल</td><td>पश्चिम बंगाल, उत्तर प्रदेश, पंजाब, छत्तीसगढ़, ओडिशा</td></tr>
+<tr><td>गेहूँ</td><td>उत्तर प्रदेश, मध्य प्रदेश, पंजाब, हरियाणा</td></tr>
+<tr><td>कपास</td><td>गुजरात, महाराष्ट्र, तेलंगाना</td></tr>
+<tr><td>जूट</td><td>पश्चिम बंगाल, बिहार, असम</td></tr>
+<tr><td>चाय</td><td>असम, पश्चिम बंगाल, तमिलनाडु</td></tr>
+<tr><td>कॉफी</td><td>कर्नाटक, केरल, तमिलनाडु</td></tr>
+<tr><td>गन्ना</td><td>उत्तर प्रदेश, महाराष्ट्र, कर्नाटक</td></tr>
+</table>
+<div class="green">मानचित्र में क्या पहचानें?</div>
+<ul>
+<li>चावल और गेहूँ के प्रमुख क्षेत्र।</li>
+<li>कपास और जूट उत्पादक क्षेत्र।</li>
+<li>चाय और कॉफी उत्पादक क्षेत्र।</li>
+<li>गन्ना उत्पादन वाले प्रमुख राज्य।</li>
+</ul>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="bihar">
+<div class="yellow">9. Bihar Map Study (बिहार का मानचित्र अध्ययन)</div>
+<div class="note">
+<p>बिहार भारत के पूर्वी भाग में स्थित है। इसकी राजधानी पटना है। राज्य के बीच से गंगा नदी बहती है।</p>
+
+<div class="green">बिहार के पड़ोसी राज्य</div>
+<ul>
+<li>उत्तर – नेपाल</li>
+<li>पश्चिम – उत्तर प्रदेश</li>
+<li>दक्षिण – झारखंड</li>
+<li>पूर्व – पश्चिम बंगाल</li>
+</ul>
+
+<div class="green">बिहार के प्रमुख शहर</div>
+<table>
+<tr><th>शहर</th><th>पहचान</th></tr>
+<tr><td>पटना</td><td>राजधानी</td></tr>
+<tr><td>गया</td><td>धार्मिक एवं पर्यटन केंद्र</td></tr>
+<tr><td>मुजफ्फरपुर</td><td>लीची के लिए प्रसिद्ध</td></tr>
+<tr><td>भागलपुर</td><td>रेशम उद्योग</td></tr>
+<tr><td>दरभंगा</td><td>मिथिला क्षेत्र का प्रमुख शहर</td></tr>
+<tr><td>पूर्णिया</td><td>उत्तर-पूर्वी बिहार का प्रमुख शहर</td></tr>
+<tr><td>बेतिया</td><td>पश्चिम चंपारण का प्रमुख शहर</td></tr>
+</table>
+
+<div class="green">बिहार की प्रमुख नदियाँ</div>
+<ul>
+<li>गंगा</li>
+<li>गंडक</li>
+<li>कोसी</li>
+<li>बागमती</li>
+<li>सोन</li>
+<li>गंडक की सहायक नदियाँ</li>
+<li>पुनपुन</li>
+<li>फल्गु</li>
+</ul>
+
+<div class="green">बिहार के प्रमुख भौगोलिक क्षेत्र</div>
+<ol>
+<li>उत्तर बिहार का मैदान</li>
+<li>दक्षिण बिहार का मैदान</li>
+<li>दक्षिणी पठारी एवं पहाड़ी क्षेत्र</li>
+</ol>
+
+<div class="important"><b>मानचित्र अभ्यास:</b> बिहार के मानचित्र में पटना, गया, मुजफ्फरपुर, भागलपुर, बेतिया, गंगा, गंडक, कोसी और सोन नदी को पहचानें।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="directions">
+<div class="yellow">10. Direction and Scale (दिशा एवं पैमाना)</div>
+<div class="note">
+<div class="green">दिशा पहचानना</div>
+<p>मानचित्र में दिशा पहचानने के लिए दिशा सूचक का प्रयोग किया जाता है। सामान्यतः उत्तर ऊपर, दक्षिण नीचे, पूर्व दाईं ओर और पश्चिम बाईं ओर होता है।</p>
+
+<div class="green">पैमाना (Scale)</div>
+<p>मानचित्र पर दिखाई गई दूरी और धरातल की वास्तविक दूरी के अनुपात को पैमाना कहते हैं।</p>
+<div class="example">
+<b>उदाहरण:</b><br>
+यदि मानचित्र का पैमाना 1 सेमी = 10 किमी है, तो मानचित्र पर 3 सेमी की दूरी वास्तविकता में 30 किमी होगी।
+</div>
+
+<div class="green">दूरी निकालने का सूत्र</div>
+<p><b>वास्तविक दूरी = मानचित्र की दूरी × पैमाने के अनुसार दूरी</b></p>
+<div class="example">
+मानचित्र पर दूरी = 5 सेमी<br>
+पैमाना = 1 सेमी = 4 किमी<br>
+वास्तविक दूरी = 5 × 4 = <b>20 किमी</b>
+</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="practice">
+<div class="yellow">11. Map Practice (मानचित्र अभ्यास)</div>
+<div class="note">
+<p>नीचे दिए गए स्थानों को भारत और बिहार के खाली मानचित्र में स्वयं चिह्नित करने का अभ्यास करें।</p>
+
+<div class="green">भारत के मानचित्र पर अभ्यास</div>
+<ol>
+<li>नई दिल्ली, मुंबई, कोलकाता और चेन्नई।</li>
+<li>हिमालय, अरावली और पश्चिमी घाट।</li>
+<li>गंगा, यमुना, ब्रह्मपुत्र और नर्मदा।</li>
+<li>गोदावरी, कृष्णा और कावेरी।</li>
+<li>झारखंड का कोयला क्षेत्र।</li>
+<li>असम का चाय उत्पादक क्षेत्र।</li>
+<li>गुजरात का कपास उत्पादक क्षेत्र।</li>
+<li>भाखड़ा नांगल और हीराकुंड बाँध।</li>
+</ol>
+
+<div class="green">बिहार के मानचित्र पर अभ्यास</div>
+<ol>
+<li>पटना, गया, मुजफ्फरपुर और भागलपुर।</li>
+<li>बेतिया और पश्चिम चंपारण।</li>
+<li>गंगा, गंडक और कोसी नदी।</li>
+<li>सोन और फल्गु नदी।</li>
+<li>वाल्मीकि टाइगर रिजर्व का क्षेत्र।</li>
+</ol>
+
+<div class="important"><b>अभ्यास सुझाव:</b> एक खाली मानचित्र लें। पहले स्थानों को देखें, फिर बिना सहायता के चिह्नित करें और अंत में अपनी गलतियाँ जाँचें।</div>
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="questions">
+<div class="yellow">12. Important Questions (महत्वपूर्ण प्रश्न एवं उत्तर)</div>
+<div class="note">
+
+<div class="green">प्रश्न 1. मानचित्र किसे कहते हैं?</div>
+<p>उत्तर: पृथ्वी की पूरी सतह या उसके किसी भाग का समतल कागज पर बनाया गया चित्र मानचित्र कहलाता है।</p>
+
+<div class="green">प्रश्न 2. मानचित्र के मुख्य तत्व कौन-से हैं?</div>
+<p>उत्तर: शीर्षक, दिशा, पैमाना, प्रतीक और सूचकांक।</p>
+
+<div class="green">प्रश्न 3. राजनीतिक मानचित्र क्या दिखाता है?</div>
+<p>उत्तर: देश, राज्य, जिले, शहर और उनकी सीमाएँ।</p>
+
+<div class="green">प्रश्न 4. भौतिक मानचित्र में क्या दिखाया जाता है?</div>
+<p>उत्तर: पर्वत, पठार, मैदान, नदियाँ और समुद्र।</p>
+
+<div class="green">प्रश्न 5. भारत की सबसे लंबी प्रायद्वीपीय नदी कौन-सी है?</div>
+<p>उत्तर: गोदावरी।</p>
+
+<div class="green">प्रश्न 6. गंगा और यमुना का संगम कहाँ होता है?</div>
+<p>उत्तर: प्रयागराज में।</p>
+
+<div class="green">प्रश्न 7. भारत की राजधानी क्या है?</div>
+<p>उत्तर: नई दिल्ली।</p>
+
+<div class="green">प्रश्न 8. बिहार की राजधानी क्या है?</div>
+<p>उत्तर: पटना।</p>
+
+<div class="green">प्रश्न 9. बिहार की प्रमुख नदी कौन-सी है?</div>
+<p>उत्तर: गंगा बिहार की प्रमुख नदी है। इसके अतिरिक्त गंडक, कोसी, सोन और अन्य नदियाँ भी महत्वपूर्ण हैं।</p>
+
+<div class="green">प्रश्न 10. पैमाना किसे कहते हैं?</div>
+<p>उत्तर: मानचित्र की दूरी और वास्तविक धरातलीय दूरी के अनुपात को पैमाना कहते हैं।</p>
+
+<div class="green">प्रश्न 11. वाल्मीकि टाइगर रिजर्व कहाँ है?</div>
+<p>उत्तर: पश्चिम चंपारण, बिहार में।</p>
+
+<div class="green">प्रश्न 12. विषयगत मानचित्र क्या है?</div>
+<p>उत्तर: किसी विशेष विषय जैसे वर्षा, जनसंख्या, कृषि या खनिज का वितरण दिखाने वाला मानचित्र विषयगत मानचित्र कहलाता है।</p>
+
+</div>
+</section>
+
+<hr>
+
+<section class="topic" id="quiz">
+<div class="yellow">13. Online Test (MCQ अभ्यास)</div>
+<div class="note">
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<b>1. मानचित्र किसका चित्र होता है?</b>
+<label><input type="radio" name="q1" value="a"> केवल समुद्र का</label>
+<label><input type="radio" name="q1" value="b"> पृथ्वी की पूरी सतह या उसके भाग का</label>
+<label><input type="radio" name="q1" value="c"> केवल पहाड़ों का</label>
+<label><input type="radio" name="q1" value="d"> केवल जंगलों का</label>
+</div>
+
+<div class="question" data-answer="a">
+<b>2. सामान्य मानचित्र में ऊपर की दिशा कौन-सी होती है?</b>
+<label><input type="radio" name="q2" value="a"> उत्तर</label>
+<label><input type="radio" name="q2" value="b"> दक्षिण</label>
+<label><input type="radio" name="q2" value="c"> पूर्व</label>
+<label><input type="radio" name="q2" value="d"> पश्चिम</label>
+</div>
+
+<div class="question" data-answer="c">
+<b>3. राजनीतिक मानचित्र में क्या दिखाया जाता है?</b>
+<label><input type="radio" name="q3" value="a"> केवल नदियाँ</label>
+<label><input type="radio" name="q3" value="b"> केवल पर्वत</label>
+<label><input type="radio" name="q3" value="c"> राज्य और सीमाएँ</label>
+<label><input type="radio" name="q3" value="d"> केवल वर्षा</label>
+</div>
+
+<div class="question" data-answer="b">
+<b>4. भारत की सबसे लंबी प्रायद्वीपीय नदी कौन-सी है?</b>
+<label><input type="radio" name="q4" value="a"> नर्मदा</label>
+<label><input type="radio" name="q4" value="b"> गोदावरी</label>
+<label><input type="radio" name="q4" value="c"> ताप्ती</label>
+<label><input type="radio" name="q4" value="d"> कावेरी</label>
+</div>
+
+<div class="question" data-answer="d">
+<b>5. बिहार की राजधानी कौन-सी है?</b>
+<label><input type="radio" name="q5" value="a"> गया</label>
+<label><input type="radio" name="q5" value="b"> भागलपुर</label>
+<label><input type="radio" name="q5" value="c"> मुजफ्फरपुर</label>
+<label><input type="radio" name="q5" value="d"> पटना</label>
+</div>
+
+<div class="question" data-answer="a">
+<b>6. वाल्मीकि टाइगर रिजर्व किस जिले में स्थित है?</b>
+<label><input type="radio" name="q6" value="a"> पश्चिम चंपारण</label>
+<label><input type="radio" name="q6" value="b"> गया</label>
+<label><input type="radio" name="q6" value="c"> पटना</label>
+<label><input type="radio" name="q6" value="d"> भागलपुर</label>
+</div>
+
+<div class="question" data-answer="c">
+<b>7. गंगा और यमुना का संगम कहाँ होता है?</b>
+<label><input type="radio" name="q7" value="a"> पटना</label>
+<label><input type="radio" name="q7" value="b"> वाराणसी</label>
+<label><input type="radio" name="q7" value="c"> प्रयागराज</label>
+<label><input type="radio" name="q7" value="d"> कानपुर</label>
+</div>
+
+<div class="question" data-answer="b">
+<b>8. मानचित्र पर दूरी और वास्तविक दूरी का अनुपात क्या कहलाता है?</b>
+<label><input type="radio" name="q8" value="a"> दिशा</label>
+<label><input type="radio" name="q8" value="b"> पैमाना</label>
+<label><input type="radio" name="q8" value="c"> शीर्षक</label>
+<label><input type="radio" name="q8" value="d"> प्रतीक</label>
+</div>
+
+<div class="question" data-answer="d">
+<b>9. असम किस फसल के लिए प्रसिद्ध है?</b>
+<label><input type="radio" name="q9" value="a"> कपास</label>
+<label><input type="radio" name="q9" value="b"> गेहूँ</label>
+<label><input type="radio" name="q9" value="c"> जूट</label>
+<label><input type="radio" name="q9" value="d"> चाय</label>
+</div>
+
+<div class="question" data-answer="a">
+<b>10. भौतिक मानचित्र में क्या दिखाया जाता है?</b>
+<label><input type="radio" name="q10" value="a"> पर्वत, पठार और नदियाँ</label>
+<label><input type="radio" name="q10" value="b"> केवल राज्य की सीमाएँ</label>
+<label><input type="radio" name="q10" value="c"> केवल शहर</label>
+<label><input type="radio" name="q10" value="d"> केवल सड़कें</label>
+</div>
+
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="action" onclick="resetQuiz()">Reset Test</button>
+<div id="result" class="result"></div>
+
+</form>
+</div>
+</section>
+
+<div class="completion">
+<h2>🎉 Geography के सभी अध्याय पूरे हुए!</h2>
+<p>बहुत अच्छा! आपने Geography के सभी 10 अध्यायों का अध्ययन पूरा कर लिया है। अब खाली मानचित्र पर नियमित अभ्यास करें।</p>
+<a href="geography10.html">📚 Back to Geography Topics</a>
+</div>
+
+<div class="navigation">
+<a href="geography10-chapter-09.html">⬅ Preview Chapter</a>
+<a href="geography10.html" class="home">🏠 All Chapters</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 📚</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const questions=document.querySelectorAll("#quizForm .question[data-answer]");
+ let score=0;
+
+ questions.forEach(q=>{
+  const selected=q.querySelector("input:checked");
+  const correct=q.dataset.answer;
+
+  q.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===correct){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==correct){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===correct){
+   score++;
+  }
+ });
+
+ const result=document.getElementById("result");
+ result.textContent="आपका स्कोर: "+score+" / "+questions.length;
+ result.style.background=score>=7?"#bbf7d0":"#ffedd5";
+ result.style.color=score>=7?"#14532d":"#9a3412";
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+
+ document.querySelectorAll("#quizForm label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ document.getElementById("result").textContent="";
+}
+</script>
+
+</body>
+</html>

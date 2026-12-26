@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area of a Triangle | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fdf2f8;color:#263445;line-height:1.8}
+header{background:linear-gradient(120deg,#831843,#db2777,#f472b6);color:white;text-align:center;padding:25px 15px}
+header h1{font-size:27px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#831843;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#831843;color:white;padding:65px 18px 20px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#fbcfe8;margin-bottom:12px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px 10px;border-bottom:1px solid #ffffff25}
+.sidebar a:hover{background:#9d174d;border-radius:7px}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.section{background:white;margin:18px 0;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0000000c;border-left:5px solid #db2777}
+.section h2{color:#be185d;margin-bottom:12px;font-size:22px}
+.section h3{color:#be185d;margin:15px 0 7px}
+.highlight{background:#fce7f3;padding:13px;border-radius:9px;margin:12px 0}
+.formula{background:#fdf2f8;border:2px dashed #db2777;padding:15px;text-align:center;border-radius:10px;margin:13px 0;font-size:18px;font-weight:bold;color:#9d174d}
+.example{background:#fdf2f8;padding:14px;border-radius:10px;margin:12px 0;border-left:4px solid #f472b6}
+.note{background:#fff7ed;padding:13px;border-left:4px solid #f59e0b;border-radius:8px;margin:12px 0}
+.quiz-question{background:#fffafd;padding:14px;margin:14px 0;border-radius:10px;border:1px solid #fbcfe8}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{display:block;padding:5px 8px;margin:5px 0;border-radius:6px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.correct-answer{background:#bbf7d0!important;color:#166534}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn{background:#be185d;color:white;border:0;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.result{font-weight:bold;margin-top:15px;color:#9d174d}
+.completion-box{background:linear-gradient(135deg,#fce7f3,#fbcfe8,#fdf2f8);border:2px solid #ec4899;padding:25px;border-radius:16px;text-align:center;margin:25px 0}
+.completion-box h2{color:#9d174d;font-size:25px}
+.completion-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.completion-buttons a{padding:12px 20px;border-radius:9px;text-decoration:none;color:white;font-weight:bold}
+.back-topic-btn{background:#2563eb}
+.continue-topic-btn{background:#059669}
+footer{text-align:center;background:#831843;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:22px}.section{padding:15px}.completion-buttons{flex-direction:column}.completion-buttons a{width:100%}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 04 Topics</h3>
+<a href="#intro">1. परिचय</a>
+<a href="#formula">2. क्षेत्रफल सूत्र</a>
+<a href="#derivation">3. सूत्र की व्युत्पत्ति</a>
+<a href="#zero">4. शून्य क्षेत्रफल</a>
+<a href="#collinear">5. संरेखीय बिंदु</a>
+<a href="#examples">6. हल किए उदाहरण</a>
+<a href="#advanced">7. Advanced Questions</a>
+<a href="#practice">8. अभ्यास प्रश्न</a>
+<a href="#quiz">9. MCQ Test</a>
+</nav>
+
+<header>
+<h1>📐 Chapter 04: Area of a Triangle</h1>
+<p>त्रिभुज का क्षेत्रफल | Class 10 Mathematics</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="section" id="intro">
+<h2>1. त्रिभुज के क्षेत्रफल का परिचय</h2>
+<p>निर्देशांक ज्यामिति में जब त्रिभुज के तीनों शीर्षों के निर्देशांक दिए हों, तो उसके क्षेत्रफल को ज्ञात करने के लिए क्षेत्रफल सूत्र का प्रयोग किया जाता है।</p>
+<div class="highlight">
+<b>मान लीजिए:</b> त्रिभुज के तीन शीर्ष A(x₁,y₁), B(x₂,y₂) और C(x₃,y₃) हैं। इनकी सहायता से हम क्षेत्रफल निकाल सकते हैं।
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2>2. त्रिभुज का क्षेत्रफल सूत्र</h2>
+<p>यदि त्रिभुज के शीर्ष A(x₁,y₁), B(x₂,y₂) और C(x₃,y₃) हों, तो:</p>
+<div class="formula">
+क्षेत्रफल = ½ |x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|
+</div>
+<p><b>यहाँ | | का अर्थ है निरपेक्ष मान (Absolute Value)।</b></p>
+<div class="note">क्षेत्रफल हमेशा धनात्मक या शून्य होता है। इसलिए गणना के बाद निरपेक्ष मान लिया जाता है।</div>
+</section>
+
+<section class="section" id="derivation">
+<h2>3. क्षेत्रफल सूत्र की व्युत्पत्ति</h2>
+<p>त्रिभुज के तीन शीर्ष A(x₁,y₁), B(x₂,y₂), C(x₃,y₃) मानते हैं।</p>
+<p>निर्देशांक ज्यामिति के क्षेत्रफल नियम से:</p>
+<div class="formula">
+क्षेत्रफल = ½ |x₁y₂ + x₂y₃ + x₃y₁ − x₂y₁ − x₃y₂ − x₁y₃|
+</div>
+<p>समान पदों को समूह में लिखने पर:</p>
+<div class="formula">
+क्षेत्रफल = ½ |x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|
+</div>
+<p>यही निर्देशांक ज्यामिति में त्रिभुज का क्षेत्रफल सूत्र है।</p>
+</section>
+
+<section class="section" id="zero">
+<h2>4. शून्य क्षेत्रफल (Zero Area)</h2>
+<p>यदि तीन बिंदु एक ही सीधी रेखा पर स्थित हों, तो उनसे बना त्रिभुज वास्तविक त्रिभुज नहीं बनाता। ऐसे बिंदुओं का क्षेत्रफल शून्य होता है।</p>
+<div class="formula">क्षेत्रफल = 0</div>
+<div class="highlight">
+यदि तीन बिंदुओं से प्राप्त क्षेत्रफल शून्य है, तो वे बिंदु संरेखीय (Collinear) होते हैं।
+</div>
+</section>
+
+<section class="section" id="collinear">
+<h2>5. संरेखीय बिंदु (Collinear Points)</h2>
+<p>तीन या अधिक बिंदु जो एक ही सीधी रेखा पर स्थित हों, संरेखीय बिंदु कहलाते हैं।</p>
+<p>जाँच करने के लिए तीनों बिंदुओं का क्षेत्रफल निकालते हैं।</p>
+<div class="formula">यदि क्षेत्रफल = 0, तो बिंदु संरेखीय हैं।</div>
+</section>
+
+<section class="section" id="examples">
+<h2>6. हल किए हुए उदाहरण</h2>
+
+<div class="example">
+<h3>उदाहरण 1: A(0,0), B(4,0), C(0,3) का क्षेत्रफल ज्ञात करें।</h3>
+हल:<br>
+क्षेत्रफल = ½ |0(0−3) + 4(3−0) + 0(0−0)|<br>
+= ½ |12|<br>
+<b>उत्तर = 6 वर्ग इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 2: A(1,1), B(4,1), C(1,5) का क्षेत्रफल ज्ञात करें।</h3>
+क्षेत्रफल = ½ |1(1−5) + 4(5−1) + 1(1−1)|<br>
+= ½ |−4 + 16 + 0|<br>
+= ½ × 12<br>
+<b>उत्तर = 6 वर्ग इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 3: A(2,3), B(4,7), C(6,3) का क्षेत्रफल ज्ञात करें।</h3>
+क्षेत्रफल = ½ |2(7−3) + 4(3−3) + 6(3−7)|<br>
+= ½ |8 + 0 − 24|<br>
+= ½ × 16<br>
+<b>उत्तर = 8 वर्ग इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 4: जाँचें कि A(1,2), B(2,4), C(3,6) संरेखीय हैं या नहीं।</h3>
+क्षेत्रफल = ½ |1(4−6) + 2(6−2) + 3(2−4)|<br>
+= ½ |−2 + 8 − 6|<br>
+= ½ × 0<br>
+<b>उत्तर: क्षेत्रफल 0 है, अतः तीनों बिंदु संरेखीय हैं।</b>
+</div>
+</section>
+
+<section class="section" id="advanced">
+<h2>7. Advanced Questions</h2>
+
+<div class="example">
+<h3>प्रश्न 1: A(−2,1), B(3,2), C(1,5) का क्षेत्रफल ज्ञात करें।</h3>
+क्षेत्रफल = ½ |−2(2−5) + 3(5−1) + 1(1−2)|<br>
+= ½ |6 + 12 − 1|<br>
+= ½ × 17<br>
+<b>उत्तर = 17/2 वर्ग इकाई</b>
+</div>
+
+<div class="example">
+<h3>प्रश्न 2: जाँचें कि A(2,3), B(4,7), C(6,11) संरेखीय हैं या नहीं।</h3>
+क्षेत्रफल = ½ |2(7−11) + 4(11−3) + 6(3−7)|<br>
+= ½ |−8 + 32 − 24|<br>
+= 0<br>
+<b>उत्तर: तीनों बिंदु संरेखीय हैं।</b>
+</div>
+
+<div class="example">
+<h3>प्रश्न 3: A(0,0), B(6,0), C(0,8) से बने त्रिभुज का क्षेत्रफल ज्ञात करें।</h3>
+क्षेत्रफल = ½ |0(0−8) + 6(8−0) + 0(0−0)|<br>
+= ½ × 48<br>
+<b>उत्तर = 24 वर्ग इकाई</b>
+</div>
+</section>
+
+<section class="section" id="practice">
+<h2>8. अभ्यास प्रश्न</h2>
+<ol>
+<li>A(0,0), B(5,0), C(0,4) का क्षेत्रफल ज्ञात करें।</li>
+<li>A(1,2), B(5,2), C(1,6) का क्षेत्रफल ज्ञात करें।</li>
+<li>A(2,1), B(4,5), C(6,1) का क्षेत्रफल ज्ञात करें।</li>
+<li>जाँचें कि A(1,1), B(2,2), C(3,3) संरेखीय हैं या नहीं।</li>
+<li>A(−1,2), B(3,2), C(1,6) का क्षेत्रफल ज्ञात करें।</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<h2>9. Online MCQ Test</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+<form id="quizForm">
+
+<div class="quiz-question">
+<p>1. त्रिभुज के क्षेत्रफल का सूत्र किससे शुरू होता है?</p>
+<label><input type="radio" name="q1" value="a"> 2</label>
+<label><input type="radio" name="q1" value="b"> ½</label>
+<label><input type="radio" name="q1" value="c"> 3</label>
+<label><input type="radio" name="q1" value="d"> 4</label>
+</div>
+
+<div class="quiz-question">
+<p>2. क्षेत्रफल की इकाई क्या होती है?</p>
+<label><input type="radio" name="q2" value="a"> मीटर</label>
+<label><input type="radio" name="q2" value="b"> वर्ग इकाई</label>
+<label><input type="radio" name="q2" value="c"> घन इकाई</label>
+<label><input type="radio" name="q2" value="d"> किलोमीटर</label>
+</div>
+
+<div class="quiz-question">
+<p>3. यदि तीन बिंदुओं का क्षेत्रफल शून्य हो, तो वे क्या कहलाते हैं?</p>
+<label><input type="radio" name="q3" value="a"> समानांतर</label>
+<label><input type="radio" name="q3" value="b"> लंबवत</label>
+<label><input type="radio" name="q3" value="c"> संरेखीय</label>
+<label><input type="radio" name="q3" value="d"> असमान</label>
+</div>
+
+<div class="quiz-question">
+<p>4. |−12| का मान क्या है?</p>
+<label><input type="radio" name="q4" value="a"> −12</label>
+<label><input type="radio" name="q4" value="b"> 0</label>
+<label><input type="radio" name="q4" value="c"> 12</label>
+<label><input type="radio" name="q4" value="d"> 24</label>
+</div>
+
+<div class="quiz-question">
+<p>5. A(0,0), B(4,0), C(0,3) का क्षेत्रफल कितना है?</p>
+<label><input type="radio" name="q5" value="a"> 5</label>
+<label><input type="radio" name="q5" value="b"> 6</label>
+<label><input type="radio" name="q5" value="c"> 7</label>
+<label><input type="radio" name="q5" value="d"> 12</label>
+</div>
+
+<div class="quiz-question">
+<p>6. क्षेत्रफल सूत्र में कितने शीर्षों के निर्देशांक होते हैं?</p>
+<label><input type="radio" name="q6" value="a"> 2</label>
+<label><input type="radio" name="q6" value="b"> 3</label>
+<label><input type="radio" name="q6" value="c"> 4</label>
+<label><input type="radio" name="q6" value="d"> 5</label>
+</div>
+
+<div class="quiz-question">
+<p>7. यदि क्षेत्रफल 0 हो, तो त्रिभुज कैसा होगा?</p>
+<label><input type="radio" name="q7" value="a"> समबाहु</label>
+<label><input type="radio" name="q7" value="b"> समकोण</label>
+<label><input type="radio" name="q7" value="c"> वास्तविक त्रिभुज नहीं बनेगा</label>
+<label><input type="radio" name="q7" value="d"> विषमबाहु</label>
+</div>
+
+<div class="quiz-question">
+<p>8. क्षेत्रफल का मान कैसा होता है?</p>
+<label><input type="radio" name="q8" value="a"> ऋणात्मक</label>
+<label><input type="radio" name="q8" value="b"> धनात्मक या शून्य</label>
+<label><input type="radio" name="q8" value="c"> हमेशा ऋणात्मक</label>
+<label><input type="radio" name="q8" value="d"> हमेशा 1</label>
+</div>
+
+<div class="quiz-question">
+<p>9. A(0,0), B(6,0), C(0,8) का क्षेत्रफल कितना है?</p>
+<label><input type="radio" name="q9" value="a"> 14</label>
+<label><input type="radio" name="q9" value="b"> 24</label>
+<label><input type="radio" name="q9" value="c"> 48</label>
+<label><input type="radio" name="q9" value="d"> 20</label>
+</div>
+
+<div class="quiz-question">
+<p>10. त्रिभुज के क्षेत्रफल सूत्र में | | का क्या अर्थ है?</p>
+<label><input type="radio" name="q10" value="a"> वर्गमूल</label>
+<label><input type="radio" name="q10" value="b"> वर्ग</label>
+<label><input type="radio" name="q10" value="c"> निरपेक्ष मान</label>
+<label><input type="radio" name="q10" value="d"> भाग</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<!-- TOPIC COMPLETION MESSAGE -->
+<div class="completion-box">
+<h2>🎉 Congratulations!</h2>
+<p>
+बहुत-बहुत बधाई! आपने <b>Coordinate Geometry (निर्देशांक ज्यामिति)</b>
+के सभी 4 Chapters सफलतापूर्वक पूरे कर लिए हैं।
+<br>
+अब आप Mathematics के अगले Topic की पढ़ाई शुरू कर सकते हैं।
+</p>
+<div class="completion-buttons">
+<a href="mathematics10.html" class="back-topic-btn">⬅ Back to Topics</a>
+<a href="mathematics10.html" class="continue-topic-btn">🏠 Mathematics Topics</a>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+  q1:"b",q2:"b",q3:"c",q4:"c",q5:"b",
+  q6:"b",q7:"c",q8:"b",q9:"b",q10:"c"
+ };
+ let score=0,attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(question=>{
+  question.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct-answer","wrong-answer");
+  });
+ });
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const correct=document.querySelector('input[name="q'+i+'"][value="'+answers["q"+i]+'"]');
+  correct.parentElement.classList.add("correct-answer");
+  if(selected){
+   attempted++;
+   if(selected.value===answers["q"+i])score++;
+   else selected.parentElement.classList.add("wrong-answer");
+  }
+ }
+ document.getElementById("result").innerHTML=
+ "आपका स्कोर: "+score+"/10 | Attempted: "+attempted+"/10";
+}
+</script>
+</body>
+</html>

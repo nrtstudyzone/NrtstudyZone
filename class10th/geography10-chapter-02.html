@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भूमि एवं मृदा संसाधन | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#fff7ed;color:#333;line-height:1.75}
+header{background:linear-gradient(120deg,#b45309,#15803d);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:27px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#92400e;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow:auto;background:#422006;color:white;padding:65px 15px 20px;transition:.3s;z-index:9}
+.sidebar.active{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;background:#ffffff18;padding:10px;margin:6px 0;border-radius:8px}
+.sidebar a:hover{background:#15803d}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;border-left:6px solid #b45309;box-shadow:0 4px 14px #00000010}
+.card h2{color:#92400e;margin-top:0}
+.highlight{background:#ffedd5;padding:13px;border-radius:9px;border-left:4px solid #ea580c;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ffedd5;color:#92400e}
+.question{background:#f8fafc;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{padding:11px 20px;border:0;border-radius:8px;color:white;background:#15803d;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.reset-btn{background:#ea580c}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.preview{background:#0891b2}.home{background:#059669}.next{background:#7c3aed}
+footer{text-align:center;background:#422006;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+<h2>📚 Chapter Topics</h2>
+<a href="#intro">1. भूमि संसाधन का परिचय</a>
+<a href="#landuse">2. भूमि उपयोग</a>
+<a href="#problems">3. भूमि की समस्याएँ</a>
+<a href="#soil">4. मृदा का परिचय</a>
+<a href="#formation">5. मृदा निर्माण</a>
+<a href="#types">6. मिट्टी के प्रकार</a>
+<a href="#erosion">7. मृदा अपरदन</a>
+<a href="#conservation">8. मृदा संरक्षण</a>
+<a href="#india">9. भारत में भूमि एवं मृदा</a>
+<a href="#bihar">10. बिहार की मिट्टी</a>
+<a href="#questions">11. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 02 : भूमि एवं मृदा संसाधन</h1>
+<p>Land and Soil Resources</p>
+<p>📚 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. भूमि संसाधन का परिचय</h2>
+<p>भूमि पृथ्वी की सतह का वह भाग है जिसका उपयोग मनुष्य कृषि, आवास, उद्योग, परिवहन और अन्य कार्यों के लिए करता है। भूमि एक महत्वपूर्ण प्राकृतिक संसाधन है।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> जिस धरातल पर हम रहते हैं, खेती करते हैं, घर बनाते हैं और सड़कें बनाते हैं, वह भूमि संसाधन है।
+</div>
+<h3>भूमि का महत्व</h3>
+<ul>
+<li>कृषि और खाद्य उत्पादन का आधार।</li>
+<li>मनुष्य और पशुओं के रहने का स्थान।</li>
+<li>उद्योग और कारखानों के निर्माण में उपयोग।</li>
+<li>सड़क, रेल और अन्य परिवहन साधनों के लिए आवश्यक।</li>
+<li>वनस्पतियों और जीव-जंतुओं का प्राकृतिक आवास।</li>
+</ul>
+</section>
+
+<section class="card" id="landuse">
+<h2>2. भूमि उपयोग (Land Use)</h2>
+<p>मनुष्य अपनी अलग-अलग आवश्यकताओं के अनुसार भूमि का उपयोग करता है। इसे भूमि उपयोग कहते हैं।</p>
+<table>
+<tr><th>भूमि उपयोग</th><th>उदाहरण</th></tr>
+<tr><td>कृषि भूमि</td><td>खेत, बाग-बगीचे</td></tr>
+<tr><td>वन भूमि</td><td>जंगल और वृक्षों से ढका क्षेत्र</td></tr>
+<tr><td>आवासीय भूमि</td><td>गाँव, शहर, मकान</td></tr>
+<tr><td>औद्योगिक भूमि</td><td>कारखाने और औद्योगिक क्षेत्र</td></tr>
+<tr><td>चरागाह भूमि</td><td>पशुओं के चरने के क्षेत्र</td></tr>
+<tr><td>परिवहन भूमि</td><td>सड़क, रेलमार्ग और हवाई अड्डे</td></tr>
+</table>
+<h3>भूमि उपयोग को प्रभावित करने वाले कारक</h3>
+<ul>
+<li><b>प्राकृतिक कारक:</b> जलवायु, मिट्टी, स्थलाकृति और जल की उपलब्धता।</li>
+<li><b>मानवीय कारक:</b> जनसंख्या, तकनीक, आर्थिक विकास और सामाजिक आवश्यकताएँ।</li>
+</ul>
+</section>
+
+<section class="card" id="problems">
+<h2>3. भूमि संसाधन की समस्याएँ</h2>
+<p>भूमि का गलत और अत्यधिक उपयोग करने से कई समस्याएँ पैदा होती हैं।</p>
+<ul>
+<li><b>भूमि निम्नीकरण:</b> भूमि की गुणवत्ता और उत्पादकता में कमी।</li>
+<li><b>वनों की कटाई:</b> पेड़ों को बड़े स्तर पर काटने से भूमि असुरक्षित होती है।</li>
+<li><b>अत्यधिक चराई:</b> पशुओं द्वारा अधिक चरने से वनस्पति कम हो सकती है।</li>
+<li><b>खनन:</b> अनियंत्रित खनन से भूमि की सतह और संरचना प्रभावित होती है।</li>
+<li><b>जलभराव:</b> खेतों में जरूरत से अधिक पानी जमा होना।</li>
+<li><b>मृदा लवणता:</b> मिट्टी में घुलनशील लवणों का अधिक जमा होना।</li>
+</ul>
+</section>
+
+<section class="card" id="soil">
+<h2>4. मृदा का परिचय (Introduction to Soil)</h2>
+<p>पृथ्वी की सतह पर पाई जाने वाली ऊपरी भुरभुरी परत, जिसमें पौधे उगते हैं, मृदा या मिट्टी कहलाती है।</p>
+<div class="highlight">
+मिट्टी में खनिज कण, जैविक पदार्थ, जल और वायु पाए जाते हैं। पौधों की वृद्धि के लिए मिट्टी बहुत महत्वपूर्ण है।
+</div>
+<h3>मृदा के मुख्य घटक</h3>
+<ul>
+<li><b>खनिज कण:</b> रेत, गाद और चिकनी मिट्टी के कण।</li>
+<li><b>ह्यूमस:</b> सड़े-गले पौधों और जीवों से बना जैविक पदार्थ।</li>
+<li><b>जल:</b> पौधों को आवश्यक नमी देता है।</li>
+<li><b>वायु:</b> मिट्टी के रिक्त स्थानों में उपस्थित होती है।</li>
+<li><b>सूक्ष्मजीव:</b> जैविक पदार्थों को विघटित करने में सहायता करते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="formation">
+<h2>5. मृदा निर्माण (Soil Formation)</h2>
+<p>चट्टानों के लंबे समय तक टूटने, घिसने और उनमें जैविक पदार्थ मिलने से मिट्टी का निर्माण होता है। इस प्रक्रिया को मृदा निर्माण कहते हैं।</p>
+<h3>मृदा निर्माण को प्रभावित करने वाले कारक</h3>
+<ol>
+<li><b>मूल चट्टान:</b> मिट्टी का खनिज स्वरूप निर्धारित करती है।</li>
+<li><b>जलवायु:</b> तापमान और वर्षा चट्टानों के टूटने को प्रभावित करते हैं।</li>
+<li><b>जीव-जंतु एवं वनस्पति:</b> जैविक पदार्थ उपलब्ध कराते हैं।</li>
+<li><b>स्थलाकृति:</b> ढाल और ऊँचाई मिट्टी के जमाव को प्रभावित करती हैं।</li>
+<li><b>समय:</b> मिट्टी बनने में लंबा समय लगता है।</li>
+</ol>
+<h3>मिट्टी की परतें</h3>
+<ul>
+<li><b>ऊपरी परत (Topsoil):</b> इसमें ह्यूमस अधिक होता है और पौधों की जड़ें फैलती हैं।</li>
+<li><b>मध्य परत (Subsoil):</b> इसमें खनिज पदार्थ जमा हो सकते हैं।</li>
+<li><b>अपक्षयित मूल पदार्थ:</b> इसमें टूटे हुए चट्टानी पदार्थ पाए जाते हैं।</li>
+<li><b>मूल चट्टान:</b> सबसे नीचे ठोस चट्टान होती है।</li>
+</ul>
+</section>
+
+<section class="card" id="types">
+<h2>6. भारत की प्रमुख मिट्टियाँ</h2>
+<p>भारत में जलवायु, चट्टानों और स्थलाकृति की विविधता के कारण कई प्रकार की मिट्टियाँ पाई जाती हैं।</p>
+<table>
+<tr><th>मिट्टी का प्रकार</th><th>मुख्य विशेषता</th><th>प्रमुख क्षेत्र / उपयोग</th></tr>
+<tr><td>जलोढ़ मिट्टी</td><td>नदियों द्वारा लाई गई, सामान्यतः उपजाऊ</td><td>उत्तरी मैदान, गंगा का मैदान; धान, गेहूँ आदि</td></tr>
+<tr><td>काली मिट्टी</td><td>नमी धारण करने की क्षमता अधिक</td><td>दक्कन का पठार; कपास</td></tr>
+<tr><td>लाल एवं पीली मिट्टी</td><td>लौह तत्व के कारण लाल रंग</td><td>दक्षिण और पूर्वी भारत के कई भाग</td></tr>
+<tr><td>लेटराइट मिट्टी</td><td>अधिक वर्षा वाले क्षेत्रों में निक्षालन से बनती है</td><td>पश्चिमी घाट और कुछ पूर्वोत्तर क्षेत्र</td></tr>
+<tr><td>मरुस्थलीय मिट्टी</td><td>रेतीली और कम ह्यूमस वाली हो सकती है</td><td>राजस्थान और शुष्क क्षेत्र</td></tr>
+<tr><td>वन एवं पर्वतीय मिट्टी</td><td>ऊँचाई और वनस्पति के अनुसार भिन्न</td><td>हिमालयी क्षेत्र</td></tr>
+</table>
+
+<h3>जलोढ़ मिट्टी</h3>
+<p>नदियों द्वारा बहाकर लाई गई रेत, गाद और चिकनी मिट्टी के जमाव से जलोढ़ मिट्टी बनती है। गंगा-ब्रह्मपुत्र के मैदान में इसका व्यापक विस्तार है।</p>
+
+<h3>काली मिट्टी</h3>
+<p>इसे रेगुर मिट्टी भी कहा जाता है। इसमें नमी धारण करने की क्षमता अच्छी होती है और यह कपास की खेती के लिए प्रसिद्ध है।</p>
+
+<h3>लाल एवं पीली मिट्टी</h3>
+<p>इसका रंग लौह यौगिकों के कारण लाल दिखाई देता है। जलयोजन की स्थिति में इसका रंग पीला भी हो सकता है।</p>
+
+<h3>लेटराइट मिट्टी</h3>
+<p>अधिक तापमान और भारी वर्षा वाले क्षेत्रों में निक्षालन की प्रक्रिया से इसका निर्माण होता है। उचित खाद और प्रबंधन से इसमें खेती की जा सकती है।</p>
+
+<h3>मरुस्थलीय मिट्टी</h3>
+<p>यह सामान्यतः रेतीली होती है। पानी की कमी और शुष्क जलवायु के कारण इसमें जैविक पदार्थ कम हो सकते हैं।</p>
+
+<h3>वन एवं पर्वतीय मिट्टी</h3>
+<p>यह पर्वतीय क्षेत्रों में ऊँचाई और ढाल के अनुसार अलग-अलग प्रकार की होती है।</p>
+</section>
+
+<section class="card" id="erosion">
+<h2>7. मृदा अपरदन (Soil Erosion)</h2>
+<p>हवा, बहते पानी या अन्य प्राकृतिक कारणों से मिट्टी की ऊपरी उपजाऊ परत का हटना मृदा अपरदन कहलाता है।</p>
+<h3>मृदा अपरदन के कारण</h3>
+<ul>
+<li>वनों की अत्यधिक कटाई।</li>
+<li>अत्यधिक पशु चराई।</li>
+<li>तेज वर्षा और बाढ़।</li>
+<li>तेज हवाएँ।</li>
+<li>ढलानों पर गलत तरीके से खेती।</li>
+<li>अनियंत्रित निर्माण और खनन।</li>
+</ul>
+<h3>मृदा अपरदन के प्रकार</h3>
+<ul>
+<li><b>परत अपरदन:</b> पानी द्वारा मिट्टी की पतली ऊपरी परत का हटना।</li>
+<li><b>अवनालिका अपरदन:</b> बहते पानी से गहरी नालियाँ बन जाना।</li>
+<li><b>पवन अपरदन:</b> तेज हवा द्वारा मिट्टी के कणों का उड़ जाना।</li>
+</ul>
+<div class="highlight">
+मृदा अपरदन से मिट्टी की उर्वरता घटती है और कृषि उत्पादन प्रभावित हो सकता है।
+</div>
+</section>
+
+<section class="card" id="conservation">
+<h2>8. मृदा संरक्षण (Soil Conservation)</h2>
+<p>मिट्टी को कटाव और खराब होने से बचाने की प्रक्रिया को मृदा संरक्षण कहते हैं।</p>
+<h3>मृदा संरक्षण के प्रमुख उपाय</h3>
+<ol>
+<li><b>वृक्षारोपण:</b> पेड़ों की जड़ें मिट्टी को बाँधकर रखती हैं।</li>
+<li><b>समोच्च जुताई:</b> ढलान पर समान ऊँचाई वाली रेखाओं के अनुसार जुताई करना।</li>
+<li><b>सीढ़ीदार खेती:</b> पहाड़ी ढालों पर सीढ़ियों जैसे खेत बनाना।</li>
+<li><b>पट्टीदार खेती:</b> फसलों की अलग-अलग पट्टियाँ बनाकर उगाना।</li>
+<li><b>नियंत्रित चराई:</b> पशुओं को एक ही स्थान पर अत्यधिक चरने से रोकना।</li>
+<li><b>मेड़बंदी:</b> खेतों के किनारे मेड़ बनाकर पानी के बहाव को कम करना।</li>
+<li><b>फसल चक्र:</b> अलग-अलग मौसम में अलग फसलें उगाना।</li>
+</ol>
+</section>
+
+<section class="card" id="india">
+<h2>9. भारत में भूमि एवं मृदा का महत्व</h2>
+<ul>
+<li>भारत की कृषि व्यवस्था भूमि और मिट्टी पर निर्भर है।</li>
+<li>उपजाऊ मिट्टी खाद्यान्न उत्पादन में सहायता करती है।</li>
+<li>भूमि पर वन, चरागाह, गाँव और शहर विकसित होते हैं।</li>
+<li>मिट्टी जल को सोखने और पौधों को पोषक तत्व देने में मदद करती है।</li>
+<li>भूमि का संतुलित उपयोग पर्यावरण संरक्षण के लिए जरूरी है।</li>
+</ul>
+</section>
+
+<section class="card" id="bihar">
+<h2>10. बिहार की मिट्टी</h2>
+<p>बिहार में गंगा नदी और उसकी सहायक नदियों के मैदानों में मुख्य रूप से जलोढ़ मिट्टी पाई जाती है।</p>
+<ul>
+<li><b>गंगा का मैदान:</b> जलोढ़ मिट्टी का व्यापक विस्तार।</li>
+<li><b>उत्तर बिहार:</b> नदियों द्वारा लाई गई नई जलोढ़ मिट्टी कई क्षेत्रों में मिलती है।</li>
+<li><b>दक्षिण बिहार:</b> पुराने जलोढ़ निक्षेप और कुछ क्षेत्रों में स्थानीय मिट्टी की विविधता मिलती है।</li>
+<li><b>पश्चिम चंपारण:</b> तराई, मैदानी और कुछ ऊँचे भागों में मिट्टी की प्रकृति अलग-अलग हो सकती है।</li>
+</ul>
+<div class="highlight">
+बिहार की उपजाऊ जलोढ़ मिट्टी में धान, गेहूँ, मक्का, दलहन और अन्य फसलें उगाई जाती हैं।
+</div>
+</section>
+
+<section class="card" id="questions">
+<h2>11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. भूमि संसाधन किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> पृथ्वी की सतह का वह भाग जिसका उपयोग कृषि, आवास, उद्योग और अन्य कार्यों में किया जाता है, भूमि संसाधन कहलाता है।</p>
+
+<h3>प्रश्न 2. भूमि उपयोग क्या है?</h3>
+<p><b>उत्तर:</b> मनुष्य द्वारा अपनी आवश्यकताओं के अनुसार भूमि का उपयोग करना भूमि उपयोग कहलाता है।</p>
+
+<h3>प्रश्न 3. मृदा किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> पृथ्वी की सतह की ऊपरी भुरभुरी परत, जिसमें पौधे उगते हैं, मृदा कहलाती है।</p>
+
+<h3>प्रश्न 4. मृदा निर्माण के दो कारक लिखिए।</h3>
+<p><b>उत्तर:</b> जलवायु और मूल चट्टान मृदा निर्माण के दो प्रमुख कारक हैं। इसके अतिरिक्त जीव-जंतु, स्थलाकृति और समय भी महत्वपूर्ण हैं।</p>
+
+<h3>प्रश्न 5. जलोढ़ मिट्टी कहाँ पाई जाती है?</h3>
+<p><b>उत्तर:</b> जलोढ़ मिट्टी भारत के उत्तरी मैदानों, विशेषकर गंगा और ब्रह्मपुत्र नदी के मैदानों में व्यापक रूप से पाई जाती है।</p>
+
+<h3>प्रश्न 6. काली मिट्टी किस फसल के लिए प्रसिद्ध है?</h3>
+<p><b>उत्तर:</b> काली मिट्टी कपास की खेती के लिए प्रसिद्ध है।</p>
+
+<h3>प्रश्न 7. मृदा अपरदन क्या है?</h3>
+<p><b>उत्तर:</b> हवा या पानी द्वारा मिट्टी की उपजाऊ ऊपरी परत का हटना मृदा अपरदन कहलाता है।</p>
+
+<h3>प्रश्न 8. मृदा अपरदन के दो कारण लिखिए।</h3>
+<p><b>उत्तर:</b> वनों की कटाई और अत्यधिक चराई मृदा अपरदन के दो प्रमुख कारण हैं।</p>
+
+<h3>प्रश्न 9. सीढ़ीदार खेती क्या है?</h3>
+<p><b>उत्तर:</b> पहाड़ी ढलानों पर सीढ़ियों के आकार में खेत बनाकर खेती करना सीढ़ीदार खेती कहलाता है। यह मिट्टी और पानी के बहाव को नियंत्रित करने में सहायता करती है।</p>
+
+<h3>प्रश्न 10. समोच्च जुताई क्या है?</h3>
+<p><b>उत्तर:</b> ढलान पर समान ऊँचाई वाली रेखाओं के अनुसार जुताई करना समोच्च जुताई कहलाता है।</p>
+
+<h3>प्रश्न 11. बिहार में मुख्य रूप से कौन-सी मिट्टी पाई जाती है?</h3>
+<p><b>उत्तर:</b> बिहार के विशाल गंगा मैदानी भाग में मुख्य रूप से जलोढ़ मिट्टी पाई जाती है।</p>
+
+<h3>प्रश्न 12. मृदा संरक्षण के चार उपाय लिखिए।</h3>
+<p><b>उत्तर:</b> वृक्षारोपण, सीढ़ीदार खेती, समोच्च जुताई और नियंत्रित चराई मृदा संरक्षण के प्रमुख उपाय हैं।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. भूमि का प्रमुख उपयोग किस कार्य में होता है?</b></p>
+<label><input type="radio" name="q1" value="a"> केवल मनोरंजन</label>
+<label><input type="radio" name="q1" value="b"> कृषि, आवास और उद्योग</label>
+<label><input type="radio" name="q1" value="c"> केवल व्यापार</label>
+<label><input type="radio" name="q1" value="d"> केवल परिवहन</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>2. मिट्टी की ऊपरी भुरभुरी परत क्या कहलाती है?</b></p>
+<label><input type="radio" name="q2" value="a"> चट्टान</label>
+<label><input type="radio" name="q2" value="b"> खनिज</label>
+<label><input type="radio" name="q2" value="c"> मृदा</label>
+<label><input type="radio" name="q2" value="d"> लावा</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. कपास की खेती के लिए कौन-सी मिट्टी प्रसिद्ध है?</b></p>
+<label><input type="radio" name="q3" value="a"> काली मिट्टी</label>
+<label><input type="radio" name="q3" value="b"> मरुस्थलीय मिट्टी</label>
+<label><input type="radio" name="q3" value="c"> पर्वतीय मिट्टी</label>
+<label><input type="radio" name="q3" value="d"> लेटराइट मिट्टी</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. गंगा के मैदान में मुख्य रूप से कौन-सी मिट्टी पाई जाती है?</b></p>
+<label><input type="radio" name="q4" value="a"> काली मिट्टी</label>
+<label><input type="radio" name="q4" value="b"> लाल मिट्टी</label>
+<label><input type="radio" name="q4" value="c"> लेटराइट मिट्टी</label>
+<label><input type="radio" name="q4" value="d"> जलोढ़ मिट्टी</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. मिट्टी की ऊपरी उपजाऊ परत का हटना क्या कहलाता है?</b></p>
+<label><input type="radio" name="q5" value="a"> सिंचाई</label>
+<label><input type="radio" name="q5" value="b"> मृदा अपरदन</label>
+<label><input type="radio" name="q5" value="c"> निक्षेपण</label>
+<label><input type="radio" name="q5" value="d"> वृक्षारोपण</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>6. पहाड़ी ढलानों पर मिट्टी बचाने के लिए कौन-सी खेती उपयोगी है?</b></p>
+<label><input type="radio" name="q6" value="a"> झूम खेती</label>
+<label><input type="radio" name="q6" value="b"> मिश्रित खेती</label>
+<label><input type="radio" name="q6" value="c"> सीढ़ीदार खेती</label>
+<label><input type="radio" name="q6" value="d"> गहन खेती</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>7. मिट्टी में सड़े-गले जैविक पदार्थ को क्या कहते हैं?</b></p>
+<label><input type="radio" name="q7" value="a"> ह्यूमस</label>
+<label><input type="radio" name="q7" value="b"> रेत</label>
+<label><input type="radio" name="q7" value="c"> बजरी</label>
+<label><input type="radio" name="q7" value="d"> चूना</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. मृदा संरक्षण का प्रभावी उपाय कौन-सा है?</b></p>
+<label><input type="radio" name="q8" value="a"> वनों की कटाई</label>
+<label><input type="radio" name="q8" value="b"> अत्यधिक चराई</label>
+<label><input type="radio" name="q8" value="c"> अनियंत्रित खनन</label>
+<label><input type="radio" name="q8" value="d"> वृक्षारोपण</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. बिहार के मैदानी भाग में मुख्य रूप से कौन-सी मिट्टी मिलती है?</b></p>
+<label><input type="radio" name="q9" value="a"> काली मिट्टी</label>
+<label><input type="radio" name="q9" value="b"> जलोढ़ मिट्टी</label>
+<label><input type="radio" name="q9" value="c"> मरुस्थलीय मिट्टी</label>
+<label><input type="radio" name="q9" value="d"> लेटराइट मिट्टी</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>10. मिट्टी बनने में कौन-सा कारक महत्वपूर्ण है?</b></p>
+<label><input type="radio" name="q10" value="a"> केवल जनसंख्या</label>
+<label><input type="radio" name="q10" value="b"> केवल उद्योग</label>
+<label><input type="radio" name="q10" value="c"> जलवायु, मूल चट्टान और समय</label>
+<label><input type="radio" name="q10" value="d"> केवल परिवहन</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a class="preview" href="geography10-chapter-01.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a class="next" href="geography10-chapter-03.html">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+function checkQuiz(){
+let questions=document.querySelectorAll(".question");
+let score=0,attempted=0;
+questions.forEach(question=>{
+question.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let correct=question.dataset.answer;
+let selected=question.querySelector("input:checked");
+question.querySelectorAll("label").forEach(label=>{
+let input=label.querySelector("input");
+if(input.value===correct)label.classList.add("correct");
+});
+if(selected){
+attempted++;
+if(selected.value===correct)score++;
+else selected.parentElement.classList.add("wrong");
+}
+});
+let result=document.getElementById("result");
+result.className="result";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10<br>प्रयास किए गए प्रश्न: "+attempted+"/10<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तर देखकर दोबारा अभ्यास करें।");
+}
+function resetQuiz(){
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.innerHTML="";
+result.className="";
+}
+</script>
+</body>
+</html>

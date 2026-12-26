@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>प्राकृतिक आपदा : एक परिचय | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover {
+    background: #283593;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. आपदा का अर्थ</a>
+    <a href="#topic2">2. प्राकृतिक आपदा</a>
+    <a href="#topic3">3. प्राकृतिक आपदाओं के प्रकार</a>
+    <a href="#topic4">4. मानवजनित आपदा</a>
+    <a href="#topic5">5. आपदा के कारण</a>
+    <a href="#topic6">6. आपदा के प्रभाव</a>
+    <a href="#topic7">7. आपदा प्रबंधन</a>
+    <a href="#topic8">8. आपदा प्रबंधन के चरण</a>
+    <a href="#topic9">9. भारत में आपदा प्रबंधन</a>
+    <a href="#topic10">10. अध्याय सारांश</a>
+    <a href="#topic11">11. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic12">12. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>प्राकृतिक आपदा : एक परिचय</h1>
+    <p>Class 10th | Disaster Management (आपदा प्रबंधन) | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. आपदा का अर्थ (Meaning of Disaster)</h2>
+
+        <h3 class="yellow">आपदा किसे कहते हैं?</h3>
+        <p>आपदा ऐसी गंभीर घटना है, जिससे जनजीवन, संपत्ति, पर्यावरण और आर्थिक व्यवस्था को भारी नुकसान पहुँचता है। इसके कारण सामान्य जीवन और दैनिक गतिविधियाँ बाधित हो जाती हैं।</p>
+
+        <div class="note">
+            <b>उदाहरण:</b> बाढ़, भूकंप, सूखा, चक्रवात, सुनामी और बड़े औद्योगिक दुर्घटनाएँ आपदा के उदाहरण हैं।
+        </div>
+
+        <h3 class="yellow">आपदा की प्रमुख विशेषताएँ</h3>
+        <ol>
+            <li>आपदा से जान-माल की हानि हो सकती है।</li>
+            <li>सामान्य जनजीवन प्रभावित होता है।</li>
+            <li>प्राकृतिक संसाधनों और पर्यावरण को नुकसान पहुँच सकता है।</li>
+            <li>राहत और बचाव कार्यों की आवश्यकता पड़ती है।</li>
+            <li>समाज और प्रशासन को मिलकर कार्य करना पड़ता है।</li>
+        </ol>
+
+        <div class="info">
+            <b>याद रखें:</b> प्रत्येक बड़ी प्राकृतिक घटना आपदा नहीं होती। जब किसी घटना से समाज को गंभीर नुकसान होता है और सामान्य व्यवस्था प्रभावित होती है, तब वह आपदा बन सकती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. प्राकृतिक आपदा (Natural Disaster)</h2>
+
+        <h3 class="yellow">प्राकृतिक आपदा का अर्थ</h3>
+        <p>प्रकृति में होने वाली ऐसी घटनाएँ, जिनसे मानव जीवन, संपत्ति और पर्यावरण को गंभीर नुकसान पहुँचता है, प्राकृतिक आपदा कहलाती हैं।</p>
+
+        <h3 class="yellow">प्राकृतिक आपदाओं के उदाहरण</h3>
+        <ul>
+            <li>भूकंप</li>
+            <li>बाढ़</li>
+            <li>सूखा या सुखाड़</li>
+            <li>चक्रवात</li>
+            <li>सुनामी</li>
+            <li>भूस्खलन</li>
+            <li>ज्वालामुखी विस्फोट</li>
+            <li>अत्यधिक गर्मी और शीतलहर</li>
+        </ul>
+
+        <h3 class="green">प्राकृतिक आपदाओं का महत्व समझना</h3>
+        <p>प्राकृतिक आपदाओं को पूरी तरह रोकना संभव नहीं है, लेकिन सही योजना, जागरूकता और तैयारी से इनके नुकसान को कम किया जा सकता है।</p>
+
+        <div class="note">
+            <b>उदाहरण:</b> बाढ़ संभावित क्षेत्रों में समय पर चेतावनी, सुरक्षित स्थानों पर जाना और राहत शिविरों की व्यवस्था करने से नुकसान कम किया जा सकता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. प्राकृतिक आपदाओं के प्रकार</h2>
+
+        <h3 class="yellow">प्राकृतिक आपदाओं का वर्गीकरण</h3>
+        <p>प्राकृतिक आपदाओं को उनके कारण और प्रकृति के आधार पर अलग-अलग वर्गों में बाँटा जा सकता है।</p>
+
+        <table>
+            <tr>
+                <th>प्रकार</th>
+                <th>उदाहरण</th>
+                <th>संक्षिप्त परिचय</th>
+            </tr>
+            <tr>
+                <td>भूगर्भीय आपदा</td>
+                <td>भूकंप, ज्वालामुखी</td>
+                <td>पृथ्वी की आंतरिक प्रक्रियाओं से संबंधित।</td>
+            </tr>
+            <tr>
+                <td>जल संबंधी आपदा</td>
+                <td>बाढ़, सुनामी</td>
+                <td>जल की असामान्य स्थिति से उत्पन्न।</td>
+            </tr>
+            <tr>
+                <td>मौसम संबंधी आपदा</td>
+                <td>चक्रवात, तूफान</td>
+                <td>मौसम और वायुमंडलीय परिस्थितियों से संबंधित।</td>
+            </tr>
+            <tr>
+                <td>जलवायु संबंधी आपदा</td>
+                <td>सूखा, शीतलहर, गर्मी</td>
+                <td>लंबे समय या असामान्य जलवायु परिस्थितियों से संबंधित।</td>
+            </tr>
+            <tr>
+                <td>जैविक आपदा</td>
+                <td>महामारी, संक्रामक रोगों का फैलाव</td>
+                <td>जीवों और रोगजनकों से संबंधित।</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">प्रमुख प्राकृतिक आपदाओं का परिचय</h3>
+
+        <h3 class="green">1. बाढ़</h3>
+        <p>जब किसी क्षेत्र में नदी, नहर या अन्य जल स्रोतों का पानी सामान्य सीमा से बाहर फैल जाता है और भूमि जलमग्न हो जाती है, तो उसे बाढ़ कहते हैं।</p>
+
+        <h3 class="green">2. सूखा या सुखाड़</h3>
+        <p>जब किसी क्षेत्र में लंबे समय तक पर्याप्त वर्षा नहीं होती और जल की कमी के कारण खेती तथा जनजीवन प्रभावित होता है, तो उसे सूखा कहते हैं।</p>
+
+        <h3 class="green">3. भूकंप</h3>
+        <p>पृथ्वी की सतह में अचानक कंपन या हलचल होने की घटना को भूकंप कहते हैं। यह पृथ्वी के अंदर होने वाली भूगर्भीय गतिविधियों के कारण होता है।</p>
+
+        <h3 class="green">4. सुनामी</h3>
+        <p>समुद्र के भीतर भूकंप या अन्य बड़ी भूगर्भीय घटना के कारण उत्पन्न होने वाली विशाल समुद्री लहरों की श्रृंखला को सुनामी कहते हैं।</p>
+
+        <h3 class="green">5. चक्रवात</h3>
+        <p>कम वायुदाब के आसपास तेज गति से घूमने वाली हवाओं की प्रणाली को चक्रवात कहते हैं। इसके साथ तेज हवा और भारी वर्षा हो सकती है।</p>
+
+        <h3 class="green">6. भूस्खलन</h3>
+        <p>पहाड़ी ढलानों से मिट्टी, चट्टानों और मलबे का नीचे की ओर खिसकना भूस्खलन कहलाता है।</p>
+
+        <div class="info">
+            <b>महत्वपूर्ण:</b> अलग-अलग प्राकृतिक आपदाओं के कारण अलग होते हैं, इसलिए उनसे बचाव और प्रबंधन के तरीके भी अलग-अलग होते हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. मानवजनित आपदा (Man-made Disaster)</h2>
+
+        <h3 class="yellow">मानवजनित आपदा का अर्थ</h3>
+        <p>मानवीय गतिविधियों, लापरवाही, तकनीकी खराबी या दुर्घटनाओं के कारण उत्पन्न होने वाली गंभीर स्थिति को मानवजनित आपदा कहते हैं।</p>
+
+        <h3 class="yellow">मानवजनित आपदाओं के उदाहरण</h3>
+        <ol>
+            <li><b>औद्योगिक दुर्घटना:</b> कारखानों में आग, गैस रिसाव या रासायनिक दुर्घटना।</li>
+            <li><b>सड़क दुर्घटना:</b> वाहनों की टक्कर से होने वाली बड़ी दुर्घटना।</li>
+            <li><b>रेल दुर्घटना:</b> रेलगाड़ियों से संबंधित गंभीर दुर्घटनाएँ।</li>
+            <li><b>आग लगना:</b> घर, बाजार या उद्योग में आग लगना।</li>
+            <li><b>रासायनिक दुर्घटना:</b> खतरनाक रसायनों का अनियंत्रित रिसाव।</li>
+            <li><b>भवन दुर्घटना:</b> इमारत का गिरना या ढहना।</li>
+        </ol>
+
+        <h3 class="green">प्राकृतिक और मानवजनित आपदा में अंतर</h3>
+
+        <table>
+            <tr>
+                <th>प्राकृतिक आपदा</th>
+                <th>मानवजनित आपदा</th>
+            </tr>
+            <tr>
+                <td>प्राकृतिक प्रक्रियाओं से उत्पन्न होती है।</td>
+                <td>मानवीय गतिविधियों या तकनीकी कारणों से उत्पन्न होती है।</td>
+            </tr>
+            <tr>
+                <td>उदाहरण: बाढ़, भूकंप, सूखा।</td>
+                <td>उदाहरण: औद्योगिक दुर्घटना, आग, रेल दुर्घटना।</td>
+            </tr>
+            <tr>
+                <td>इन्हें पूरी तरह रोकना कठिन है।</td>
+                <td>सावधानी और सुरक्षा नियमों से कई घटनाओं को रोका जा सकता है।</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <b>ध्यान दें:</b> प्राकृतिक और मानवजनित कारण कभी-कभी एक साथ भी आपदा की स्थिति पैदा कर सकते हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. आपदा के कारण (Causes of Disaster)</h2>
+
+        <h3 class="yellow">प्राकृतिक आपदाओं के कारण</h3>
+        <ol>
+            <li>पृथ्वी की आंतरिक हलचल और भूगर्भीय परिवर्तन।</li>
+            <li>अत्यधिक या अनियमित वर्षा।</li>
+            <li>लंबे समय तक वर्षा की कमी।</li>
+            <li>समुद्र के भीतर भूगर्भीय हलचल।</li>
+            <li>मौसम और जलवायु में असामान्य परिवर्तन।</li>
+            <li>नदियों के जल स्तर में अचानक वृद्धि।</li>
+        </ol>
+
+        <h3 class="yellow">मानवजनित आपदाओं के कारण</h3>
+        <ol>
+            <li>सुरक्षा नियमों का पालन न करना।</li>
+            <li>औद्योगिक क्षेत्रों में लापरवाही।</li>
+            <li>अवैज्ञानिक निर्माण और कमजोर भवन।</li>
+            <li>वनों की अंधाधुंध कटाई।</li>
+            <li>पर्यावरण प्रदूषण।</li>
+            <li>तकनीकी खराबी और मानवीय भूल।</li>
+        </ol>
+
+        <h3 class="green">आपदा का खतरा बढ़ाने वाले कारक</h3>
+        <ul>
+            <li>नदी या समुद्र के पास असुरक्षित बस्तियाँ।</li>
+            <li>कमजोर मकान और खराब निर्माण व्यवस्था।</li>
+            <li>आपदा संबंधी जानकारी का अभाव।</li>
+            <li>गरीबी और संसाधनों की कमी।</li>
+            <li>समय पर चेतावनी और सहायता न मिलना।</li>
+        </ul>
+
+        <div class="important">
+            <b>याद रखें:</b> आपदा का प्रभाव केवल घटना पर निर्भर नहीं करता, बल्कि क्षेत्र की तैयारी, जनसंख्या और उपलब्ध संसाधनों पर भी निर्भर करता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. आपदा के प्रभाव (Effects of Disaster)</h2>
+
+        <h3 class="yellow">आपदा के प्रमुख प्रभाव</h3>
+
+        <h3 class="green">1. जन-धन की हानि</h3>
+        <p>आपदा के कारण लोगों की मृत्यु, चोट और घरों तथा संपत्ति को नुकसान हो सकता है।</p>
+
+        <h3 class="green">2. आर्थिक नुकसान</h3>
+        <p>दुकानें, उद्योग, खेती, परिवहन और व्यापार प्रभावित होते हैं। इससे परिवार और देश की अर्थव्यवस्था को नुकसान होता है।</p>
+
+        <h3 class="green">3. पर्यावरण पर प्रभाव</h3>
+        <p>वन, मिट्टी, जल स्रोत और जीव-जंतुओं के प्राकृतिक आवास प्रभावित हो सकते हैं।</p>
+
+        <h3 class="green">4. सामाजिक प्रभाव</h3>
+        <p>लोगों को घर छोड़ना पड़ सकता है। शिक्षा, स्वास्थ्य और दैनिक जीवन की सुविधाएँ बाधित हो सकती हैं।</p>
+
+        <h3 class="green">5. स्वास्थ्य पर प्रभाव</h3>
+        <p>स्वच्छ पानी और भोजन की कमी, बीमारियों का फैलाव तथा स्वास्थ्य सेवाओं में बाधा उत्पन्न हो सकती है।</p>
+
+        <h3 class="yellow">आपदा के प्रभावों की तालिका</h3>
+        <table>
+            <tr>
+                <th>क्षेत्र</th>
+                <th>प्रभाव</th>
+            </tr>
+            <tr>
+                <td>सामाजिक</td>
+                <td>विस्थापन और जनजीवन में बाधा।</td>
+            </tr>
+            <tr>
+                <td>आर्थिक</td>
+                <td>फसल, व्यापार और संपत्ति का नुकसान।</td>
+            </tr>
+            <tr>
+                <td>पर्यावरण</td>
+                <td>प्रदूषण और प्राकृतिक संसाधनों को नुकसान।</td>
+            </tr>
+            <tr>
+                <td>स्वास्थ्य</td>
+                <td>बीमारियाँ और स्वास्थ्य सेवाओं पर दबाव।</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <b>निष्कर्ष:</b> आपदा का प्रभाव व्यक्ति, परिवार, समाज और पूरे देश पर पड़ सकता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. आपदा प्रबंधन (Disaster Management)</h2>
+
+        <h3 class="yellow">आपदा प्रबंधन का अर्थ</h3>
+        <p>आपदा से पहले तैयारी करना, आपदा के समय लोगों की सुरक्षा करना तथा आपदा के बाद राहत और पुनर्वास की व्यवस्था करना आपदा प्रबंधन कहलाता है।</p>
+
+        <h3 class="yellow">आपदा प्रबंधन के मुख्य उद्देश्य</h3>
+        <ol>
+            <li>लोगों के जीवन की रक्षा करना।</li>
+            <li>जान-माल के नुकसान को कम करना।</li>
+            <li>समय पर चेतावनी और सूचना पहुँचाना।</li>
+            <li>राहत और बचाव कार्यों को व्यवस्थित करना।</li>
+            <li>प्रभावित लोगों का पुनर्वास करना।</li>
+            <li>भविष्य में आपदा के जोखिम को कम करना।</li>
+        </ol>
+
+        <h3 class="green">आपदा प्रबंधन में शामिल प्रमुख लोग और संस्थाएँ</h3>
+        <ul>
+            <li>सरकार और जिला प्रशासन।</li>
+            <li>राष्ट्रीय एवं राज्य आपदा प्रबंधन प्राधिकरण।</li>
+            <li>राष्ट्रीय आपदा मोचन बल (NDRF)।</li>
+            <li>पुलिस और अग्निशमन विभाग।</li>
+            <li>स्वास्थ्य विभाग और अस्पताल।</li>
+            <li>स्थानीय समुदाय और स्वयंसेवी संस्थाएँ।</li>
+        </ul>
+
+        <div class="info">
+            <b>महत्वपूर्ण:</b> आपदा प्रबंधन केवल सरकार की जिम्मेदारी नहीं है। इसमें नागरिकों, स्थानीय समुदायों और सामाजिक संस्थाओं की भी महत्वपूर्ण भूमिका होती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. आपदा प्रबंधन के चरण (Stages of Disaster Management)</h2>
+
+        <h3 class="yellow">आपदा प्रबंधन के चार प्रमुख चरण</h3>
+
+        <h3 class="green">1. रोकथाम (Prevention)</h3>
+        <p>ऐसे उपाय करना जिनसे आपदा की घटना या उससे होने वाले नुकसान को रोका जा सके।</p>
+        <div class="note">
+            <b>उदाहरण:</b> भवन निर्माण में सुरक्षा मानकों का पालन करना और बाढ़ संभावित क्षेत्रों में उचित योजना बनाना।
+        </div>
+
+        <h3 class="green">2. शमन (Mitigation)</h3>
+        <p>आपदा के संभावित प्रभाव और नुकसान को कम करने के लिए पहले से उपाय करना शमन कहलाता है।</p>
+        <div class="note">
+            <b>उदाहरण:</b> मजबूत भवन बनाना, तटबंधों का रखरखाव और जोखिम वाले क्षेत्रों की पहचान करना।
+        </div>
+
+        <h3 class="green">3. तैयारी (Preparedness)</h3>
+        <p>आपदा आने से पहले लोगों, प्रशासन और संस्थाओं को आवश्यक जानकारी तथा संसाधनों के साथ तैयार रखना तैयारी कहलाता है।</p>
+        <div class="note">
+            <b>उदाहरण:</b> आपातकालीन संपर्क सूची, सुरक्षित स्थानों की जानकारी और मॉक ड्रिल का आयोजन।
+        </div>
+
+        <h3 class="green">4. प्रतिक्रिया और पुनर्वास (Response and Recovery)</h3>
+        <p>आपदा के समय तुरंत सहायता देना प्रतिक्रिया कहलाता है। आपदा के बाद सामान्य जीवन को फिर से स्थापित करना पुनर्वास और पुनर्प्राप्ति कहलाता है।</p>
+        <div class="note">
+            <b>उदाहरण:</b> राहत शिविर, भोजन, चिकित्सा सहायता, घरों और सड़कों का पुनर्निर्माण।
+        </div>
+
+        <h3 class="yellow">आपदा प्रबंधन के चरणों का सार</h3>
+        <table>
+            <tr>
+                <th>चरण</th>
+                <th>मुख्य कार्य</th>
+            </tr>
+            <tr>
+                <td>रोकथाम</td>
+                <td>आपदा या नुकसान को रोकने के उपाय।</td>
+            </tr>
+            <tr>
+                <td>शमन</td>
+                <td>संभावित नुकसान को कम करना।</td>
+            </tr>
+            <tr>
+                <td>तैयारी</td>
+                <td>आपदा से निपटने की पहले से तैयारी।</td>
+            </tr>
+            <tr>
+                <td>प्रतिक्रिया</td>
+                <td>आपदा के समय तुरंत सहायता।</td>
+            </tr>
+            <tr>
+                <td>पुनर्वास</td>
+                <td>प्रभावित लोगों और क्षेत्रों को फिर से व्यवस्थित करना।</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. भारत में आपदा प्रबंधन</h2>
+
+        <h3 class="yellow">भारत में आपदा प्रबंधन की आवश्यकता</h3>
+        <p>भारत में भौगोलिक और जलवायु संबंधी विविधता के कारण बाढ़, सूखा, चक्रवात, भूकंप और भूस्खलन जैसी आपदाओं का खतरा रहता है। इसलिए देश में प्रभावी आपदा प्रबंधन व्यवस्था आवश्यक है।</p>
+
+        <h3 class="yellow">प्रमुख संस्थाएँ</h3>
+
+        <h3 class="green">1. राष्ट्रीय आपदा प्रबंधन प्राधिकरण (NDMA)</h3>
+        <p>यह भारत में आपदा प्रबंधन से संबंधित नीतियाँ, योजनाएँ और दिशा-निर्देश तैयार करने वाली प्रमुख राष्ट्रीय संस्था है।</p>
+
+        <h3 class="green">2. राज्य आपदा प्रबंधन प्राधिकरण (SDMA)</h3>
+        <p>यह राज्य स्तर पर आपदा प्रबंधन की योजना और व्यवस्था से संबंधित कार्य करता है।</p>
+
+        <h3 class="green">3. जिला आपदा प्रबंधन प्राधिकरण (DDMA)</h3>
+        <p>यह जिला स्तर पर आपदा प्रबंधन योजनाओं और राहत कार्यों के समन्वय में महत्वपूर्ण भूमिका निभाता है।</p>
+
+        <h3 class="green">4. राष्ट्रीय आपदा मोचन बल (NDRF)</h3>
+        <p>NDRF विशेष प्रशिक्षित बल है, जो आपदा की स्थिति में खोज, बचाव और राहत कार्यों में सहायता करता है।</p>
+
+        <h3 class="yellow">आपदा के समय नागरिकों की भूमिका</h3>
+        <ul>
+            <li>सरकारी चेतावनियों और निर्देशों का पालन करें।</li>
+            <li>अफवाहों पर विश्वास न करें।</li>
+            <li>जरूरतमंद लोगों को सुरक्षित तरीके से सहायता दें।</li>
+            <li>बच्चों, बुजुर्गों और दिव्यांग व्यक्तियों की सहायता करें।</li>
+            <li>आपातकालीन सेवाओं से संपर्क बनाए रखें।</li>
+            <li>बचाव दल के कार्य में बाधा न डालें।</li>
+        </ul>
+
+        <div class="important">
+            <b>सुरक्षा संदेश:</b> किसी भी आपदा के समय घबराने के बजाय शांत रहें, आधिकारिक निर्देशों का पालन करें और प्रशिक्षित बचाव दल की सहायता लें।
+        </div>
+    </section>
+
+    <!-- TOPIC 10 -->
+    <section class="topic" id="topic10">
+        <h2 class="module-title">10. अध्याय सारांश (Chapter Summary)</h2>
+
+        <ul>
+            <li>आपदा ऐसी गंभीर घटना है जिससे जनजीवन और संपत्ति को नुकसान पहुँचता है।</li>
+            <li>प्राकृतिक प्रक्रियाओं से उत्पन्न घटना प्राकृतिक आपदा कहलाती है।</li>
+            <li>मानवीय गतिविधियों और दुर्घटनाओं से मानवजनित आपदाएँ उत्पन्न होती हैं।</li>
+            <li>बाढ़, सूखा, भूकंप, सुनामी और चक्रवात प्रमुख प्राकृतिक आपदाएँ हैं।</li>
+            <li>आपदा से सामाजिक, आर्थिक, पर्यावरणीय और स्वास्थ्य संबंधी नुकसान होता है।</li>
+            <li>आपदा प्रबंधन का उद्देश्य नुकसान को कम करना और लोगों की सुरक्षा करना है।</li>
+            <li>रोकथाम, शमन, तैयारी, प्रतिक्रिया और पुनर्वास आपदा प्रबंधन के प्रमुख चरण हैं।</li>
+            <li>भारत में NDMA, SDMA, DDMA और NDRF महत्वपूर्ण भूमिका निभाते हैं।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> आपदा को हमेशा रोका नहीं जा सकता, लेकिन जागरूकता, तैयारी और सही प्रबंधन से उसके नुकसान को काफी कम किया जा सकता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 11 -->
+    <section class="topic" id="topic11">
+        <h2 class="module-title">11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. आपदा किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> ऐसी गंभीर घटना जिससे जनजीवन, संपत्ति, पर्यावरण और आर्थिक व्यवस्था को भारी नुकसान पहुँचता है, आपदा कहलाती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. प्राकृतिक आपदा क्या है?</b></p>
+            <p><b>उत्तर:</b> प्रकृति में होने वाली ऐसी घटना जिससे मानव जीवन, संपत्ति और पर्यावरण को गंभीर नुकसान पहुँचता है, प्राकृतिक आपदा कहलाती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. प्राकृतिक आपदाओं के चार उदाहरण दीजिए।</b></p>
+            <p><b>उत्तर:</b> बाढ़, सूखा, भूकंप और चक्रवात प्राकृतिक आपदाओं के उदाहरण हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. मानवजनित आपदा किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> मानवीय गतिविधियों, लापरवाही या तकनीकी खराबी के कारण उत्पन्न गंभीर घटना को मानवजनित आपदा कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. मानवजनित आपदा के दो उदाहरण लिखिए।</b></p>
+            <p><b>उत्तर:</b> औद्योगिक दुर्घटना और रेल दुर्घटना मानवजनित आपदा के उदाहरण हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. आपदा के कोई चार प्रभाव लिखिए।</b></p>
+            <p><b>उत्तर:</b> जन-धन की हानि, आर्थिक नुकसान, पर्यावरण को क्षति तथा स्वास्थ्य सेवाओं पर दबाव आपदा के प्रमुख प्रभाव हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. आपदा प्रबंधन क्या है?</b></p>
+            <p><b>उत्तर:</b> आपदा से पहले तैयारी, आपदा के समय सुरक्षा और राहत तथा आपदा के बाद पुनर्वास की व्यवस्था करना आपदा प्रबंधन कहलाता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. आपदा प्रबंधन के प्रमुख चरण कौन-कौन से हैं?</b></p>
+            <p><b>उत्तर:</b> रोकथाम, शमन, तैयारी, प्रतिक्रिया और पुनर्वास आपदा प्रबंधन के प्रमुख चरण हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. NDMA का पूरा नाम क्या है?</b></p>
+            <p><b>उत्तर:</b> NDMA का पूरा नाम National Disaster Management Authority अर्थात राष्ट्रीय आपदा प्रबंधन प्राधिकरण है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. NDRF का मुख्य कार्य क्या है?</b></p>
+            <p><b>उत्तर:</b> NDRF का मुख्य कार्य आपदा के समय खोज, बचाव और राहत कार्यों में सहायता करना है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 11. आपदा के समय नागरिकों को क्या करना चाहिए?</b></p>
+            <p><b>उत्तर:</b> नागरिकों को शांत रहना चाहिए, आधिकारिक चेतावनियों का पालन करना चाहिए और सुरक्षित स्थान पर जाना चाहिए।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 12. आपदा प्रबंधन क्यों आवश्यक है?</b></p>
+            <p><b>उत्तर:</b> आपदा प्रबंधन लोगों के जीवन की रक्षा करने, नुकसान कम करने और प्रभावित क्षेत्रों में सामान्य जीवन बहाल करने के लिए आवश्यक है।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 12 -->
+    <section class="topic" id="topic12">
+        <h2 class="module-title">12. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>नीचे दिए गए प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करके अपना परिणाम देखें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <div class="navigation">
+        <a href="disaster10.html">⬅ Back to Topics</a>
+        <a href="disaster10-chapter-02.html">Next Chapter ➜</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "आपदा किसे कहते हैं?",
+        options: [
+            "सामान्य घटना",
+            "ऐसी गंभीर घटना जिससे भारी नुकसान हो",
+            "केवल मौसम परिवर्तन",
+            "केवल वर्षा"
+        ],
+        answer: 1
+    },
+    {
+        q: "इनमें से कौन प्राकृतिक आपदा है?",
+        options: [
+            "रेल दुर्घटना",
+            "औद्योगिक दुर्घटना",
+            "भूकंप",
+            "सड़क दुर्घटना"
+        ],
+        answer: 2
+    },
+    {
+        q: "इनमें से कौन मानवजनित आपदा है?",
+        options: [
+            "बाढ़",
+            "सूखा",
+            "भूकंप",
+            "औद्योगिक दुर्घटना"
+        ],
+        answer: 3
+    },
+    {
+        q: "लंबे समय तक पर्याप्त वर्षा न होने से कौन-सी स्थिति उत्पन्न होती है?",
+        options: [
+            "बाढ़",
+            "सूखा",
+            "सुनामी",
+            "भूकंप"
+        ],
+        answer: 1
+    },
+    {
+        q: "समुद्र में विशाल लहरों की श्रृंखला को क्या कहते हैं?",
+        options: [
+            "चक्रवात",
+            "भूस्खलन",
+            "सुनामी",
+            "सूखा"
+        ],
+        answer: 2
+    },
+    {
+        q: "आपदा प्रबंधन का मुख्य उद्देश्य क्या है?",
+        options: [
+            "नुकसान बढ़ाना",
+            "लोगों की सुरक्षा और नुकसान कम करना",
+            "प्राकृतिक घटनाएँ बढ़ाना",
+            "संचार बंद करना"
+        ],
+        answer: 1
+    },
+    {
+        q: "आपदा से पहले की जाने वाली तैयारी क्या कहलाती है?",
+        options: [
+            "पुनर्वास",
+            "तैयारी",
+            "प्रतिक्रिया",
+            "नुकसान"
+        ],
+        answer: 1
+    },
+    {
+        q: "NDMA का संबंध किससे है?",
+        options: [
+            "शिक्षा प्रबंधन",
+            "आपदा प्रबंधन",
+            "बैंकिंग",
+            "रेल प्रबंधन"
+        ],
+        answer: 1
+    },
+    {
+        q: "NDRF का प्रमुख कार्य क्या है?",
+        options: [
+            "बैंक चलाना",
+            "परीक्षा आयोजित करना",
+            "आपदा में खोज और बचाव कार्य",
+            "फसल खरीदना"
+        ],
+        answer: 2
+    },
+    {
+        q: "आपदा के समय नागरिकों को क्या करना चाहिए?",
+        options: [
+            "अफवाह फैलानी चाहिए",
+            "घबराकर भागना चाहिए",
+            "आधिकारिक निर्देशों का पालन करना चाहिए",
+            "बचाव कार्य में बाधा डालनी चाहिए"
+        ],
+        answer: 2
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

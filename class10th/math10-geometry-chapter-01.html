@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Chapter 01 - Triangles | NRT Study Zone</title>
+
+<style>
+    /* Chapter Navigation Buttons */
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.preview-btn{
+    background:linear-gradient(135deg,#0891b2,#2563eb);
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.home-btn{
+    background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+
+@media(max-width:600px){
+    .chapter-navigation{
+        flex-direction:column;
+    }
+    .chapter-navigation a{
+        width:100%;
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#eff6ff;
+ color:#26334d;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#1e3a8a,#2563eb,#06b6d4);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:27px}
+header p{margin-top:8px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#1d4ed8;color:white;border:none;
+ padding:9px 14px;border-radius:9px;font-size:24px;
+ cursor:pointer;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;width:270px;height:100%;
+ background:#1e3a8a;padding:75px 15px 20px;
+ overflow-y:auto;transition:.3s;z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{text-align:center;color:#bfdbfe;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ background:#1d4ed8;padding:10px 13px;
+ border-radius:8px;margin:8px 0;
+}
+.sidebar a:hover{background:#0891b2}
+.container{max-width:1000px;margin:25px auto;padding:0 15px}
+.card{
+ background:white;padding:22px;border-radius:14px;
+ margin-bottom:22px;box-shadow:0 4px 14px #1e40af15;
+ border-left:5px solid #3b82f6;
+}
+.card h2{color:#1d4ed8;margin-bottom:12px;font-size:22px}
+.card h3{color:#0369a1;margin:14px 0 7px}
+.formula{
+ background:#dbeafe;border:1px solid #93c5fd;
+ color:#1e40af;padding:14px;border-radius:10px;
+ text-align:center;font-size:19px;font-weight:bold;margin:12px 0;
+}
+.example{
+ background:#ecfeff;border-left:5px solid #06b6d4;
+ padding:15px;border-radius:9px;margin:12px 0;
+}
+.note{
+ background:#fffbeb;border-left:5px solid #f59e0b;
+ padding:13px;border-radius:8px;margin:12px 0;
+}
+.answer{color:#15803d;font-weight:bold}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+.quiz-question{
+ background:#eff6ff;border:1px solid #bfdbfe;
+ padding:15px;border-radius:10px;margin:15px 0;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+ display:block;padding:7px 10px;margin:5px 0;
+ border-radius:6px;cursor:pointer;background:white;
+ border:1px solid #d1d5db;
+}
+.quiz-question input{margin-right:8px}
+.quiz-question label.correct{
+ background:#dcfce7;border-color:#16a34a;color:#166534;
+}
+.quiz-question label.wrong{
+ background:#fee2e2;border-color:#dc2626;color:#991b1b;
+}
+.submit-btn{
+ background:#2563eb;color:white;border:none;
+ padding:12px 25px;border-radius:8px;font-size:16px;cursor:pointer;
+}
+.result{margin-top:15px;font-size:19px;font-weight:bold}
+footer{background:#1e3a8a;color:white;text-align:center;padding:18px;margin-top:30px}
+@media(max-width:600px){
+ header h1{font-size:22px}
+ .card{padding:16px}
+ .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro" onclick="toggleMenu()">01. परिचय</a>
+<a href="#similar" onclick="toggleMenu()">02. समरूप त्रिभुज</a>
+<a href="#criteria" onclick="toggleMenu()">03. समरूपता की कसौटियाँ</a>
+<a href="#basic" onclick="toggleMenu()">04. मूल समानुपातिकता प्रमेय</a>
+<a href="#converse" onclick="toggleMenu()">05. प्रमेय का विलोम</a>
+<a href="#pythagoras" onclick="toggleMenu()">06. पाइथागोरस प्रमेय</a>
+<a href="#area" onclick="toggleMenu()">07. क्षेत्रफल का संबंध</a>
+<a href="#examples" onclick="toggleMenu()">08. हल किए उदाहरण</a>
+<a href="#formulas" onclick="toggleMenu()">09. महत्वपूर्ण सूत्र</a>
+<a href="#practice" onclick="toggleMenu()">10. अभ्यास प्रश्न</a>
+<a href="#quiz" onclick="toggleMenu()">11. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 01: Triangles</h1>
+<p>त्रिभुज (Geometry)</p>
+<p>Class 10 Mathematics | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>📘 1. परिचय (Introduction)</h2>
+<p>तीन भुजाओं से बनी बंद आकृति को त्रिभुज कहते हैं। इसमें तीन भुजाएँ, तीन कोण और तीन शीर्ष होते हैं।</p>
+
+<div class="formula">त्रिभुज के तीनों कोणों का योग = 180°</div>
+
+<h3>त्रिभुज के प्रकार</h3>
+<ul>
+<li>समबाहु त्रिभुज – तीनों भुजाएँ बराबर।</li>
+<li>समद्विबाहु त्रिभुज – दो भुजाएँ बराबर।</li>
+<li>विषमबाहु त्रिभुज – तीनों भुजाएँ अलग-अलग।</li>
+<li>समकोण त्रिभुज – एक कोण 90° का।</li>
+</ul>
+
+<div class="note"><b>याद रखें:</b> इस अध्याय में मुख्य रूप से त्रिभुजों की समरूपता और प्रमेय पढ़ेंगे।</div>
+</section>
+
+<section class="card" id="similar">
+<h2>📗 2. समरूप त्रिभुज (Similar Triangles)</h2>
+<p>दो त्रिभुज समरूप कहलाते हैं, यदि उनके संगत कोण बराबर हों और संगत भुजाएँ समान अनुपात में हों।</p>
+
+<div class="formula">△ABC ~ △DEF</div>
+
+<h3>समरूप त्रिभुजों की विशेषताएँ</h3>
+<ul>
+<li>संगत कोण बराबर होते हैं।</li>
+<li>संगत भुजाएँ समान अनुपात में होती हैं।</li>
+<li>आकार समान होता है, लेकिन माप अलग हो सकता है।</li>
+</ul>
+
+<div class="example">
+<h3>उदाहरण</h3>
+<p>एक त्रिभुज की भुजाएँ 3, 4, 5 हैं और दूसरे की भुजाएँ 6, 8, 10 हैं।</p>
+<p>अनुपात = 3/6 = 4/8 = 5/10 = 1/2</p>
+<p class="answer">अतः दोनों त्रिभुज समरूप हैं।</p>
+</div>
+</section>
+
+<section class="card" id="criteria">
+<h2>📙 3. समरूपता की कसौटियाँ</h2>
+
+<h3>1. AAA कसौटी</h3>
+<p>यदि एक त्रिभुज के तीनों कोण दूसरे त्रिभुज के तीनों संगत कोणों के बराबर हों, तो दोनों त्रिभुज समरूप होते हैं।</p>
+
+<h3>2. SSS कसौटी</h3>
+<p>यदि दोनों त्रिभुजों की संगत भुजाएँ समान अनुपात में हों, तो दोनों त्रिभुज समरूप होते हैं।</p>
+
+<h3>3. SAS कसौटी</h3>
+<p>यदि दो त्रिभुजों की दो-दो संगत भुजाएँ समान अनुपात में हों और उनके बीच का कोण बराबर हो, तो दोनों त्रिभुज समरूप होते हैं।</p>
+
+<div class="note"><b>ध्यान दें:</b> AAA, SSS और SAS समरूपता की प्रमुख कसौटियाँ हैं।</div>
+</section>
+
+<section class="card" id="basic">
+<h2>📕 4. मूल समानुपातिकता प्रमेय (BPT)</h2>
+<p>यदि किसी त्रिभुज की एक भुजा के समानांतर खींची गई रेखा अन्य दो भुजाओं को अलग-अलग बिंदुओं पर काटती है, तो वह उन दोनों भुजाओं को समान अनुपात में विभाजित करती है।</p>
+
+<div class="formula">AD/DB = AE/EC</div>
+
+<p>मान लें △ABC में D, AB पर और E, AC पर स्थित हैं तथा DE ∥ BC है। तब:</p>
+
+<div class="example">
+<h3>उदाहरण</h3>
+<p>यदि AD = 3 सेमी, DB = 2 सेमी और AE = 6 सेमी हो, तो EC ज्ञात करें।</p>
+<p>AD/DB = AE/EC</p>
+<p>3/2 = 6/EC</p>
+<p>3 × EC = 12</p>
+<p class="answer">EC = 4 सेमी</p>
+</div>
+</section>
+
+<section class="card" id="converse">
+<h2>📒 5. मूल समानुपातिकता प्रमेय का विलोम</h2>
+<p>यदि किसी त्रिभुज की दो भुजाओं को एक रेखा समान अनुपात में विभाजित करती है, तो वह रेखा तीसरी भुजा के समानांतर होती है।</p>
+
+<div class="formula">यदि AD/DB = AE/EC, तो DE ∥ BC</div>
+
+<div class="example">
+<h3>उदाहरण</h3>
+<p>यदि AD = 4, DB = 2, AE = 8 और EC = 4 हो:</p>
+<p>AD/DB = 4/2 = 2</p>
+<p>AE/EC = 8/4 = 2</p>
+<p>दोनों अनुपात बराबर हैं।</p>
+<p class="answer">अतः DE ∥ BC</p>
+</div>
+</section>
+
+<section class="card" id="pythagoras">
+<h2>📐 6. पाइथागोरस प्रमेय</h2>
+<p>किसी समकोण त्रिभुज में कर्ण का वर्ग, शेष दोनों भुजाओं के वर्गों के योग के बराबर होता है।</p>
+
+<div class="formula">कर्ण² = आधार² + लंब²</div>
+<div class="formula">H² = B² + P²</div>
+
+<div class="example">
+<h3>उदाहरण</h3>
+<p>एक समकोण त्रिभुज का आधार 3 सेमी और लंब 4 सेमी है। कर्ण ज्ञात करें।</p>
+<p>H² = 3² + 4²</p>
+<p>H² = 9 + 16 = 25</p>
+<p>H = √25</p>
+<p class="answer">कर्ण = 5 सेमी</p>
+</div>
+
+<div class="note"><b>ध्यान दें:</b> कर्ण समकोण के सामने वाली सबसे बड़ी भुजा होती है।</div>
+</section>
+
+<section class="card" id="area">
+<h2>📊 7. समरूप त्रिभुजों के क्षेत्रफल का संबंध</h2>
+<p>दो समरूप त्रिभुजों के क्षेत्रफलों का अनुपात उनकी संगत भुजाओं के अनुपात के वर्ग के बराबर होता है।</p>
+
+<div class="formula">
+क्षेत्रफल(△ABC) / क्षेत्रफल(△DEF)
+= (AB/DE)²
+</div>
+
+<div class="example">
+<h3>उदाहरण</h3>
+<p>दो समरूप त्रिभुजों की संगत भुजाओं का अनुपात 2:3 है। उनके क्षेत्रफलों का अनुपात ज्ञात करें।</p>
+<p>क्षेत्रफलों का अनुपात = 2² : 3²</p>
+<p class="answer">उत्तर = 4 : 9</p>
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 8. हल किए गए उदाहरण</h2>
+
+<div class="example">
+<h3>उदाहरण 1</h3>
+<p>एक समकोण त्रिभुज में दो भुजाएँ 6 सेमी और 8 सेमी हैं। कर्ण ज्ञात करें।</p>
+<p>H² = 6² + 8²</p>
+<p>= 36 + 64 = 100</p>
+<p class="answer">H = 10 सेमी</p>
+</div>
+
+<div class="example">
+<h3>उदाहरण 2</h3>
+<p>दो समरूप त्रिभुजों की संगत भुजाएँ 4 सेमी और 8 सेमी हैं। छोटे त्रिभुज का क्षेत्रफल 12 वर्ग सेमी है। बड़े त्रिभुज का क्षेत्रफल ज्ञात करें।</p>
+<p>क्षेत्रफलों का अनुपात = 4² : 8²</p>
+<p>= 16 : 64 = 1 : 4</p>
+<p>बड़े त्रिभुज का क्षेत्रफल = 12 × 4</p>
+<p class="answer">उत्तर = 48 वर्ग सेमी</p>
+</div>
+
+<div class="example">
+<h3>उदाहरण 3</h3>
+<p>एक समकोण त्रिभुज का कर्ण 13 सेमी और एक भुजा 5 सेमी है। दूसरी भुजा ज्ञात करें।</p>
+<p>13² = 5² + x²</p>
+<p>169 = 25 + x²</p>
+<p>x² = 144</p>
+<p class="answer">x = 12 सेमी</p>
+</div>
+</section>
+
+<section class="card" id="formulas">
+<h2>⭐ 9. महत्वपूर्ण सूत्र</h2>
+<div class="formula">∠A + ∠B + ∠C = 180°</div>
+<p>त्रिभुज के कोणों का योग।</p>
+
+<div class="formula">AD/DB = AE/EC</div>
+<p>मूल समानुपातिकता प्रमेय।</p>
+
+<div class="formula">H² = B² + P²</div>
+<p>पाइथागोरस प्रमेय।</p>
+
+<div class="formula">क्षेत्रफल अनुपात = (संगत भुजा अनुपात)²</div>
+<p>समरूप त्रिभुजों के क्षेत्रफलों का संबंध।</p>
+
+<div class="note">समरूप त्रिभुजों की संगत भुजाएँ समान अनुपात में होती हैं।</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 10. अभ्यास प्रश्न</h2>
+<ol>
+<li>त्रिभुज के तीनों कोणों का योग कितना होता है?</li>
+<li>समरूप त्रिभुज किसे कहते हैं?</li>
+<li>मूल समानुपातिकता प्रमेय लिखिए।</li>
+<li>एक समकोण त्रिभुज की भुजाएँ 5 सेमी और 12 सेमी हैं। कर्ण ज्ञात करें।</li>
+<li>दो समरूप त्रिभुजों की संगत भुजाओं का अनुपात 3:4 है। क्षेत्रफलों का अनुपात ज्ञात करें।</li>
+<li>यदि AD/DB = AE/EC हो, तो DE और BC के बीच क्या संबंध होगा?</li>
+</ol>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 11. MCQ टेस्ट (10 Questions)</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p>1. त्रिभुज के तीनों कोणों का योग कितना होता है?</p>
+<label><input type="radio" name="q1" value="a"> 90°</label>
+<label><input type="radio" name="q1" value="b"> 180°</label>
+<label><input type="radio" name="q1" value="c"> 270°</label>
+<label><input type="radio" name="q1" value="d"> 360°</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>2. समरूप त्रिभुजों में संगत कोण कैसे होते हैं?</p>
+<label><input type="radio" name="q2" value="a"> अलग</label>
+<label><input type="radio" name="q2" value="b"> पूरक</label>
+<label><input type="radio" name="q2" value="c"> बराबर</label>
+<label><input type="radio" name="q2" value="d"> शून्य</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>3. मूल समानुपातिकता प्रमेय को किस नाम से भी जाना जाता है?</p>
+<label><input type="radio" name="q3" value="a"> थेल्स प्रमेय</label>
+<label><input type="radio" name="q3" value="b"> पाइथागोरस प्रमेय</label>
+<label><input type="radio" name="q3" value="c"> यूक्लिड प्रमेय</label>
+<label><input type="radio" name="q3" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>4. पाइथागोरस प्रमेय किस त्रिभुज पर लागू होता है?</p>
+<label><input type="radio" name="q4" value="a"> समबाहु</label>
+<label><input type="radio" name="q4" value="b"> समद्विबाहु</label>
+<label><input type="radio" name="q4" value="c"> विषमबाहु</label>
+<label><input type="radio" name="q4" value="d"> समकोण</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>5. 3, 4 और 5 भुजाओं वाला त्रिभुज कैसा होता है?</p>
+<label><input type="radio" name="q5" value="a"> समबाहु</label>
+<label><input type="radio" name="q5" value="b"> समकोण</label>
+<label><input type="radio" name="q5" value="c"> अधिक कोण</label>
+<label><input type="radio" name="q5" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>6. यदि संगत भुजाओं का अनुपात 2:3 है, तो क्षेत्रफलों का अनुपात क्या होगा?</p>
+<label><input type="radio" name="q6" value="a"> 2:3</label>
+<label><input type="radio" name="q6" value="b"> 8:27</label>
+<label><input type="radio" name="q6" value="c"> 4:9</label>
+<label><input type="radio" name="q6" value="d"> 3:2</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>7. 5 सेमी और 12 सेमी भुजाओं वाले समकोण त्रिभुज का कर्ण कितना होगा?</p>
+<label><input type="radio" name="q7" value="a"> 13 सेमी</label>
+<label><input type="radio" name="q7" value="b"> 15 सेमी</label>
+<label><input type="radio" name="q7" value="c"> 10 सेमी</label>
+<label><input type="radio" name="q7" value="d"> 17 सेमी</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>8. समबाहु त्रिभुज की प्रत्येक भुजा कैसी होती है?</p>
+<label><input type="radio" name="q8" value="a"> अलग-अलग</label>
+<label><input type="radio" name="q8" value="b"> बराबर</label>
+<label><input type="radio" name="q8" value="c"> दोगुनी</label>
+<label><input type="radio" name="q8" value="d"> आधी</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>9. समरूपता की कौन-सी कसौटी सही है?</p>
+<label><input type="radio" name="q9" value="a"> केवल AAAA</label>
+<label><input type="radio" name="q9" value="b"> केवल LLL</label>
+<label><input type="radio" name="q9" value="c"> AAA</label>
+<label><input type="radio" name="q9" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>10. समरूप त्रिभुजों के क्षेत्रफलों का अनुपात किसके बराबर होता है?</p>
+<label><input type="radio" name="q10" value="a"> संगत भुजाओं के अनुपात का वर्ग</label>
+<label><input type="radio" name="q10" value="b"> संगत भुजाओं का योग</label>
+<label><input type="radio" name="q10" value="c"> कोणों का योग</label>
+<label><input type="radio" name="q10" value="d"> परिमाप का अंतर</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<div class="result" id="result"></div>
+</form>
+</section><!-- Chapter Navigation -->
+<div class="chapter-navigation">
+
+    <a href="mathematics10.html" class="preview-btn">
+ <button>⬅ Preview</button>
+    </a>
+
+    <a href="mathematics10.html" class="home-btn">
+        🏠 All Chapters
+    </a>
+
+    <a href="math10-geometry-chapter-02.html" class="next-btn">
+        Next Chapter ➜
+    </a>
+
+</div>
+
+</div>
+
+<footer>
+<p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Class 10 Mathematics - Geometry Chapter 01</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+ let questions=document.querySelectorAll(".quiz-question");
+ let score=0;
+
+ questions.forEach(function(question){
+  let correctAnswer=question.dataset.answer;
+  let selected=question.querySelector("input:checked");
+  let labels=question.querySelectorAll("label");
+
+  labels.forEach(function(label){
+   label.classList.remove("correct","wrong");
+   let input=label.querySelector("input");
+
+   if(input.value===correctAnswer){
+    label.classList.add("correct");
+   }
+
+   if(selected && input.checked && input.value!==correctAnswer){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===correctAnswer){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "आपका स्कोर: "+score+" / 10"+
+ (score>=7 ? " 🎉 बहुत अच्छा!" : " 👍 अभ्यास जारी रखें!");
+}
+</script>
+
+</body>
+</html>

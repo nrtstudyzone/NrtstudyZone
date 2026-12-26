@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 03 - Management of Natural Resources | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#fff7ed;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(135deg,#78350f,#b45309,#15803d);
+    color:white;text-align:center;padding:35px 18px;
+}
+header h1{font-size:26px;margin-bottom:8px}
+.menu-btn{
+    position:fixed;top:15px;left:15px;z-index:1001;
+    background:#78350f;color:white;border:0;
+    border-radius:8px;padding:10px 14px;font-size:22px;cursor:pointer;
+}
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    background:#422006;color:white;padding:65px 18px 25px;
+    overflow-y:auto;transition:.3s;z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#fde68a;margin-bottom:15px}
+.sidebar a{
+    display:block;color:white;text-decoration:none;padding:10px;
+    border-radius:7px;margin:5px 0;background:#78350f;
+}
+.sidebar a:hover{background:#15803d}
+.overlay{
+    display:none;position:fixed;inset:0;background:#0008;z-index:999;
+}
+.overlay.active{display:block}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.card{
+    background:white;padding:22px;border-radius:15px;
+    margin-bottom:22px;box-shadow:0 4px 15px #78350f12;
+    border-left:5px solid #d97706;
+}
+.card h2{color:#92400e;margin-bottom:12px;font-size:22px}
+.card h3{color:#15803d;margin:15px 0 8px}
+.card p{margin:8px 0}
+.card ul,.card ol{padding-left:25px}
+.definition{
+    background:#fef3c7;border-left:4px solid #d97706;
+    padding:13px;border-radius:8px;margin:12px 0;
+}
+.example{
+    background:#ecfdf5;border-left:4px solid #16a34a;
+    padding:14px;border-radius:8px;margin:12px 0;
+}
+.important{
+    background:#fff7ed;border-left:4px solid #ea580c;
+    padding:14px;border-radius:8px;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#fef3c7;color:#78350f}
+.quiz-question{
+    background:#fffbeb;padding:15px;margin:15px 0;
+    border-radius:10px;border:1px solid #fde68a;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+    display:block;padding:7px 9px;margin:5px 0;
+    border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn,.reset-btn{
+    border:0;padding:12px 22px;border-radius:8px;
+    color:white;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0;
+}
+.submit-btn{background:#b45309}
+.reset-btn{background:#475569}
+#result{font-weight:bold;font-size:18px;margin-top:15px}
+.chapter-navigation{
+    display:flex;justify-content:space-between;flex-wrap:wrap;
+    gap:12px;margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;min-width:150px;text-align:center;text-decoration:none;
+    color:white;padding:13px;border-radius:10px;font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.complete-box{
+    background:linear-gradient(135deg,#fef3c7,#dcfce7,#ffedd5);
+    border:2px solid #d97706;padding:25px;border-radius:15px;
+    text-align:center;margin:25px 0;
+}
+.complete-box h2{color:#92400e}
+.complete-box a{
+    display:inline-block;background:#15803d;color:white;
+    padding:11px 18px;margin:8px;border-radius:8px;
+    text-decoration:none;font-weight:bold;
+}
+footer{background:#422006;color:white;text-align:center;padding:20px;margin-top:35px}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .card{padding:16px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+    table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. प्राकृतिक संसाधन</a>
+    <a href="#management">2. संसाधन प्रबंधन</a>
+    <a href="#forest">3. वन एवं वन्यजीव</a>
+    <a href="#stakeholders">4. हितधारक</a>
+    <a href="#water">5. जल संसाधन</a>
+    <a href="#dams">6. बाँध और उनके प्रभाव</a>
+    <a href="#rainwater">7. वर्षा जल संचयन</a>
+    <a href="#fossil">8. कोयला और पेट्रोलियम</a>
+    <a href="#sustainable">9. सतत विकास</a>
+    <a href="#3r">10. 3R सिद्धांत</a>
+    <a href="#questions">11. महत्त्वपूर्ण प्रश्न</a>
+    <a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 03 : Management of Natural Resources</h1>
+    <p>प्राकृतिक संसाधनों का प्रबंधन</p>
+    <p>Class 10 Science | Energy & Environment</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. प्राकृतिक संसाधन (Natural Resources)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> प्रकृति से प्राप्त वे सभी पदार्थ और सुविधाएँ जिनका उपयोग जीव अपने जीवन और विकास के लिए करते हैं, प्राकृतिक संसाधन कहलाते हैं।
+</div>
+
+<h3>प्राकृतिक संसाधनों के उदाहरण</h3>
+<ul>
+<li>जल (Water)</li>
+<li>वायु (Air)</li>
+<li>वन (Forests)</li>
+<li>मिट्टी (Soil)</li>
+<li>खनिज (Minerals)</li>
+<li>कोयला और पेट्रोलियम</li>
+<li>वन्यजीव और जैव विविधता</li>
+</ul>
+
+<h3>प्राकृतिक संसाधनों के प्रकार</h3>
+<table>
+<tr><th>नवीकरणीय संसाधन</th><th>अनवीकरणीय संसाधन</th></tr>
+<tr>
+<td>प्राकृतिक प्रक्रियाओं से उचित समय में पुनः उपलब्ध हो सकते हैं।</td>
+<td>सीमित मात्रा में उपलब्ध होते हैं और बनने में बहुत लंबा समय लग सकता है।</td>
+</tr>
+<tr>
+<td>सूर्य का प्रकाश, पवन, जल चक्र</td>
+<td>कोयला, पेट्रोलियम, प्राकृतिक गैस</td>
+</tr>
+</table>
+
+<div class="important">
+<strong>ध्यान दें:</strong> नवीकरणीय संसाधन भी गलत उपयोग, अत्यधिक दोहन और प्रदूषण के कारण कम या अनुपयोगी हो सकते हैं।
+</div>
+</section>
+
+<section class="card" id="management">
+<h2>2. प्राकृतिक संसाधनों का प्रबंधन</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> प्राकृतिक संसाधनों का योजनाबद्ध, संतुलित और जिम्मेदारीपूर्ण उपयोग तथा संरक्षण करना प्राकृतिक संसाधन प्रबंधन कहलाता है।
+</div>
+
+<h3>प्रबंधन की आवश्यकता क्यों है?</h3>
+<ul>
+<li>प्राकृतिक संसाधनों की मात्रा सीमित है।</li>
+<li>जनसंख्या बढ़ने से संसाधनों की माँग बढ़ती है।</li>
+<li>अत्यधिक उपयोग से पर्यावरण को नुकसान पहुँचता है।</li>
+<li>भविष्य की पीढ़ियों के लिए संसाधन बचाना आवश्यक है।</li>
+<li>प्रकृति का संतुलन बनाए रखना जरूरी है।</li>
+</ul>
+
+<h3>संसाधन प्रबंधन के मुख्य उद्देश्य</h3>
+<ol>
+<li>संसाधनों का विवेकपूर्ण उपयोग करना।</li>
+<li>प्राकृतिक संपदा का संरक्षण करना।</li>
+<li>प्रदूषण और अपव्यय कम करना।</li>
+<li>स्थानीय लोगों की आवश्यकताओं का ध्यान रखना।</li>
+<li>भविष्य की पीढ़ियों के लिए संसाधन सुरक्षित रखना।</li>
+</ol>
+</section>
+
+<section class="card" id="forest">
+<h2>3. वन एवं वन्यजीव संरक्षण</h2>
+
+<div class="definition">
+<strong>वन:</strong> पेड़-पौधों, पशु-पक्षियों, सूक्ष्मजीवों और अन्य जीवों से युक्त प्राकृतिक क्षेत्र वन कहलाता है।
+</div>
+
+<h3>वनों का महत्त्व</h3>
+<ul>
+<li>ऑक्सीजन और कार्बन चक्र को बनाए रखने में मदद करते हैं।</li>
+<li>मिट्टी के कटाव को कम करते हैं।</li>
+<li>वर्षा और जल चक्र को प्रभावित करते हैं।</li>
+<li>वन्यजीवों को आवास प्रदान करते हैं।</li>
+<li>लकड़ी, औषधियाँ और अन्य वन उत्पाद देते हैं।</li>
+<li>जैव विविधता का संरक्षण करते हैं।</li>
+</ul>
+
+<h3>वनों के विनाश के कारण</h3>
+<ul>
+<li>अत्यधिक पेड़ों की कटाई।</li>
+<li>कृषि भूमि का विस्तार।</li>
+<li>शहरीकरण और औद्योगीकरण।</li>
+<li>खनन और विकास परियोजनाएँ।</li>
+<li>वनों में आग और अवैध गतिविधियाँ।</li>
+</ul>
+
+<h3>वन संरक्षण के उपाय</h3>
+<ul>
+<li>वृक्षारोपण और पुनर्वनीकरण।</li>
+<li>अवैध कटाई पर नियंत्रण।</li>
+<li>वन्यजीवों के प्राकृतिक आवास की रक्षा।</li>
+<li>वन संसाधनों का सीमित और जिम्मेदार उपयोग।</li>
+<li>स्थानीय समुदायों की भागीदारी।</li>
+</ul>
+</section>
+
+<section class="card" id="stakeholders">
+<h2>4. वन संरक्षण में हितधारक (Stakeholders)</h2>
+
+<div class="definition">
+<strong>हितधारक:</strong> वे व्यक्ति या समूह जिनका किसी प्राकृतिक संसाधन से सीधा या अप्रत्यक्ष संबंध होता है और जो उसके उपयोग या संरक्षण से प्रभावित होते हैं, हितधारक कहलाते हैं।
+</div>
+
+<h3>वनों के प्रमुख हितधारक</h3>
+<table>
+<tr><th>हितधारक</th><th>भूमिका या आवश्यकता</th></tr>
+<tr><td>स्थानीय लोग</td><td>ईंधन, चारा, भोजन और अन्य वन उत्पादों के लिए वन पर निर्भर।</td></tr>
+<tr><td>वन विभाग</td><td>वनों का संरक्षण और प्रबंधन।</td></tr>
+<tr><td>उद्योगपति</td><td>लकड़ी और वन आधारित कच्चे माल की आवश्यकता।</td></tr>
+<tr><td>वन्यजीव प्रेमी और पर्यावरणविद्</td><td>जैव विविधता और प्राकृतिक आवास की रक्षा।</td></tr>
+</table>
+
+<div class="example">
+<strong>उदाहरण:</strong> चिपको आंदोलन में स्थानीय लोगों ने पेड़ों की कटाई रोकने के लिए पेड़ों से चिपककर शांतिपूर्ण विरोध किया। इस आंदोलन ने वन संरक्षण और स्थानीय समुदायों की भूमिका को उजागर किया।
+</div>
+
+<h3>चिपको आंदोलन का महत्त्व</h3>
+<ul>
+<li>वन संरक्षण के प्रति जागरूकता बढ़ी।</li>
+<li>स्थानीय समुदायों की भागीदारी का महत्त्व सामने आया।</li>
+<li>प्राकृतिक संसाधनों के जिम्मेदार उपयोग का संदेश मिला।</li>
+</ul>
+</section>
+
+<section class="card" id="water">
+<h2>5. जल संसाधन (Water Resources)</h2>
+
+<p>जल पृथ्वी पर जीवन के लिए अत्यंत आवश्यक प्राकृतिक संसाधन है। इसका उपयोग पीने, कृषि, उद्योग और ऊर्जा उत्पादन में होता है।</p>
+
+<h3>जल के प्रमुख स्रोत</h3>
+<ul>
+<li>नदियाँ</li>
+<li>तालाब और झीलें</li>
+<li>भूमिगत जल</li>
+<li>वर्षा</li>
+<li>हिमनद</li>
+</ul>
+
+<h3>जल संरक्षण की आवश्यकता</h3>
+<ul>
+<li>स्वच्छ जल सीमित मात्रा में उपलब्ध है।</li>
+<li>भूजल का अत्यधिक दोहन जल स्तर कम कर सकता है।</li>
+<li>जल प्रदूषण से पीने योग्य पानी की उपलब्धता घटती है।</li>
+<li>कृषि और उद्योग के लिए जल आवश्यक है।</li>
+</ul>
+
+<h3>जल संरक्षण के उपाय</h3>
+<ol>
+<li>नल को अनावश्यक खुला न छोड़ें।</li>
+<li>वर्षा जल संचयन करें।</li>
+<li>तालाबों और जल स्रोतों को प्रदूषण से बचाएँ।</li>
+<li>सिंचाई में पानी का उचित उपयोग करें।</li>
+<li>जल का पुनः उपयोग जहाँ संभव हो करें।</li>
+</ol>
+</section>
+
+<section class="card" id="dams">
+<h2>6. बाँध (Dams) और उनके प्रभाव</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> नदी के पानी को रोककर जल संग्रह करने के लिए बनाई गई बड़ी संरचना को बाँध कहते हैं।
+</div>
+
+<h3>बाँध के लाभ</h3>
+<ul>
+<li>सिंचाई के लिए पानी उपलब्ध कराना।</li>
+<li>जलविद्युत उत्पादन में सहायता करना।</li>
+<li>बाढ़ नियंत्रण में मदद करना।</li>
+<li>पीने और औद्योगिक उपयोग के लिए जल संग्रह करना।</li>
+</ul>
+
+<h3>बाँध के संभावित नुकसान</h3>
+<ul>
+<li>बड़े क्षेत्रों में लोगों का विस्थापन हो सकता है।</li>
+<li>वन और प्राकृतिक आवास जलमग्न हो सकते हैं।</li>
+<li>नदी के प्राकृतिक प्रवाह में बदलाव आता है।</li>
+<li>जलीय जीवों और पारिस्थितिकी पर प्रभाव पड़ सकता है।</li>
+<li>गाद का प्राकृतिक परिवहन प्रभावित हो सकता है।</li>
+</ul>
+
+<div class="important">
+<strong>निष्कर्ष:</strong> बाँधों का निर्माण करते समय सामाजिक, आर्थिक और पर्यावरणीय प्रभावों का संतुलित मूल्यांकन आवश्यक है।
+</div>
+</section>
+
+<section class="card" id="rainwater">
+<h2>7. वर्षा जल संचयन (Rainwater Harvesting)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> वर्षा के जल को एकत्र करके भविष्य में उपयोग के लिए संग्रहित करना या जमीन के अंदर पहुँचाकर भूजल स्तर बढ़ाने की प्रक्रिया वर्षा जल संचयन कहलाती है।
+</div>
+
+<h3>वर्षा जल संचयन के तरीके</h3>
+<ul>
+<li>छत से वर्षा जल एकत्र करना।</li>
+<li>जल संग्रह टैंक बनाना।</li>
+<li>सोख्ता गड्ढों का उपयोग करना।</li>
+<li>तालाब और छोटे जलाशय बनाना।</li>
+<li>पारंपरिक जल संरचनाओं का संरक्षण।</li>
+</ul>
+
+<h3>वर्षा जल संचयन के लाभ</h3>
+<ul>
+<li>भूजल स्तर बढ़ाने में सहायता।</li>
+<li>जल की कमी कम करना।</li>
+<li>वर्षा के पानी का उपयोगी संग्रह।</li>
+<li>कुछ क्षेत्रों में सतही बहाव और जलभराव कम करने में मदद।</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> किसी घर की छत पर गिरने वाले वर्षा जल को पाइप द्वारा फिल्टर करके टैंक में जमा किया जा सकता है या उपयुक्त संरचना से जमीन में पहुँचाया जा सकता है।
+</div>
+</section>
+
+<section class="card" id="fossil">
+<h2>8. कोयला और पेट्रोलियम (Coal and Petroleum)</h2>
+
+<p>कोयला और पेट्रोलियम जीवाश्म ईंधन हैं। इनका निर्माण प्राचीन जीवों के अवशेषों से लाखों वर्षों में हुआ है।</p>
+
+<h3>कोयला (Coal)</h3>
+<ul>
+<li>कोयला एक जीवाश्म ईंधन है।</li>
+<li>इसका उपयोग ताप और बिजली उत्पादन में किया जाता है।</li>
+<li>जलने पर कार्बन डाइऑक्साइड तथा अन्य प्रदूषक निकल सकते हैं।</li>
+</ul>
+
+<h3>पेट्रोलियम (Petroleum)</h3>
+<ul>
+<li>पेट्रोलियम भूमिगत पाया जाने वाला तरल जीवाश्म ईंधन है।</li>
+<li>इससे पेट्रोल, डीजल, मिट्टी का तेल और अन्य पदार्थ प्राप्त होते हैं।</li>
+<li>इसका उपयोग परिवहन और उद्योगों में होता है।</li>
+</ul>
+
+<h3>जीवाश्म ईंधन का संरक्षण क्यों आवश्यक है?</h3>
+<ul>
+<li>इनके भंडार सीमित हैं।</li>
+<li>इनके निर्माण में लाखों वर्ष लगते हैं।</li>
+<li>इनका अधिक उपयोग वायु प्रदूषण बढ़ा सकता है।</li>
+<li>कार्बन डाइऑक्साइड के उत्सर्जन से जलवायु परिवर्तन में योगदान हो सकता है।</li>
+</ul>
+
+<h3>संरक्षण के उपाय</h3>
+<ul>
+<li>ऊर्जा की बचत करें।</li>
+<li>सार्वजनिक परिवहन और साझा वाहन का उपयोग करें।</li>
+<li>ऊर्जा दक्ष उपकरण अपनाएँ।</li>
+<li>सौर और पवन ऊर्जा जैसे विकल्पों को बढ़ावा दें।</li>
+</ul>
+</section>
+
+<section class="card" id="sustainable">
+<h2>9. सतत विकास (Sustainable Development)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> ऐसा विकास जो वर्तमान पीढ़ी की आवश्यकताओं को पूरा करे, लेकिन भविष्य की पीढ़ियों की आवश्यकताओं को पूरा करने की क्षमता को नुकसान न पहुँचाए, सतत विकास कहलाता है।
+</div>
+
+<h3>सतत विकास की विशेषताएँ</h3>
+<ul>
+<li>प्राकृतिक संसाधनों का संतुलित उपयोग।</li>
+<li>पर्यावरण संरक्षण।</li>
+<li>प्रदूषण में कमी।</li>
+<li>नवीकरणीय ऊर्जा को बढ़ावा।</li>
+<li>भविष्य की पीढ़ियों के हितों का ध्यान।</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> बिजली की बचत करना, पेड़ लगाना, वर्षा जल संचयन करना और सौर ऊर्जा का उपयोग करना सतत विकास को बढ़ावा देता है।
+</div>
+</section>
+
+<section class="card" id="3r">
+<h2>10. 3R सिद्धांत (Reduce, Reuse, Recycle)</h2>
+
+<p>प्राकृतिक संसाधनों को बचाने और कचरा कम करने के लिए 3R सिद्धांत बहुत उपयोगी है।</p>
+
+<table>
+<tr><th>सिद्धांत</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>Reduce</td><td>उपयोग कम करना</td><td>अनावश्यक बिजली और पानी खर्च न करना।</td></tr>
+<tr><td>Reuse</td><td>दोबारा उपयोग करना</td><td>उपयोगी डिब्बों और थैलों का पुनः उपयोग।</td></tr>
+<tr><td>Recycle</td><td>पुनर्चक्रण करना</td><td>पुराने कागज से नया कागज बनाना।</td></tr>
+</table>
+
+<h3>3R सिद्धांत के लाभ</h3>
+<ul>
+<li>प्राकृतिक संसाधनों की बचत।</li>
+<li>कचरे की मात्रा में कमी।</li>
+<li>ऊर्जा की बचत।</li>
+<li>प्रदूषण कम करने में सहायता।</li>
+</ul>
+
+<div class="important">
+<strong>याद रखें:</strong> सबसे पहले Reduce, फिर Reuse और उसके बाद Recycle को प्राथमिकता देना अच्छा तरीका है।
+</div>
+</section>
+
+<section class="card" id="questions">
+<h2>11. महत्त्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. प्राकृतिक संसाधन किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> प्रकृति से प्राप्त वे पदार्थ और सुविधाएँ जिनका उपयोग जीव अपने जीवन के लिए करते हैं, प्राकृतिक संसाधन कहलाते हैं।</p>
+
+<h3>प्रश्न 2. प्राकृतिक संसाधनों का प्रबंधन क्यों आवश्यक है?</h3>
+<p><strong>उत्तर:</strong> संसाधनों की बचत, पर्यावरण संतुलन और भविष्य की पीढ़ियों के लिए उनकी उपलब्धता सुनिश्चित करने हेतु प्रबंधन आवश्यक है।</p>
+
+<h3>प्रश्न 3. नवीकरणीय और अनवीकरणीय संसाधनों में अंतर लिखिए।</h3>
+<p><strong>उत्तर:</strong> नवीकरणीय संसाधन प्राकृतिक प्रक्रियाओं से पुनः उपलब्ध हो सकते हैं, जबकि अनवीकरणीय संसाधनों के भंडार सीमित होते हैं और इनके बनने में बहुत लंबा समय लगता है।</p>
+
+<h3>प्रश्न 4. वनों का महत्त्व लिखिए।</h3>
+<p><strong>उत्तर:</strong> वन जैव विविधता की रक्षा करते हैं, मिट्टी के कटाव को कम करते हैं, जल चक्र में सहायता करते हैं और जीवों को आवास प्रदान करते हैं।</p>
+
+<h3>प्रश्न 5. चिपको आंदोलन क्या था?</h3>
+<p><strong>उत्तर:</strong> यह वन संरक्षण से जुड़ा आंदोलन था जिसमें स्थानीय लोगों ने पेड़ों की कटाई रोकने के लिए पेड़ों से चिपककर विरोध किया।</p>
+
+<h3>प्रश्न 6. वन संरक्षण में हितधारक कौन हैं?</h3>
+<p><strong>उत्तर:</strong> स्थानीय लोग, वन विभाग, उद्योगपति और पर्यावरणविद् आदि वन संरक्षण के प्रमुख हितधारक हैं।</p>
+
+<h3>प्रश्न 7. बाँध के दो लाभ लिखिए।</h3>
+<p><strong>उत्तर:</strong> बाँध सिंचाई के लिए जल उपलब्ध कराते हैं और जलविद्युत उत्पादन में सहायता करते हैं।</p>
+
+<h3>प्रश्न 8. बाँध के दो नुकसान लिखिए।</h3>
+<p><strong>उत्तर:</strong> बाँधों के कारण लोगों का विस्थापन हो सकता है और प्राकृतिक आवास जलमग्न हो सकते हैं।</p>
+
+<h3>प्रश्न 9. वर्षा जल संचयन क्या है?</h3>
+<p><strong>उत्तर:</strong> वर्षा के जल को एकत्र करके उपयोग करना या भूजल पुनर्भरण के लिए जमीन में पहुँचाना वर्षा जल संचयन कहलाता है।</p>
+
+<h3>प्रश्न 10. जीवाश्म ईंधन क्या हैं?</h3>
+<p><strong>उत्तर:</strong> प्राचीन जीवों के अवशेषों से लाखों वर्षों में बने ईंधन जीवाश्म ईंधन कहलाते हैं। कोयला और पेट्रोलियम इसके उदाहरण हैं।</p>
+
+<h3>प्रश्न 11. सतत विकास क्या है?</h3>
+<p><strong>उत्तर:</strong> ऐसा विकास जो वर्तमान आवश्यकताओं को पूरा करते हुए भविष्य की पीढ़ियों की आवश्यकताओं को नुकसान न पहुँचाए, सतत विकास कहलाता है।</p>
+
+<h3>प्रश्न 12. 3R सिद्धांत समझाइए।</h3>
+<p><strong>उत्तर:</strong> Reduce का अर्थ उपयोग कम करना, Reuse का अर्थ दोबारा उपयोग करना और Recycle का अर्थ पुनर्चक्रण करना है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. Chapter Test – 10 MCQ</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p>1. इनमें से कौन प्राकृतिक संसाधन है?</p>
+<label><input type="radio" name="q1" value="a"> प्लास्टिक की बोतल</label>
+<label><input type="radio" name="q1" value="b"> जल</label>
+<label><input type="radio" name="q1" value="c"> मोबाइल फोन</label>
+<label><input type="radio" name="q1" value="d"> कंप्यूटर</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>2. इनमें से कौन अनवीकरणीय संसाधन है?</p>
+<label><input type="radio" name="q2" value="a"> कोयला</label>
+<label><input type="radio" name="q2" value="b"> सूर्य का प्रकाश</label>
+<label><input type="radio" name="q2" value="c"> पवन</label>
+<label><input type="radio" name="q2" value="d"> वर्षा</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>3. चिपको आंदोलन किससे संबंधित था?</p>
+<label><input type="radio" name="q3" value="a"> जल संरक्षण</label>
+<label><input type="radio" name="q3" value="b"> ऊर्जा उत्पादन</label>
+<label><input type="radio" name="q3" value="c"> वन संरक्षण</label>
+<label><input type="radio" name="q3" value="d"> सड़क निर्माण</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>4. वन किसमें सहायता करते हैं?</p>
+<label><input type="radio" name="q4" value="a"> मिट्टी का कटाव बढ़ाने में</label>
+<label><input type="radio" name="q4" value="b"> जैव विविधता संरक्षण में</label>
+<label><input type="radio" name="q4" value="c"> प्रदूषण बढ़ाने में</label>
+<label><input type="radio" name="q4" value="d"> जल स्रोत नष्ट करने में</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>5. वर्षा जल संचयन का मुख्य उद्देश्य क्या है?</p>
+<label><input type="radio" name="q5" value="a"> वायु प्रदूषण बढ़ाना</label>
+<label><input type="radio" name="q5" value="b"> पेड़ काटना</label>
+<label><input type="radio" name="q5" value="c"> ईंधन बनाना</label>
+<label><input type="radio" name="q5" value="d"> वर्षा जल का संग्रह और भूजल पुनर्भरण</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>6. बाँध का एक प्रमुख उपयोग क्या है?</p>
+<label><input type="radio" name="q6" value="a"> जलविद्युत उत्पादन</label>
+<label><input type="radio" name="q6" value="b"> वायु निर्माण</label>
+<label><input type="radio" name="q6" value="c"> मिट्टी बनाना</label>
+<label><input type="radio" name="q6" value="d"> ध्वनि उत्पादन</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>7. कोयला किस प्रकार का ईंधन है?</p>
+<label><input type="radio" name="q7" value="a"> सौर ईंधन</label>
+<label><input type="radio" name="q7" value="b"> जैव ईंधन</label>
+<label><input type="radio" name="q7" value="c"> जीवाश्म ईंधन</label>
+<label><input type="radio" name="q7" value="d"> पवन ईंधन</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>8. सतत विकास का उद्देश्य क्या है?</p>
+<label><input type="radio" name="q8" value="a"> केवल वर्तमान का विकास</label>
+<label><input type="radio" name="q8" value="b"> वर्तमान और भविष्य दोनों की आवश्यकताओं का ध्यान</label>
+<label><input type="radio" name="q8" value="c"> सभी जंगल काटना</label>
+<label><input type="radio" name="q8" value="d"> संसाधनों का अपव्यय</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>9. 3R में Reduce का अर्थ क्या है?</p>
+<label><input type="radio" name="q9" value="a"> पुनर्चक्रण</label>
+<label><input type="radio" name="q9" value="b"> दोबारा उपयोग</label>
+<label><input type="radio" name="q9" value="c"> कचरा बढ़ाना</label>
+<label><input type="radio" name="q9" value="d"> उपयोग कम करना</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>10. वन संरक्षण में कौन हितधारक हो सकता है?</p>
+<label><input type="radio" name="q10" value="a"> स्थानीय समुदाय</label>
+<label><input type="radio" name="q10" value="b"> केवल कारखाने</label>
+<label><input type="radio" name="q10" value="c"> केवल पर्यटक</label>
+<label><input type="radio" name="q10" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div id="result"></div>
+</form>
+</section>
+
+<div class="complete-box">
+    <h2>🎉 Energy & Environment पूरा हुआ!</h2>
+    <p>बहुत शानदार! आपने ऊर्जा एवं पर्यावरण के तीनों अध्याय पूरे कर लिए हैं। अब सभी अध्यायों के MCQ और महत्त्वपूर्ण प्रश्नों का अभ्यास करके अपनी तैयारी मजबूत करें।</p>
+    <a href="energy-environment.html">📚 Back to Energy & Environment</a>
+    <a href="science10.html">🏠 Back to Science Topics</a>
+</div>
+
+<div class="chapter-navigation">
+    <a href="energy-environment-chapter-02.html" class="preview-btn">⬅ Preview</a>
+    <a href="energy-environment.html" class="home-btn">🏠 All Chapters</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Science | Energy & Environment</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+    });
+});
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका स्कोर: "+score+" / 10<br>"+
+        "प्रयास किए गए प्रश्न: "+attempted+" / 10<br>"+
+        (score>=8?"बहुत शानदार! 🌟":
+        score>=5?"अच्छा प्रयास! 👍":"अभी और अभ्यास करें। 📚");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

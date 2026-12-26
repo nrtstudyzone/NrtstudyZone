@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subject-Verb Agreement | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#eff6ff;
+ color:#26354a;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#1e3a8a,#2563eb,#06b6d4);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:29px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#2563eb;color:white;border:0;
+ padding:10px 15px;font-size:24px;
+ border-radius:10px;cursor:pointer;
+ box-shadow:0 3px 12px #999;
+}
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:white;z-index:1000;padding:75px 15px 20px;
+ overflow-y:auto;transition:.3s;box-shadow:3px 0 15px #aaa;
+}
+.sidebar.active{left:0}
+.sidebar h3{text-align:center;color:#1d4ed8;margin-bottom:15px}
+.sidebar a{
+ display:block;text-decoration:none;color:#1e40af;
+ background:#dbeafe;padding:10px 13px;margin:8px 0;
+ border-radius:9px;font-weight:bold;transition:.2s;
+}
+.sidebar a:hover{background:#2563eb;color:white;transform:translateX(5px)}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:15px;box-shadow:0 4px 14px #d2deef;
+ border-left:6px solid #3b82f6;scroll-margin-top:15px;
+}
+.card h2{color:#1d4ed8;margin-bottom:12px}
+.card p{margin:8px 0}
+.highlight{
+ background:#dbeafe;padding:13px;border-radius:10px;margin:12px 0;
+}
+.type{
+ background:#eff6ff;border-left:5px solid #3b82f6;
+ padding:16px;margin:15px 0;border-radius:10px;
+}
+.example{
+ background:#ecfdf5;border-left:4px solid #10b981;
+ padding:12px;margin:10px 0;border-radius:8px;
+}
+.note{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:9px;margin:12px 0;
+}
+.wrong{
+ background:#fff1f2;border-left:4px solid #f43f5e;
+ padding:12px;margin:10px 0;border-radius:8px;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#dbeafe;color:#1e40af}
+.quiz{background:#eff6ff;padding:15px;border-radius:10px;margin:12px 0}
+.quiz label{display:block;padding:5px;cursor:pointer}
+button.action{
+ background:#2563eb;color:white;border:0;padding:11px 20px;
+ border-radius:8px;cursor:pointer;margin-top:12px;
+}
+.result{font-weight:bold;margin-top:12px;color:#1d4ed8}
+footer{text-align:center;padding:25px;background:#1e3a8a;color:white;margin-top:30px}
+@media(max-width:600px){
+ header h1{font-size:22px}
+ .container{padding:10px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#meaning">2. Meaning of SVA</a>
+<a href="#basic">3. Basic Rule</a>
+<a href="#singular">4. Singular Subject</a>
+<a href="#plural">5. Plural Subject</a>
+<a href="#compound">6. Compound Subjects</a>
+<a href="#special">7. Special Rules</a>
+<a href="#indefinite">8. Indefinite Pronouns</a>
+<a href="#common">9. Common Errors</a>
+<a href="#examples">10. Examples</a>
+<a href="#practice">11. Practice Questions</a>
+<a href="#mcq">12. MCQ Test</a>
+<a href="english10.html">⬅ Back to English</a>
+</nav>
+
+<header>
+<h1>📘 Chapter 04: SUBJECT-VERB AGREEMENT</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English में Sentence बनाते समय Subject और Verb का सही मेल होना बहुत जरूरी है। यदि Subject Singular है तो सामान्यतः Singular Verb और यदि Subject Plural है तो Plural Verb का प्रयोग किया जाता है।</p>
+<div class="highlight">
+<b>Example:</b><br>
+He plays cricket. ✔<br>
+They play cricket. ✔
+</div>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Subject-Verb Agreement</h2>
+<p><b>Definition:</b> Subject-Verb Agreement means that the verb must agree with its subject in number and person.</p>
+<p><b>हिंदी अर्थ:</b> वाक्य में Subject के Number और Person के अनुसार Verb का सही रूप प्रयोग करना Subject-Verb Agreement कहलाता है।</p>
+<div class="example">
+She <b>is</b> happy. – वह खुश है।<br>
+They <b>are</b> happy. – वे खुश हैं।
+</div>
+</section>
+
+<section class="card" id="basic">
+<h2>🎯 3. Basic Rule</h2>
+<table>
+<tr><th>Subject</th><th>Present Verb</th><th>Example</th></tr>
+<tr><td>He / She / It</td><td>V1 + s/es</td><td>He plays.</td></tr>
+<tr><td>I / You / We / They</td><td>V1</td><td>They play.</td></tr>
+</table>
+<div class="note">
+ध्यान दें: यह नियम Simple Present Tense के सामान्य वाक्यों के लिए है। Be और Have की अपनी अलग forms होती हैं।
+</div>
+</section>
+
+<section class="card" id="singular">
+<h2>🟢 4. Singular Subject</h2>
+<p>जब Subject एक व्यक्ति, वस्तु या स्थान को बताता है, तो उसे Singular Subject कहते हैं।</p>
+
+<div class="type">
+<h3>Rule 1: Singular Subject के साथ Singular Verb</h3>
+<div class="example">
+Ram <b>plays</b> cricket. – राम क्रिकेट खेलता है।<br>
+The girl <b>is</b> happy. – लड़की खुश है।<br>
+My brother <b>has</b> a bicycle. – मेरे भाई के पास साइकिल है।
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 2: He, She, It के साथ is / has / does</h3>
+<div class="example">
+He is a student.<br>
+She has a book.<br>
+It does not work.
+</div>
+</div>
+</section>
+
+<section class="card" id="plural">
+<h2>🔵 5. Plural Subject</h2>
+<p>जब Subject एक से अधिक व्यक्तियों या वस्तुओं को बताता है, तो उसे Plural Subject कहते हैं।</p>
+
+<div class="type">
+<h3>Rule 1: Plural Subject के साथ Plural Verb</h3>
+<div class="example">
+The boys <b>play</b> cricket. – लड़के क्रिकेट खेलते हैं।<br>
+They <b>are</b> students. – वे विद्यार्थी हैं।<br>
+We <b>have</b> books. – हमारे पास किताबें हैं।
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 2: They, We, You के साथ are / have / do</h3>
+<div class="example">
+They are happy.<br>
+We have a car.<br>
+You do your work.
+</div>
+</div>
+</section>
+
+<section class="card" id="compound">
+<h2>🟣 6. Compound Subjects</h2>
+
+<div class="type">
+<h3>Rule 1: Two Subjects joined by AND</h3>
+<p>दो अलग-अलग Subjects को AND से जोड़ने पर सामान्यतः Plural Verb आती है।</p>
+<div class="example">
+Ram and Shyam <b>are</b> friends.<br>
+राम और श्याम दोस्त हैं।
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 2: Either...or / Neither...nor</h3>
+<p>इनके साथ Verb सामान्यतः अपने सबसे पास वाले Subject के अनुसार होती है।</p>
+<div class="example">
+Either Ram or his friends <b>are</b> coming.<br>
+Neither the boys nor the teacher <b>is</b> present.
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 3: Each / Every</h3>
+<p>Each और Every के बाद आने वाला Singular Subject सामान्यतः Singular Verb लेता है।</p>
+<div class="example">
+Each boy <b>has</b> a book.<br>
+Every student <b>is</b> ready.
+</div>
+</div>
+</section>
+
+<section class="card" id="special">
+<h2>🟠 7. Special Rules</h2>
+
+<div class="type">
+<h3>Rule 1: Uncountable Nouns</h3>
+<p>Uncountable Nouns के साथ सामान्यतः Singular Verb आती है।</p>
+<div class="example">
+Water <b>is</b> necessary for life.<br>
+Information <b>is</b> useful.
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 2: Collective Nouns</h3>
+<p>जब समूह को एक इकाई माना जाए, तो Singular Verb आती है।</p>
+<div class="example">
+The team <b>is</b> winning.<br>
+The family <b>is</b> large.
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 3: A number of / The number of</h3>
+<div class="example">
+A number of students <b>are</b> absent.<br>
+The number of students <b>is</b> increasing.
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 4: One of + Plural Noun</h3>
+<p>One of के बाद Plural Noun आता है, लेकिन मुख्य Verb सामान्यतः Singular होती है।</p>
+<div class="example">
+One of my friends <b>is</b> a doctor.
+</div>
+</div>
+
+<div class="type">
+<h3>Rule 5: There is / There are</h3>
+<p>There के बाद Verb आने वाले वास्तविक Subject के अनुसार होती है।</p>
+<div class="example">
+There <b>is</b> a book on the table.<br>
+There <b>are</b> two books on the table.
+</div>
+</div>
+</section>
+
+<section class="card" id="indefinite">
+<h2>📚 8. Indefinite Pronouns</h2>
+<p>Everybody, Everyone, Someone, Anyone, Nobody और Each जैसे Pronouns सामान्यतः Singular Verb लेते हैं।</p>
+<div class="example">
+Everybody <b>is</b> ready.<br>
+Someone <b>has</b> called you.<br>
+Nobody <b>knows</b> the answer.<br>
+Each <b>has</b> a pen.
+</div>
+<div class="note">
+Everybody और Everyone का अर्थ कई लोगों से जुड़ा हो सकता है, लेकिन Grammar में इनके साथ Singular Verb आती है।
+</div>
+</section>
+
+<section class="card" id="common">
+<h2>❌ 9. Common Errors</h2>
+
+<div class="wrong">
+<b>Wrong:</b> He go to school.<br>
+<b>Correct:</b> He goes to school.
+</div>
+
+<div class="example">
+<b>Wrong:</b> They is happy.<br>
+<b>Correct:</b> They are happy.
+</div>
+
+<div class="wrong">
+<b>Wrong:</b> Each students are ready.<br>
+<b>Correct:</b> Each student is ready.
+</div>
+
+<div class="example">
+<b>Wrong:</b> The news are good.<br>
+<b>Correct:</b> The news is good.
+</div>
+
+<div class="wrong">
+<b>Wrong:</b> Ram and Shyam is friends.<br>
+<b>Correct:</b> Ram and Shyam are friends.
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 10. Examples</h2>
+<div class="example">My father works in a bank. – मेरे पिता बैंक में काम करते हैं।</div>
+<div class="example">The children are playing. – बच्चे खेल रहे हैं।</div>
+<div class="example">Everybody likes music. – सभी को संगीत पसंद है।</div>
+<div class="example">Neither Ram nor his friends are here. – न राम और न ही उसके दोस्त यहाँ हैं।</div>
+<div class="example">The news is true. – खबर सही है।</div>
+<div class="example">One of the boys is absent. – लड़कों में से एक अनुपस्थित है।</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 11. Practice Questions</h2>
+<p>खाली स्थानों में सही Verb भरिए:</p>
+<ol>
+<li>He _____ to school daily. (go/goes)</li>
+<li>They _____ playing football. (is/are)</li>
+<li>Each student _____ a book. (has/have)</li>
+<li>Ram and Shyam _____ friends. (is/are)</li>
+<li>The news _____ true. (is/are)</li>
+<li>Everybody _____ happy. (is/are)</li>
+<li>A number of students _____ absent. (is/are)</li>
+<li>One of my friends _____ a doctor. (is/are)</li>
+</ol>
+<p><b>कार्य:</b> सही उत्तर चुनकर अपनी कॉपी में लिखिए।</p>
+</section>
+
+<section class="card" id="mcq">
+<h2>🎯 12. MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz">
+<p><b>1. He _____ cricket every day.</b></p>
+<label><input type="radio" name="q1" value="a"> play</label>
+<label><input type="radio" name="q1" value="b"> plays</label>
+<label><input type="radio" name="q1" value="c"> playing</label>
+</div>
+
+<div class="quiz">
+<p><b>2. They _____ happy.</b></p>
+<label><input type="radio" name="q2" value="a"> is</label>
+<label><input type="radio" name="q2" value="b"> am</label>
+<label><input type="radio" name="q2" value="c"> are</label>
+</div>
+
+<div class="quiz">
+<p><b>3. Each student _____ a pen.</b></p>
+<label><input type="radio" name="q3" value="a"> have</label>
+<label><input type="radio" name="q3" value="b"> has</label>
+<label><input type="radio" name="q3" value="c"> are</label>
+</div>
+
+<div class="quiz">
+<p><b>4. Ram and Shyam _____ friends.</b></p>
+<label><input type="radio" name="q4" value="a"> is</label>
+<label><input type="radio" name="q4" value="b"> am</label>
+<label><input type="radio" name="q4" value="c"> are</label>
+</div>
+
+<div class="quiz">
+<p><b>5. The news _____ true.</b></p>
+<label><input type="radio" name="q5" value="a"> is</label>
+<label><input type="radio" name="q5" value="b"> are</label>
+<label><input type="radio" name="q5" value="c"> have</label>
+</div>
+
+<div class="quiz">
+<p><b>6. Everybody _____ ready.</b></p>
+<label><input type="radio" name="q6" value="a"> are</label>
+<label><input type="radio" name="q6" value="b"> is</label>
+<label><input type="radio" name="q6" value="c"> have</label>
+</div>
+
+<div class="quiz">
+<p><b>7. A number of students _____ absent.</b></p>
+<label><input type="radio" name="q7" value="a"> is</label>
+<label><input type="radio" name="q7" value="b"> are</label>
+<label><input type="radio" name="q7" value="c"> has</label>
+</div>
+
+<div class="quiz">
+<p><b>8. One of my friends _____ a doctor.</b></p>
+<label><input type="radio" name="q8" value="a"> are</label>
+<label><input type="radio" name="q8" value="b"> have</label>
+<label><input type="radio" name="q8" value="c"> is</label>
+</div>
+
+<div class="quiz">
+<p><b>9. Water _____ essential for life.</b></p>
+<label><input type="radio" name="q9" value="a"> are</label>
+<label><input type="radio" name="q9" value="b"> is</label>
+<label><input type="radio" name="q9" value="c"> have</label>
+</div>
+
+<div class="quiz">
+<p><b>10. There _____ two books on the table.</b></p>
+<label><input type="radio" name="q10" value="a"> is</label>
+<label><input type="radio" name="q10" value="b"> am</label>
+<label><input type="radio" name="q10" value="c"> are</label>
+</div>
+
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="action" onclick="resetQuiz()">Reset</button>
+<p class="result" id="result"></p>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+ q1:"b",q2:"c",q3:"b",q4:"c",q5:"a",
+ q6:"b",q7:"b",q8:"c",q9:"b",q10:"c"
+ };
+ let score=0;
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected && selected.value===answers[q]) score++;
+ }
+ document.getElementById("result").innerHTML=
+ "आपका Score: "+score+" / 10 "+
+ (score>=8?"🌟 बहुत अच्छा!":score>=5?"👍 अच्छा प्रयास!":"📚 फिर से अभ्यास करें!");
+}
+
+function resetQuiz(){
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

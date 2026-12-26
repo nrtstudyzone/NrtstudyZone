@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct and Indirect Speech | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#effaff;
+ color:#163047;
+ line-height:1.8;
+}
+
+header{
+ background:linear-gradient(120deg,#075985,#0284c7,#06b6d4);
+ color:white;text-align:center;padding:45px 20px;
+}
+
+header h1{font-size:29px;margin-bottom:8px}
+
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#0369a1;color:white;border:0;
+ border-radius:10px;padding:10px 15px;
+ font-size:23px;cursor:pointer;
+ box-shadow:0 3px 12px #0003;
+}
+
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:linear-gradient(180deg,#082f49,#0369a1,#0891b2);
+ padding:75px 18px 25px;overflow-y:auto;
+ transition:.35s;z-index:1000;
+ box-shadow:4px 0 15px #0003;
+}
+
+.sidebar.active{left:0}
+
+.sidebar h3{
+ color:white;text-align:center;margin-bottom:18px;
+ border-bottom:1px solid #ffffff66;padding-bottom:12px;
+}
+
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:10px 13px;margin:7px 0;
+ border-radius:8px;background:#ffffff18;transition:.3s;
+}
+
+.sidebar a:hover{
+ background:#cffafe;color:#075985;padding-left:20px;
+}
+
+.container{max-width:1000px;margin:auto;padding:22px}
+
+.card{
+ background:white;padding:23px;margin:22px 0;
+ border-radius:15px;box-shadow:0 4px 15px #0284c71a;
+ border-left:6px solid #0891b2;
+}
+
+.card h2{color:#0369a1;margin-bottom:12px;font-size:22px}
+.card h3{color:#0e7490;margin:15px 0 8px}
+
+.highlight{
+ background:#e0f2fe;padding:13px;border-radius:10px;margin:12px 0;
+}
+
+.example{
+ background:#ecfeff;border-left:4px solid #06b6d4;
+ padding:12px;margin:12px 0;border-radius:7px;
+}
+
+.note{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:8px;margin:12px 0;
+}
+
+table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
+th,td{border:1px solid #bae6fd;padding:10px;text-align:left}
+th{background:#0369a1;color:white}
+tr:nth-child(even){background:#f0f9ff}
+
+.question{
+ background:#f0f9ff;padding:15px;border-radius:10px;
+ margin:15px 0;border:1px solid #bae6fd;
+}
+
+.question label{
+ display:block;padding:6px;cursor:pointer;border-radius:5px;
+}
+
+.question label.correct{background:#dcfce7;color:#166534}
+.question label.wrong{background:#fee2e2;color:#991b1b}
+.question input{margin-right:8px}
+
+.submit-btn{
+ background:linear-gradient(120deg,#0369a1,#0891b2);
+ color:white;border:0;padding:12px 22px;
+ border-radius:8px;font-size:16px;cursor:pointer;margin:8px 5px 0 0;
+}
+
+.result{font-weight:bold;margin-top:15px;font-size:18px;color:#0369a1}
+
+.back-btn{
+ display:inline-block;background:#075985;color:white;
+ padding:10px 20px;text-decoration:none;border-radius:8px;
+ margin:15px 0 25px;
+}
+
+footer{background:#082f49;color:white;text-align:center;padding:20px;margin-top:30px}
+
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:13px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro" onclick="closeMenu()">1. Introduction</a>
+<a href="#meaning" onclick="closeMenu()">2. Meaning of Narration</a>
+<a href="#direct" onclick="closeMenu()">3. Direct Speech</a>
+<a href="#indirect" onclick="closeMenu()">4. Indirect Speech</a>
+<a href="#difference" onclick="closeMenu()">5. Difference</a>
+<a href="#parts" onclick="closeMenu()">6. Parts of Speech</a>
+<a href="#tense" onclick="closeMenu()">7. Tense Changes</a>
+<a href="#pronoun" onclick="closeMenu()">8. Pronoun Changes</a>
+<a href="#time" onclick="closeMenu()">9. Time and Place Changes</a>
+<a href="#rules" onclick="closeMenu()">10. Important Rules</a>
+<a href="#examples" onclick="closeMenu()">11. Examples</a>
+<a href="#practice" onclick="closeMenu()">12. Practice Questions</a>
+<a href="#quiz" onclick="closeMenu()">13. MCQ Test</a>
+</nav>
+
+<header>
+<h1>Chapter 06: Direct and Indirect Speech</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>जब हम किसी व्यक्ति की कही हुई बात को दूसरे व्यक्ति को बताते हैं, तो उसे Narration कहते हैं। English Grammar में इसे Direct and Indirect Speech कहा जाता है।</p>
+
+<div class="highlight">
+<b>Example:</b><br>
+Ram said, "I am happy."<br>
+Ram said that he was happy.
+</div>
+
+<p>पहले वाक्य में Ram के शब्द बिल्कुल वैसे ही लिखे गए हैं। दूसरे वाक्य में Ram की बात अपने शब्दों में बताई गई है।</p>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Narration</h2>
+<p><b>Narration:</b> The act of reporting someone's words or statements is called Narration.</p>
+<p><b>हिंदी में:</b> किसी व्यक्ति की कही हुई बात को बताने के तरीके को Narration कहते हैं।</p>
+
+<h3>Types of Narration</h3>
+<div class="highlight">
+1. Direct Speech (प्रत्यक्ष कथन)<br>
+2. Indirect Speech (अप्रत्यक्ष कथन)
+</div>
+</section>
+
+<section class="card" id="direct">
+<h2>🟦 3. Direct Speech (प्रत्यक्ष कथन)</h2>
+<p>जब किसी व्यक्ति के बोले गए शब्दों को बिल्कुल उसी रूप में लिखा जाता है, तो उसे Direct Speech कहते हैं।</p>
+
+<div class="highlight">
+<b>Structure:</b><br>
+Reporting Speech + "Reported Speech"
+</div>
+
+<div class="example">
+1. Ram said, "I am a student."<br>
+2. He said, "I am happy."<br>
+3. Sita said, "I like music."<br>
+4. The teacher said, "Work hard."
+</div>
+
+<p>Direct Speech में बोले गए शब्द Inverted Commas (" ") के अंदर लिखे जाते हैं।</p>
+</section>
+
+<section class="card" id="indirect">
+<h2>🟩 4. Indirect Speech (अप्रत्यक्ष कथन)</h2>
+<p>जब किसी व्यक्ति की बात को बिना उसके वास्तविक शब्दों को दोहराए अपने शब्दों में बताया जाता है, तो उसे Indirect Speech कहते हैं।</p>
+
+<div class="highlight">
+<b>Structure:</b><br>
+Subject + Reporting Verb + Connector + Reported Speech
+</div>
+
+<div class="example">
+Direct: Ram said, "I am a student."<br>
+Indirect: Ram said that he was a student.
+</div>
+
+<p>Indirect Speech में Inverted Commas हटा दिए जाते हैं और जरूरत के अनुसार Pronoun, Tense तथा Time Expressions बदलते हैं।</p>
+</section>
+
+<section class="card" id="difference">
+<h2>⚖️ 5. Difference Between Direct and Indirect Speech</h2>
+
+<table>
+<tr><th>Direct Speech</th><th>Indirect Speech</th></tr>
+<tr><td>Exact words लिखे जाते हैं।</td><td>बात अपने शब्दों में बताई जाती है।</td></tr>
+<tr><td>Inverted Commas होते हैं।</td><td>Inverted Commas नहीं होते।</td></tr>
+<tr><td>Comma का प्रयोग होता है।</td><td>सामान्यतः Comma हटा दिया जाता है।</td></tr>
+<tr><td>Ram said, "I am ill."</td><td>Ram said that he was ill.</td></tr>
+</table>
+</section>
+
+<section class="card" id="parts">
+<h2>🧩 6. Parts of Speech in Narration</h2>
+
+<h3>1. Reporting Speech</h3>
+<p>किसने कहा, यह बताने वाला भाग Reporting Speech कहलाता है।</p>
+<div class="example">Ram said, "I am happy."<br><b>Ram said</b> = Reporting Speech</div>
+
+<h3>2. Reported Speech</h3>
+<p>जो बात कही गई है, वह Reported Speech कहलाती है।</p>
+<div class="example">Ram said, "I am happy."<br><b>"I am happy"</b> = Reported Speech</div>
+
+<h3>3. Reporting Verb</h3>
+<p>Reporting Speech में प्रयुक्त मुख्य Verb को Reporting Verb कहते हैं।</p>
+<div class="example">Ram <b>said</b>, "I am happy."<br>Reporting Verb = said</div>
+
+<h3>4. Connector</h3>
+<p>Indirect Speech में कथन को जोड़ने के लिए that, if, whether आदि का प्रयोग किया जा सकता है।</p>
+</section>
+
+<section class="card" id="tense">
+<h2>📚 7. Tense Changes in Indirect Speech</h2>
+
+<p>जब Reporting Verb Past Tense में हो, तो सामान्यतः Reported Speech का Tense एक Step पीछे चला जाता है।</p>
+
+<table>
+<tr><th>Direct Speech</th><th>Indirect Speech</th></tr>
+<tr><td>Simple Present</td><td>Simple Past</td></tr>
+<tr><td>Present Continuous</td><td>Past Continuous</td></tr>
+<tr><td>Present Perfect</td><td>Past Perfect</td></tr>
+<tr><td>Present Perfect Continuous</td><td>Past Perfect Continuous</td></tr>
+<tr><td>Simple Past</td><td>Past Perfect</td></tr>
+<tr><td>Past Continuous</td><td>Past Perfect Continuous</td></tr>
+<tr><td>Past Perfect</td><td>No Change</td></tr>
+<tr><td>Past Perfect Continuous</td><td>No Change</td></tr>
+<tr><td>Will</td><td>Would</td></tr>
+<tr><td>Can</td><td>Could</td></tr>
+<tr><td>May</td><td>Might</td></tr>
+<tr><td>Shall</td><td>Should / Would (अर्थ के अनुसार)</td></tr>
+</table>
+
+<h3>Examples</h3>
+
+<div class="example">
+Direct: He said, "I play cricket."<br>
+Indirect: He said that he played cricket.
+</div>
+
+<div class="example">
+Direct: She said, "I am reading."<br>
+Indirect: She said that she was reading.
+</div>
+
+<div class="example">
+Direct: Ram said, "I have finished my work."<br>
+Indirect: Ram said that he had finished his work.
+</div>
+
+<div class="example">
+Direct: He said, "I will help you."<br>
+Indirect: He said that he would help me.
+</div>
+
+<div class="note">
+<b>Important:</b> यदि Reporting Verb Present या Future Tense में हो, तो सामान्यतः Reported Speech का Tense नहीं बदलता।
+</div>
+</section>
+
+<section class="card" id="pronoun">
+<h2>🔤 8. Pronoun Changes</h2>
+<p>Indirect Speech में Pronoun को Reporting Speech के Subject और अर्थ के अनुसार बदलते हैं।</p>
+
+<table>
+<tr><th>Direct Pronoun</th><th>Indirect में उदाहरण</th></tr>
+<tr><td>I</td><td>He / She (संदर्भ के अनुसार)</td></tr>
+<tr><td>We</td><td>They</td></tr>
+<tr><td>My</td><td>His / Her</td></tr>
+<tr><td>Our</td><td>Their</td></tr>
+<tr><td>Me</td><td>Him / Her</td></tr>
+<tr><td>You</td><td>Speaker और Listener के अनुसार</td></tr>
+</table>
+
+<div class="note">
+<b>याद रखें:</b> Pronoun बदलने का कोई एक fixed answer नहीं होता। यह इस बात पर निर्भर करता है कि कौन बोल रहा है और किससे बात कर रहा है।
+</div>
+
+<div class="example">
+Direct: Ram said, "I am busy."<br>
+Indirect: Ram said that he was busy.
+</div>
+
+<div class="example">
+Direct: Sita said, "My mother is kind."<br>
+Indirect: Sita said that her mother was kind.
+</div>
+</section>
+
+<section class="card" id="time">
+<h2>🕒 9. Time and Place Changes</h2>
+
+<table>
+<tr><th>Direct Speech</th><th>Indirect Speech</th></tr>
+<tr><td>Now</td><td>Then</td></tr>
+<tr><td>Today</td><td>That day</td></tr>
+<tr><td>Yesterday</td><td>The previous day</td></tr>
+<tr><td>Tomorrow</td><td>The next day</td></tr>
+<tr><td>Last night</td><td>The previous night</td></tr>
+<tr><td>Next week</td><td>The following week</td></tr>
+<tr><td>Here</td><td>There</td></tr>
+<tr><td>This</td><td>That</td></tr>
+<tr><td>These</td><td>Those</td></tr>
+<tr><td>Ago</td><td>Before</td></tr>
+</table>
+
+<div class="example">
+Direct: He said, "I will come tomorrow."<br>
+Indirect: He said that he would come the next day.
+</div>
+
+<div class="note">
+ये बदलाव संदर्भ के अनुसार होते हैं। यदि समय या स्थान वही है, तो हर बार शब्द बदलना जरूरी नहीं है।
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📌 10. Important Rules of Narration</h2>
+
+<h3>Rule 1: Assertive Sentences</h3>
+<p>साधारण कथन में Inverted Commas हटाकर सामान्यतः that लगाते हैं।</p>
+<div class="example">
+Direct: He said, "I am tired."<br>
+Indirect: He said that he was tired.
+</div>
+
+<h3>Rule 2: Interrogative Sentences</h3>
+<p>प्रश्नवाचक वाक्य में सामान्यतः asked या inquired का प्रयोग होता है। Yes/No प्रश्नों में if या whether लगाते हैं।</p>
+<div class="example">
+Direct: He said to me, "Are you ready?"<br>
+Indirect: He asked me if I was ready.
+</div>
+
+<p>Wh-questions में वही question word रखा जाता है, लेकिन sentence का क्रम सामान्य कथन जैसा हो जाता है।</p>
+<div class="example">
+Direct: She said, "Where do you live?"<br>
+Indirect: She asked where I lived.
+</div>
+
+<h3>Rule 3: Imperative Sentences</h3>
+<p>आदेश, अनुरोध या सलाह में ordered, requested, advised आदि का प्रयोग करते हैं। इसके बाद to + V1 आता है।</p>
+<div class="example">
+Direct: The teacher said to me, "Work hard."<br>
+Indirect: The teacher advised me to work hard.
+</div>
+
+<div class="example">
+Direct: He said to me, "Please help me."<br>
+Indirect: He requested me to help him.
+</div>
+
+<h3>Rule 4: Negative Imperative</h3>
+<p>मनाही या नकारात्मक आदेश में not to + V1 का प्रयोग करते हैं।</p>
+<div class="example">
+Direct: Father said to me, "Do not waste time."<br>
+Indirect: Father advised me not to waste time.
+</div>
+
+<h3>Rule 5: Exclamatory Sentences</h3>
+<p>आश्चर्य, खुशी या दुख वाले वाक्यों में exclaimed with joy, sorrow, surprise आदि का प्रयोग होता है।</p>
+<div class="example">
+Direct: He said, "Hurrah! We have won."<br>
+Indirect: He exclaimed with joy that they had won.
+</div>
+
+<h3>Rule 6: Universal Truth</h3>
+<p>सार्वभौमिक सत्य या हमेशा सही रहने वाले तथ्यों का Tense सामान्यतः नहीं बदलता।</p>
+<div class="example">
+Direct: The teacher said, "The sun rises in the east."<br>
+Indirect: The teacher said that the sun rises in the east.
+</div>
+
+<h3>Rule 7: Suggestion with Let</h3>
+<p>Suggestion के अर्थ में 'Let us' का प्रयोग हो, तो suggested या proposed का प्रयोग किया जा सकता है।</p>
+<div class="example">
+Direct: He said, "Let us play."<br>
+Indirect: He suggested that they should play.
+</div>
+
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 11. Important Examples</h2>
+
+<div class="example">
+1. Direct: Ram said, "I am happy."<br>
+Indirect: Ram said that he was happy.
+</div>
+
+<div class="example">
+2. Direct: She said, "I like tea."<br>
+Indirect: She said that she liked tea.
+</div>
+
+<div class="example">
+3. Direct: He said to me, "You are honest."<br>
+Indirect: He told me that I was honest.
+</div>
+
+<div class="example">
+4. Direct: Mohan said, "I have a car."<br>
+Indirect: Mohan said that he had a car.
+</div>
+
+<div class="example">
+5. Direct: She said, "I will go tomorrow."<br>
+Indirect: She said that she would go the next day.
+</div>
+
+<div class="example">
+6. Direct: He said to me, "Do you know him?"<br>
+Indirect: He asked me if I knew him.
+</div>
+
+<div class="example">
+7. Direct: The teacher said, "Open your books."<br>
+Indirect: The teacher ordered the students to open their books.
+</div>
+
+<div class="example">
+8. Direct: Mother said, "Do not run."<br>
+Indirect: Mother advised me not to run.
+</div>
+
+<div class="example">
+9. Direct: He said, "Alas! I am ruined."<br>
+Indirect: He exclaimed with sorrow that he was ruined.
+</div>
+
+<div class="example">
+10. Direct: She said, "What a beautiful flower!"<br>
+Indirect: She exclaimed with wonder that it was a very beautiful flower.
+</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 12. Practice Questions</h2>
+<p>निम्नलिखित वाक्यों को Indirect Speech में बदलें।</p>
+
+<ol>
+<li>Ram said, "I am a student."</li>
+<li>She said, "I like mangoes."</li>
+<li>He said, "I will help you."</li>
+<li>Ravi said to me, "Are you happy?"</li>
+<li>She said, "Where do you live?"</li>
+<li>The teacher said to the boys, "Work hard."</li>
+<li>Father said to me, "Do not waste time."</li>
+<li>He said, "The sun rises in the east."</li>
+<li>She said, "I have completed my homework."</li>
+<li>He said, "Hurrah! We have won the match."</li>
+</ol>
+
+<details>
+<summary style="cursor:pointer;color:#0369a1;font-weight:bold;padding:10px">
+📖 Show Answers
+</summary>
+<div class="highlight">
+1. Ram said that he was a student.<br>
+2. She said that she liked mangoes.<br>
+3. He said that he would help me.<br>
+4. Ravi asked me if I was happy.<br>
+5. She asked where I lived.<br>
+6. The teacher advised the boys to work hard.<br>
+7. Father advised me not to waste time.<br>
+8. He said that the sun rises in the east.<br>
+9. She said that she had completed her homework.<br>
+10. He exclaimed with joy that they had won the match.
+</div>
+</details>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 13. Chapter Test – 10 MCQ</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. Narration कितने प्रकार के होते हैं?</b></p>
+<label><input type="radio" name="q1" value="a"> One</label>
+<label><input type="radio" name="q1" value="b"> Two</label>
+<label><input type="radio" name="q1" value="c"> Three</label>
+<label><input type="radio" name="q1" value="d"> Four</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>2. Direct Speech में किसका प्रयोग होता है?</b></p>
+<label><input type="radio" name="q2" value="a"> Inverted Commas</label>
+<label><input type="radio" name="q2" value="b"> केवल Brackets</label>
+<label><input type="radio" name="q2" value="c"> केवल Full Stop</label>
+<label><input type="radio" name="q2" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>3. Indirect Speech में "I am happy" का सही रूप क्या है? (He said के बाद)</b></p>
+<label><input type="radio" name="q3" value="a"> He said that I am happy.</label>
+<label><input type="radio" name="q3" value="b"> He said that he is happy.</label>
+<label><input type="radio" name="q3" value="c"> He said that he was happy.</label>
+<label><input type="radio" name="q3" value="d"> He said that he were happy.</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>4. "Will" का Indirect Speech में सामान्य रूप क्या है?</b></p>
+<label><input type="radio" name="q4" value="a"> Can</label>
+<label><input type="radio" name="q4" value="b"> Would</label>
+<label><input type="radio" name="q4" value="c"> Might</label>
+<label><input type="radio" name="q4" value="d"> Should</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>5. Yes/No question में कौन-सा Connector आता है?</b></p>
+<label><input type="radio" name="q5" value="a"> That</label>
+<label><input type="radio" name="q5" value="b"> Because</label>
+<label><input type="radio" name="q5" value="c"> If / Whether</label>
+<label><input type="radio" name="q5" value="d"> But</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>6. "Tomorrow" का सामान्य Indirect रूप क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> The next day</label>
+<label><input type="radio" name="q6" value="b"> Yesterday</label>
+<label><input type="radio" name="q6" value="c"> That day</label>
+<label><input type="radio" name="q6" value="d"> Before</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>7. आदेश या सलाह के लिए कौन-सा Verb प्रयोग हो सकता है?</b></p>
+<label><input type="radio" name="q7" value="a"> Asked</label>
+<label><input type="radio" name="q7" value="b"> Replied</label>
+<label><input type="radio" name="q7" value="c"> Thought</label>
+<label><input type="radio" name="q7" value="d"> Advised</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>8. Universal Truth का Tense सामान्यतः क्या होता है?</b></p>
+<label><input type="radio" name="q8" value="a"> हमेशा Past हो जाता है।</label>
+<label><input type="radio" name="q8" value="b"> सामान्यतः नहीं बदलता।</label>
+<label><input type="radio" name="q8" value="c"> हमेशा Future हो जाता है।</label>
+<label><input type="radio" name="q8" value="d"> हमेशा Continuous हो जाता है।</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>9. "He said, 'I have done it.'" का सही रूप क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> He said that he has done it.</label>
+<label><input type="radio" name="q9" value="b"> He said that he did it.</label>
+<label><input type="radio" name="q9" value="c"> He said that he had done it.</label>
+<label><input type="radio" name="q9" value="d"> He said that he does it.</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>10. "Do not run" का सही Indirect रूप क्या है?</b></p>
+<label><input type="radio" name="q10" value="a"> He advised me not to run.</label>
+<label><input type="radio" name="q10" value="b"> He said me do not run.</label>
+<label><input type="radio" name="q10" value="c"> He told me not run.</label>
+<label><input type="radio" name="q10" value="d"> He asked that not run.</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<a href="english10.html" class="back-btn">⬅ Back to English</a>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+ document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+ const questions=document.querySelectorAll(".question");
+ let score=0;
+
+ questions.forEach(question=>{
+  const correct=question.dataset.answer;
+  const selected=question.querySelector("input:checked");
+  const labels=question.querySelectorAll("label");
+
+  labels.forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===correct){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==correct){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===correct){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "Your Score: "+score+" / 10 "+
+ (score>=8?"🎉 Excellent!":score>=5?"👍 Good Try!":"📚 Keep Practising!");
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+
+ document.querySelectorAll(".question label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

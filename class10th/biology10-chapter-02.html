@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 - Control and Coordination | NRT Study Zone</title>
+<style>
+:root{
+    --primary:#ea580c;
+    --secondary:#9333ea;
+    --light:#fff7ed;
+    --dark:#431407;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#fff7ed;
+    color:#292524;
+    line-height:1.75;
+}
+header{
+    background:linear-gradient(120deg,#ea580c,#9333ea);
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:10;
+    border:0;border-radius:9px;padding:10px 14px;
+    background:#431407;color:white;font-size:22px;cursor:pointer;
+}
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    background:#431407;color:white;z-index:20;
+    padding:65px 15px 20px;overflow-y:auto;transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#fdba74}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:10px;margin:5px 0;border-radius:7px;
+    background:#ffffff18;
+}
+.sidebar a:hover{background:#ea580c}
+.close-btn{
+    position:absolute;right:15px;top:12px;
+    background:#ea580c;color:white;border:0;
+    padding:7px 12px;border-radius:6px;cursor:pointer;
+}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{
+    background:white;padding:22px;margin:20px 0;
+    border-radius:15px;border-left:6px solid var(--primary);
+    box-shadow:0 4px 15px #00000012;
+}
+h2{color:#c2410c;border-bottom:2px solid #fed7aa;padding-bottom:7px}
+h3{color:#7e22ce}
+.highlight{
+    background:#fff7ed;border:1px solid #fdba74;
+    padding:14px;border-radius:10px;margin:12px 0;
+}
+.example{
+    background:#f5f3ff;padding:14px;border-radius:10px;
+    border-left:4px solid #9333ea;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #fed7aa;padding:10px;text-align:left}
+th{background:#ffedd5}
+ul,ol{padding-left:25px}
+.question{
+    background:#faf5ff;padding:15px;border-radius:10px;margin:14px 0;
+}
+.question label{display:block;padding:6px;border-radius:6px;cursor:pointer}
+.correct{background:#bbf7d0!important;color:#14532d}
+.wrong{background:#fecaca!important;color:#991b1b}
+.submit-btn{
+    background:linear-gradient(120deg,#ea580c,#9333ea);
+    color:white;border:0;padding:12px 25px;
+    border-radius:9px;font-weight:bold;cursor:pointer;
+}
+.result{font-weight:bold;margin-top:15px;font-size:18px}
+.chapter-navigation{
+    display:flex;justify-content:space-between;flex-wrap:wrap;
+    gap:12px;margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;min-width:150px;text-align:center;
+    color:white;text-decoration:none;padding:13px;
+    border-radius:10px;font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#9333ea}
+footer{text-align:center;padding:20px;background:#431407;color:white}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .container{padding:12px}
+    .card{padding:15px}
+    .chapter-navigation{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="openMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+    <button class="close-btn" onclick="closeMenu()">✕</button>
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. नियंत्रण एवं समन्वय</a>
+    <a href="#nervous">2. तंत्रिका तंत्र</a>
+    <a href="#neuron">3. न्यूरॉन</a>
+    <a href="#reflex">4. प्रतिवर्ती क्रिया</a>
+    <a href="#brain">5. मानव मस्तिष्क</a>
+    <a href="#endocrine">6. हार्मोन एवं अंतःस्रावी ग्रंथियाँ</a>
+    <a href="#plants">7. पौधों में समन्वय</a>
+    <a href="#hormones">8. पादप हार्मोन</a>
+    <a href="#questions">9. महत्वपूर्ण प्रश्न</a>
+    <a href="#quiz">10. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 02 : Control and Coordination</h1>
+    <p>नियंत्रण एवं समन्वय | Class 10 Biology</p>
+    <p>📘 NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>1. नियंत्रण एवं समन्वय (Control and Coordination)</h2>
+<p><b>नियंत्रण एवं समन्वय</b> वह प्रक्रिया है जिसके द्वारा कोई जीव अपने शरीर की विभिन्न क्रियाओं को नियंत्रित करता है और उनमें तालमेल बनाए रखता है।</p>
+
+<div class="highlight">
+<b>उदाहरण:</b> गर्म वस्तु को छूने पर हम तुरंत अपना हाथ पीछे खींच लेते हैं। यह शरीर के नियंत्रण एवं समन्वय का उदाहरण है।
+</div>
+
+<h3>नियंत्रण एवं समन्वय की आवश्यकता</h3>
+<ul>
+<li>शरीर के विभिन्न अंगों में तालमेल बनाए रखना।</li>
+<li>बाहरी वातावरण में होने वाले परिवर्तनों का जवाब देना।</li>
+<li>शरीर की गतिविधियों को नियंत्रित करना।</li>
+<li>जीव को परिस्थितियों के अनुसार प्रतिक्रिया करने में सहायता देना।</li>
+</ul>
+
+<h3>जीवों में समन्वय के मुख्य तरीके</h3>
+<ol>
+<li>तंत्रिका नियंत्रण (Nervous Control)</li>
+<li>रासायनिक नियंत्रण (Chemical Control)</li>
+</ol>
+</div>
+
+<div class="card" id="nervous">
+<h2>2. तंत्रिका तंत्र (Nervous System)</h2>
+<p>तंत्रिका तंत्र शरीर का वह तंत्र है जो सूचनाओं को ग्रहण करता है, उनका विश्लेषण करता है और आवश्यक प्रतिक्रिया करवाता है।</p>
+
+<h3>मानव तंत्रिका तंत्र के भाग</h3>
+<ol>
+<li><b>केंद्रीय तंत्रिका तंत्र:</b> मस्तिष्क और मेरुरज्जु।</li>
+<li><b>परिधीय तंत्रिका तंत्र:</b> मस्तिष्क और मेरुरज्जु से जुड़ी तंत्रिकाएँ।</li>
+</ol>
+
+<h3>तंत्रिका तंत्र का कार्य</h3>
+<ul>
+<li>संवेदी अंगों से सूचना प्राप्त करना।</li>
+<li>सूचना को मस्तिष्क या मेरुरज्जु तक पहुँचाना।</li>
+<li>उचित प्रतिक्रिया के लिए निर्देश देना।</li>
+<li>शरीर की गतिविधियों में समन्वय करना।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> आँखों से किसी गेंद को आते देखकर मस्तिष्क को सूचना मिलती है। मस्तिष्क हाथों को गेंद पकड़ने का निर्देश देता है।
+</div>
+</div>
+
+<div class="card" id="neuron">
+<h2>3. न्यूरॉन (Neuron)</h2>
+<p>न्यूरॉन तंत्रिका तंत्र की संरचनात्मक एवं क्रियात्मक इकाई है। इसे तंत्रिका कोशिका भी कहते हैं।</p>
+
+<h3>न्यूरॉन के मुख्य भाग</h3>
+<ol>
+<li><b>डेंड्राइट:</b> संदेश या तंत्रिका आवेग ग्रहण करते हैं।</li>
+<li><b>कोशिका काय:</b> इसमें केंद्रक होता है और यह कोशिका की गतिविधियों को नियंत्रित करता है।</li>
+<li><b>एक्सॉन:</b> तंत्रिका आवेग को कोशिका काय से आगे ले जाता है।</li>
+<li><b>तंत्रिका सिरा:</b> अगले न्यूरॉन या मांसपेशी तक संदेश पहुँचाने में मदद करता है।</li>
+</ol>
+
+<div class="highlight">
+<b>याद रखें:</b> न्यूरॉन में संदेश सामान्यतः डेंड्राइट से कोशिका काय और फिर एक्सॉन की ओर जाता है।
+</div>
+
+<h3>तंत्रिका आवेग (Nerve Impulse)</h3>
+<p>न्यूरॉन के माध्यम से चलने वाले विद्युत-रासायनिक संकेत को तंत्रिका आवेग कहते हैं।</p>
+
+<h3>सिनेप्स (Synapse)</h3>
+<p>दो न्यूरॉनों के बीच का सूक्ष्म अंतराल सिनेप्स कहलाता है। यहाँ रासायनिक संदेशवाहक पदार्थों की सहायता से संदेश आगे पहुँचता है।</p>
+</div>
+
+<div class="card" id="reflex">
+<h2>4. प्रतिवर्ती क्रिया (Reflex Action)</h2>
+<p>किसी उद्दीपन के प्रति होने वाली तीव्र, स्वतः और अनैच्छिक प्रतिक्रिया को प्रतिवर्ती क्रिया कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> अचानक तेज आवाज सुनकर पलक झपकना या गर्म वस्तु को छूने पर हाथ पीछे खींचना।
+</div>
+
+<h3>प्रतिवर्ती चाप (Reflex Arc)</h3>
+<p>प्रतिवर्ती क्रिया के दौरान तंत्रिका आवेग जिस मार्ग से गुजरता है, उसे प्रतिवर्ती चाप कहते हैं।</p>
+
+<ol>
+<li>ग्राही (Receptor) उद्दीपन को पहचानता है।</li>
+<li>संवेदी न्यूरॉन संदेश मेरुरज्जु तक पहुँचाता है।</li>
+<li>मेरुरज्जु में संदेश का समन्वय होता है।</li>
+<li>प्रेरक न्यूरॉन आदेश मांसपेशी तक पहुँचाता है।</li>
+<li>प्रभावक (Effector) प्रतिक्रिया करता है।</li>
+</ol>
+
+<div class="highlight">
+<b>क्रम याद करें:</b><br>
+ग्राही → संवेदी न्यूरॉन → मेरुरज्जु → प्रेरक न्यूरॉन → प्रभावक
+</div>
+
+<h3>प्रतिवर्ती क्रिया का महत्व</h3>
+<ul>
+<li>यह शरीर को अचानक होने वाले खतरों से बचाने में सहायता करती है।</li>
+<li>कई प्रतिवर्ती क्रियाएँ बहुत कम समय में होती हैं।</li>
+</ul>
+</div>
+
+<div class="card" id="brain">
+<h2>5. मानव मस्तिष्क (Human Brain)</h2>
+<p>मस्तिष्क शरीर का मुख्य नियंत्रण केंद्र है। यह खोपड़ी के अंदर सुरक्षित रहता है।</p>
+
+<h3>मस्तिष्क के मुख्य भाग</h3>
+<table>
+<tr><th>भाग</th><th>मुख्य कार्य</th></tr>
+<tr><td>अग्र मस्तिष्क (Forebrain)</td><td>सोचना, याद रखना, निर्णय लेना, इच्छानुसार कार्य करना और संवेदी सूचनाओं का विश्लेषण।</td></tr>
+<tr><td>मध्य मस्तिष्क (Midbrain)</td><td>दृष्टि और श्रवण से जुड़ी कुछ प्रतिक्रियाओं में भूमिका।</td></tr>
+<tr><td>पश्च मस्तिष्क (Hindbrain)</td><td>शरीर का संतुलन तथा कई अनैच्छिक क्रियाओं का नियंत्रण।</td></tr>
+</table>
+
+<h3>पश्च मस्तिष्क के प्रमुख भाग</h3>
+<ul>
+<li><b>अनुमस्तिष्क (Cerebellum):</b> शरीर का संतुलन और ऐच्छिक मांसपेशियों की गतिविधियों का समन्वय।</li>
+<li><b>मेडुला (Medulla):</b> श्वसन, हृदय गति और रक्तचाप जैसी कई अनैच्छिक क्रियाओं का नियंत्रण।</li>
+<li><b>पॉन्स (Pons):</b> मस्तिष्क के विभिन्न भागों के बीच संकेतों के संचार में सहायता।</li>
+</ul>
+
+<h3>मस्तिष्क की सुरक्षा</h3>
+<ul>
+<li>खोपड़ी मस्तिष्क की बाहरी सुरक्षा करती है।</li>
+<li>मस्तिष्कावरण (Meninges) इसकी रक्षा करने वाली झिल्लियाँ हैं।</li>
+<li>मस्तिष्कमेरु द्रव झटकों से सुरक्षा में सहायता करता है।</li>
+</ul>
+</div>
+
+<div class="card" id="endocrine">
+<h2>6. हार्मोन एवं अंतःस्रावी ग्रंथियाँ</h2>
+<p>हार्मोन रासायनिक संदेशवाहक पदार्थ हैं, जो अंतःस्रावी ग्रंथियों द्वारा रक्त में छोड़े जाते हैं। ये शरीर की विभिन्न क्रियाओं को नियंत्रित करते हैं।</p>
+
+<h3>मुख्य अंतःस्रावी ग्रंथियाँ</h3>
+<table>
+<tr><th>ग्रंथि</th><th>हार्मोन</th><th>मुख्य कार्य</th></tr>
+<tr><td>पीयूष ग्रंथि</td><td>वृद्धि हार्मोन</td><td>शरीर की वृद्धि को नियंत्रित करना।</td></tr>
+<tr><td>थायरॉइड</td><td>थायरॉक्सिन</td><td>उपापचय को नियंत्रित करना।</td></tr>
+<tr><td>अग्न्याशय</td><td>इंसुलिन</td><td>रक्त में ग्लूकोज का स्तर नियंत्रित करना।</td></tr>
+<tr><td>अधिवृक्क</td><td>एड्रेनालिन</td><td>आपातकालीन परिस्थितियों में शरीर को तैयार करना।</td></tr>
+<tr><td>वृषण</td><td>टेस्टोस्टेरोन</td><td>पुरुषों में यौन विकास से संबंधित परिवर्तन।</td></tr>
+<tr><td>अंडाशय</td><td>एस्ट्रोजन</td><td>महिलाओं में यौन विकास से संबंधित परिवर्तन।</td></tr>
+</table>
+
+<h3>तंत्रिका नियंत्रण और हार्मोनल नियंत्रण में अंतर</h3>
+<table>
+<tr><th>तंत्रिका नियंत्रण</th><th>हार्मोनल नियंत्रण</th></tr>
+<tr><td>तंत्रिका आवेगों द्वारा संदेश।</td><td>हार्मोन द्वारा संदेश।</td></tr>
+<tr><td>सामान्यतः तेज प्रतिक्रिया।</td><td>प्रतिक्रिया सामान्यतः अपेक्षाकृत धीमी।</td></tr>
+<tr><td>प्रभाव अक्सर कम समय तक।</td><td>प्रभाव कई बार अधिक समय तक।</td></tr>
+</table>
+</div>
+
+<div class="card" id="plants">
+<h2>7. पौधों में नियंत्रण एवं समन्वय</h2>
+<p>पौधों में मनुष्यों की तरह तंत्रिका तंत्र और मस्तिष्क नहीं होता। वे रासायनिक पदार्थों तथा वृद्धि संबंधी प्रतिक्रियाओं द्वारा वातावरण के प्रति प्रतिक्रिया करते हैं।</p>
+
+<h3>अनुवर्तन (Tropism)</h3>
+<p>किसी बाहरी उद्दीपन की दिशा के अनुसार पौधे के भागों की वृद्धि होने को अनुवर्तन कहते हैं।</p>
+
+<table>
+<tr><th>प्रकार</th><th>अर्थ और उदाहरण</th></tr>
+<tr><td>प्रकाशानुवर्तन</td><td>प्रकाश की दिशा में पौधे के तने का बढ़ना।</td></tr>
+<tr><td>गुरुत्वानुवर्तन</td><td>जड़ का गुरुत्व की दिशा में बढ़ना।</td></tr>
+<tr><td>जलानुवर्तन</td><td>जड़ का पानी की ओर बढ़ना।</td></tr>
+<tr><td>रसायनानुवर्तन</td><td>रासायनिक उद्दीपन के प्रति वृद्धि; पराग नलिका का बीजांड की ओर बढ़ना।</td></tr>
+<tr><td>स्पर्शानुवर्तन</td><td>सहारे को छूने पर लता के प्रतान का लिपटना।</td></tr>
+</table>
+
+<h3>दिशात्मक और अदिशात्मक गति</h3>
+<ul>
+<li><b>अनुवर्तन:</b> उद्दीपन की दिशा पर निर्भर वृद्धि प्रतिक्रिया।</li>
+<li><b>नैस्टिक गति:</b> उद्दीपन की दिशा पर निर्भर नहीं होती; जैसे छुई-मुई की पत्तियों का छूने पर मुड़ना।</li>
+</ul>
+</div>
+
+<div class="card" id="hormones">
+<h2>8. पादप हार्मोन (Plant Hormones)</h2>
+<p>पौधों में पाए जाने वाले रासायनिक पदार्थ, जो वृद्धि और विकास को नियंत्रित करते हैं, पादप हार्मोन कहलाते हैं।</p>
+
+<table>
+<tr><th>हार्मोन</th><th>मुख्य कार्य</th></tr>
+<tr><td>ऑक्सिन (Auxin)</td><td>कोशिकाओं की लंबाई बढ़ाने और प्रकाशानुवर्तन में सहायता।</td></tr>
+<tr><td>जिबरेलिन (Gibberellin)</td><td>तने की वृद्धि तथा बीज अंकुरण में सहायता।</td></tr>
+<tr><td>साइटोकाइनिन (Cytokinin)</td><td>कोशिका विभाजन को बढ़ावा देना।</td></tr>
+<tr><td>एब्सिसिक अम्ल (ABA)</td><td>वृद्धि को रोकने और प्रतिकूल परिस्थितियों में रंध्र बंद करने में भूमिका।</td></tr>
+</table>
+
+<div class="highlight">
+<b>महत्वपूर्ण तथ्य:</b> ऑक्सिन प्रकाश की विपरीत दिशा वाले भाग में अधिक एकत्र हो सकता है, जिससे तने की उस ओर कोशिकाएँ अधिक लंबी होती हैं और तना प्रकाश की ओर मुड़ता है।
+</div>
+</div>
+
+<div class="card" id="questions">
+<h2>9. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. न्यूरॉन किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> न्यूरॉन तंत्रिका तंत्र की संरचनात्मक एवं क्रियात्मक इकाई है।</p>
+
+<h3>प्रश्न 2. प्रतिवर्ती क्रिया क्या है?</h3>
+<p><b>उत्तर:</b> उद्दीपन के प्रति होने वाली तीव्र और अनैच्छिक प्रतिक्रिया प्रतिवर्ती क्रिया कहलाती है।</p>
+
+<h3>प्रश्न 3. सिनेप्स क्या है?</h3>
+<p><b>उत्तर:</b> दो न्यूरॉनों के बीच का सूक्ष्म अंतराल सिनेप्स कहलाता है।</p>
+
+<h3>प्रश्न 4. इंसुलिन का क्या कार्य है?</h3>
+<p><b>उत्तर:</b> इंसुलिन रक्त में ग्लूकोज के स्तर को नियंत्रित करने में सहायता करता है।</p>
+
+<h3>प्रश्न 5. प्रकाशानुवर्तन क्या है?</h3>
+<p><b>उत्तर:</b> प्रकाश की दिशा के अनुसार पौधे के भागों की वृद्धि को प्रकाशानुवर्तन कहते हैं।</p>
+
+<h3>प्रश्न 6. अनुमस्तिष्क का मुख्य कार्य क्या है?</h3>
+<p><b>उत्तर:</b> शरीर का संतुलन बनाए रखना और मांसपेशियों की गतिविधियों में समन्वय करना।</p>
+
+<h3>प्रश्न 7. हार्मोन क्या हैं?</h3>
+<p><b>उत्तर:</b> हार्मोन रासायनिक संदेशवाहक पदार्थ हैं, जो शरीर की विभिन्न क्रियाओं को नियंत्रित करते हैं।</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>10. Chapter Test – MCQ Quiz</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p><b>1. तंत्रिका तंत्र की संरचनात्मक एवं क्रियात्मक इकाई क्या है?</b></p>
+<label><input type="radio" name="q1" value="a"> रक्त कोशिका</label>
+<label><input type="radio" name="q1" value="b"> न्यूरॉन</label>
+<label><input type="radio" name="q1" value="c"> ऊतक</label>
+<label><input type="radio" name="q1" value="d"> हार्मोन</label>
+</div>
+
+<div class="question">
+<p><b>2. प्रतिवर्ती क्रिया का प्रमुख समन्वय केंद्र सामान्यतः क्या है?</b></p>
+<label><input type="radio" name="q2" value="a"> हृदय</label>
+<label><input type="radio" name="q2" value="b"> फेफड़ा</label>
+<label><input type="radio" name="q2" value="c"> मेरुरज्जु</label>
+<label><input type="radio" name="q2" value="d"> आमाशय</label>
+</div>
+
+<div class="question">
+<p><b>3. शरीर का संतुलन कौन बनाए रखता है?</b></p>
+<label><input type="radio" name="q3" value="a"> अनुमस्तिष्क</label>
+<label><input type="radio" name="q3" value="b"> अग्र मस्तिष्क</label>
+<label><input type="radio" name="q3" value="c"> मेरुरज्जु</label>
+<label><input type="radio" name="q3" value="d"> थायरॉइड</label>
+</div>
+
+<div class="question">
+<p><b>4. इंसुलिन किस ग्रंथि से निकलता है?</b></p>
+<label><input type="radio" name="q4" value="a"> थायरॉइड</label>
+<label><input type="radio" name="q4" value="b"> अग्न्याशय</label>
+<label><input type="radio" name="q4" value="c"> पीयूष</label>
+<label><input type="radio" name="q4" value="d"> अधिवृक्क</label>
+</div>
+
+<div class="question">
+<p><b>5. पौधे का तना प्रकाश की ओर बढ़ता है। यह क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> जलानुवर्तन</label>
+<label><input type="radio" name="q5" value="b"> गुरुत्वानुवर्तन</label>
+<label><input type="radio" name="q5" value="c"> प्रकाशानुवर्तन</label>
+<label><input type="radio" name="q5" value="d"> रसायनानुवर्तन</label>
+</div>
+
+<div class="question">
+<p><b>6. दो न्यूरॉनों के बीच के अंतराल को क्या कहते हैं?</b></p>
+<label><input type="radio" name="q6" value="a"> एक्सॉन</label>
+<label><input type="radio" name="q6" value="b"> सिनेप्स</label>
+<label><input type="radio" name="q6" value="c"> डेंड्राइट</label>
+<label><input type="radio" name="q6" value="d"> केंद्रक</label>
+</div>
+
+<div class="question">
+<p><b>7. थायरॉक्सिन हार्मोन किस ग्रंथि से निकलता है?</b></p>
+<label><input type="radio" name="q7" value="a"> थायरॉइड</label>
+<label><input type="radio" name="q7" value="b"> अग्न्याशय</label>
+<label><input type="radio" name="q7" value="c"> अंडाशय</label>
+<label><input type="radio" name="q7" value="d"> वृषण</label>
+</div>
+
+<div class="question">
+<p><b>8. कोशिका विभाजन को बढ़ावा देने वाला पादप हार्मोन कौन है?</b></p>
+<label><input type="radio" name="q8" value="a"> ABA</label>
+<label><input type="radio" name="q8" value="b"> ऑक्सिन</label>
+<label><input type="radio" name="q8" value="c"> साइटोकाइनिन</label>
+<label><input type="radio" name="q8" value="d"> एड्रेनालिन</label>
+</div>
+
+<div class="question">
+<p><b>9. एड्रेनालिन किस ग्रंथि से निकलता है?</b></p>
+<label><input type="radio" name="q9" value="a"> अधिवृक्क</label>
+<label><input type="radio" name="q9" value="b"> थायरॉइड</label>
+<label><input type="radio" name="q9" value="c"> अग्न्याशय</label>
+<label><input type="radio" name="q9" value="d"> पीयूष</label>
+</div>
+
+<div class="question">
+<p><b>10. पौधों में वृद्धि को रोकने वाला प्रमुख हार्मोन कौन है?</b></p>
+<label><input type="radio" name="q10" value="a"> जिबरेलिन</label>
+<label><input type="radio" name="q10" value="b"> ऑक्सिन</label>
+<label><input type="radio" name="q10" value="c"> साइटोकाइनिन</label>
+<label><input type="radio" name="q10" value="d"> एब्सिसिक अम्ल</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#57534e">Reset</button>
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<div class="chapter-navigation">
+    <a href="biology10-chapter-01.html" class="preview-btn">⬅ Preview</a>
+    <a href="biology10.html" class="home-btn">🏠 All Chapters</a>
+    <a href="biology10-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Keep Learning, Keep Growing! 🌟</p>
+</footer>
+
+<script>
+function openMenu(){
+    document.getElementById("sidebar").classList.add("active");
+}
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+const answers={
+    q1:"b",q2:"c",q3:"a",q4:"b",q5:"c",
+    q6:"b",q7:"a",q8:"c",q9:"a",q10:"d"
+};
+
+function checkQuiz(){
+    let score=0;
+    let total=Object.keys(answers).length;
+
+    document.querySelectorAll(".question").forEach(q=>{
+        q.querySelectorAll("label").forEach(label=>{
+            label.classList.remove("correct","wrong");
+        });
+    });
+
+    for(let key in answers){
+        let selected=document.querySelector('input[name="'+key+'"]:checked');
+        let correct=document.querySelector('input[name="'+key+'"][value="'+answers[key]+'"]');
+        correct.parentElement.classList.add("correct");
+
+        if(selected){
+            if(selected.value===answers[key]){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML=
+    "आपका स्कोर: "+score+" / "+total+
+    (score>=8?" 🎉 बहुत अच्छा!":
+    score>=5?" 👍 अच्छा प्रयास!":" 📚 फिर से नोट्स पढ़कर प्रयास करें।");
+}
+
+function resetQuiz(){
+    document.getElementById("result").innerHTML="";
+    document.querySelectorAll(".question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+}
+</script>
+
+</body>
+</html>

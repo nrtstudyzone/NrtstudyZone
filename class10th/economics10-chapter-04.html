@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 04 - हमारी वित्तीय संस्थाएँ | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.7}
+header{background:linear-gradient(135deg,#3730a3,#7c3aed);color:white;text-align:center;padding:25px 15px}
+header h1{font-size:27px}
+header p{margin-top:5px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#facc15;color:#222;border:0;padding:10px 14px;border-radius:7px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#172554;color:white;padding:65px 15px 20px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;margin-bottom:12px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px 10px;border-bottom:1px solid #ffffff25}
+.sidebar a:hover{background:#3730a3}
+.container{max-width:1000px;margin:20px auto;padding:15px}
+.module-title{background:linear-gradient(90deg,#1d4ed8,#6366f1);color:white;padding:12px 15px;border-left:6px solid #facc15;border-radius:7px;margin:22px 0 15px;font-size:21px}
+.topic{background:white;padding:18px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #00000012}
+.yellow{background:#fef3c7;color:#92400e;padding:9px 12px;border-left:5px solid #f59e0b;border-radius:5px;margin:15px 0 10px}
+.green{background:#dcfce7;color:#166534;padding:8px 12px;border-left:5px solid #22c55e;border-radius:5px;margin:12px 0 8px}
+.note{background:#eff6ff;border-left:5px solid #3b82f6;padding:12px;margin:12px 0;border-radius:5px}
+.info{background:#f0fdf4;border-left:5px solid #16a34a;padding:12px;margin:12px 0;border-radius:5px}
+.important{background:#fff7ed;border-left:5px solid #ea580c;padding:12px;margin:12px 0;border-radius:5px}
+ul,ol{padding-left:25px;margin:8px 0}
+p{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #cbd5e1;padding:9px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f8fafc;border:1px solid #dbeafe;padding:13px;margin:12px 0;border-radius:7px}
+.quiz-question{background:#fff;border:1px solid #ddd;padding:15px;margin:14px 0;border-radius:8px}
+.quiz-question label{display:block;padding:7px;margin:5px 0;background:#f8fafc;border-radius:5px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.quiz-question .correct{background:#dcfce7!important;color:#166534;border:1px solid #22c55e}
+.quiz-question .wrong{background:#fee2e2!important;color:#991b1b;border:1px solid #ef4444}
+.submit-btn,.reset-btn,.nav-btn{border:0;padding:11px 18px;border-radius:7px;cursor:pointer;font-weight:bold;margin:6px 4px}
+.submit-btn{background:#2563eb;color:white}
+.reset-btn{background:#64748b;color:white}
+.result{font-weight:bold;padding:12px;margin-top:12px;border-radius:7px;background:#eff6ff}
+.navigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:25px 0}
+.nav-btn{background:#4f46e5;color:white;text-decoration:none;display:inline-block}
+footer{background:#172554;color:white;text-align:center;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:22px}.module-title{font-size:18px}.container{padding:10px}.topic{padding:13px}}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. वित्तीय संस्थाओं का अर्थ</a>
+<a href="#topic2">2. वित्तीय संस्थाओं के कार्य</a>
+<a href="#topic3">3. भारतीय रिजर्व बैंक (RBI)</a>
+<a href="#topic4">4. वाणिज्यिक बैंक</a>
+<a href="#topic5">5. सहकारी बैंक</a>
+<a href="#topic6">6. नाबार्ड (NABARD)</a>
+<a href="#topic7">7. बीमा संस्थाएँ</a>
+<a href="#topic8">8. अन्य वित्तीय संस्थाएँ</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#topic10">10. MCQ Test</a>
+</div>
+
+<header>
+<h1>NRT Study Zone</h1>
+<p>Chapter 04 : हमारी वित्तीय संस्थाएँ</p>
+<p>कक्षा 10वीं | अर्थशास्त्र (Economics)</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">📘 Chapter 04 – हमारी वित्तीय संस्थाएँ</div>
+
+<div class="topic">
+<p><b>इस अध्याय में हम सीखेंगे:</b> वित्तीय संस्थाएँ क्या होती हैं, बैंक किस प्रकार काम करते हैं, RBI की भूमिका क्या है और देश की अर्थव्यवस्था में वित्तीय संस्थाओं का क्या महत्व है।</p>
+<div class="note">
+<b>अध्ययन का उद्देश्य:</b> इस अध्याय को पढ़ने के बाद आप समझ पाएँगे कि धन का लेन-देन, बचत, ऋण और निवेश किस प्रकार वित्तीय संस्थाओं के माध्यम से होता है।
+</div>
+</div>
+
+<div class="topic" id="topic1">
+<h2 class="yellow">1. वित्तीय संस्थाओं का अर्थ (Meaning of Financial Institutions)</h2>
+<p>वित्तीय संस्थाएँ वे संस्थाएँ हैं जो लोगों के धन को जमा करती हैं, जरूरतमंद लोगों को ऋण देती हैं तथा धन के लेन-देन और निवेश में सहायता करती हैं।</p>
+
+<h3 class="green">सरल उदाहरण</h3>
+<p>जब कोई व्यक्ति अपनी कमाई बैंक में जमा करता है और बैंक उसी धन का उपयोग जरूरतमंद लोगों को ऋण देने में करता है, तो इस प्रक्रिया में बैंक एक वित्तीय संस्था के रूप में कार्य करता है।</p>
+
+<h3 class="green">प्रमुख वित्तीय संस्थाएँ</h3>
+<ol>
+<li>भारतीय रिजर्व बैंक (RBI)</li>
+<li>वाणिज्यिक बैंक</li>
+<li>सहकारी बैंक</li>
+<li>नाबार्ड (NABARD)</li>
+<li>बीमा संस्थाएँ</li>
+<li>डाकघर की बचत योजनाएँ</li>
+</ol>
+
+<div class="important">
+<b>याद रखें:</b> वित्तीय संस्थाएँ देश में बचत को बढ़ावा देती हैं और आर्थिक गतिविधियों को चलाने में मदद करती हैं।
+</div>
+</div>
+
+<div class="topic" id="topic2">
+<h2 class="yellow">2. वित्तीय संस्थाओं के प्रमुख कार्य</h2>
+<p>वित्तीय संस्थाएँ देश की अर्थव्यवस्था में कई महत्वपूर्ण कार्य करती हैं।</p>
+
+<h3 class="green">मुख्य कार्य</h3>
+<ol>
+<li><b>धन जमा करना:</b> लोगों की बचत को सुरक्षित रूप से जमा करना।</li>
+<li><b>ऋण देना:</b> व्यापार, कृषि, उद्योग और व्यक्तिगत जरूरतों के लिए ऋण उपलब्ध कराना।</li>
+<li><b>धन का हस्तांतरण:</b> एक स्थान से दूसरे स्थान पर धन भेजने में सहायता करना।</li>
+<li><b>बचत को बढ़ावा देना:</b> लोगों को भविष्य के लिए धन बचाने के लिए प्रोत्साहित करना।</li>
+<li><b>निवेश में सहायता:</b> उद्योग और व्यवसायों को पूँजी उपलब्ध कराने में मदद करना।</li>
+<li><b>वित्तीय सुरक्षा:</b> बीमा जैसी सेवाओं के माध्यम से जोखिम से सुरक्षा देना।</li>
+</ol>
+
+<div class="info">
+**उदाहरण:** किसी किसान को खेती के लिए ऋण चाहिए तो वह बैंक या संबंधित वित्तीय संस्था से ऋण ले सकता है।
+</div>
+</div>
+
+<div class="topic" id="topic3">
+<h2 class="yellow">3. भारतीय रिजर्व बैंक (RBI)</h2>
+<p>भारतीय रिजर्व बैंक भारत का केंद्रीय बैंक है। इसकी स्थापना 1 अप्रैल 1935 को हुई थी। इसका राष्ट्रीयकरण 1 जनवरी 1949 को किया गया था।</p>
+
+<h3 class="green">RBI के प्रमुख कार्य</h3>
+<ol>
+<li>देश की मौद्रिक व्यवस्था को नियंत्रित करना।</li>
+<li>बैंकों का नियमन और निरीक्षण करना।</li>
+<li>मुद्रा जारी करना (एक रुपये के नोट और सिक्कों को छोड़कर)।</li>
+<li>सरकार के बैंक के रूप में कार्य करना।</li>
+<li>बैंकों का बैंक कहलाना।</li>
+<li>विदेशी मुद्रा भंडार का प्रबंधन करना।</li>
+</ol>
+
+<h3 class="green">RBI को बैंकों का बैंक क्यों कहते हैं?</h3>
+<p>RBI अन्य बैंकों को आवश्यक सहायता देता है, उनके लिए नियम बनाता है और उनकी गतिविधियों पर निगरानी रखता है। इसलिए इसे बैंकों का बैंक कहा जाता है।</p>
+
+<div class="important">
+<b>परीक्षा उपयोगी तथ्य:</b>
+<ul>
+<li>RBI की स्थापना – 1 अप्रैल 1935</li>
+<li>RBI का राष्ट्रीयकरण – 1 जनवरी 1949</li>
+<li>मुख्यालय – मुंबई</li>
+<li>RBI – भारत का केंद्रीय बैंक</li>
+</ul>
+</div>
+</div>
+
+<div class="topic" id="topic4">
+<h2 class="yellow">4. वाणिज्यिक बैंक (Commercial Banks)</h2>
+<p>वाणिज्यिक बैंक वे बैंक हैं जो आम जनता और व्यापारिक संस्थाओं से जमा स्वीकार करते हैं तथा जरूरत के अनुसार ऋण उपलब्ध कराते हैं।</p>
+
+<h3 class="green">वाणिज्यिक बैंकों के प्रमुख कार्य</h3>
+<ol>
+<li>बचत खाता खोलना।</li>
+<li>चालू खाता खोलना।</li>
+<li>सावधि जमा स्वीकार करना।</li>
+<li>व्यक्तियों और व्यवसायों को ऋण देना।</li>
+<li>चेक, ATM और डिजिटल भुगतान की सुविधा देना।</li>
+<li>धन को एक खाते से दूसरे खाते में भेजना।</li>
+</ol>
+
+<h3 class="green">बैंक खातों के प्रमुख प्रकार</h3>
+<table>
+<tr><th>खाते का प्रकार</th><th>मुख्य विशेषता</th></tr>
+<tr><td>बचत खाता</td><td>आम लोगों की बचत के लिए।</td></tr>
+<tr><td>चालू खाता</td><td>व्यापारियों और व्यवसायों के लिए।</td></tr>
+<tr><td>सावधि जमा खाता</td><td>निश्चित अवधि के लिए धन जमा करना।</td></tr>
+<tr><td>आवर्ती जमा खाता</td><td>निश्चित अंतराल पर नियमित धन जमा करना।</td></tr>
+</table>
+
+<div class="note">
+**ध्यान दें:** अलग-अलग खातों की शर्तें और ब्याज दरें बैंक के नियमों के अनुसार अलग हो सकती हैं।
+</div>
+</div>
+
+<div class="topic" id="topic5">
+<h2 class="yellow">5. सहकारी बैंक (Cooperative Banks)</h2>
+<p>सहकारी बैंक ऐसे बैंक होते हैं जो सहकारिता के सिद्धांत पर काम करते हैं। इनका उद्देश्य अपने सदस्यों को उचित वित्तीय सेवाएँ उपलब्ध कराना होता है।</p>
+
+<h3 class="green">सहकारी बैंकों के कार्य</h3>
+<ol>
+<li>किसानों को कृषि ऋण देना।</li>
+<li>छोटे व्यापारियों को वित्तीय सहायता देना।</li>
+<li>ग्रामीण क्षेत्रों में बैंकिंग सुविधाएँ पहुँचाना।</li>
+<li>सदस्यों की बचत जमा करना।</li>
+<li>ग्रामीण विकास में सहायता करना।</li>
+</ol>
+
+<div class="info">
+**उदाहरण:** किसी किसान को बीज, खाद या कृषि उपकरण खरीदने के लिए सहकारी बैंक से ऋण मिल सकता है।
+</div>
+</div>
+
+<div class="topic" id="topic6">
+<h2 class="yellow">6. नाबार्ड (NABARD)</h2>
+<p>NABARD का पूरा नाम National Bank for Agriculture and Rural Development है। हिंदी में इसे राष्ट्रीय कृषि और ग्रामीण विकास बैंक कहा जाता है। इसकी स्थापना 12 जुलाई 1982 को हुई थी।</p>
+
+<h3 class="green">नाबार्ड के प्रमुख कार्य</h3>
+<ol>
+<li>कृषि और ग्रामीण विकास के लिए वित्तीय सहायता देना।</li>
+<li>ग्रामीण वित्तीय संस्थाओं को सहायता प्रदान करना।</li>
+<li>किसानों और ग्रामीण क्षेत्रों के विकास को प्रोत्साहित करना।</li>
+<li>ग्रामीण क्षेत्रों में रोजगार और आर्थिक गतिविधियों को बढ़ावा देना।</li>
+<li>कृषि से संबंधित योजनाओं को सहयोग देना।</li>
+</ol>
+
+<div class="important">
+<b>याद रखें:</b> NABARD की स्थापना 1982 में हुई थी। यह कृषि और ग्रामीण विकास से जुड़ी प्रमुख वित्तीय संस्था है।
+</div>
+</div>
+
+<div class="topic" id="topic7">
+<h2 class="yellow">7. बीमा संस्थाएँ (Insurance Institutions)</h2>
+<p>बीमा एक ऐसी व्यवस्था है जिसके द्वारा व्यक्ति या संस्था निश्चित प्रीमियम देकर भविष्य में होने वाले कुछ आर्थिक जोखिमों से सुरक्षा प्राप्त करती है।</p>
+
+<h3 class="green">बीमा के प्रमुख प्रकार</h3>
+<ol>
+<li><b>जीवन बीमा:</b> जीवन से जुड़े आर्थिक जोखिमों के लिए सुरक्षा।</li>
+<li><b>स्वास्थ्य बीमा:</b> पॉलिसी की शर्तों के अनुसार चिकित्सा खर्चों में सहायता।</li>
+<li><b>वाहन बीमा:</b> वाहन से जुड़े कुछ जोखिमों के लिए सुरक्षा।</li>
+<li><b>फसल बीमा:</b> निर्धारित शर्तों के अनुसार फसल के नुकसान से सुरक्षा।</li>
+<li><b>संपत्ति बीमा:</b> घर या अन्य संपत्ति से जुड़े जोखिमों के लिए सुरक्षा।</li>
+</ol>
+
+<h3 class="green">बीमा का महत्व</h3>
+<ul>
+<li>आर्थिक जोखिम कम करने में मदद करता है।</li>
+<li>कठिन परिस्थितियों में आर्थिक सहायता देता है।</li>
+<li>भविष्य के प्रति वित्तीय सुरक्षा प्रदान करता है।</li>
+</ul>
+
+<div class="note">
+**ध्यान दें:** बीमा का लाभ पॉलिसी की शर्तों, कवरेज और लागू नियमों पर निर्भर करता है।
+</div>
+</div>
+
+<div class="topic" id="topic8">
+<h2 class="yellow">8. अन्य वित्तीय संस्थाएँ</h2>
+
+<h3 class="green">1. डाकघर (Post Office)</h3>
+<p>डाकघर केवल पत्र और पार्सल भेजने का काम ही नहीं करता, बल्कि बचत से जुड़ी कई योजनाएँ भी उपलब्ध कराता है।</p>
+<ul>
+<li>बचत खाता</li>
+<li>आवर्ती जमा योजना</li>
+<li>सावधि जमा योजना</li>
+<li>अन्य सरकारी बचत योजनाएँ</li>
+</ul>
+
+<h3 class="green">2. पूँजी बाजार (Capital Market)</h3>
+<p>पूँजी बाजार वह बाजार है जहाँ कंपनियाँ और सरकार लंबे समय के लिए पूँजी जुटाती हैं। इसमें शेयर और बॉन्ड जैसे वित्तीय साधनों का लेन-देन होता है।</p>
+
+<h3 class="green">3. स्टॉक एक्सचेंज (Stock Exchange)</h3>
+<p>स्टॉक एक्सचेंज एक संगठित बाजार है जहाँ सूचीबद्ध कंपनियों के शेयरों का निर्धारित नियमों के अनुसार खरीद-बिक्री होती है।</p>
+
+<div class="important">
+<b>महत्वपूर्ण:</b> वित्तीय संस्थाएँ लोगों की बचत को अर्थव्यवस्था में निवेश और विकास के लिए उपयोगी बनाने में सहायता करती हैं।
+</div>
+</div>
+
+<div class="topic">
+<h2 class="module-title">📌 अध्याय का सारांश</h2>
+<ul>
+<li>वित्तीय संस्थाएँ धन जमा करने, ऋण देने और निवेश में सहायता करती हैं।</li>
+<li>RBI भारत का केंद्रीय बैंक है।</li>
+<li>वाणिज्यिक बैंक आम जनता और व्यापारियों को बैंकिंग सेवाएँ देते हैं।</li>
+<li>सहकारी बैंक ग्रामीण और कृषि क्षेत्रों में सहायता करते हैं।</li>
+<li>NABARD कृषि और ग्रामीण विकास से संबंधित संस्था है।</li>
+<li>बीमा संस्थाएँ विभिन्न आर्थिक जोखिमों से सुरक्षा प्रदान करती हैं।</li>
+<li>डाकघर भी बचत योजनाएँ उपलब्ध कराता है।</li>
+</ul>
+</div>
+
+<div class="topic" id="topic9">
+<h2 class="module-title">✍️ 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. वित्तीय संस्था किसे कहते हैं?</b>
+<p><b>उत्तर:</b> वे संस्थाएँ जो धन जमा करती हैं, ऋण देती हैं और वित्तीय लेन-देन में सहायता करती हैं, वित्तीय संस्थाएँ कहलाती हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. भारत का केंद्रीय बैंक कौन है?</b>
+<p><b>उत्तर:</b> भारतीय रिजर्व बैंक (RBI) भारत का केंद्रीय बैंक है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. RBI की स्थापना कब हुई थी?</b>
+<p><b>उत्तर:</b> RBI की स्थापना 1 अप्रैल 1935 को हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. RBI को बैंकों का बैंक क्यों कहा जाता है?</b>
+<p><b>उत्तर:</b> क्योंकि RBI अन्य बैंकों का नियमन करता है और उन्हें आवश्यक बैंकिंग सहायता उपलब्ध कराता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. वाणिज्यिक बैंक क्या हैं?</b>
+<p><b>उत्तर:</b> वाणिज्यिक बैंक वे बैंक हैं जो जनता से जमा स्वीकार करते हैं और जरूरतमंद लोगों तथा व्यवसायों को ऋण देते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. सहकारी बैंक का क्या उद्देश्य है?</b>
+<p><b>उत्तर:</b> सहकारी बैंक का उद्देश्य अपने सदस्यों, किसानों और छोटे व्यवसायों को वित्तीय सहायता उपलब्ध कराना है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. NABARD का पूरा नाम क्या है?</b>
+<p><b>उत्तर:</b> National Bank for Agriculture and Rural Development.</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. NABARD की स्थापना कब हुई?</b>
+<p><b>उत्तर:</b> NABARD की स्थापना 12 जुलाई 1982 को हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. बीमा का क्या अर्थ है?</b>
+<p><b>उत्तर:</b> बीमा एक ऐसी वित्तीय व्यवस्था है जिसमें प्रीमियम के बदले निर्धारित जोखिमों से आर्थिक सुरक्षा मिलती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. वित्तीय संस्थाओं का क्या महत्व है?</b>
+<p><b>उत्तर:</b> वित्तीय संस्थाएँ बचत को बढ़ावा देती हैं, ऋण उपलब्ध कराती हैं, निवेश में सहायता करती हैं और देश के आर्थिक विकास में योगदान देती हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. पूँजी बाजार किसे कहते हैं?</b>
+<p><b>उत्तर:</b> वह बाजार जहाँ लंबे समय के लिए पूँजी जुटाने और शेयर-बॉन्ड जैसे वित्तीय साधनों का लेन-देन होता है, पूँजी बाजार कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. डाकघर वित्तीय संस्था के रूप में क्या कार्य करता है?</b>
+<p><b>उत्तर:</b> डाकघर लोगों को बचत खाते और विभिन्न सरकारी बचत योजनाओं के माध्यम से धन बचाने की सुविधा देता है।</p>
+</div>
+</div>
+
+<div class="topic" id="topic10">
+<h2 class="module-title">📝 10. MCQ Test – अपनी तैयारी जाँचें</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result">आपका परिणाम यहाँ दिखाई देगा।</div>
+</div>
+
+<div class="navigation">
+<a class="nav-btn" href="economics10-chapter-03.html">⬅ Previous Chapter</a>
+<a class="nav-btn" href="economics10.html">📚 All Chapters</a>
+<a class="nav-btn" href="economics10-chapter-05.html">Next Chapter ➡</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>कक्षा 10वीं – अर्थशास्त्र</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+
+const questions=[
+{q:"भारत का केंद्रीय बैंक कौन है?",o:["SBI","RBI","PNB","NABARD"],a:1},
+{q:"RBI की स्थापना कब हुई थी?",o:["1935","1947","1949","1950"],a:0},
+{q:"RBI का राष्ट्रीयकरण कब हुआ?",o:["1935","1947","1949","1952"],a:2},
+{q:"NABARD की स्थापना कब हुई?",o:["1975","1980","1982","1991"],a:2},
+{q:"NABARD किस क्षेत्र के विकास से जुड़ा है?",o:["केवल उद्योग","कृषि और ग्रामीण विकास","केवल परिवहन","केवल शिक्षा"],a:1},
+{q:"वाणिज्यिक बैंक का प्रमुख कार्य क्या है?",o:["कानून बनाना","जमा स्वीकार करना और ऋण देना","चुनाव कराना","मुद्रा छापना"],a:1},
+{q:"बचत खाता मुख्य रूप से किसके लिए होता है?",o:["आम लोगों की बचत","केवल सरकार","केवल बड़ी कंपनियाँ","केवल विदेशी व्यापार"],a:0},
+{q:"सहकारी बैंक किस सिद्धांत पर काम करते हैं?",o:["प्रतिस्पर्धा","सहकारिता","एकाधिकार","निजीकरण"],a:1},
+{q:"बीमा में नियमित रूप से या निर्धारित तरीके से दी जाने वाली राशि क्या कहलाती है?",o:["किराया","प्रीमियम","कर","लाभांश"],a:1},
+{q:"शेयरों की खरीद-बिक्री का संगठित बाजार क्या कहलाता है?",o:["डाकघर","स्टॉक एक्सचेंज","पंचायत","विद्यालय"],a:1}
+];
+
+function loadQuiz(){
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="quiz-question" id="question${i}">
+<p><b>प्रश्न ${i+1}. ${q.q}</b></p>`;
+q.o.forEach((option,j)=>{
+html+=`<label id="label${i}_${j}">
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${option}
+</label>`;
+});
+html+="</div>";
+});
+document.getElementById("quiz").innerHTML=html;
+}
+
+function checkQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+q.o.forEach((option,j)=>{
+let label=document.getElementById(`label${i}_${j}`);
+label.classList.remove("correct","wrong");
+if(j===q.a) label.classList.add("correct");
+if(selected && Number(selected.value)===j && j!==q.a){
+label.classList.add("wrong");
+}
+});
+if(selected && Number(selected.value)===q.a) score++;
+});
+let percent=Math.round(score/questions.length*100);
+document.getElementById("result").innerHTML=
+`आपका स्कोर: ${score} / ${questions.length}<br>प्रतिशत: ${percent}%<br>`+
+(score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+score>=5?"अच्छा प्रयास! एक बार फिर अध्याय पढ़ें।":
+"अभ्यास जारी रखें और अध्याय को दोबारा पढ़ें।");
+}
+
+function resetQuiz(){
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>input.checked=false);
+document.querySelectorAll(".quiz-question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+document.getElementById("result").innerHTML="आपका परिणाम यहाँ दिखाई देगा।";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

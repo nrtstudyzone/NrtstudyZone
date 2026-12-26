@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शहरीकरण एवं शहरी जीवन | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f5ff;color:#263238;line-height:1.7}
+header{background:linear-gradient(120deg,#283593,#3949ab,#7b1fa2);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:27px}
+.container{max-width:1050px;margin:auto;padding:18px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:15px;box-shadow:0 4px 14px #00000012;border-left:5px solid #5c6bc0}
+h2{color:#3949ab;margin-top:0}
+h3{color:#7b1fa2}
+.note{background:#e8eaf6;border-left:5px solid #5c6bc0;padding:12px;border-radius:8px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:20;border:0;background:#222;color:white;padding:10px 14px;border-radius:8px;font-size:20px}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#20254d;color:white;padding:65px 18px 20px;overflow-y:auto;z-index:15;transition:.3s}
+.sidebar.open{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px;margin:5px 0;border-radius:7px;background:#ffffff18}
+.sidebar a:hover{background:#5c6bc0}
+.quiz-question{padding:14px;margin:14px 0;background:#f2f0ff;border-radius:10px}
+.quiz-question label{display:block;padding:7px;margin:5px 0;border-radius:6px;cursor:pointer}
+.correct{background:#c8f7d2!important;color:#12652b}
+.wrong{background:#ffd1d1!important;color:#a00000}
+.submit-btn,.reset-btn{border:0;padding:12px 20px;border-radius:8px;color:white;background:#3949ab;font-weight:bold;cursor:pointer}
+.reset-btn{background:#455a64;margin-left:8px}
+.result{font-weight:bold;margin:15px 0;font-size:18px}
+.chapter-navigation{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.chapter-navigation a{flex:1;min-width:145px;text-align:center;padding:12px;text-decoration:none;color:white;border-radius:9px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+@media(max-width:600px){header h1{font-size:23px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h2 style="color:white">📚 Chapter Topics</h2>
+<a href="#intro">1. शहरीकरण का अर्थ</a>
+<a href="#history">2. शहरों का ऐतिहासिक विकास</a>
+<a href="#industrial">3. औद्योगीकरण और शहर</a>
+<a href="#migration">4. ग्रामीण से शहरी प्रवास</a>
+<a href="#life">5. शहरी जीवन की विशेषताएँ</a>
+<a href="#class">6. शहरी समाज और वर्ग</a>
+<a href="#women">7. महिलाओं की भूमिका</a>
+<a href="#problems">8. शहरों की समस्याएँ</a>
+<a href="#planning">9. नगर नियोजन</a>
+<a href="#india">10. भारत के प्रमुख शहर</a>
+<a href="#questions">11. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>🏙️ Chapter 06 : शहरीकरण एवं शहरी जीवन</h1>
+<p>Urbanisation and Urban Life | Class 10 History</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>1. शहरीकरण का अर्थ</h2>
+<p><b>शहरीकरण (Urbanisation)</b> वह प्रक्रिया है जिसमें गाँवों की तुलना में शहरों की जनसंख्या, आकार, आर्थिक गतिविधियों और सुविधाओं का विस्तार होता है।</p>
+<p>जब लोग रोजगार, शिक्षा, व्यापार और बेहतर सुविधाओं की तलाश में शहरों की ओर आते हैं, तो शहरीकरण को बढ़ावा मिलता है।</p>
+<h3>शहरीकरण के प्रमुख कारण</h3>
+<ul>
+<li>उद्योगों और कारखानों का विकास।</li>
+<li>रोजगार के नए अवसर।</li>
+<li>शिक्षा और स्वास्थ्य सुविधाएँ।</li>
+<li>व्यापार और परिवहन का विस्तार।</li>
+<li>ग्रामीण क्षेत्रों में रोजगार की कमी।</li>
+</ul>
+<div class="note">याद रखें: शहरीकरण केवल जनसंख्या बढ़ने का नाम नहीं है, बल्कि शहरों की आर्थिक, सामाजिक और भौतिक संरचना में बदलाव की प्रक्रिया भी है।</div>
+</div>
+
+<div class="card" id="history">
+<h2>2. शहरों का ऐतिहासिक विकास</h2>
+<p>प्राचीन काल से ही शहर व्यापार, शासन, संस्कृति और शिक्षा के महत्वपूर्ण केंद्र रहे हैं। समय के साथ शहरों का आकार और महत्व बदलता रहा।</p>
+<h3>शहरों के विकास के प्रमुख चरण</h3>
+<ul>
+<li><b>प्राचीन शहर:</b> व्यापार, प्रशासन, धार्मिक और सांस्कृतिक गतिविधियों के केंद्र।</li>
+<li><b>मध्यकालीन शहर:</b> किले, राजमहल, बाजार और शिल्पकला के केंद्र।</li>
+<li><b>आधुनिक शहर:</b> उद्योग, परिवहन, शिक्षा, बैंकिंग और व्यापार के केंद्र।</li>
+</ul>
+<p>औद्योगिक क्रांति के बाद यूरोप में शहरों का तेजी से विस्तार हुआ। भारत में भी औपनिवेशिक शासन के दौरान कुछ बंदरगाह और प्रशासनिक शहर विकसित हुए।</p>
+</div>
+
+<div class="card" id="industrial">
+<h2>3. औद्योगीकरण और शहरों का विकास</h2>
+<p>औद्योगीकरण ने शहरीकरण को तेज किया। कारखानों के खुलने से लोगों को गाँवों से शहरों की ओर रोजगार के लिए आना पड़ा।</p>
+<h3>औद्योगीकरण का शहरी जीवन पर प्रभाव</h3>
+<ul>
+<li>शहरों में कारखानों और व्यापारिक केंद्रों की संख्या बढ़ी।</li>
+<li>मजदूरों और कर्मचारियों की आबादी बढ़ी।</li>
+<li>रेलवे और सड़कों का विस्तार हुआ।</li>
+<li>बाजार, स्कूल और अस्पताल विकसित हुए।</li>
+<li>नए आवासीय क्षेत्र बने।</li>
+</ul>
+<div class="note">औद्योगीकरण और शहरीकरण एक-दूसरे से जुड़े हुए हैं। उद्योग रोजगार पैदा करते हैं और रोजगार की तलाश में लोग शहरों में आते हैं।</div>
+</div>
+
+<div class="card" id="migration">
+<h2>4. ग्रामीण से शहरी प्रवास</h2>
+<p><b>प्रवास (Migration)</b> का अर्थ है किसी व्यक्ति या समूह का एक स्थान से दूसरे स्थान पर जाकर बसना या काम करना।</p>
+<h3>लोग गाँवों से शहर क्यों जाते हैं?</h3>
+<ul>
+<li>नौकरी और बेहतर मजदूरी की तलाश में।</li>
+<li>उच्च शिक्षा प्राप्त करने के लिए।</li>
+<li>अस्पताल और स्वास्थ्य सुविधाओं के लिए।</li>
+<li>व्यापार और रोजगार शुरू करने के लिए।</li>
+<li>खेती में कम आय या रोजगार की कमी के कारण।</li>
+</ul>
+<h3>प्रवास के प्रभाव</h3>
+<p><b>सकारात्मक प्रभाव:</b> रोजगार, शिक्षा और बेहतर सेवाओं के अवसर बढ़ते हैं।</p>
+<p><b>चुनौतियाँ:</b> आवास, पानी, स्वच्छता, यातायात और रोजगार पर दबाव बढ़ सकता है।</p>
+</div>
+
+<div class="card" id="life">
+<h2>5. शहरी जीवन की विशेषताएँ</h2>
+<p>शहरों में जीवन की गति सामान्यतः तेज होती है। यहाँ अलग-अलग क्षेत्रों, भाषाओं और संस्कृतियों के लोग साथ रहते और काम करते हैं।</p>
+<ul>
+<li>रोजगार के विविध अवसर।</li>
+<li>शिक्षा और स्वास्थ्य संस्थानों की उपलब्धता।</li>
+<li>बाजार और व्यापार का विकास।</li>
+<li>सार्वजनिक परिवहन और संचार सुविधाएँ।</li>
+<li>अनेक संस्कृतियों और जीवनशैलियों का मेल।</li>
+</ul>
+<h3>शहरी जीवन में बदलाव</h3>
+<p>शहरों में संयुक्त परिवारों के साथ-साथ एकल परिवार भी देखने को मिलते हैं। काम के प्रकार, रहन-सहन, खान-पान और सामाजिक संबंधों में बदलाव आते हैं।</p>
+</div>
+
+<div class="card" id="class">
+<h2>6. शहरी समाज और सामाजिक वर्ग</h2>
+<p>शहरों में लोगों की आय, शिक्षा, व्यवसाय और जीवनशैली के आधार पर विभिन्न सामाजिक-आर्थिक वर्ग दिखाई देते हैं।</p>
+<ul>
+<li><b>उच्च आय वर्ग:</b> बड़े व्यवसायी, उच्च पदों पर कार्यरत लोग आदि।</li>
+<li><b>मध्यम आय वर्ग:</b> शिक्षक, कर्मचारी, छोटे व्यापारी और पेशेवर।</li>
+<li><b>निम्न आय वर्ग:</b> दैनिक मजदूर, घरेलू कामगार और अन्य कम आय वाले श्रमिक।</li>
+</ul>
+<p>शहरी समाज में अलग-अलग वर्गों के बीच अवसरों और सुविधाओं की असमानता भी दिखाई दे सकती है।</p>
+</div>
+
+<div class="card" id="women">
+<h2>7. शहरी जीवन में महिलाओं की भूमिका</h2>
+<p>शहरों के विकास के साथ महिलाओं के लिए शिक्षा और रोजगार के अनेक अवसर बढ़े। महिलाएँ विभिन्न क्षेत्रों में योगदान देने लगीं।</p>
+<h3>महिलाओं की भागीदारी</h3>
+<ul>
+<li>शिक्षा और अध्यापन।</li>
+<li>स्वास्थ्य और चिकित्सा।</li>
+<li>कार्यालय और प्रशासन।</li>
+<li>उद्योग और व्यापार।</li>
+<li>विज्ञान, तकनीक और अन्य पेशे।</li>
+</ul>
+<p>फिर भी कई महिलाओं को वेतन में असमानता, सुरक्षा, घरेलू जिम्मेदारियों और रोजगार के अवसरों जैसी चुनौतियों का सामना करना पड़ता है।</p>
+</div>
+
+<div class="card" id="problems">
+<h2>8. शहरों की प्रमुख समस्याएँ</h2>
+<h3>1. आवास की समस्या</h3>
+<p>जनसंख्या तेजी से बढ़ने पर सभी लोगों को उचित और सस्ता आवास मिलना कठिन हो सकता है।</p>
+
+<h3>2. यातायात की समस्या</h3>
+<p>वाहनों की संख्या बढ़ने से जाम और वायु प्रदूषण जैसी समस्याएँ उत्पन्न होती हैं।</p>
+
+<h3>3. जल और स्वच्छता</h3>
+<p>बढ़ती आबादी के कारण स्वच्छ पानी, सीवेज और कचरा प्रबंधन पर दबाव बढ़ता है।</p>
+
+<h3>4. बेरोजगारी</h3>
+<p>शहरों में आने वाले सभी लोगों को उनकी योग्यता के अनुसार रोजगार नहीं मिल पाता।</p>
+
+<h3>5. प्रदूषण</h3>
+<p>वाहनों, उद्योगों और कचरे से वायु, जल और ध्वनि प्रदूषण बढ़ सकता है।</p>
+</div>
+
+<div class="card" id="planning">
+<h2>9. नगर नियोजन और समाधान</h2>
+<p><b>नगर नियोजन (Urban Planning)</b> का अर्थ है शहरों का व्यवस्थित विकास करना, ताकि लोगों को आवश्यक सुविधाएँ मिल सकें।</p>
+<h3>समस्याओं के समाधान</h3>
+<ul>
+<li>सस्ते और सुरक्षित आवास की व्यवस्था।</li>
+<li>सार्वजनिक परिवहन का विकास।</li>
+<li>स्वच्छ पेयजल और सीवेज व्यवस्था।</li>
+<li>पार्क और हरित क्षेत्रों का संरक्षण।</li>
+<li>कचरे का सही प्रबंधन और पुनर्चक्रण।</li>
+<li>अस्पताल, विद्यालय और अन्य सार्वजनिक सेवाओं का विस्तार।</li>
+</ul>
+<div class="note">सही नगर नियोजन से शहर अधिक स्वच्छ, सुरक्षित, सुविधाजनक और पर्यावरण के अनुकूल बन सकते हैं।</div>
+</div>
+
+<div class="card" id="india">
+<h2>10. भारत के प्रमुख शहर</h2>
+<p>भारत में अनेक शहर व्यापार, उद्योग, शिक्षा, प्रशासन और संस्कृति के प्रमुख केंद्र हैं।</p>
+<ul>
+<li><b>मुंबई:</b> वित्त, व्यापार और फिल्म उद्योग का प्रमुख केंद्र।</li>
+<li><b>कोलकाता:</b> ऐतिहासिक व्यापारिक और सांस्कृतिक केंद्र।</li>
+<li><b>चेन्नई:</b> उद्योग, व्यापार और बंदरगाह का महत्वपूर्ण केंद्र।</li>
+<li><b>दिल्ली:</b> भारत की राजधानी और प्रशासनिक केंद्र।</li>
+<li><b>बेंगलुरु:</b> सूचना प्रौद्योगिकी और तकनीकी उद्योग का प्रमुख केंद्र।</li>
+<li><b>पटना:</b> बिहार की राजधानी और शिक्षा, प्रशासन तथा व्यापार का प्रमुख केंद्र।</li>
+</ul>
+</div>
+
+<div class="card" id="questions">
+<h2>11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. शहरीकरण किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> शहरों की जनसंख्या, आकार और आर्थिक-सामाजिक गतिविधियों के विस्तार की प्रक्रिया को शहरीकरण कहते हैं।</p>
+
+<h3>प्रश्न 2. शहरीकरण के दो कारण लिखिए।</h3>
+<p><b>उत्तर:</b> औद्योगीकरण और रोजगार के अवसरों में वृद्धि शहरीकरण के दो प्रमुख कारण हैं।</p>
+
+<h3>प्रश्न 3. प्रवास का क्या अर्थ है?</h3>
+<p><b>उत्तर:</b> एक स्थान से दूसरे स्थान पर जाकर बसने या काम करने की प्रक्रिया को प्रवास कहते हैं।</p>
+
+<h3>प्रश्न 4. औद्योगीकरण ने शहरों को कैसे प्रभावित किया?</h3>
+<p><b>उत्तर:</b> औद्योगीकरण से कारखाने, रोजगार, परिवहन और व्यापार बढ़े, जिससे शहरों का विस्तार हुआ।</p>
+
+<h3>प्रश्न 5. शहरी जीवन की दो विशेषताएँ लिखिए।</h3>
+<p><b>उत्तर:</b> रोजगार के विविध अवसर और शिक्षा-स्वास्थ्य जैसी सुविधाओं की उपलब्धता शहरी जीवन की प्रमुख विशेषताएँ हैं।</p>
+
+<h3>प्रश्न 6. शहरों की दो प्रमुख समस्याएँ बताइए।</h3>
+<p><b>उत्तर:</b> आवास की कमी और यातायात जाम शहरों की प्रमुख समस्याएँ हैं।</p>
+
+<h3>प्रश्न 7. नगर नियोजन क्या है?</h3>
+<p><b>उत्तर:</b> शहरों का व्यवस्थित और सुविधाजनक विकास करने की योजना को नगर नियोजन कहते हैं।</p>
+
+<h3>प्रश्न 8. शहरीकरण से पर्यावरण पर क्या प्रभाव पड़ सकता है?</h3>
+<p><b>उत्तर:</b> अनियोजित शहरीकरण से वायु और जल प्रदूषण, कचरे तथा हरित क्षेत्रों में कमी जैसी समस्याएँ हो सकती हैं।</p>
+
+<h3>प्रश्न 9. शहरों में महिलाओं के लिए कौन-से अवसर बढ़े?</h3>
+<p><b>उत्तर:</b> शिक्षा, चिकित्सा, प्रशासन, उद्योग और व्यापार जैसे क्षेत्रों में महिलाओं के अवसर बढ़े।</p>
+
+<h3>प्रश्न 10. शहरी समस्याओं को कम करने के दो उपाय लिखिए।</h3>
+<p><b>उत्तर:</b> सार्वजनिक परिवहन का विकास और उचित कचरा प्रबंधन शहरी समस्याओं को कम करने के उपाय हैं।</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>12. अपना ज्ञान जाँचें – MCQ टेस्ट 📝</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+<p><b>1. शहरीकरण का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q1" value="a"> जंगलों का विस्तार</label>
+<label><input type="radio" name="q1" value="b"> शहरों का विकास और विस्तार</label>
+<label><input type="radio" name="q1" value="c"> खेती का विकास</label>
+<label><input type="radio" name="q1" value="d"> नदियों का निर्माण</label>
+</div>
+
+<div class="quiz-question">
+<p><b>2. शहरीकरण का एक प्रमुख कारण क्या है?</b></p>
+<label><input type="radio" name="q2" value="a"> औद्योगीकरण</label>
+<label><input type="radio" name="q2" value="b"> जंगलों की वृद्धि</label>
+<label><input type="radio" name="q2" value="c"> वर्षा</label>
+<label><input type="radio" name="q2" value="d"> समुद्र का विस्तार</label>
+</div>
+
+<div class="quiz-question">
+<p><b>3. प्रवास का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q3" value="a"> एक स्थान से दूसरे स्थान जाना</label>
+<label><input type="radio" name="q3" value="b"> खेती करना</label>
+<label><input type="radio" name="q3" value="c"> पढ़ाई करना</label>
+<label><input type="radio" name="q3" value="d"> व्यापार बंद करना</label>
+</div>
+
+<div class="quiz-question">
+<p><b>4. औद्योगीकरण से किसका विकास होता है?</b></p>
+<label><input type="radio" name="q4" value="a"> कारखानों और रोजगार का</label>
+<label><input type="radio" name="q4" value="b"> केवल जंगलों का</label>
+<label><input type="radio" name="q4" value="c"> केवल नदियों का</label>
+<label><input type="radio" name="q4" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question">
+<p><b>5. शहरी जीवन की एक विशेषता क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> रोजगार के विविध अवसर</label>
+<label><input type="radio" name="q5" value="b"> सुविधाओं का पूर्ण अभाव</label>
+<label><input type="radio" name="q5" value="c"> केवल कृषि पर निर्भरता</label>
+<label><input type="radio" name="q5" value="d"> परिवहन का अभाव</label>
+</div>
+
+<div class="quiz-question">
+<p><b>6. शहरों की एक प्रमुख समस्या क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> आवास की कमी</label>
+<label><input type="radio" name="q6" value="b"> खेती की अधिकता</label>
+<label><input type="radio" name="q6" value="c"> जंगलों का विस्तार</label>
+<label><input type="radio" name="q6" value="d"> जनसंख्या का अभाव</label>
+</div>
+
+<div class="quiz-question">
+<p><b>7. नगर नियोजन का उद्देश्य क्या है?</b></p>
+<label><input type="radio" name="q7" value="a"> शहरों को अव्यवस्थित बनाना</label>
+<label><input type="radio" name="q7" value="b"> शहरों का व्यवस्थित विकास</label>
+<label><input type="radio" name="q7" value="c"> उद्योग बंद करना</label>
+<label><input type="radio" name="q7" value="d"> परिवहन समाप्त करना</label>
+</div>
+
+<div class="quiz-question">
+<p><b>8. भारत की राजधानी कौन-सी है?</b></p>
+<label><input type="radio" name="q8" value="a"> मुंबई</label>
+<label><input type="radio" name="q8" value="b"> पटना</label>
+<label><input type="radio" name="q8" value="c"> नई दिल्ली</label>
+<label><input type="radio" name="q8" value="d"> कोलकाता</label>
+</div>
+
+<div class="quiz-question">
+<p><b>9. बेंगलुरु किस क्षेत्र के लिए प्रसिद्ध है?</b></p>
+<label><input type="radio" name="q9" value="a"> सूचना प्रौद्योगिकी</label>
+<label><input type="radio" name="q9" value="b"> चाय की खेती</label>
+<label><input type="radio" name="q9" value="c"> कोयला खनन</label>
+<label><input type="radio" name="q9" value="d"> मछली पालन</label>
+</div>
+
+<div class="quiz-question">
+<p><b>10. अनियोजित शहरीकरण से क्या बढ़ सकता है?</b></p>
+<label><input type="radio" name="q10" value="a"> प्रदूषण</label>
+<label><input type="radio" name="q10" value="b"> स्वच्छता अपने आप बढ़ना</label>
+<label><input type="radio" name="q10" value="c"> जंगलों का विस्तार</label>
+<label><input type="radio" name="q10" value="d"> यातायात की समस्या समाप्त होना</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset</button>
+<div class="result" id="result"></div>
+</form>
+</div>
+
+<div class="chapter-navigation">
+<a href="history10-chapter-05.html" class="preview-btn">⬅ Preview Chapter</a>
+<a href="history10.html" class="home-btn">🏠 All Chapters</a>
+<a href="history10-chapter-07.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+const answers={
+q1:"b",q2:"a",q3:"a",q4:"a",q5:"a",
+q6:"a",q7:"b",q8:"c",q9:"a",q10:"a"
+};
+
+function checkQuiz(){
+    let score=0;
+    const questions=document.querySelectorAll(".quiz-question");
+
+    questions.forEach((question,index)=>{
+        const name="q"+(index+1);
+        const selected=document.querySelector('input[name="'+name+'"]:checked');
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct","wrong");
+            const input=label.querySelector("input");
+
+            if(input.value===answers[name]){
+                label.classList.add("correct");
+            }
+            if(selected && input===selected && input.value!==answers[name]){
+                label.classList.add("wrong");
+            }
+        });
+
+        if(selected && selected.value===answers[name]) score++;
+    });
+
+    document.getElementById("result").innerHTML=
+    "आपका स्कोर: "+score+"/10 "+
+    (score>=8?"🎉 बहुत अच्छा!":score>=5?"👍 अच्छा प्रयास!":"📚 फिर से अभ्यास करें!");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+</body>
+</html>

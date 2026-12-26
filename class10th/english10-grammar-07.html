@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determiners | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fffaf3;color:#3b2d22;line-height:1.8}
+
+header{
+ background:linear-gradient(120deg,#7c2d12,#ea580c,#9333ea);
+ color:white;text-align:center;padding:45px 20px;
+}
+header h1{font-size:29px;margin-bottom:8px}
+
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#c2410c;color:white;border:0;border-radius:10px;
+ padding:10px 15px;font-size:23px;cursor:pointer;
+ box-shadow:0 3px 12px #0003;
+}
+
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:linear-gradient(180deg,#431407,#c2410c,#7e22ce);
+ padding:75px 18px 25px;overflow-y:auto;
+ transition:.35s;z-index:1000;box-shadow:4px 0 15px #0003;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+ color:white;text-align:center;margin-bottom:18px;
+ border-bottom:1px solid #ffffff66;padding-bottom:12px;
+}
+.sidebar a{
+ display:block;color:white;text-decoration:none;padding:10px 13px;
+ margin:7px 0;border-radius:8px;background:#ffffff18;transition:.3s;
+}
+.sidebar a:hover{background:#ffedd5;color:#7c2d12;padding-left:20px}
+
+.container{max-width:1000px;margin:auto;padding:22px}
+.card{
+ background:white;padding:23px;margin:22px 0;border-radius:15px;
+ box-shadow:0 4px 15px #ea580c18;border-left:6px solid #f97316;
+}
+.card h2{color:#c2410c;margin-bottom:12px;font-size:22px}
+.card h3{color:#7e22ce;margin:15px 0 8px}
+
+.highlight{background:#ffedd5;padding:13px;border-radius:10px;margin:12px 0}
+.example{
+ background:#f5f3ff;border-left:4px solid #9333ea;
+ padding:12px;margin:12px 0;border-radius:7px;
+}
+.note{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:8px;margin:12px 0;
+}
+
+table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
+th,td{border:1px solid #fed7aa;padding:10px;text-align:left}
+th{background:#c2410c;color:white}
+tr:nth-child(even){background:#fff7ed}
+
+.question{
+ background:#fff7ed;padding:15px;border-radius:10px;
+ margin:15px 0;border:1px solid #fed7aa;
+}
+.question label{display:block;padding:6px;cursor:pointer;border-radius:5px}
+.question label.correct{background:#dcfce7;color:#166534}
+.question label.wrong{background:#fee2e2;color:#991b1b}
+.question input{margin-right:8px}
+
+.submit-btn{
+ background:linear-gradient(120deg,#c2410c,#9333ea);
+ color:white;border:0;padding:12px 22px;border-radius:8px;
+ font-size:16px;cursor:pointer;margin:8px 5px 0 0;
+}
+.result{font-weight:bold;margin-top:15px;font-size:18px;color:#7e22ce}
+.back-btn{
+ display:inline-block;background:#7c2d12;color:white;
+ padding:10px 20px;text-decoration:none;border-radius:8px;
+ margin:15px 0 25px;
+}
+footer{background:#431407;color:white;text-align:center;padding:20px;margin-top:30px}
+
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:13px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro" onclick="closeMenu()">1. Introduction</a>
+<a href="#meaning" onclick="closeMenu()">2. Meaning of Determiners</a>
+<a href="#articles" onclick="closeMenu()">3. Articles</a>
+<a href="#demonstrative" onclick="closeMenu()">4. Demonstratives</a>
+<a href="#possessive" onclick="closeMenu()">5. Possessives</a>
+<a href="#quantifiers" onclick="closeMenu()">6. Quantifiers</a>
+<a href="#distributive" onclick="closeMenu()">7. Distributives</a>
+<a href="#numbers" onclick="closeMenu()">8. Numbers</a>
+<a href="#interrogative" onclick="closeMenu()">9. Interrogative Determiners</a>
+<a href="#rules" onclick="closeMenu()">10. Important Rules</a>
+<a href="#examples" onclick="closeMenu()">11. Examples</a>
+<a href="#practice" onclick="closeMenu()">12. Practice Questions</a>
+<a href="#quiz" onclick="closeMenu()">13. MCQ Test</a>
+</nav>
+
+<header>
+<h1>Chapter 07: Determiners</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English Grammar में Determiners बहुत महत्वपूर्ण होते हैं। ये Noun के पहले आकर बताते हैं कि हम किस व्यक्ति, वस्तु या चीज की बात कर रहे हैं और उसकी संख्या या मात्रा कितनी है।</p>
+
+<div class="highlight">
+<b>Examples:</b><br>
+1. This book is mine.<br>
+2. I have some friends.<br>
+3. She has two pens.<br>
+4. My father is a teacher.
+</div>
+<p>इन वाक्यों में This, some, two और My Determiners हैं।</p>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Determiners</h2>
+<p><b>Definition:</b> A determiner is a word that comes before a noun to identify it or show its quantity or possession.</p>
+
+<p><b>हिंदी में:</b> Noun के पहले आने वाले वे शब्द जो उसकी पहचान, संख्या, मात्रा या अधिकार बताते हैं, Determiners कहलाते हैं।</p>
+
+<div class="highlight">
+<b>Structure:</b><br>
+Determiner + Noun
+</div>
+
+<div class="example">
+The boy<br>
+My book<br>
+Some water<br>
+Five students
+</div>
+</section>
+
+<section class="card" id="articles">
+<h2>🟠 3. Articles (A, An, The)</h2>
+<p>Articles भी Determiners का एक प्रकार हैं। इनके तीन रूप होते हैं:</p>
+
+<h3>1. A</h3>
+<p>किसी एक सामान्य व्यक्ति या वस्तु के लिए A का प्रयोग होता है। इसका प्रयोग Consonant Sound से पहले होता है।</p>
+<div class="example">
+A boy – एक लड़का<br>
+A book – एक किताब<br>
+A university – एक विश्वविद्यालय
+</div>
+
+<h3>2. An</h3>
+<p>किसी एक सामान्य व्यक्ति या वस्तु के लिए An का प्रयोग Vowel Sound से पहले होता है।</p>
+<div class="example">
+An apple – एक सेब<br>
+An egg – एक अंडा<br>
+An honest man – एक ईमानदार आदमी
+</div>
+
+<h3>3. The</h3>
+<p>The का प्रयोग किसी विशेष या पहले से ज्ञात व्यक्ति या वस्तु के लिए होता है।</p>
+<div class="example">
+The sun – सूर्य<br>
+The Ganga – गंगा नदी<br>
+The book on the table – मेज पर रखी हुई किताब
+</div>
+
+<div class="note">
+<b>याद रखें:</b> A और An का चुनाव अक्षर देखकर नहीं, बल्कि शुरुआत की Sound देखकर होता है। जैसे: an hour, a university.
+</div>
+</section>
+
+<section class="card" id="demonstrative">
+<h2>🟣 4. Demonstrative Determiners</h2>
+<p>ये किसी व्यक्ति या वस्तु की ओर संकेत करते हैं।</p>
+
+<table>
+<tr><th>Determiner</th><th>अर्थ</th><th>प्रयोग</th></tr>
+<tr><td>This</td><td>यह</td><td>एकवचन, पास</td></tr>
+<tr><td>That</td><td>वह</td><td>एकवचन, दूर</td></tr>
+<tr><td>These</td><td>ये</td><td>बहुवचन, पास</td></tr>
+<tr><td>Those</td><td>वे</td><td>बहुवचन, दूर</td></tr>
+</table>
+
+<div class="example">
+This pen is blue.<br>
+That house is big.<br>
+These books are new.<br>
+Those boys are playing.
+</div>
+</section>
+
+<section class="card" id="possessive">
+<h2>💙 5. Possessive Determiners</h2>
+<p>Possessive Determiners किसी वस्तु या व्यक्ति पर अधिकार या संबंध बताते हैं।</p>
+
+<table>
+<tr><th>Determiner</th><th>अर्थ</th></tr>
+<tr><td>My</td><td>मेरा / मेरी</td></tr>
+<tr><td>Your</td><td>तुम्हारा / आपका</td></tr>
+<tr><td>His</td><td>उसका (पुरुष)</td></tr>
+<tr><td>Her</td><td>उसका (महिला)</td></tr>
+<tr><td>Its</td><td>इसका</td></tr>
+<tr><td>Our</td><td>हमारा</td></tr>
+<tr><td>Their</td><td>उनका</td></tr>
+</table>
+
+<div class="example">
+My name is Rahul.<br>
+Your bag is beautiful.<br>
+His father is a doctor.<br>
+Her sister is a teacher.<br>
+Our school is big.<br>
+Their house is beautiful.
+</div>
+</section>
+
+<section class="card" id="quantifiers">
+<h2>🟢 6. Quantifiers</h2>
+<p>Quantifiers किसी वस्तु या व्यक्ति की मात्रा या संख्या बताते हैं।</p>
+
+<table>
+<tr><th>Determiner</th><th>अर्थ</th><th>प्रयोग</th></tr>
+<tr><td>Some</td><td>कुछ</td><td>सामान्यतः सकारात्मक वाक्य</td></tr>
+<tr><td>Any</td><td>कोई / कुछ</td><td>सामान्यतः प्रश्न और नकारात्मक वाक्य</td></tr>
+<tr><td>Much</td><td>बहुत अधिक</td><td>Uncountable Noun</td></tr>
+<tr><td>Many</td><td>बहुत सारे</td><td>Countable Plural Noun</td></tr>
+<tr><td>Little</td><td>बहुत कम</td><td>Uncountable Noun</td></tr>
+<tr><td>A little</td><td>थोड़ा सा</td><td>Uncountable Noun</td></tr>
+<tr><td>Few</td><td>बहुत कम</td><td>Countable Plural Noun</td></tr>
+<tr><td>A few</td><td>कुछ</td><td>Countable Plural Noun</td></tr>
+<tr><td>Enough</td><td>पर्याप्त</td><td>Countable और Uncountable</td></tr>
+</table>
+
+<div class="example">
+I have some money.<br>
+Do you have any questions?<br>
+There is much water.<br>
+Many students are present.<br>
+I have a few friends.<br>
+There is a little milk.
+</div>
+
+<div class="note">
+<b>Important Difference:</b><br>
+Few = लगभग नहीं के बराबर।<br>
+A few = कुछ, यानी थोड़े लेकिन मौजूद।<br>
+Little = लगभग नहीं के बराबर मात्रा।<br>
+A little = थोड़ी मात्रा मौजूद।
+</div>
+</section>
+
+<section class="card" id="distributive">
+<h2>🟡 7. Distributive Determiners</h2>
+<p>ये किसी समूह के प्रत्येक सदस्य या वस्तु को अलग-अलग दर्शाते हैं।</p>
+
+<table>
+<tr><th>Determiner</th><th>अर्थ</th></tr>
+<tr><td>Each</td><td>प्रत्येक (एक-एक करके)</td></tr>
+<tr><td>Every</td><td>हर एक</td></tr>
+<tr><td>Either</td><td>दो में से कोई एक</td></tr>
+<tr><td>Neither</td><td>दोनों में से कोई नहीं</td></tr>
+</table>
+
+<div class="example">
+Each student got a prize.<br>
+Every child needs love.<br>
+You can take either road.<br>
+Neither answer is correct.
+</div>
+
+<div class="note">
+Each और Every के बाद सामान्यतः Singular Countable Noun तथा Singular Verb का प्रयोग होता है।
+</div>
+</section>
+
+<section class="card" id="numbers">
+<h2>🔢 8. Numbers as Determiners</h2>
+<p>Numbers किसी Noun की संख्या बताते हैं।</p>
+
+<h3>1. Cardinal Numbers</h3>
+<p>ये संख्या बताते हैं।</p>
+<div class="example">
+One boy<br>
+Two books<br>
+Five students<br>
+Ten pencils
+</div>
+
+<h3>2. Ordinal Numbers</h3>
+<p>ये क्रम या स्थान बताते हैं।</p>
+<div class="example">
+First position<br>
+Second chapter<br>
+Third prize<br>
+Fourth class
+</div>
+</section>
+
+<section class="card" id="interrogative">
+<h2>❓ 9. Interrogative Determiners</h2>
+<p>इनका प्रयोग प्रश्न पूछने के लिए Noun के पहले किया जाता है।</p>
+
+<table>
+<tr><th>Determiner</th><th>अर्थ</th></tr>
+<tr><td>Which</td><td>कौन-सा</td></tr>
+<tr><td>What</td><td>क्या / कौन-सा</td></tr>
+<tr><td>Whose</td><td>किसका</td></tr>
+</table>
+
+<div class="example">
+Which book do you want?<br>
+What subject do you like?<br>
+Whose pen is this?
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📌 10. Important Rules of Determiners</h2>
+
+<h3>Rule 1: A और An</h3>
+<p>Singular Countable Noun के पहले A या An का प्रयोग होता है, जब Noun सामान्य हो।</p>
+<div class="example">A cat, An orange, An umbrella</div>
+
+<h3>Rule 2: Many और Much</h3>
+<p>Many का प्रयोग Countable Plural Noun के साथ तथा Much का प्रयोग Uncountable Noun के साथ होता है।</p>
+<div class="example">Many books, Much water</div>
+
+<h3>Rule 3: Few और Little</h3>
+<p>Few का प्रयोग Countable Noun के साथ और Little का प्रयोग Uncountable Noun के साथ होता है।</p>
+<div class="example">Few students, Little milk</div>
+
+<h3>Rule 4: Each और Every</h3>
+<p>इनके बाद सामान्यतः Singular Noun और Singular Verb आती है।</p>
+<div class="example">Every student is present.</div>
+
+<h3>Rule 5: This और These</h3>
+<p>This Singular के साथ और These Plural के साथ आता है।</p>
+<div class="example">This pen, These pens</div>
+
+<h3>Rule 6: That और Those</h3>
+<p>That Singular के साथ और Those Plural के साथ आता है।</p>
+<div class="example">That boy, Those boys</div>
+
+<h3>Rule 7: Some और Any</h3>
+<p>Some का प्रयोग सामान्यतः Positive Sentences में और Any का प्रयोग Questions तथा Negative Sentences में होता है। Offer और Request में Some भी आ सकता है।</p>
+<div class="example">
+I have some books.<br>
+I do not have any money.<br>
+Do you have any questions?
+</div>
+
+<h3>Rule 8: Possessive Determiners</h3>
+<p>My, Your, His, Her, Our और Their के बाद Noun आता है।</p>
+<div class="example">My book, Your pen, Their house</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 11. Important Examples</h2>
+
+<div class="example">1. I have <b>a</b> pen.</div>
+<div class="example">2. She ate <b>an</b> apple.</div>
+<div class="example">3. <b>The</b> sun rises in the east.</div>
+<div class="example">4. <b>This</b> book is interesting.</div>
+<div class="example">5. <b>Those</b> boys are playing.</div>
+<div class="example">6. <b>My</b> father is a teacher.</div>
+<div class="example">7. There are <b>many</b> students.</div>
+<div class="example">8. There is <b>much</b> water in the tank.</div>
+<div class="example">9. I have <b>a few</b> friends.</div>
+<div class="example">10. <b>Every</b> student must study.</div>
+<div class="example">11. <b>Which</b> book is yours?</div>
+<div class="example">12. <b>Whose</b> bag is this?</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 12. Practice Questions</h2>
+<p>खाली स्थानों में सही Determiner भरें।</p>
+
+<ol>
+<li>I have ___ umbrella. (a/an)</li>
+<li>She has ___ books. (much/many)</li>
+<li>There is ___ milk in the glass. (a few/a little)</li>
+<li>___ students are absent today. (Some/Much)</li>
+<li>___ book is mine. (This/These)</li>
+<li>___ boys are playing there. (That/Those)</li>
+<li>___ student must obey the rules. (Every/Many)</li>
+<li>Do you have ___ questions? (any/much)</li>
+<li>He is ___ honest man. (a/an)</li>
+<li>___ pen is this? (Whose/Many)</li>
+</ol>
+
+<details>
+<summary style="cursor:pointer;color:#c2410c;font-weight:bold;padding:10px">
+📖 Show Answers
+</summary>
+<div class="highlight">
+1. An<br>
+2. Many<br>
+3. A little<br>
+4. Some<br>
+5. This<br>
+6. Those<br>
+7. Every<br>
+8. Any<br>
+9. An<br>
+10. Whose
+</div>
+</details>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 13. Chapter Test – 10 MCQ</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. Determiners कहाँ प्रयोग होते हैं?</b></p>
+<label><input type="radio" name="q1" value="a"> Verb के बाद</label>
+<label><input type="radio" name="q1" value="b"> Noun के पहले</label>
+<label><input type="radio" name="q1" value="c"> Adverb के बाद</label>
+<label><input type="radio" name="q1" value="d"> Sentence के अंत में</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>2. ___ apple is red.</b></p>
+<label><input type="radio" name="q2" value="a"> A</label>
+<label><input type="radio" name="q2" value="b"> The a</label>
+<label><input type="radio" name="q2" value="c"> An</label>
+<label><input type="radio" name="q2" value="d"> Some</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. Many का प्रयोग किसके साथ होता है?</b></p>
+<label><input type="radio" name="q3" value="a"> Countable Plural Noun</label>
+<label><input type="radio" name="q3" value="b"> Uncountable Noun</label>
+<label><input type="radio" name="q3" value="c"> केवल Singular Noun</label>
+<label><input type="radio" name="q3" value="d"> Verb</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. Much का प्रयोग किसके साथ होता है?</b></p>
+<label><input type="radio" name="q4" value="a"> Plural Countable Noun</label>
+<label><input type="radio" name="q4" value="b"> Proper Noun</label>
+<label><input type="radio" name="q4" value="c"> Pronoun</label>
+<label><input type="radio" name="q4" value="d"> Uncountable Noun</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. This का Plural क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> That</label>
+<label><input type="radio" name="q5" value="b"> These</label>
+<label><input type="radio" name="q5" value="c"> Those</label>
+<label><input type="radio" name="q5" value="d"> Their</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>6. "My" किस प्रकार का Determiner है?</b></p>
+<label><input type="radio" name="q6" value="a"> Demonstrative</label>
+<label><input type="radio" name="q6" value="b"> Quantifier</label>
+<label><input type="radio" name="q6" value="c"> Possessive</label>
+<label><input type="radio" name="q6" value="d"> Interrogative</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>7. Every के बाद सामान्यतः कौन-सा Noun आता है?</b></p>
+<label><input type="radio" name="q7" value="a"> Singular Noun</label>
+<label><input type="radio" name="q7" value="b"> Plural Noun</label>
+<label><input type="radio" name="q7" value="c"> Uncountable Noun only</label>
+<label><input type="radio" name="q7" value="d"> कोई Noun नहीं</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. "___ bag is this?" सही Determiner चुनें।</b></p>
+<label><input type="radio" name="q8" value="a"> Many</label>
+<label><input type="radio" name="q8" value="b"> Much</label>
+<label><input type="radio" name="q8" value="c"> These</label>
+<label><input type="radio" name="q8" value="d"> Whose</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. "A few" का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> बिल्कुल नहीं</label>
+<label><input type="radio" name="q9" value="b"> कुछ</label>
+<label><input type="radio" name="q9" value="c"> बहुत अधिक</label>
+<label><input type="radio" name="q9" value="d"> कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>10. Which किस प्रकार का Determiner है?</b></p>
+<label><input type="radio" name="q10" value="a"> Possessive</label>
+<label><input type="radio" name="q10" value="b"> Distributive</label>
+<label><input type="radio" name="q10" value="c"> Interrogative</label>
+<label><input type="radio" name="q10" value="d"> Quantifier</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<a href="english10.html" class="back-btn">⬅ Back to English</a>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+ document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+ const questions=document.querySelectorAll(".question");
+ let score=0;
+
+ questions.forEach(question=>{
+  const correct=question.dataset.answer;
+  const selected=question.querySelector("input:checked");
+  const labels=question.querySelectorAll("label");
+
+  labels.forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===correct){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==correct){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===correct){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "Your Score: "+score+" / 10 "+
+ (score>=8?"🎉 Excellent!":score>=5?"👍 Good Try!":"📚 Keep Practising!");
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+
+ document.querySelectorAll(".question label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

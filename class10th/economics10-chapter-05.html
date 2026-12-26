@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 05 - रोजगार एवं सेवाएँ | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.7}
+header{background:linear-gradient(135deg,#3730a3,#7c3aed);color:white;text-align:center;padding:25px 15px}
+header h1{font-size:27px}
+header p{margin-top:5px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#facc15;color:#222;border:0;padding:10px 14px;border-radius:7px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#172554;color:white;padding:65px 15px 20px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;margin-bottom:12px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px 10px;border-bottom:1px solid #ffffff25}
+.sidebar a:hover{background:#3730a3}
+.container{max-width:1000px;margin:20px auto;padding:15px}
+.module-title{background:linear-gradient(90deg,#1d4ed8,#6366f1);color:white;padding:12px 15px;border-left:6px solid #facc15;border-radius:7px;margin:22px 0 15px;font-size:21px}
+.topic{background:white;padding:18px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #00000012}
+.yellow{background:#fef3c7;color:#92400e;padding:9px 12px;border-left:5px solid #f59e0b;border-radius:5px;margin:15px 0 10px}
+.green{background:#dcfce7;color:#166534;padding:8px 12px;border-left:5px solid #22c55e;border-radius:5px;margin:12px 0 8px}
+.note{background:#eff6ff;border-left:5px solid #3b82f6;padding:12px;margin:12px 0;border-radius:5px}
+.info{background:#f0fdf4;border-left:5px solid #16a34a;padding:12px;margin:12px 0;border-radius:5px}
+.important{background:#fff7ed;border-left:5px solid #ea580c;padding:12px;margin:12px 0;border-radius:5px}
+ul,ol{padding-left:25px;margin:8px 0}
+p{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #cbd5e1;padding:9px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f8fafc;border:1px solid #dbeafe;padding:13px;margin:12px 0;border-radius:7px}
+.quiz-question{background:#fff;border:1px solid #ddd;padding:15px;margin:14px 0;border-radius:8px}
+.quiz-question label{display:block;padding:7px;margin:5px 0;background:#f8fafc;border-radius:5px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.quiz-question .correct{background:#dcfce7!important;color:#166534;border:1px solid #22c55e}
+.quiz-question .wrong{background:#fee2e2!important;color:#991b1b;border:1px solid #ef4444}
+.submit-btn,.reset-btn,.nav-btn{border:0;padding:11px 18px;border-radius:7px;cursor:pointer;font-weight:bold;margin:6px 4px}
+.submit-btn{background:#2563eb;color:white}
+.reset-btn{background:#64748b;color:white}
+.result{font-weight:bold;padding:12px;margin-top:12px;border-radius:7px;background:#eff6ff}
+.navigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:25px 0}
+.nav-btn{background:#4f46e5;color:white;text-decoration:none;display:inline-block}
+footer{background:#172554;color:white;text-align:center;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:22px}.module-title{font-size:18px}.container{padding:10px}.topic{padding:13px}}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. रोजगार का अर्थ</a>
+<a href="#topic2">2. रोजगार के प्रकार</a>
+<a href="#topic3">3. संगठित एवं असंगठित क्षेत्र</a>
+<a href="#topic4">4. बेरोजगारी</a>
+<a href="#topic5">5. बेरोजगारी के कारण</a>
+<a href="#topic6">6. रोजगार सृजन के उपाय</a>
+<a href="#topic7">7. सेवा क्षेत्र का अर्थ</a>
+<a href="#topic8">8. सेवा क्षेत्र का महत्व</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#topic10">10. MCQ Test</a>
+</div>
+
+<header>
+<h1>NRT Study Zone</h1>
+<p>Chapter 05 : रोजगार एवं सेवाएँ</p>
+<p>कक्षा 10वीं | अर्थशास्त्र (Economics)</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">📘 Chapter 05 – रोजगार एवं सेवाएँ</div>
+
+<div class="topic">
+<p><b>इस अध्याय में हम सीखेंगे:</b> रोजगार क्या है, रोजगार के कितने प्रकार होते हैं, बेरोजगारी क्यों उत्पन्न होती है तथा सेवा क्षेत्र देश की अर्थव्यवस्था में क्या भूमिका निभाता है।</p>
+<div class="note">
+<b>अध्ययन का उद्देश्य:</b> इस अध्याय को पढ़कर आप रोजगार, बेरोजगारी और सेवा क्षेत्र के बीच संबंध को आसानी से समझ पाएँगे।
+</div>
+</div>
+
+<div class="topic" id="topic1">
+<h2 class="yellow">1. रोजगार का अर्थ (Meaning of Employment)</h2>
+<p>रोजगार का अर्थ है किसी व्यक्ति द्वारा आय प्राप्त करने के लिए किया जाने वाला कार्य। जब कोई व्यक्ति किसी काम के बदले वेतन, मजदूरी या लाभ प्राप्त करता है, तो उसे रोजगार कहा जाता है।</p>
+
+<h3 class="green">रोजगार के उदाहरण</h3>
+<ol>
+<li>विद्यालय में शिक्षक का काम करना।</li>
+<li>कारखाने में मजदूरी करना।</li>
+<li>दुकान या व्यवसाय चलाना।</li>
+<li>कृषि कार्य करना।</li>
+<li>डॉक्टर, इंजीनियर या वकील के रूप में काम करना।</li>
+</ol>
+
+<h3 class="green">रोजगार का महत्व</h3>
+<ul>
+<li>व्यक्ति को आय प्राप्त होती है।</li>
+<li>परिवार की आवश्यकताएँ पूरी होती हैं।</li>
+<li>जीवन स्तर में सुधार होता है।</li>
+<li>देश के उत्पादन और आर्थिक विकास में वृद्धि होती है।</li>
+</ul>
+
+<div class="important">
+<b>याद रखें:</b> रोजगार व्यक्ति को आय और समाज को उपयोगी सेवाएँ तथा वस्तुएँ प्रदान करता है।
+</div>
+</div>
+
+<div class="topic" id="topic2">
+<h2 class="yellow">2. रोजगार के प्रकार (Types of Employment)</h2>
+<p>रोजगार को काम की प्रकृति और कार्य करने के तरीके के आधार पर कई प्रकारों में बाँटा जा सकता है।</p>
+
+<h3 class="green">1. स्वरोजगार (Self Employment)</h3>
+<p>जब कोई व्यक्ति स्वयं अपना व्यवसाय या काम करता है और अपनी आय स्वयं अर्जित करता है, तो उसे स्वरोजगार कहते हैं।</p>
+<p><b>उदाहरण:</b> दुकानदार, किसान, दर्जी और छोटे व्यवसायी।</p>
+
+<h3 class="green">2. वेतनभोगी रोजगार (Salaried Employment)</h3>
+<p>जब कोई व्यक्ति किसी संस्था या व्यक्ति के लिए काम करता है और बदले में निश्चित वेतन प्राप्त करता है, तो उसे वेतनभोगी रोजगार कहते हैं।</p>
+<p><b>उदाहरण:</b> सरकारी कर्मचारी, शिक्षक और बैंक कर्मचारी।</p>
+
+<h3 class="green">3. दैनिक मजदूरी रोजगार</h3>
+<p>जब किसी व्यक्ति को काम करने के दिनों या घंटों के आधार पर मजदूरी मिलती है, तो उसे दैनिक मजदूरी रोजगार कहते हैं।</p>
+<p><b>उदाहरण:</b> निर्माण कार्य में काम करने वाले मजदूर।</p>
+
+<table>
+<tr><th>रोजगार का प्रकार</th><th>मुख्य विशेषता</th></tr>
+<tr><td>स्वरोजगार</td><td>व्यक्ति स्वयं अपना काम करता है।</td></tr>
+<tr><td>वेतनभोगी रोजगार</td><td>निश्चित वेतन के बदले काम करता है।</td></tr>
+<tr><td>दैनिक मजदूरी</td><td>काम के दिनों या घंटों के अनुसार मजदूरी मिलती है।</td></tr>
+</table>
+</div>
+
+<div class="topic" id="topic3">
+<h2 class="yellow">3. संगठित एवं असंगठित क्षेत्र</h2>
+
+<h3 class="green">संगठित क्षेत्र (Organised Sector)</h3>
+<p>संगठित क्षेत्र में वे संस्थाएँ और प्रतिष्ठान आते हैं जो सरकार के नियमों के अनुसार पंजीकृत होते हैं तथा जिनमें कर्मचारियों को निर्धारित सेवा शर्तें और कानूनी सुविधाएँ मिलती हैं।</p>
+
+<b>विशेषताएँ:</b>
+<ul>
+<li>नियमित कार्य और वेतन की व्यवस्था।</li>
+<li>काम के घंटे सामान्यतः निर्धारित होते हैं।</li>
+<li>कानून के अनुसार छुट्टी और अन्य सुविधाएँ।</li>
+<li>कर्मचारियों को सामाजिक सुरक्षा के लाभ मिल सकते हैं।</li>
+</ul>
+<p><b>उदाहरण:</b> सरकारी कार्यालय, बैंक और पंजीकृत बड़ी कंपनियाँ।</p>
+
+<h3 class="green">असंगठित क्षेत्र (Unorganised Sector)</h3>
+<p>असंगठित क्षेत्र में छोटे प्रतिष्ठान और ऐसे काम आते हैं जहाँ रोजगार की शर्तें अक्सर नियमित या औपचारिक रूप से निर्धारित नहीं होती हैं।</p>
+
+<b>विशेषताएँ:</b>
+<ul>
+<li>काम और आय नियमित नहीं हो सकते।</li>
+<li>नौकरी की सुरक्षा कम हो सकती है।</li>
+<li>कई बार सामाजिक सुरक्षा सुविधाएँ उपलब्ध नहीं होतीं।</li>
+<li>कार्य की परिस्थितियाँ अलग-अलग हो सकती हैं।</li>
+</ul>
+<p><b>उदाहरण:</b> छोटे दुकानदार, घरेलू कामगार और कई दैनिक मजदूर।</p>
+
+<table>
+<tr><th>संगठित क्षेत्र</th><th>असंगठित क्षेत्र</th></tr>
+<tr><td>नियमों के अनुसार पंजीकृत संस्थाएँ।</td><td>छोटे या अनौपचारिक प्रतिष्ठान और काम।</td></tr>
+<tr><td>सेवा शर्तें सामान्यतः निर्धारित।</td><td>सेवा शर्तें अक्सर अनियमित।</td></tr>
+<tr><td>सामाजिक सुरक्षा की सुविधाएँ मिल सकती हैं।</td><td>सुविधाएँ सीमित हो सकती हैं।</td></tr>
+</table>
+
+<div class="note">
+**ध्यान दें:** असंगठित क्षेत्र में काम करने वाले लोगों के अधिकारों की रक्षा के लिए श्रम कानून और सरकारी योजनाएँ महत्वपूर्ण हैं।
+</div>
+</div>
+
+<div class="topic" id="topic4">
+<h2 class="yellow">4. बेरोजगारी का अर्थ (Meaning of Unemployment)</h2>
+<p>जब कोई व्यक्ति काम करने योग्य और काम करने का इच्छुक हो, लेकिन उसे प्रचलित मजदूरी पर काम उपलब्ध न हो, तो इस स्थिति को बेरोजगारी कहते हैं।</p>
+
+<h3 class="green">बेरोजगारी के प्रमुख प्रकार</h3>
+<ol>
+<li><b>मौसमी बेरोजगारी:</b> जब वर्ष के कुछ महीनों में ही काम मिलता है और बाकी समय काम नहीं मिलता।</li>
+<li><b>प्रच्छन्न बेरोजगारी:</b> जब किसी काम में आवश्यकता से अधिक लोग लगे हों और कुछ लोगों को हटाने पर भी उत्पादन में कमी न आए।</li>
+<li><b>शिक्षित बेरोजगारी:</b> जब पढ़े-लिखे लोगों को उनकी योग्यता के अनुसार काम नहीं मिलता।</li>
+<li><b>संरचनात्मक बेरोजगारी:</b> जब अर्थव्यवस्था की संरचना में बदलाव के कारण उपलब्ध नौकरियों और लोगों के कौशल में मेल नहीं होता।</li>
+</ol>
+
+<div class="info">
+<b>उदाहरण:</b> कृषि क्षेत्र में किसी खेत पर आवश्यकता से अधिक लोगों का काम करना प्रच्छन्न बेरोजगारी का उदाहरण हो सकता है।
+</div>
+</div>
+
+<div class="topic" id="topic5">
+<h2 class="yellow">5. बेरोजगारी के प्रमुख कारण</h2>
+<p>बेरोजगारी उत्पन्न होने के पीछे कई आर्थिक और सामाजिक कारण होते हैं।</p>
+
+<h3 class="green">मुख्य कारण</h3>
+<ol>
+<li><b>जनसंख्या वृद्धि:</b> रोजगार की तुलना में काम चाहने वाले लोगों की संख्या बढ़ना।</li>
+<li><b>कृषि पर अधिक निर्भरता:</b> ग्रामीण क्षेत्रों में रोजगार के सीमित विकल्प होना।</li>
+<li><b>शिक्षा और कौशल में अंतर:</b> शिक्षा प्राप्त करने के बाद भी आवश्यक व्यावहारिक कौशल का अभाव।</li>
+<li><b>औद्योगिक विकास की कमी:</b> पर्याप्त उद्योग और रोजगार के अवसर न बनना।</li>
+<li><b>मौसमी काम:</b> कृषि और कुछ अन्य क्षेत्रों में साल भर काम उपलब्ध न होना।</li>
+<li><b>तकनीकी परिवर्तन:</b> नई तकनीक आने से कुछ पुराने कार्यों की आवश्यकता कम हो जाना।</li>
+</ol>
+
+<div class="important">
+<b>महत्वपूर्ण:</b> बेरोजगारी का प्रभाव केवल व्यक्ति पर ही नहीं, बल्कि परिवार, समाज और देश की अर्थव्यवस्था पर भी पड़ता है।
+</div>
+</div>
+
+<div class="topic" id="topic6">
+<h2 class="yellow">6. रोजगार सृजन के उपाय (Measures to Generate Employment)</h2>
+<p>रोजगार सृजन का अर्थ है लोगों के लिए नए काम और आय के अवसर पैदा करना।</p>
+
+<h3 class="green">रोजगार बढ़ाने के प्रमुख उपाय</h3>
+<ol>
+<li><b>कृषि का विकास:</b> सिंचाई, भंडारण और कृषि आधारित उद्योगों को बढ़ावा देना।</li>
+<li><b>लघु एवं कुटीर उद्योग:</b> छोटे उद्योगों को सहायता देकर स्थानीय रोजगार बढ़ाना।</li>
+<li><b>शिक्षा और कौशल विकास:</b> युवाओं को व्यावहारिक और तकनीकी प्रशिक्षण देना।</li>
+<li><b>औद्योगिक विकास:</b> नए उद्योग और कारखाने स्थापित करना।</li>
+<li><b>स्वरोजगार को प्रोत्साहन:</b> छोटे व्यवसाय शुरू करने के लिए प्रशिक्षण और वित्तीय सहायता देना।</li>
+<li><b>सेवा क्षेत्र का विस्तार:</b> शिक्षा, स्वास्थ्य, परिवहन और संचार सेवाओं को विकसित करना।</li>
+</ol>
+
+<h3 class="green">सरकारी योजनाओं की भूमिका</h3>
+<p>सरकार विभिन्न योजनाओं और कार्यक्रमों के माध्यम से रोजगार के अवसर बढ़ाने का प्रयास करती है। उदाहरण के लिए, ग्रामीण क्षेत्रों में मजदूरी आधारित रोजगार उपलब्ध कराने के लिए मनरेगा जैसी योजना चलाई गई है।</p>
+
+<div class="note">
+<b>मनरेगा:</b> महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी अधिनियम के अंतर्गत पात्र ग्रामीण परिवारों को मांग के आधार पर एक वित्तीय वर्ष में 100 दिनों तक अकुशल मजदूरी रोजगार की कानूनी गारंटी दी जाती है।
+</div>
+</div>
+
+<div class="topic" id="topic7">
+<h2 class="yellow">7. सेवा क्षेत्र का अर्थ (Meaning of Service Sector)</h2>
+<p>अर्थव्यवस्था का वह क्षेत्र जिसमें वस्तुओं के उत्पादन के बजाय लोगों और व्यवसायों को विभिन्न सेवाएँ प्रदान की जाती हैं, सेवा क्षेत्र कहलाता है। इसे तृतीयक क्षेत्र (Tertiary Sector) भी कहा जाता है।</p>
+
+<h3 class="green">सेवा क्षेत्र के उदाहरण</h3>
+<ol>
+<li>शिक्षा सेवा</li>
+<li>स्वास्थ्य सेवा</li>
+<li>बैंकिंग सेवा</li>
+<li>परिवहन सेवा</li>
+<li>संचार सेवा</li>
+<li>व्यापार और पर्यटन</li>
+<li>सूचना प्रौद्योगिकी सेवा</li>
+</ol>
+
+<div class="info">
+<b>उदाहरण:</b> शिक्षक शिक्षा देता है, डॉक्टर इलाज करता है और बैंक धन से जुड़ी सेवाएँ प्रदान करता है। ये सभी सेवा क्षेत्र के अंतर्गत आते हैं।
+</div>
+</div>
+
+<div class="topic" id="topic8">
+<h2 class="yellow">8. सेवा क्षेत्र का महत्व</h2>
+<p>आधुनिक अर्थव्यवस्था में सेवा क्षेत्र का बहुत महत्वपूर्ण स्थान है। यह लोगों की आवश्यकताओं को पूरा करने के साथ-साथ अन्य क्षेत्रों के विकास में भी सहायता करता है।</p>
+
+<h3 class="green">सेवा क्षेत्र के प्रमुख योगदान</h3>
+<ol>
+<li><b>रोजगार उपलब्ध कराना:</b> शिक्षा, स्वास्थ्य, बैंकिंग और परिवहन में काम के अवसर पैदा करना।</li>
+<li><b>उद्योगों को सहायता:</b> परिवहन, बैंकिंग और संचार से उद्योगों को चलाने में मदद मिलती है।</li>
+<li><b>कृषि को सहायता:</b> बैंक, परिवहन और भंडारण सेवाएँ किसानों के लिए उपयोगी हैं।</li>
+<li><b>जीवन स्तर में सुधार:</b> शिक्षा और स्वास्थ्य जैसी सेवाएँ जीवन को बेहतर बनाती हैं।</li>
+<li><b>राष्ट्रीय आय में योगदान:</b> सेवा क्षेत्र देश की आय और उत्पादन में योगदान देता है।</li>
+<li><b>विदेशी मुद्रा अर्जन:</b> पर्यटन और IT जैसी सेवाओं से विदेशी आय प्राप्त हो सकती है।</li>
+</ol>
+
+<h3 class="green">अर्थव्यवस्था के तीन क्षेत्र</h3>
+<table>
+<tr><th>क्षेत्र</th><th>मुख्य कार्य</th><th>उदाहरण</th></tr>
+<tr><td>प्राथमिक क्षेत्र</td><td>प्राकृतिक संसाधनों से उत्पादन</td><td>कृषि, मछली पालन</td></tr>
+<tr><td>द्वितीयक क्षेत्र</td><td>कच्चे माल से वस्तुएँ बनाना</td><td>कारखाने, निर्माण</td></tr>
+<tr><td>तृतीयक क्षेत्र</td><td>विभिन्न सेवाएँ प्रदान करना</td><td>बैंकिंग, शिक्षा, परिवहन</td></tr>
+</table>
+
+<div class="important">
+<b>याद रखें:</b> सेवा क्षेत्र प्राथमिक और द्वितीयक दोनों क्षेत्रों को आवश्यक सेवाएँ उपलब्ध कराता है।
+</div>
+</div>
+
+<div class="topic">
+<h2 class="module-title">📌 अध्याय का सारांश</h2>
+<ul>
+<li>रोजगार आय प्राप्त करने के लिए किया जाने वाला कार्य है।</li>
+<li>स्वरोजगार में व्यक्ति स्वयं अपना काम करता है।</li>
+<li>संगठित क्षेत्र में रोजगार की शर्तें सामान्यतः निर्धारित होती हैं।</li>
+<li>असंगठित क्षेत्र में काम की शर्तें अक्सर अनियमित होती हैं।</li>
+<li>काम करने की इच्छा और क्षमता होने पर भी काम न मिलना बेरोजगारी है।</li>
+<li>मौसमी, प्रच्छन्न और शिक्षित बेरोजगारी इसके प्रमुख प्रकार हैं।</li>
+<li>सेवा क्षेत्र को तृतीयक क्षेत्र भी कहते हैं।</li>
+<li>शिक्षा, स्वास्थ्य, बैंकिंग और परिवहन सेवा क्षेत्र के उदाहरण हैं।</li>
+</ul>
+</div>
+
+<div class="topic" id="topic9">
+<h2 class="module-title">✍️ 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. रोजगार किसे कहते हैं?</b>
+<p><b>उत्तर:</b> आय प्राप्त करने के उद्देश्य से किया जाने वाला कार्य रोजगार कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. स्वरोजगार क्या है?</b>
+<p><b>उत्तर:</b> जब व्यक्ति स्वयं अपना व्यवसाय या काम करता है और उससे आय प्राप्त करता है, तो उसे स्वरोजगार कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. संगठित क्षेत्र किसे कहते हैं?</b>
+<p><b>उत्तर:</b> संगठित क्षेत्र में वे पंजीकृत संस्थाएँ आती हैं जो सरकारी नियमों के अनुसार कार्य करती हैं तथा जिनमें रोजगार की शर्तें सामान्यतः निर्धारित होती हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. असंगठित क्षेत्र क्या है?</b>
+<p><b>उत्तर:</b> असंगठित क्षेत्र में ऐसे छोटे प्रतिष्ठान और काम आते हैं जहाँ रोजगार की शर्तें अक्सर नियमित या औपचारिक रूप से निर्धारित नहीं होती हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. बेरोजगारी किसे कहते हैं?</b>
+<p><b>उत्तर:</b> जब काम करने योग्य और इच्छुक व्यक्ति को प्रचलित मजदूरी पर काम नहीं मिलता, तो उसे बेरोजगारी कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. मौसमी बेरोजगारी क्या है?</b>
+<p><b>उत्तर:</b> जब किसी व्यक्ति को वर्ष के कुछ समय में ही काम मिलता है और बाकी समय काम नहीं मिलता, तो इसे मौसमी बेरोजगारी कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. प्रच्छन्न बेरोजगारी क्या है?</b>
+<p><b>उत्तर:</b> जब किसी कार्य में आवश्यकता से अधिक लोग लगे हों और कुछ लोगों को हटाने पर भी उत्पादन में कमी न आए, तो इसे प्रच्छन्न बेरोजगारी कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. बेरोजगारी के दो कारण लिखिए।</b>
+<p><b>उत्तर:</b> बेरोजगारी के दो प्रमुख कारण हैं – जनसंख्या वृद्धि और रोजगार के पर्याप्त अवसरों की कमी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. सेवा क्षेत्र किसे कहते हैं?</b>
+<p><b>उत्तर:</b> अर्थव्यवस्था का वह क्षेत्र जिसमें वस्तुओं के बजाय विभिन्न सेवाएँ प्रदान की जाती हैं, सेवा क्षेत्र कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. सेवा क्षेत्र के चार उदाहरण दीजिए।</b>
+<p><b>उत्तर:</b> शिक्षा, स्वास्थ्य, बैंकिंग और परिवहन सेवा क्षेत्र के चार उदाहरण हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. मनरेगा का मुख्य उद्देश्य क्या है?</b>
+<p><b>उत्तर:</b> ग्रामीण परिवारों को मांग के आधार पर मजदूरी रोजगार की कानूनी गारंटी देकर उनकी आजीविका को सहायता प्रदान करना मनरेगा का मुख्य उद्देश्य है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. रोजगार बढ़ाने के दो उपाय लिखिए।</b>
+<p><b>उत्तर:</b> लघु एवं कुटीर उद्योगों को बढ़ावा देना तथा युवाओं को कौशल प्रशिक्षण देना रोजगार बढ़ाने के दो प्रमुख उपाय हैं।</p>
+</div>
+</div>
+
+<div class="topic" id="topic10">
+<h2 class="module-title">📝 10. MCQ Test – अपनी तैयारी जाँचें</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result">आपका परिणाम यहाँ दिखाई देगा।</div>
+</div>
+
+<div class="navigation">
+<a class="nav-btn" href="economics10-chapter-04.html">⬅ Previous Chapter</a>
+<a class="nav-btn" href="economics10.html">📚 All Chapters</a>
+<a class="nav-btn" href="economics10-chapter-06.html">Next Chapter ➡</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>कक्षा 10वीं – अर्थशास्त्र</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+
+const questions=[
+{q:"रोजगार का क्या अर्थ है?",o:["बिना काम के रहना","आय प्राप्त करने के लिए काम करना","केवल पढ़ाई करना","केवल आराम करना"],a:1},
+{q:"स्वरोजगार में व्यक्ति क्या करता है?",o:["स्वयं अपना काम करता है","केवल सरकारी नौकरी करता है","काम नहीं करता","केवल दूसरों के अधीन काम करता है"],a:0},
+{q:"संगठित क्षेत्र में संस्थाएँ किसके अनुसार काम करती हैं?",o:["केवल अपनी इच्छा से","सरकारी नियमों के अनुसार","बिना किसी नियम के","केवल मौखिक समझौते से"],a:1},
+{q:"वर्ष के कुछ महीनों में ही काम मिलना क्या कहलाता है?",o:["शिक्षित बेरोजगारी","मौसमी बेरोजगारी","पूर्ण रोजगार","स्वरोजगार"],a:1},
+{q:"प्रच्छन्न बेरोजगारी का उदाहरण किस क्षेत्र में अधिक देखा जाता है?",o:["कृषि","अंतरिक्ष","बैंकिंग","संचार"],a:0},
+{q:"सेवा क्षेत्र को और किस नाम से जाना जाता है?",o:["प्राथमिक क्षेत्र","द्वितीयक क्षेत्र","तृतीयक क्षेत्र","कृषि क्षेत्र"],a:2},
+{q:"इनमें से कौन सेवा क्षेत्र का उदाहरण है?",o:["गेहूँ उगाना","कपड़ा बनाना","बैंकिंग","खनन"],a:2},
+{q:"मनरेगा मुख्य रूप से किस क्षेत्र से संबंधित है?",o:["ग्रामीण रोजगार","अंतरराष्ट्रीय व्यापार","केवल बैंकिंग","विदेशी पर्यटन"],a:0},
+{q:"बेरोजगारी का एक प्रमुख कारण क्या है?",o:["पर्याप्त रोजगार अवसरों की कमी","शिक्षा का विकास","कौशल प्रशिक्षण","उद्योगों का विस्तार"],a:0},
+{q:"शिक्षक किस क्षेत्र के अंतर्गत आता है?",o:["प्राथमिक क्षेत्र","द्वितीयक क्षेत्र","तृतीयक क्षेत्र","खनन क्षेत्र"],a:2}
+];
+
+function loadQuiz(){
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="quiz-question" id="question${i}">
+<p><b>प्रश्न ${i+1}. ${q.q}</b></p>`;
+q.o.forEach((option,j)=>{
+html+=`<label id="label${i}_${j}">
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${option}
+</label>`;
+});
+html+="</div>";
+});
+document.getElementById("quiz").innerHTML=html;
+}
+
+function checkQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+q.o.forEach((option,j)=>{
+let label=document.getElementById(`label${i}_${j}`);
+label.classList.remove("correct","wrong");
+if(j===q.a) label.classList.add("correct");
+if(selected && Number(selected.value)===j && j!==q.a){
+label.classList.add("wrong");
+}
+});
+if(selected && Number(selected.value)===q.a) score++;
+});
+let percent=Math.round(score/questions.length*100);
+document.getElementById("result").innerHTML=
+`आपका स्कोर: ${score} / ${questions.length}<br>प्रतिशत: ${percent}%<br>`+
+(score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+score>=5?"अच्छा प्रयास! एक बार फिर अध्याय पढ़ें।":
+"अभ्यास जारी रखें और अध्याय को दोबारा पढ़ें।");
+}
+
+function resetQuiz(){
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>input.checked=false);
+document.querySelectorAll(".quiz-question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+document.getElementById("result").innerHTML="आपका परिणाम यहाँ दिखाई देगा।";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

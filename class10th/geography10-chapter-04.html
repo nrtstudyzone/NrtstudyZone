@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वन एवं वन्य प्राणी संसाधन | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f0fdf4;color:#263445;line-height:1.75}
+header{background:linear-gradient(120deg,#166534,#0d9488);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:26px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#14532d;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow:auto;background:#052e16;color:white;padding:65px 15px 20px;transition:.3s;z-index:9}
+.sidebar.active{left:0}
+.sidebar a{display:block;color:white;text-decoration:none;background:#ffffff18;padding:10px;margin:6px 0;border-radius:8px}
+.sidebar a:hover{background:#15803d}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;border-left:6px solid #16a34a;box-shadow:0 4px 14px #00000010}
+.card h2{color:#166534;margin-top:0}
+.highlight{background:#dcfce7;padding:13px;border-radius:9px;border-left:4px solid #16a34a;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#dcfce7;color:#14532d}
+.question{background:#f1f5f9;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{padding:11px 20px;border:0;border-radius:8px;color:white;background:#16a34a;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0}
+.reset-btn{background:#ea580c}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.preview{background:#0d9488}.home{background:#059669}
+.next{background:#7c3aed}
+.completion{background:linear-gradient(120deg,#dcfce7,#d1fae5);border:2px solid #16a34a;text-align:center;padding:24px;border-radius:15px;margin:25px 0}
+.completion h2{color:#166534}
+.completion a{display:inline-block;background:#15803d;color:white;padding:11px 17px;margin:7px;border-radius:8px;text-decoration:none;font-weight:bold}
+footer{text-align:center;background:#052e16;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+<h2>🌳 Chapter Topics</h2>
+<a href="#intro">1. वन एवं वन्य प्राणी का परिचय</a>
+<a href="#biodiversity">2. जैव विविधता</a>
+<a href="#importance">3. वनों का महत्व</a>
+<a href="#classification">4. वनस्पति एवं वन्य जीवों के प्रकार</a>
+<a href="#threats">5. जैव विविधता को खतरे</a>
+<a href="#conservation">6. संरक्षण की आवश्यकता</a>
+<a href="#methods">7. संरक्षण के उपाय</a>
+<a href="#communities">8. समुदायों की भूमिका</a>
+<a href="#laws">9. राष्ट्रीय उद्यान एवं अभयारण्य</a>
+<a href="#bihar">10. बिहार के वन एवं वन्य जीव</a>
+<a href="#questions">11. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 04 : वन एवं वन्य प्राणी संसाधन</h1>
+<p>Forest and Wildlife Resources</p>
+<p>📚 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. वन एवं वन्य प्राणी का परिचय</h2>
+<p>वन प्रकृति का एक महत्वपूर्ण संसाधन हैं। वनों में अनेक प्रकार के पेड़-पौधे, पशु-पक्षी, कीट और सूक्ष्म जीव पाए जाते हैं। वन्य प्राणी वे जीव हैं जो प्राकृतिक वातावरण में रहते हैं।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> प्राकृतिक रूप से उगे पेड़-पौधों के बड़े क्षेत्र को वन कहते हैं और जंगलों में रहने वाले जंगली पशु-पक्षियों को वन्य प्राणी कहते हैं।
+</div>
+<p>वन और वन्य जीव पर्यावरण का संतुलन बनाए रखने तथा पृथ्वी पर जीवन को सुरक्षित रखने में महत्वपूर्ण भूमिका निभाते हैं।</p>
+</section>
+
+<section class="card" id="biodiversity">
+<h2>2. जैव विविधता (Biodiversity)</h2>
+<p>किसी क्षेत्र में पाए जाने वाले विभिन्न प्रकार के पेड़-पौधों, पशु-पक्षियों और सूक्ष्म जीवों की विविधता को जैव विविधता कहते हैं।</p>
+<h3>जैव विविधता के प्रमुख स्तर</h3>
+<ol>
+<li><b>आनुवंशिक विविधता:</b> एक ही प्रजाति के जीवों में पाए जाने वाले आनुवंशिक अंतर।</li>
+<li><b>प्रजातीय विविधता:</b> किसी क्षेत्र में पाई जाने वाली अलग-अलग प्रजातियाँ।</li>
+<li><b>पारिस्थितिकी तंत्र विविधता:</b> वन, घास के मैदान, रेगिस्तान, नदियाँ आदि अलग-अलग पारिस्थितिकी तंत्र।</li>
+</ol>
+<div class="highlight">
+जैव विविधता प्रकृति को संतुलित और मजबूत बनाती है। प्रत्येक प्रजाति का अपना पारिस्थितिक महत्व होता है।
+</div>
+</section>
+
+<section class="card" id="importance">
+<h2>3. वनों का महत्व</h2>
+<ul>
+<li>वन ऑक्सीजन और कार्बन चक्र के संतुलन में सहायता करते हैं।</li>
+<li>मिट्टी के कटाव को कम करते हैं।</li>
+<li>वर्षा और जल चक्र को प्रभावित करते हैं।</li>
+<li>वन्य जीवों को प्राकृतिक आवास देते हैं।</li>
+<li>लकड़ी, फल, औषधियाँ और अन्य वन उत्पाद उपलब्ध कराते हैं।</li>
+<li>स्थानीय लोगों की आजीविका में योगदान देते हैं।</li>
+<li>जलवायु और पर्यावरण संतुलन बनाए रखने में मदद करते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="classification">
+<h2>4. वनस्पति एवं वन्य जीवों के प्रकार</h2>
+<h3>वनस्पति के प्रकार</h3>
+<table>
+<tr><th>प्रकार</th><th>विशेषता</th></tr>
+<tr><td>सदाबहार वन</td><td>अधिक वर्षा वाले क्षेत्रों में पाए जाते हैं और पेड़ साल भर हरे रह सकते हैं।</td></tr>
+<tr><td>पर्णपाती वन</td><td>शुष्क मौसम में पेड़ अपनी पत्तियाँ गिराते हैं।</td></tr>
+<tr><td>काँटेदार वन</td><td>कम वर्षा वाले शुष्क क्षेत्रों में पाए जाते हैं।</td></tr>
+<tr><td>पर्वतीय वन</td><td>पहाड़ी और ऊँचाई वाले क्षेत्रों में पाए जाते हैं।</td></tr>
+<tr><td>मैंग्रोव वन</td><td>समुद्री तटों और ज्वारीय क्षेत्रों में पाए जाते हैं।</td></tr>
+</table>
+<h3>वन्य जीवों के उदाहरण</h3>
+<ul>
+<li>स्तनधारी: बाघ, हाथी, हिरण, शेर।</li>
+<li>पक्षी: मोर, तोता, सारस, चील।</li>
+<li>सरीसृप: साँप, मगरमच्छ, कछुआ।</li>
+<li>जलीय जीव: डॉल्फिन, मछलियाँ आदि।</li>
+</ul>
+</section>
+
+<section class="card" id="threats">
+<h2>5. जैव विविधता को खतरे</h2>
+<p>प्राकृतिक और मानवीय कारणों से वन और वन्य जीवों की संख्या तथा उनके आवास प्रभावित होते हैं।</p>
+<h3>प्रमुख कारण</h3>
+<ol>
+<li><b>वनों की कटाई:</b> खेती, सड़क, भवन और उद्योगों के लिए जंगलों को हटाना।</li>
+<li><b>आवास का नष्ट होना:</b> जंगलों के छोटे-छोटे हिस्सों में बँट जाने से जीवों के रहने की जगह कम होती है।</li>
+<li><b>अवैध शिकार:</b> वन्य जीवों को उनके अंगों या व्यापार के लिए मारना या पकड़ना।</li>
+<li><b>प्रदूषण:</b> हवा, पानी और मिट्टी का प्रदूषण जीवों को नुकसान पहुँचाता है।</li>
+<li><b>वनाग्नि:</b> जंगलों में लगने वाली आग से पेड़-पौधों और जीवों को हानि होती है।</li>
+<li><b>जलवायु परिवर्तन:</b> तापमान और वर्षा में बदलाव से प्राकृतिक आवास प्रभावित होते हैं।</li>
+</ol>
+</section>
+
+<section class="card" id="conservation">
+<h2>6. वन एवं वन्य जीव संरक्षण की आवश्यकता</h2>
+<p>वनों और वन्य जीवों को सुरक्षित रखने की प्रक्रिया संरक्षण कहलाती है।</p>
+<ul>
+<li>प्रजातियों को विलुप्त होने से बचाने के लिए।</li>
+<li>प्राकृतिक खाद्य श्रृंखला बनाए रखने के लिए।</li>
+<li>मिट्टी, जल और वायु की गुणवत्ता बनाए रखने के लिए।</li>
+<li>आने वाली पीढ़ियों के लिए प्राकृतिक संसाधन बचाने के लिए।</li>
+<li>पर्यावरण और पारिस्थितिकी तंत्र का संतुलन बनाए रखने के लिए।</li>
+</ul>
+</section>
+
+<section class="card" id="methods">
+<h2>7. वन एवं वन्य जीव संरक्षण के उपाय</h2>
+<ol>
+<li>अधिक से अधिक वृक्षारोपण करना।</li>
+<li>अवैध कटाई और शिकार पर रोक लगाना।</li>
+<li>राष्ट्रीय उद्यान और वन्यजीव अभयारण्य बनाना।</li>
+<li>वनों में आग लगने की घटनाओं को रोकने के प्रयास करना।</li>
+<li>वन संसाधनों का संतुलित और टिकाऊ उपयोग करना।</li>
+<li>स्थानीय समुदायों को संरक्षण कार्यों में शामिल करना।</li>
+<li>वन्य जीवों के प्राकृतिक आवासों की रक्षा करना।</li>
+<li>पर्यावरण शिक्षा और जागरूकता बढ़ाना।</li>
+</ol>
+</section>
+
+<section class="card" id="communities">
+<h2>8. वन संरक्षण में समुदायों की भूमिका</h2>
+<p>स्थानीय समुदाय वन संरक्षण में महत्वपूर्ण भूमिका निभाते हैं, क्योंकि वे वनों के आसपास रहते हैं और उनके संसाधनों पर निर्भर होते हैं।</p>
+<h3>प्रमुख उदाहरण</h3>
+<ul>
+<li><b>चिपको आंदोलन:</b> पेड़ों की कटाई रोकने के लिए लोगों ने पेड़ों से चिपककर विरोध किया। यह आंदोलन उत्तराखंड के हिमालयी क्षेत्र से जुड़ा है।</li>
+<li><b>बिश्नोई समुदाय:</b> राजस्थान का बिश्नोई समुदाय पेड़ों और वन्य जीवों की रक्षा के लिए प्रसिद्ध है।</li>
+<li><b>संयुक्त वन प्रबंधन:</b> स्थानीय समुदाय और वन विभाग मिलकर वनों की सुरक्षा तथा प्रबंधन करते हैं।</li>
+</ul>
+<div class="highlight">
+वन संरक्षण केवल सरकार की जिम्मेदारी नहीं है। स्थानीय लोगों और आम नागरिकों की भागीदारी भी आवश्यक है।
+</div>
+</section>
+
+<section class="card" id="laws">
+<h2>9. राष्ट्रीय उद्यान एवं वन्यजीव अभयारण्य</h2>
+<p>वन्य जीवों और उनके प्राकृतिक आवासों की सुरक्षा के लिए संरक्षित क्षेत्र बनाए जाते हैं।</p>
+<table>
+<tr><th>संरक्षित क्षेत्र</th><th>अर्थ</th></tr>
+<tr><td>राष्ट्रीय उद्यान</td><td>ऐसा संरक्षित क्षेत्र जहाँ वन्य जीवों, वनस्पतियों और प्राकृतिक पर्यावरण की सुरक्षा की जाती है।</td></tr>
+<tr><td>वन्यजीव अभयारण्य</td><td>ऐसा क्षेत्र जहाँ वन्य जीवों और उनके आवासों को संरक्षण दिया जाता है।</td></tr>
+<tr><td>जैवमंडल आरक्षित क्षेत्र</td><td>बड़े क्षेत्र में जैव विविधता और पारिस्थितिकी तंत्र का संरक्षण करने वाला क्षेत्र।</td></tr>
+</table>
+<h3>भारत के कुछ प्रसिद्ध संरक्षित क्षेत्र</h3>
+<ul>
+<li>जिम कॉर्बेट राष्ट्रीय उद्यान – उत्तराखंड।</li>
+<li>काजीरंगा राष्ट्रीय उद्यान – असम।</li>
+<li>गिर राष्ट्रीय उद्यान – गुजरात।</li>
+<li>सुंदरबन राष्ट्रीय उद्यान – पश्चिम बंगाल।</li>
+<li>कान्हा राष्ट्रीय उद्यान – मध्य प्रदेश।</li>
+</ul>
+</section>
+
+<section class="card" id="bihar">
+<h2>10. बिहार के वन एवं वन्य जीव</h2>
+<p>बिहार में वन क्षेत्र मुख्य रूप से दक्षिणी पहाड़ी क्षेत्रों और पश्चिमी चंपारण के तराई क्षेत्र में पाए जाते हैं। राज्य में वन और वन्य जीव संरक्षण के लिए कई संरक्षित क्षेत्र हैं।</p>
+<h3>बिहार के प्रमुख संरक्षित क्षेत्र</h3>
+<ul>
+<li><b>वाल्मीकि टाइगर रिजर्व:</b> पश्चिम चंपारण में स्थित है और बाघ संरक्षण के लिए महत्वपूर्ण है।</li>
+<li><b>विक्रमशिला गंगेटिक डॉल्फिन अभयारण्य:</b> भागलपुर क्षेत्र में गंगा नदी में गंगा डॉल्फिन के संरक्षण के लिए प्रसिद्ध है।</li>
+<li><b>भीमबांध वन्यजीव अभयारण्य:</b> मुंगेर क्षेत्र में स्थित है।</li>
+<li><b>कैमूर वन्यजीव अभयारण्य:</b> कैमूर क्षेत्र में स्थित है।</li>
+<li><b>गौतम बुद्ध वन्यजीव अभयारण्य:</b> बिहार के गया क्षेत्र में स्थित है।</li>
+</ul>
+<h3>बिहार में पाए जाने वाले कुछ वन्य जीव</h3>
+<p>बाघ, तेंदुआ, हिरण, जंगली सूअर, बंदर, विभिन्न प्रकार के पक्षी और गंगा डॉल्फिन आदि बिहार की जैव विविधता का हिस्सा हैं।</p>
+</section>
+
+<section class="card" id="questions">
+<h2>11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. जैव विविधता किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> किसी क्षेत्र में पाए जाने वाले विभिन्न प्रकार के पेड़-पौधों, पशु-पक्षियों और सूक्ष्म जीवों की विविधता को जैव विविधता कहते हैं।</p>
+
+<h3>प्रश्न 2. वन हमारे लिए क्यों महत्वपूर्ण हैं?</h3>
+<p><b>उत्तर:</b> वन पर्यावरण संतुलन, मिट्टी संरक्षण, जल चक्र, वन्य जीवों के आवास और मानव की आजीविका के लिए महत्वपूर्ण हैं।</p>
+
+<h3>प्रश्न 3. वन्य प्राणी किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> प्राकृतिक वातावरण में रहने वाले जंगली पशु-पक्षियों और अन्य जीवों को वन्य प्राणी कहते हैं।</p>
+
+<h3>प्रश्न 4. वनों की कटाई के दो कारण लिखिए।</h3>
+<p><b>उत्तर:</b> कृषि भूमि का विस्तार और सड़क तथा उद्योगों का निर्माण वनों की कटाई के प्रमुख कारण हैं।</p>
+
+<h3>प्रश्न 5. चिपको आंदोलन क्या था?</h3>
+<p><b>उत्तर:</b> चिपको आंदोलन पेड़ों की कटाई रोकने के लिए चलाया गया एक जन आंदोलन था, जिसमें लोगों ने पेड़ों से चिपककर उनकी रक्षा की।</p>
+
+<h3>प्रश्न 6. राष्ट्रीय उद्यान क्या है?</h3>
+<p><b>उत्तर:</b> राष्ट्रीय उद्यान एक संरक्षित क्षेत्र है जहाँ वन्य जीवों, वनस्पतियों और प्राकृतिक पर्यावरण की रक्षा की जाती है।</p>
+
+<h3>प्रश्न 7. वन्यजीव अभयारण्य का उद्देश्य क्या है?</h3>
+<p><b>उत्तर:</b> वन्यजीव अभयारण्य का उद्देश्य वन्य जीवों और उनके प्राकृतिक आवासों की सुरक्षा करना है।</p>
+
+<h3>प्रश्न 8. जैव विविधता को खतरा पहुँचाने वाले दो कारण लिखिए।</h3>
+<p><b>उत्तर:</b> वनों की कटाई और अवैध शिकार जैव विविधता को खतरा पहुँचाने वाले दो प्रमुख कारण हैं।</p>
+
+<h3>प्रश्न 9. वाल्मीकि टाइगर रिजर्व कहाँ स्थित है?</h3>
+<p><b>उत्तर:</b> वाल्मीकि टाइगर रिजर्व बिहार के पश्चिम चंपारण जिले में स्थित है।</p>
+
+<h3>प्रश्न 10. वन संरक्षण के चार उपाय लिखिए।</h3>
+<p><b>उत्तर:</b> वृक्षारोपण, अवैध कटाई पर रोक, संरक्षित क्षेत्र बनाना और स्थानीय समुदायों की भागीदारी वन संरक्षण के प्रमुख उपाय हैं।</p>
+
+<h3>प्रश्न 11. संयुक्त वन प्रबंधन क्या है?</h3>
+<p><b>उत्तर:</b> जब स्थानीय समुदाय और वन विभाग मिलकर वनों की रक्षा और प्रबंधन करते हैं, तो इसे संयुक्त वन प्रबंधन कहते हैं।</p>
+
+<h3>प्रश्न 12. वन्य जीवों के प्राकृतिक आवासों की रक्षा क्यों जरूरी है?</h3>
+<p><b>उत्तर:</b> प्राकृतिक आवासों से जीवों को भोजन, पानी और रहने की जगह मिलती है। इनके नष्ट होने से प्रजातियों के अस्तित्व पर खतरा बढ़ता है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. जैव विविधता का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q1" value="a"> केवल पेड़ों की संख्या</label>
+<label><input type="radio" name="q1" value="b"> जीवों की विभिन्नता</label>
+<label><input type="radio" name="q1" value="c"> केवल वर्षा</label>
+<label><input type="radio" name="q1" value="d"> केवल मिट्टी</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>2. चिपको आंदोलन का मुख्य उद्देश्य क्या था?</b></p>
+<label><input type="radio" name="q2" value="a"> सड़क बनाना</label>
+<label><input type="radio" name="q2" value="b"> खेती बढ़ाना</label>
+<label><input type="radio" name="q2" value="c"> पेड़ों की कटाई रोकना</label>
+<label><input type="radio" name="q2" value="d"> बाँध बनाना</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. वाल्मीकि टाइगर रिजर्व किस राज्य में है?</b></p>
+<label><input type="radio" name="q3" value="a"> बिहार</label>
+<label><input type="radio" name="q3" value="b"> गुजरात</label>
+<label><input type="radio" name="q3" value="c"> असम</label>
+<label><input type="radio" name="q3" value="d"> राजस्थान</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?</b></p>
+<label><input type="radio" name="q4" value="a"> बिहार</label>
+<label><input type="radio" name="q4" value="b"> मध्य प्रदेश</label>
+<label><input type="radio" name="q4" value="c"> उत्तराखंड</label>
+<label><input type="radio" name="q4" value="d"> असम</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. मैंग्रोव वन सामान्यतः कहाँ पाए जाते हैं?</b></p>
+<label><input type="radio" name="q5" value="a"> रेगिस्तान में</label>
+<label><input type="radio" name="q5" value="b"> समुद्री तटों और ज्वारीय क्षेत्रों में</label>
+<label><input type="radio" name="q5" value="c"> बर्फीले मैदानों में</label>
+<label><input type="radio" name="q5" value="d"> शुष्क पठारों में</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>6. वन्यजीव अभयारण्य का मुख्य उद्देश्य क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> उद्योग लगाना</label>
+<label><input type="radio" name="q6" value="b"> खनन करना</label>
+<label><input type="radio" name="q6" value="c"> वन्य जीवों की रक्षा करना</label>
+<label><input type="radio" name="q6" value="d"> शहर बसाना</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>7. बिश्नोई समुदाय किसके संरक्षण के लिए प्रसिद्ध है?</b></p>
+<label><input type="radio" name="q7" value="a"> पेड़ों और वन्य जीवों</label>
+<label><input type="radio" name="q7" value="b"> उद्योगों</label>
+<label><input type="radio" name="q7" value="c"> खनिजों</label>
+<label><input type="radio" name="q7" value="d"> सड़कों</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. इनमें से कौन जैव विविधता के लिए खतरा है?</b></p>
+<label><input type="radio" name="q8" value="a"> वृक्षारोपण</label>
+<label><input type="radio" name="q8" value="b"> वन संरक्षण</label>
+<label><input type="radio" name="q8" value="c"> राष्ट्रीय उद्यान</label>
+<label><input type="radio" name="q8" value="d"> अवैध शिकार</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. विक्रमशिला गंगेटिक डॉल्फिन अभयारण्य किस जीव के संरक्षण से जुड़ा है?</b></p>
+<label><input type="radio" name="q9" value="a"> बाघ</label>
+<label><input type="radio" name="q9" value="b"> गंगा डॉल्फिन</label>
+<label><input type="radio" name="q9" value="c"> हाथी</label>
+<label><input type="radio" name="q9" value="d"> शेर</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>10. संयुक्त वन प्रबंधन में कौन शामिल होते हैं?</b></p>
+<label><input type="radio" name="q10" value="a"> केवल व्यापारी</label>
+<label><input type="radio" name="q10" value="b"> केवल पर्यटक</label>
+<label><input type="radio" name="q10" value="c"> स्थानीय समुदाय और वन विभाग</label>
+<label><input type="radio" name="q10" value="d"> केवल उद्योगपति</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a class="preview" href="geography10-chapter-03.html">⬅ Preview Chapter</a>
+<a class="home" href="geography10.html">🏠 All Chapters</a>
+<a class="next" href="geography10-chapter-05.html">Next Chapter ➜</a>
+</div>
+
+<div class="completion">
+<h2>🎉 बहुत खूब! अध्याय 04 पूरा हुआ।</h2>
+<p>आपने वन एवं वन्य प्राणी संसाधन का अध्ययन पूरा कर लिया है। अब अगले अध्याय में आगे बढ़ें।</p>
+<a href="geography10.html">📚 Back to Geography Topics</a>
+<a href="geography10-chapter-05.html">➡ Continue to Chapter 05</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+function checkQuiz(){
+let questions=document.querySelectorAll(".question");
+let score=0,attempted=0;
+questions.forEach(question=>{
+question.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let correct=question.dataset.answer;
+let selected=question.querySelector("input:checked");
+question.querySelectorAll("label").forEach(label=>{
+let input=label.querySelector("input");
+if(input.value===correct)label.classList.add("correct");
+});
+if(selected){
+attempted++;
+if(selected.value===correct)score++;
+else selected.parentElement.classList.add("wrong");
+}
+});
+let result=document.getElementById("result");
+result.className="result";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10<br>प्रयास किए गए प्रश्न: "+attempted+"/10<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तर देखकर दोबारा अभ्यास करें।");
+}
+function resetQuiz(){
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.innerHTML="";
+result.className="";
+}
+</script>
+</body>
+</html>

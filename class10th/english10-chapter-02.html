@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Me and the Ecology Bit | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#f0fdf4;
+    color:#26334d;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#14532d,#16a34a,#84cc16);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px}
+header p{font-size:14px}
+.layout{
+    display:flex;max-width:1200px;margin:20px auto;
+    padding:0 12px;gap:18px;align-items:flex-start;
+}
+.sidebar{
+    width:255px;min-width:255px;background:#14532d;
+    color:white;border-radius:13px;padding:15px;
+    position:sticky;top:12px;
+    max-height:calc(100vh - 24px);overflow-y:auto;
+}
+.sidebar-head{
+    display:flex;justify-content:space-between;
+    align-items:center;padding:5px 3px 14px;
+    border-bottom:1px solid #4ade80;
+}
+.sidebar-head h3{color:white;margin:0;font-size:17px}
+.menu-btn{
+    border:0;background:#166534;color:white;
+    font-size:23px;padding:2px 10px;
+    border-radius:6px;cursor:pointer;
+}
+.topic-list{margin-top:12px}
+.topic-list a{
+    display:flex;align-items:center;gap:9px;
+    color:#dcfce7;text-decoration:none;padding:9px 10px;
+    margin:4px 0;border-radius:7px;font-size:14px;
+}
+.topic-list a:hover,.topic-list a.active{
+    background:#22c55e;color:#052e16;
+}
+.topic-list a span{font-size:17px}
+.main-content{flex:1;min-width:0}
+.card{
+    background:white;margin:0 0 18px;padding:20px;
+    border-radius:14px;border-left:6px solid #16a34a;
+    box-shadow:0 4px 14px #00000012;
+    scroll-margin-top:15px;
+}
+h2{color:#15803d;font-size:22px;margin-bottom:12px}
+h3{color:#65a30d;margin:15px 0 7px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+.highlight{
+    background:#dcfce7;padding:13px;border-radius:9px;
+    margin:12px 0;border-left:4px solid #16a34a;
+}
+.meaning{
+    background:#f0fdf4;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #bbf7d0;
+}
+.word-table{width:100%;border-collapse:collapse;margin:12px 0}
+.word-table th,.word-table td{
+    border:1px solid #bbf7d0;padding:9px;text-align:left;
+}
+.word-table th{background:#dcfce7;color:#166534}
+.question{
+    background:#f7fef8;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #bbf7d0;
+}
+.answer{color:#166534;font-weight:bold;margin-top:7px}
+.option{display:block;margin:5px 0;cursor:pointer}
+.result{
+    background:#dcfce7;padding:15px;border-radius:10px;
+    margin-top:15px;font-weight:bold;
+}
+.btn{
+    display:inline-block;background:#16a34a;color:white;
+    padding:10px 15px;border-radius:8px;border:0;
+    font-weight:bold;cursor:pointer;margin:5px 3px;
+}
+.btn:hover{background:#15803d}
+.back{
+    display:inline-block;margin:20px 0;padding:12px 24px;
+    background:#15803d;color:white;text-decoration:none;
+    border-radius:10px;font-weight:bold;
+}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:700px){
+    .layout{display:block}
+    .sidebar{
+        position:relative;top:0;width:100%;
+        min-width:0;max-height:none;margin-bottom:15px;
+    }
+    .topic-list{display:none;max-height:300px;overflow-y:auto}
+    .sidebar.open .topic-list{display:block}
+    .card{padding:15px}
+    h2{font-size:20px}
+    header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📗 NRT DIGITAL CLASSROOM</h1>
+    <p>Class 10th | Bihar Board | English – Panorama Part-II</p>
+    <h2 style="color:white;margin-top:10px">Chapter 02: Me and the Ecology Bit</h2>
+    <p>Writer – Joan Lexau</p>
+</header>
+
+<div class="layout">
+
+<!-- LEFT SIDE TOPIC NAVIGATION -->
+<aside class="sidebar open" id="sidebar">
+    <div class="sidebar-head">
+        <h3>📂 Chapter Topics</h3>
+        <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    </div>
+
+    <nav class="topic-list">
+        <a href="#intro" onclick="selectTopic(this)">📄 Introduction</a>
+        <a href="#writer" onclick="selectTopic(this)">📄 Writer Introduction</a>
+        <a href="#summary" onclick="selectTopic(this)">📄 English Summary</a>
+        <a href="#hindi" onclick="selectTopic(this)">📄 Hindi Explanation</a>
+        <a href="#characters" onclick="selectTopic(this)">📄 Main Characters</a>
+        <a href="#words" onclick="selectTopic(this)">📄 Word Meanings</a>
+        <a href="#points" onclick="selectTopic(this)">📄 Important Points</a>
+        <a href="#short" onclick="selectTopic(this)">📄 Short Questions</a>
+        <a href="#long" onclick="selectTopic(this)">📄 Long Questions</a>
+        <a href="#grammar" onclick="selectTopic(this)">📄 Grammar: Voice</a>
+        <a href="#revision" onclick="selectTopic(this)">📄 Quick Revision</a>
+        <a href="#quiz" onclick="selectTopic(this)">📄 MCQ Test</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+
+<section class="card" id="intro">
+    <h2>1. Introduction of the Chapter</h2>
+    <p>
+        <b>Me and the Ecology Bit</b> is an interesting lesson written
+        by Joan Lexau. It deals with ecology and environmental protection.
+    </p>
+    <p>
+        The story is about a boy named Jim. He wants people to protect
+        the environment. He visits people and advises them to avoid
+        pollution, save paper and electricity, and take care of nature.
+    </p>
+    <p>
+        However, people also point out that Jim himself does not always
+        follow the advice he gives to others. The story uses humour to
+        teach an important lesson.
+    </p>
+    <div class="highlight">
+        <b>Central Idea:</b> We should not only advise others to protect
+        the environment. We must also practise environment-friendly
+        habits in our own lives.
+    </div>
+</section>
+
+<section class="card" id="writer">
+    <h2>2. About the Writer – Joan Lexau</h2>
+    <p>
+        Joan Lexau was an American writer known for writing books
+        and stories for young readers. Her lesson presents the issue
+        of environmental protection in a simple and humorous way.
+    </p>
+    <ul>
+        <li><b>Writer:</b> Joan Lexau</li>
+        <li><b>Nationality:</b> American</li>
+        <li><b>Lesson:</b> Me and the Ecology Bit</li>
+        <li><b>Main subject:</b> Ecology and environmental protection</li>
+    </ul>
+</section>
+
+<section class="card" id="summary">
+    <h2>3. Summary in Easy English</h2>
+    <p>
+        Jim is a young boy who wants people to work for ecology.
+        He believes that everyone supports environmental protection,
+        but very few people actually take action.
+    </p>
+    <p>
+        Jim has a newspaper delivery route. On Saturdays, he collects
+        money from his customers and also gives them advice about
+        protecting the environment.
+    </p>
+    <p>
+        First, he visits Mr. Williams. He sees him burning dry leaves
+        in his backyard. Jim advises him to make a compost pile instead.
+        Mr. Williams replies that Jim's own compost pile smells bad.
+        Jim feels hurt.
+    </p>
+    <p>
+        Next, Jim visits Ms. Greene. She complains that Jim has thrown
+        a gum wrapper on her lawn and that his dog damages her garden.
+        Jim notices her newspapers and suggests that she should save
+        newspapers and aluminium cans for recycling. She reminds him
+        that he had failed to collect them during an earlier school
+        collection.
+    </p>
+    <p>
+        After that, Jim visits Mr. Johnson. Mr. Johnson is going to
+        the post office by car, although it is only two blocks away.
+        Jim advises him to walk. Mr. Johnson reminds Jim that he himself
+        has damaged a small tree by taking a shortcut. He also points
+        out that Jim uses a motorbike and a snowmobile for fun.
+    </p>
+    <p>
+        Finally, Jim returns home. He sees his mother using an electric
+        mixer and tells her to use an old egg beater to save electricity.
+        His mother reminds him that he watches television for a very
+        long time every day.
+    </p>
+    <p>
+        Jim still thinks that nobody listens to him. The humorous ending
+        shows that he also needs to follow the rules of ecology.
+    </p>
+    <div class="highlight">
+        <b>Message:</b> Environmental protection begins with our own
+        actions. We should practise what we preach.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>4. हिंदी में सरल व्याख्या</h2>
+
+    <div class="meaning">
+        <h3>भाग 1 – Jim और पर्यावरण संरक्षण</h3>
+        <p>
+            Jim नाम का एक लड़का पर्यावरण की रक्षा करना चाहता है।
+            वह कहता है कि सभी लोग पर्यावरण बचाने की बात तो करते हैं,
+            लेकिन वास्तव में बहुत कम लोग इसके लिए काम करते हैं।
+            Jim अपने अखबार बाँटने के काम के दौरान लोगों को
+            पर्यावरण के बारे में समझाता है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 2 – Mr. Williams और Compost</h3>
+        <p>
+            Jim सबसे पहले Mr. Williams के घर जाता है। वह उन्हें
+            अपने पिछवाड़े में सूखे पत्ते जलाते हुए देखता है।
+            Jim उन्हें बताता है कि पत्ते जलाने से हवा प्रदूषित होती है।
+            वह सलाह देता है कि पत्तों और कचरे से Compost बनाया जाए।
+        </p>
+        <p>
+            Mr. Williams उल्टा Jim को बताता है कि उसके घर का Compost
+            ढंग से नहीं रखा जाता और उससे बदबू आती है।
+            Jim को यह बात बुरी लगती है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 3 – Ms. Greene और Recycling</h3>
+        <p>
+            इसके बाद Jim Ms. Greene के घर जाता है। Ms. Greene
+            उस पर अपने लॉन में Gum Wrapper फेंकने का आरोप लगाती हैं।
+            वह Jim के कुत्ते की भी शिकायत करती हैं, जो उनके बगीचे
+            को खराब करता है।
+        </p>
+        <p>
+            Jim उन्हें पुराने अखबार और Aluminium के डिब्बे बचाकर
+            Recycling के लिए देने की सलाह देता है। लेकिन Ms. Greene
+            उसे याद दिलाती हैं कि पिछली बार Jim खुद सामान लेने नहीं आया था।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 4 – Mr. Johnson और छोटी दूरी की यात्रा</h3>
+        <p>
+            Jim फिर Mr. Johnson के घर जाता है। Mr. Johnson कार से
+            Post Office जा रहे होते हैं, जबकि वह केवल दो Blocks दूर है।
+            Jim उन्हें पैदल जाने की सलाह देता है ताकि पेट्रोल बचे
+            और प्रदूषण कम हो।
+        </p>
+        <p>
+            Mr. Johnson Jim को याद दिलाते हैं कि वह खुद Ms. Greene
+            के घर से Shortcut लेते समय एक छोटे पेड़ और घास को
+            नुकसान पहुँचा चुका है। वह Jim की Motorbike और Snowmobile
+            के इस्तेमाल पर भी सवाल उठाते हैं।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 5 – Jim की माँ और Electricity</h3>
+        <p>
+            घर लौटने पर Jim अपनी माँ को Electric Mixer चलाते देखता है।
+            वह उन्हें बिजली बचाने के लिए पुराने Egg Beater का इस्तेमाल
+            करने की सलाह देता है।
+        </p>
+        <p>
+            उसकी माँ जवाब देती हैं कि Jim खुद बहुत देर तक TV देखता है।
+            इससे पता चलता है कि Jim भी बिजली बचाने के नियमों का
+            हमेशा पालन नहीं करता।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 6 – कहानी की सीख</h3>
+        <p>
+            Jim दूसरों को पर्यावरण बचाने की सलाह देता है, लेकिन
+            अपनी गलतियों को आसानी से नहीं देखता। लेखक हास्य के माध्यम
+            से बताते हैं कि दूसरों को उपदेश देने से पहले हमें खुद
+            अपने व्यवहार में सुधार करना चाहिए।
+        </p>
+    </div>
+
+    <div class="highlight">
+        <b>पाठ की सीख:</b> पर्यावरण की रक्षा की शुरुआत अपने घर,
+        अपनी आदतों और अपने कामों से करनी चाहिए।
+    </div>
+</section>
+
+<section class="card" id="characters">
+    <h2>5. Main Characters</h2>
+
+    <div class="meaning">
+        <h3>1. Jim</h3>
+        <p>
+            Jim कहानी का मुख्य पात्र और कथावाचक है। वह पर्यावरण
+            संरक्षण की बात करता है, लेकिन उसकी अपनी कुछ आदतें भी
+            पर्यावरण के अनुकूल नहीं हैं।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>2. Mr. Williams</h3>
+        <p>
+            वह अपने घर के पीछे सूखे पत्ते जलाते हैं। Jim उन्हें
+            Compost बनाने की सलाह देता है, लेकिन Mr. Williams
+            Jim के Compost की बदबू की शिकायत करते हैं।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>3. Ms. Greene</h3>
+        <p>
+            वह अपने लॉन और बगीचे की सफाई को लेकर परेशान रहती हैं।
+            वह Jim के Gum Wrapper और उसके कुत्ते की शिकायत करती हैं।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>4. Mr. Johnson</h3>
+        <p>
+            वह Jim को उसकी अपनी गलतियाँ याद दिलाते हैं।
+            वह बताते हैं कि Jim भी Shortcut और मनोरंजन के लिए
+            वाहनों का उपयोग करके पर्यावरण को नुकसान पहुँचाता है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>5. Jim's Mother</h3>
+        <p>
+            Jim की माँ Electric Mixer का उपयोग करती हैं।
+            वह Jim को याद दिलाती हैं कि वह खुद भी बहुत देर तक
+            Television देखता है।
+        </p>
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>6. Important Word Meanings</h2>
+    <table class="word-table">
+        <tr><th>English Word</th><th>Hindi Meaning</th></tr>
+        <tr><td>Ecology</td><td>पारिस्थितिकी</td></tr>
+        <tr><td>Environment</td><td>पर्यावरण</td></tr>
+        <tr><td>Preservation</td><td>संरक्षण</td></tr>
+        <tr><td>Pollution</td><td>प्रदूषण</td></tr>
+        <tr><td>Garbage</td><td>कचरा</td></tr>
+        <tr><td>Compost</td><td>जैविक खाद</td></tr>
+        <tr><td>Pretend</td><td>बहाना करना</td></tr>
+        <tr><td>Back talk</td><td>उल्टा जवाब</td></tr>
+        <tr><td>Innings</td><td>खेल में बल्लेबाजी की पारी</td></tr>
+        <tr><td>Wrapper</td><td>कागज का आवरण</td></tr>
+        <tr><td>Litter</td><td>कूड़ा-कचरा फैलाना</td></tr>
+        <tr><td>Leash</td><td>पट्टा</td></tr>
+        <tr><td>Mess</td><td>गंदगी / अव्यवस्था</td></tr>
+        <tr><td>Aluminium</td><td>एल्युमिनियम</td></tr>
+        <tr><td>Recycling</td><td>पुनर्चक्रण</td></tr>
+        <tr><td>Shortcut</td><td>छोटा रास्ता</td></tr>
+        <tr><td>Huffing and puffing</td><td>तेज साँस लेना</td></tr>
+        <tr><td>Electricity</td><td>बिजली</td></tr>
+        <tr><td>Appliance</td><td>उपकरण</td></tr>
+        <tr><td>Willing</td><td>इच्छुक</td></tr>
+    </table>
+</section>
+
+<section class="card" id="points">
+    <h2>7. Important Points to Remember</h2>
+    <ul>
+        <li>The writer of the lesson is Joan Lexau.</li>
+        <li>The main character is Jim.</li>
+        <li>Jim has a newspaper delivery route.</li>
+        <li>Jim talks to people about ecology on Saturdays.</li>
+        <li>Mr. Williams burns dry leaves in his backyard.</li>
+        <li>Jim advises Mr. Williams to make a compost pile.</li>
+        <li>Ms. Greene complains about Jim's gum wrapper and dog.</li>
+        <li>Jim advises Ms. Greene to save newspapers and aluminium cans.</li>
+        <li>Mr. Johnson lives two blocks away from the post office.</li>
+        <li>Mr. Johnson reminds Jim about the damaged tree and grass.</li>
+        <li>Jim's mother uses an electric mixer.</li>
+        <li>Jim's mother reminds him about his television watching.</li>
+        <li>The lesson teaches us to practise what we preach.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>8. Short Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. Who is the writer of "Me and the Ecology Bit"?</b>
+        <p class="answer">Answer: Joan Lexau is the writer of "Me and the Ecology Bit".</p>
+    </div>
+
+    <div class="question">
+        <b>Q2. Who is the main character of the lesson?</b>
+        <p class="answer">Answer: Jim is the main character of the lesson.</p>
+    </div>
+
+    <div class="question">
+        <b>Q3. What is ecology?</b>
+        <p class="answer">Answer: Ecology is the study of the relationship between living things and their environment.</p>
+    </div>
+
+    <div class="question">
+        <b>Q4. What work does Jim do?</b>
+        <p class="answer">Answer: Jim delivers newspapers and collects money from his customers.</p>
+    </div>
+
+    <div class="question">
+        <b>Q5. What does Jim do on Saturdays?</b>
+        <p class="answer">Answer: On Saturdays, Jim collects money and advises people to protect the environment.</p>
+    </div>
+
+    <div class="question">
+        <b>Q6. What was Mr. Williams doing in his backyard?</b>
+        <p class="answer">Answer: Mr. Williams was burning dry leaves in his backyard.</p>
+    </div>
+
+    <div class="question">
+        <b>Q7. What did Jim advise Mr. Williams to make?</b>
+        <p class="answer">Answer: Jim advised him to make a compost pile from leaves and garbage.</p>
+    </div>
+
+    <div class="question">
+        <b>Q8. Why was Jim hurt by Mr. Williams?</b>
+        <p class="answer">Answer: Jim was hurt because Mr. Williams complained that his compost pile smelled bad.</p>
+    </div>
+
+    <div class="question">
+        <b>Q9. What did Jim ask Ms. Greene to save?</b>
+        <p class="answer">Answer: He asked her to save newspapers and aluminium cans for recycling.</p>
+    </div>
+
+    <div class="question">
+        <b>Q10. How far was the post office from Mr. Johnson's house?</b>
+        <p class="answer">Answer: The post office was only two blocks away.</p>
+    </div>
+
+    <div class="question">
+        <b>Q11. What did Jim's mother use?</b>
+        <p class="answer">Answer: Jim's mother used an electric mixer.</p>
+    </div>
+
+    <div class="question">
+        <b>Q12. What is the main message of the lesson?</b>
+        <p class="answer">Answer: We should protect the environment and follow the advice that we give to others.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>9. Long Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. Why does Jim work for ecology?</b>
+        <p class="answer">
+            Answer: Jim believes that protecting the environment is
+            important for everyone. He feels that people support ecology
+            in words but do not take enough action. Therefore, he visits
+            people on Saturdays and advises them to protect nature.
+            He wants them to reduce pollution, save resources and
+            follow environment-friendly habits.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q2. Describe Jim's meeting with Mr. Williams.</b>
+        <p class="answer">
+            Answer: Jim visits Mr. Williams while collecting money
+            for newspapers. He sees Mr. Williams burning dry leaves.
+            Jim tells him that burning leaves pollutes the air and
+            suggests making compost from leaves and garbage.
+            Mr. Williams does not accept the advice quietly.
+            Instead, he points out that Jim's own compost pile smells
+            bad. Jim feels hurt by this reply.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q3. Describe Jim's meeting with Ms. Greene.</b>
+        <p class="answer">
+            Answer: Jim goes to Ms. Greene's house to collect money.
+            She complains that he has thrown a gum wrapper on her lawn.
+            She also complains that his dog damages her garden and
+            garbage bags. Jim then notices newspapers and asks her
+            to save them along with aluminium cans for recycling.
+            Ms. Greene reminds him that he had failed to collect
+            such materials during an earlier school collection.
+            Jim becomes tired of trying to convince her.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q4. What did Mr. Johnson teach Jim?</b>
+        <p class="answer">
+            Answer: Mr. Johnson was going to the post office by car,
+            although it was only two blocks away. Jim advised him
+            to walk. Mr. Johnson reminded Jim that he himself had
+            damaged a small tree and grass by taking a shortcut.
+            He also pointed out Jim's use of a motorbike and
+            snowmobile. This shows Jim that he does not always
+            follow the rules he teaches others.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q5. What is the message of "Me and the Ecology Bit"?</b>
+        <p class="answer">
+            Answer: The lesson teaches us that environmental
+            protection is everyone's responsibility. We should save
+            trees, reduce pollution, recycle useful materials and
+            save electricity. Most importantly, we should practise
+            these habits ourselves instead of only advising others.
+            Real change begins with our own actions.
+        </p>
+    </div>
+</section>
+
+<section class="card" id="grammar">
+    <h2>10. Grammar Focus – Active and Passive Voice</h2>
+
+    <p>
+        इस पाठ में Active Voice और Passive Voice का अभ्यास भी दिया गया है।
+    </p>
+
+    <div class="meaning">
+        <h3>Active Voice</h3>
+        <p>जब Subject स्वयं काम करता है, तो वाक्य Active Voice में होता है।</p>
+        <p><b>Example:</b> Mother cooks food.</p>
+    </div>
+
+    <div class="meaning">
+        <h3>Passive Voice</h3>
+        <p>जब वाक्य में काम पाने वाले व्यक्ति या वस्तु पर जोर होता है,
+        तो वाक्य Passive Voice में होता है।</p>
+        <p><b>Example:</b> Food is cooked by the mother.</p>
+    </div>
+
+    <div class="highlight">
+        <b>याद रखें:</b> Passive Voice में मुख्य Verb का तीसरा रूप (V3)
+        इस्तेमाल होता है। Helping Verb वाक्य के Tense और Subject के
+        अनुसार बदलती है।
+    </div>
+
+    <h3>More Examples</h3>
+    <ul>
+        <li>Active: The teacher tells the story.</li>
+        <li>Passive: The story is told by the teacher.</li>
+        <li>Active: Mother cooks food.</li>
+        <li>Passive: Food is cooked by the mother.</li>
+        <li>Active: The father scolded his son.</li>
+        <li>Passive: His son was scolded by the father.</li>
+    </ul>
+</section>
+
+<section class="card" id="revision">
+    <h2>11. Quick Revision</h2>
+    <ul>
+        <li><b>Chapter:</b> Me and the Ecology Bit</li>
+        <li><b>Writer:</b> Joan Lexau</li>
+        <li><b>Main Character:</b> Jim</li>
+        <li><b>Jim's Work:</b> Newspaper delivery</li>
+        <li><b>Mr. Williams:</b> Burning dry leaves</li>
+        <li><b>Jim's Suggestion:</b> Make compost</li>
+        <li><b>Ms. Greene:</b> Save newspapers and aluminium cans</li>
+        <li><b>Mr. Johnson:</b> Walk instead of driving a short distance</li>
+        <li><b>Jim's Mother:</b> Uses an electric mixer</li>
+        <li><b>Grammar:</b> Active and Passive Voice</li>
+        <li><b>Message:</b> Practise what you preach.</li>
+    </ul>
+
+    <div class="highlight">
+        <b>Exam Tip:</b> Jim, Joan Lexau, Mr. Williams, Ms. Greene,
+        Mr. Johnson, compost, recycling और ecology से जुड़े प्रश्न
+        अच्छी तरह याद करें।
+    </div>
+</section>
+
+<section class="card" id="quiz">
+    <h2>12. Online MCQ Test</h2>
+    <p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+    <div id="quizBox">
+
+        <div class="question">
+            <b>1. Who is the writer of this lesson?</b>
+            <label class="option"><input type="radio" name="q1" value="a"> R. C. Hutchinson</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Joan Lexau</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Leo Tolstoy</label>
+        </div>
+
+        <div class="question">
+            <b>2. Who is the main character?</b>
+            <label class="option"><input type="radio" name="q2" value="a"> Jim</label>
+            <label class="option"><input type="radio" name="q2" value="b"> Mr. Williams</label>
+            <label class="option"><input type="radio" name="q2" value="c"> Mr. Johnson</label>
+        </div>
+
+        <div class="question">
+            <b>3. What work does Jim do?</b>
+            <label class="option"><input type="radio" name="q3" value="a"> Teaching</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Newspaper delivery</label>
+            <label class="option"><input type="radio" name="q3" value="c"> Farming</label>
+        </div>
+
+        <div class="question">
+            <b>4. What was Mr. Williams doing?</b>
+            <label class="option"><input type="radio" name="q4" value="a"> Planting trees</label>
+            <label class="option"><input type="radio" name="q4" value="b"> Playing cricket</label>
+            <label class="option"><input type="radio" name="q4" value="c"> Burning leaves</label>
+        </div>
+
+        <div class="question">
+            <b>5. What did Jim suggest to Mr. Williams?</b>
+            <label class="option"><input type="radio" name="q5" value="a"> Make a compost pile</label>
+            <label class="option"><input type="radio" name="q5" value="b"> Buy a car</label>
+            <label class="option"><input type="radio" name="q5" value="c"> Watch television</label>
+        </div>
+
+        <div class="question">
+            <b>6. What did Jim ask Ms. Greene to save?</b>
+            <label class="option"><input type="radio" name="q6" value="a"> Plastic toys</label>
+            <label class="option"><input type="radio" name="q6" value="b"> Newspapers and aluminium cans</label>
+            <label class="option"><input type="radio" name="q6" value="c"> Old clothes</label>
+        </div>
+
+        <div class="question">
+            <b>7. How far was the post office from Mr. Johnson's house?</b>
+            <label class="option"><input type="radio" name="q7" value="a"> Two blocks</label>
+            <label class="option"><input type="radio" name="q7" value="b"> Ten miles</label>
+            <label class="option"><input type="radio" name="q7" value="c"> One kilometre</label>
+        </div>
+
+        <div class="question">
+            <b>8. What did Mr. Johnson remind Jim about?</b>
+            <label class="option"><input type="radio" name="q8" value="a"> His homework</label>
+            <label class="option"><input type="radio" name="q8" value="b"> A damaged tree and grass</label>
+            <label class="option"><input type="radio" name="q8" value="c"> His school uniform</label>
+        </div>
+
+        <div class="question">
+            <b>9. What was Jim's mother using?</b>
+            <label class="option"><input type="radio" name="q9" value="a"> A radio</label>
+            <label class="option"><input type="radio" name="q9" value="b"> A computer</label>
+            <label class="option"><input type="radio" name="q9" value="c"> An electric mixer</label>
+        </div>
+
+        <div class="question">
+            <b>10. What is the main message of the lesson?</b>
+            <label class="option"><input type="radio" name="q10" value="a"> Only children should save nature</label>
+            <label class="option"><input type="radio" name="q10" value="b"> Practise what you preach</label>
+            <label class="option"><input type="radio" name="q10" value="c"> Everyone should buy a car</label>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="checkQuiz()">✅ Submit Test</button>
+    <button class="btn" onclick="resetQuiz()">🔄 Reset Test</button>
+
+    <div class="result" id="result">
+        Your result will appear here.
+    </div>
+</section>
+
+<div style="text-align:center">
+    <a class="back" href="english10.html">⬅ Back to English Chapters</a>
+</div>
+
+</main>
+</div>
+
+<footer>
+    © NRT Study Zone | Class 10 Bihar Board English
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function selectTopic(link){
+    document.querySelectorAll(".topic-list a").forEach(a=>{
+        a.classList.remove("active");
+    });
+    link.classList.add("active");
+
+    if(window.innerWidth<=700){
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+function checkQuiz(){
+    const answers={
+        q1:"b",q2:"a",q3:"b",q4:"c",q5:"a",
+        q6:"b",q7:"a",q8:"b",q9:"c",q10:"b"
+    };
+
+    let score=0;
+    let attempted=0;
+
+    for(let q in answers){
+        const selected=document.querySelector(
+            'input[name="'+q+'"]:checked'
+        );
+
+        if(selected){
+            attempted++;
+            if(selected.value===answers[q]){
+                score++;
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML=
+        "Total Questions: 10<br>"+
+        "Attempted: "+attempted+"<br>"+
+        "Correct Answers: "+score+"<br>"+
+        "Wrong Answers: "+(attempted-score)+"<br>"+
+        "Your Score: "+score+"/10";
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quizBox input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.getElementById("result").innerHTML=
+        "Your result will appear here.";
+}
+</script>
+
+</body>
+</html>

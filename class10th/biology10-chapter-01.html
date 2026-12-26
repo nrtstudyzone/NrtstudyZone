@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 01 - Life Processes | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+:root{
+    --primary:#059669;
+    --secondary:#0d9488;
+    --light:#ecfdf5;
+    --dark:#065f46;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:#f0fdf4;
+    color:#18352a;
+    line-height:1.75;
+}
+.chapter-header{
+    background:linear-gradient(135deg,#047857,#0d9488,#2563eb);
+    color:white;
+    padding:32px 18px;
+    text-align:center;
+    border-radius:0 0 25px 25px;
+}
+.chapter-header h1{margin:0 0 8px}
+.container{
+    max-width:1000px;
+    margin:22px auto;
+    padding:0 15px;
+}
+.note-card{
+    background:white;
+    border-radius:14px;
+    padding:20px;
+    margin:18px 0;
+    box-shadow:0 4px 14px #00000012;
+    border-left:5px solid var(--primary);
+}
+.note-card h2{color:var(--dark);margin-top:0}
+.note-card h3{color:#0f766e}
+.definition{
+    background:#d1fae5;
+    border-left:4px solid #059669;
+    padding:13px;
+    border-radius:8px;
+}
+.example{
+    background:#eff6ff;
+    border-left:4px solid #3b82f6;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.important{
+    background:#fff7ed;
+    border-left:4px solid #f97316;
+    padding:13px;
+    border-radius:8px;
+}
+.formula{
+    background:#f0fdfa;
+    padding:14px;
+    border-radius:9px;
+    text-align:center;
+    font-weight:bold;
+    color:#0f766e;
+    margin:12px 0;
+}
+.topic-menu{position:fixed;top:15px;left:15px;z-index:1000}
+.menu-button{
+    background:#064e3b;color:white;border:0;
+    border-radius:9px;padding:10px 14px;
+    font-size:20px;cursor:pointer;
+}
+.sidebar{
+    position:fixed;top:0;left:-280px;
+    width:260px;height:100%;
+    overflow-y:auto;background:#064e3b;
+    color:white;padding:65px 15px 20px;
+    z-index:999;transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#a7f3d0}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:10px;margin:5px 0;
+    background:#ffffff18;border-radius:7px;
+}
+.sidebar a:hover{background:#059669}
+.quiz-question{
+    background:#f0fdf4;border:1px solid #bbf7d0;
+    padding:15px;margin:15px 0;border-radius:10px;
+}
+.quiz-question label{
+    display:block;padding:8px;margin:5px 0;
+    border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn{
+    background:#059669;color:white;border:0;
+    padding:12px 22px;border-radius:8px;
+    cursor:pointer;font-weight:bold;margin:5px;
+}
+.result{margin-top:15px;padding:14px;border-radius:9px;font-weight:bold}
+.chapter-navigation{
+    display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;
+    gap:12px;margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;min-width:150px;text-align:center;
+    text-decoration:none;color:white;
+    padding:13px 16px;border-radius:10px;
+    font-weight:bold;transition:.3s;
+}
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+.preview-btn{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.home-btn{background:linear-gradient(135deg,#059669,#0d9488)}
+.next-btn{background:linear-gradient(135deg,#7c3aed,#db2777)}
+@media(max-width:600px){
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topic-menu">
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. जैव प्रक्रम का परिचय</a>
+    <a href="#nutrition">2. पोषण (Nutrition)</a>
+    <a href="#autotrophic">3. स्वपोषी पोषण</a>
+    <a href="#heterotrophic">4. परपोषी पोषण</a>
+    <a href="#human-digestion">5. मानव पाचन तंत्र</a>
+    <a href="#respiration">6. श्वसन (Respiration)</a>
+    <a href="#human-respiration">7. मानव श्वसन तंत्र</a>
+    <a href="#transport">8. परिवहन (Transportation)</a>
+    <a href="#blood">9. रक्त एवं परिसंचरण</a>
+    <a href="#plants-transport">10. पौधों में परिवहन</a>
+    <a href="#excretion">11. उत्सर्जन (Excretion)</a>
+    <a href="#kidney">12. मानव उत्सर्जन तंत्र</a>
+    <a href="#questions">13. महत्वपूर्ण प्रश्न</a>
+    <a href="#quiz">14. MCQ Test</a>
+</nav>
+
+<header class="chapter-header">
+    <h1>Chapter 01: Life Processes</h1>
+    <h2>जैव प्रक्रम (जीवन प्रक्रियाएँ)</h2>
+    <p>NRT Study Zone | Basic to Advanced Notes</p>
+</header>
+
+<main class="container">
+
+<section class="note-card" id="intro">
+<h2>1. जैव प्रक्रम का परिचय (Introduction)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> वे सभी आवश्यक क्रियाएँ जो किसी जीव को जीवित रखने, ऊर्जा प्राप्त करने, वृद्धि करने और शरीर का रखरखाव करने में सहायता करती हैं, जैव प्रक्रम कहलाती हैं।
+</div>
+
+<p>सभी जीवित प्राणियों को जीवित रहने के लिए कुछ आवश्यक कार्य करने पड़ते हैं। जैसे भोजन प्राप्त करना, साँस लेना, पदार्थों का परिवहन करना और अपशिष्ट पदार्थों को बाहर निकालना। इन्हीं कार्यों को जैव प्रक्रम कहते हैं।</p>
+
+<h3>मुख्य जैव प्रक्रम</h3>
+<ul>
+<li><strong>पोषण (Nutrition):</strong> भोजन प्राप्त करना और उसका उपयोग करना।</li>
+<li><strong>श्वसन (Respiration):</strong> भोजन से ऊर्जा मुक्त करना।</li>
+<li><strong>परिवहन (Transportation):</strong> शरीर में पदार्थों को एक स्थान से दूसरे स्थान तक पहुँचाना।</li>
+<li><strong>उत्सर्जन (Excretion):</strong> शरीर से अपशिष्ट पदार्थों को बाहर निकालना।</li>
+</ul>
+
+<div class="important">
+<strong>याद रखें:</strong> जीवन को बनाए रखने के लिए पोषण, श्वसन, परिवहन और उत्सर्जन बहुत महत्वपूर्ण हैं।
+</div>
+</section>
+
+<section class="note-card" id="nutrition">
+<h2>2. पोषण (Nutrition)</h2>
+<div class="definition">
+<strong>परिभाषा:</strong> वह प्रक्रिया जिसके द्वारा जीव भोजन प्राप्त करते हैं और उसका उपयोग ऊर्जा, वृद्धि तथा शरीर की मरम्मत के लिए करते हैं, पोषण कहलाती है।
+</div>
+
+<h3>पोषण की आवश्यकता</h3>
+<ul>
+<li>शरीर को ऊर्जा प्रदान करने के लिए।</li>
+<li>शरीर की वृद्धि के लिए।</li>
+<li>क्षतिग्रस्त कोशिकाओं की मरम्मत के लिए।</li>
+<li>शरीर की विभिन्न क्रियाओं को चलाने के लिए।</li>
+</ul>
+
+<h3>पोषण के मुख्य प्रकार</h3>
+<ol>
+<li>स्वपोषी पोषण (Autotrophic Nutrition)</li>
+<li>परपोषी पोषण (Heterotrophic Nutrition)</li>
+</ol>
+</section>
+
+<section class="note-card" id="autotrophic">
+<h2>3. स्वपोषी पोषण (Autotrophic Nutrition)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जिस पोषण विधि में जीव अपना भोजन स्वयं बनाते हैं, उसे स्वपोषी पोषण कहते हैं।
+</div>
+
+<p>हरे पौधे सूर्य के प्रकाश, जल और कार्बन डाइऑक्साइड की सहायता से अपना भोजन बनाते हैं। इस प्रक्रिया को प्रकाश संश्लेषण कहते हैं।</p>
+
+<h3>प्रकाश संश्लेषण (Photosynthesis)</h3>
+<div class="formula">
+6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂
+</div>
+<p><strong>ध्यान दें:</strong> यह समीकरण सूर्य के प्रकाश और क्लोरोफिल की उपस्थिति में होता है।</p>
+
+<h3>प्रकाश संश्लेषण के लिए आवश्यक चीजें</h3>
+<ul>
+<li>सूर्य का प्रकाश</li>
+<li>क्लोरोफिल (हरा वर्णक)</li>
+<li>जल</li>
+<li>कार्बन डाइऑक्साइड</li>
+</ul>
+
+<h3>प्रकाश संश्लेषण की प्रक्रिया</h3>
+<ol>
+<li>जड़ें मिट्टी से जल अवशोषित करती हैं।</li>
+<li>पत्तियाँ वायु से कार्बन डाइऑक्साइड लेती हैं।</li>
+<li>क्लोरोफिल सूर्य के प्रकाश को अवशोषित करता है।</li>
+<li>प्रकाश ऊर्जा की सहायता से भोजन बनता है और ऑक्सीजन निकलती है।</li>
+</ol>
+
+<div class="example">
+<strong>उदाहरण:</strong> हरे पौधे, घास, पेड़ और शैवाल स्वपोषी पोषण करते हैं।
+</div>
+</section>
+
+<section class="note-card" id="heterotrophic">
+<h2>4. परपोषी पोषण (Heterotrophic Nutrition)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जिस पोषण विधि में जीव भोजन के लिए दूसरे जीवों पर निर्भर रहते हैं, उसे परपोषी पोषण कहते हैं।
+</div>
+
+<h3>परपोषी पोषण के प्रकार</h3>
+<ul>
+<li><strong>मृतोपजीवी पोषण:</strong> मृत और सड़े-गले पदार्थों से पोषण। उदाहरण – मशरूम।</li>
+<li><strong>परजीवी पोषण:</strong> दूसरे जीव के शरीर से भोजन प्राप्त करना। उदाहरण – अमरबेल।</li>
+<li><strong>प्राणिसम पोषण:</strong> भोजन को ग्रहण करके उसका पाचन करना। उदाहरण – मनुष्य और अमीबा।</li>
+</ul>
+
+<div class="example">
+<strong>अमीबा में पोषण:</strong> अमीबा कूटपाद (Pseudopodia) की सहायता से भोजन को घेरता है। भोजन रिक्तिका में पचता है और अपचित पदार्थ बाहर निकल जाता है।
+</div>
+</section>
+
+<section class="note-card" id="human-digestion">
+<h2>5. मानव पाचन तंत्र (Human Digestive System)</h2>
+
+<p>मनुष्य में भोजन का पाचन एक नलीनुमा पाचन तंत्र में होता है। भोजन कई अंगों से गुजरता है और अलग-अलग स्थानों पर उसका पाचन होता है।</p>
+
+<h3>पाचन तंत्र के मुख्य अंग</h3>
+<ol>
+<li><strong>मुख:</strong> दाँत भोजन को चबाते हैं। लार में उपस्थित एमाइलेज स्टार्च के पाचन की शुरुआत करता है।</li>
+<li><strong>ग्रासनली:</strong> भोजन को क्रमाकुंचन गति (Peristalsis) से आमाशय तक पहुँचाती है।</li>
+<li><strong>आमाशय:</strong> HCl अम्लीय माध्यम बनाता है और पेप्सिन प्रोटीन के पाचन में सहायता करता है।</li>
+<li><strong>छोटी आँत:</strong> पाचन पूरा होता है तथा पचे हुए भोजन का अवशोषण होता है।</li>
+<li><strong>बड़ी आँत:</strong> जल और कुछ लवणों का अवशोषण होता है।</li>
+<li><strong>मलाशय एवं गुदा:</strong> अपचित पदार्थ शरीर से बाहर निकलता है।</li>
+</ol>
+
+<h3>सहायक पाचक अंग</h3>
+<ul>
+<li><strong>यकृत (Liver):</strong> पित्त रस बनाता है, जो वसा के इमल्सीकरण में सहायता करता है।</li>
+<li><strong>अग्न्याशय (Pancreas):</strong> पाचक एंजाइम युक्त अग्न्याशयी रस बनाता है।</li>
+</ul>
+
+<div class="important">
+<strong>महत्वपूर्ण:</strong> पचे हुए भोजन का अधिकतर अवशोषण छोटी आँत में होता है। इसकी भीतरी सतह पर उपस्थित रसांकुर (Villi) अवशोषण का क्षेत्रफल बढ़ाते हैं।
+</div>
+</section>
+
+<section class="note-card" id="respiration">
+<h2>6. श्वसन (Respiration)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> कोशिकाओं में भोजन के विघटन से ऊर्जा मुक्त होने की प्रक्रिया को कोशिकीय श्वसन कहते हैं।
+</div>
+
+<p>जीव भोजन में संचित ऊर्जा को कोशिकीय श्वसन द्वारा उपयोग योग्य ऊर्जा में बदलते हैं। इस ऊर्जा का उपयोग शरीर की विभिन्न क्रियाओं में होता है।</p>
+
+<h3>श्वसन के प्रकार</h3>
+
+<h3>1. वायवीय श्वसन (Aerobic Respiration)</h3>
+<p>ऑक्सीजन की उपस्थिति में ग्लूकोज का पूर्ण विघटन होकर कार्बन डाइऑक्साइड, जल और अधिक ऊर्जा बनती है।</p>
+<div class="formula">
+ग्लूकोज + ऑक्सीजन → कार्बन डाइऑक्साइड + जल + ऊर्जा
+</div>
+
+<h3>2. अवायवीय श्वसन (Anaerobic Respiration)</h3>
+<p>ऑक्सीजन की अनुपस्थिति में कुछ जीवों या कोशिकाओं में ग्लूकोज का अपूर्ण विघटन होता है।</p>
+<div class="example">
+<strong>उदाहरण:</strong> यीस्ट में ग्लूकोज से एथेनॉल, कार्बन डाइऑक्साइड और ऊर्जा बनती है। मांसपेशियों में ऑक्सीजन की कमी होने पर लैक्टिक अम्ल बन सकता है।
+</div>
+
+<h3>ATP क्या है?</h3>
+<p>ATP का पूरा नाम Adenosine Triphosphate है। इसे कोशिका की ऊर्जा मुद्रा कहा जाता है क्योंकि यह ऊर्जा को संग्रहित और उपलब्ध कराने में मदद करता है।</p>
+</section>
+
+<section class="note-card" id="human-respiration">
+<h2>7. मानव श्वसन तंत्र (Human Respiratory System)</h2>
+
+<p>मनुष्य में श्वसन तंत्र शरीर को ऑक्सीजन उपलब्ध कराता है और कार्बन डाइऑक्साइड बाहर निकालने में मदद करता है।</p>
+
+<h3>मुख्य अंग</h3>
+<ul>
+<li>नासिका छिद्र</li>
+<li>नासिका गुहा</li>
+<li>ग्रसनी</li>
+<li>स्वरयंत्र</li>
+<li>श्वासनली</li>
+<li>श्वसनी</li>
+<li>फेफड़े</li>
+<li>वायुकोष (Alveoli)</li>
+</ul>
+
+<h3>वायुकोष का कार्य</h3>
+<p>फेफड़ों में लाखों छोटे वायुकोष होते हैं। इनकी दीवारें पतली होती हैं और इनके चारों ओर रक्त केशिकाओं का जाल होता है। यहाँ ऑक्सीजन रक्त में जाती है और कार्बन डाइऑक्साइड रक्त से वायुकोष में आती है।</p>
+
+<h3>श्वास लेना और छोड़ना</h3>
+<ul>
+<li><strong>श्वास लेना:</strong> डायफ्राम सिकुड़कर नीचे जाता है, वक्ष गुहा का आयतन बढ़ता है और हवा फेफड़ों में प्रवेश करती है।</li>
+<li><strong>श्वास छोड़ना:</strong> डायफ्राम शिथिल होकर ऊपर उठता है, वक्ष गुहा का आयतन घटता है और हवा बाहर निकलती है।</li>
+</ul>
+</section>
+
+<section class="note-card" id="transport">
+<h2>8. परिवहन (Transportation)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जीवों के शरीर में आवश्यक पदार्थों जैसे भोजन, ऑक्सीजन, जल और हार्मोन को एक स्थान से दूसरे स्थान तक पहुँचाने की प्रक्रिया परिवहन कहलाती है।
+</div>
+
+<p>बहुकोशिकीय जीवों में सभी कोशिकाएँ सीधे बाहरी वातावरण से पदार्थ प्राप्त नहीं कर सकतीं। इसलिए परिवहन तंत्र आवश्यक होता है।</p>
+</section>
+
+<section class="note-card" id="blood">
+<h2>9. रक्त एवं परिसंचरण तंत्र (Blood and Circulation)</h2>
+
+<h3>रक्त के मुख्य घटक</h3>
+<ul>
+<li><strong>प्लाज्मा:</strong> रक्त का तरल भाग, जो विभिन्न पदार्थों का परिवहन करता है।</li>
+<li><strong>लाल रक्त कणिकाएँ (RBC):</strong> हीमोग्लोबिन की सहायता से ऑक्सीजन का परिवहन करती हैं।</li>
+<li><strong>श्वेत रक्त कणिकाएँ (WBC):</strong> शरीर को संक्रमण से बचाने में मदद करती हैं।</li>
+<li><strong>प्लेटलेट्स:</strong> रक्त का थक्का जमाने में सहायता करते हैं।</li>
+</ul>
+
+<h3>मानव हृदय (Human Heart)</h3>
+<p>हृदय एक पेशीय अंग है, जो रक्त को पूरे शरीर में पंप करता है। मानव हृदय में चार कक्ष होते हैं:</p>
+<ol>
+<li>दायाँ आलिंद</li>
+<li>दायाँ निलय</li>
+<li>बायाँ आलिंद</li>
+<li>बायाँ निलय</li>
+</ol>
+
+<h3>दोहरा परिसंचरण (Double Circulation)</h3>
+<p>मनुष्य में एक पूर्ण चक्र के दौरान रक्त हृदय से दो बार गुजरता है। इसे दोहरा परिसंचरण कहते हैं।</p>
+<ul>
+<li><strong>फुफ्फुसीय परिसंचरण:</strong> हृदय से फेफड़ों और फिर हृदय तक रक्त का प्रवाह।</li>
+<li><strong>दैहिक परिसंचरण:</strong> हृदय से शरीर के विभिन्न अंगों और फिर हृदय तक रक्त का प्रवाह।</li>
+</ul>
+
+<div class="important">
+<strong>याद रखें:</strong> मनुष्य का हृदय चार कक्षों वाला होता है। इससे ऑक्सीजन युक्त और ऑक्सीजन रहित रक्त अलग-अलग बने रहते हैं।
+</div>
+</section>
+
+<section class="note-card" id="plants-transport">
+<h2>10. पौधों में परिवहन (Transportation in Plants)</h2>
+
+<h3>जाइलम (Xylem)</h3>
+<p>जाइलम जड़ों से जल और खनिज लवणों को पौधे के अन्य भागों तक पहुँचाता है।</p>
+
+<h3>फ्लोएम (Phloem)</h3>
+<p>फ्लोएम पत्तियों में बने भोजन को पौधे के अन्य भागों तक पहुँचाता है। इसमें भोजन का परिवहन आवश्यकता के अनुसार दोनों दिशाओं में हो सकता है।</p>
+
+<h3>वाष्पोत्सर्जन (Transpiration)</h3>
+<div class="definition">
+पौधों के हवाई भागों, विशेषकर पत्तियों के रंध्रों से जल का वाष्प के रूप में बाहर निकलना वाष्पोत्सर्जन कहलाता है।
+</div>
+<p>वाष्पोत्सर्जन से जल के ऊपर की ओर खिंचाव में सहायता मिलती है और पौधे का तापमान नियंत्रित रहता है।</p>
+
+<div class="example">
+<strong>उदाहरण:</strong> गर्म और शुष्क परिस्थितियों में वाष्पोत्सर्जन की दर सामान्यतः बढ़ सकती है।
+</div>
+</section>
+
+<section class="note-card" id="excretion">
+<h2>11. उत्सर्जन (Excretion)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> शरीर में बनने वाले हानिकारक या अनावश्यक उपापचयी अपशिष्ट पदार्थों को बाहर निकालने की प्रक्रिया उत्सर्जन कहलाती है।
+</div>
+
+<h3>उत्सर्जन की आवश्यकता</h3>
+<ul>
+<li>हानिकारक अपशिष्ट पदार्थों को बाहर निकालना।</li>
+<li>शरीर में जल और लवण का संतुलन बनाए रखना।</li>
+<li>आंतरिक वातावरण को संतुलित रखना।</li>
+</ul>
+</section>
+
+<section class="note-card" id="kidney">
+<h2>12. मानव उत्सर्जन तंत्र (Human Excretory System)</h2>
+
+<h3>मुख्य अंग</h3>
+<ol>
+<li><strong>वृक्क (Kidneys):</strong> रक्त को छानकर मूत्र बनाने में मदद करते हैं।</li>
+<li><strong>मूत्रवाहिनी (Ureters):</strong> मूत्र को वृक्क से मूत्राशय तक पहुँचाती हैं।</li>
+<li><strong>मूत्राशय (Urinary Bladder):</strong> मूत्र को कुछ समय के लिए जमा करता है।</li>
+<li><strong>मूत्रमार्ग (Urethra):</strong> मूत्र को शरीर से बाहर निकालता है।</li>
+</ol>
+
+<h3>नेफ्रॉन (Nephron)</h3>
+<div class="definition">
+नेफ्रॉन वृक्क की संरचनात्मक एवं क्रियात्मक इकाई है।
+</div>
+
+<h3>नेफ्रॉन के मुख्य भाग</h3>
+<ul>
+<li>ग्लोमेरुलस</li>
+<li>बोमैन कैप्सूल</li>
+<li>वृक्क नलिका</li>
+</ul>
+
+<h3>मूत्र बनने की प्रक्रिया</h3>
+<ol>
+<li><strong>निस्यंदन:</strong> रक्त का छनना।</li>
+<li><strong>पुनःअवशोषण:</strong> उपयोगी पदार्थों और आवश्यक जल का रक्त में वापस जाना।</li>
+<li><strong>स्रवण:</strong> कुछ अतिरिक्त अपशिष्ट पदार्थों का नलिका में छोड़ा जाना।</li>
+</ol>
+
+<div class="important">
+<strong>महत्वपूर्ण:</strong> स्वस्थ मनुष्य में सामान्यतः दो वृक्क होते हैं। नेफ्रॉन रक्त के निस्यंदन और मूत्र निर्माण में महत्वपूर्ण भूमिका निभाता है।
+</div>
+</section>
+
+<section class="note-card" id="questions">
+<h2>13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<p><strong>प्रश्न 1:</strong> जैव प्रक्रम किसे कहते हैं?</p>
+<p><strong>उत्तर:</strong> जीवों को जीवित रखने वाली आवश्यक क्रियाएँ जैव प्रक्रम कहलाती हैं।</p>
+
+<p><strong>प्रश्न 2:</strong> प्रकाश संश्लेषण क्या है?</p>
+<p><strong>उत्तर:</strong> वह प्रक्रिया जिसमें हरे पौधे सूर्य के प्रकाश और क्लोरोफिल की सहायता से जल तथा कार्बन डाइऑक्साइड से भोजन बनाते हैं, प्रकाश संश्लेषण कहलाती है।</p>
+
+<p><strong>प्रश्न 3:</strong> स्वपोषी और परपोषी पोषण में अंतर बताइए।</p>
+<p><strong>उत्तर:</strong> स्वपोषी जीव अपना भोजन स्वयं बनाते हैं, जबकि परपोषी जीव भोजन के लिए दूसरे जीवों पर निर्भर रहते हैं।</p>
+
+<p><strong>प्रश्न 4:</strong> ATP को ऊर्जा मुद्रा क्यों कहते हैं?</p>
+<p><strong>उत्तर:</strong> ATP कोशिका में ऊर्जा को संग्रहित और उपलब्ध कराने में सहायता करता है, इसलिए इसे ऊर्जा मुद्रा कहते हैं।</p>
+
+<p><strong>प्रश्न 5:</strong> वायुकोष का क्या कार्य है?</p>
+<p><strong>उत्तर:</strong> वायुकोषों में ऑक्सीजन और कार्बन डाइऑक्साइड का गैसीय आदान-प्रदान होता है।</p>
+
+<p><strong>प्रश्न 6:</strong> रक्त के चार मुख्य घटक कौन-कौन से हैं?</p>
+<p><strong>उत्तर:</strong> प्लाज्मा, लाल रक्त कणिकाएँ, श्वेत रक्त कणिकाएँ और प्लेटलेट्स।</p>
+
+<p><strong>प्रश्न 7:</strong> जाइलम और फ्लोएम का कार्य क्या है?</p>
+<p><strong>उत्तर:</strong> जाइलम जल और खनिजों का परिवहन करता है, जबकि फ्लोएम भोजन का परिवहन करता है।</p>
+
+<p><strong>प्रश्न 8:</strong> नेफ्रॉन क्या है?</p>
+<p><strong>उत्तर:</strong> नेफ्रॉन वृक्क की संरचनात्मक एवं क्रियात्मक इकाई है।</p>
+
+<p><strong>प्रश्न 9:</strong> दोहरा परिसंचरण किसे कहते हैं?</p>
+<p><strong>उत्तर:</strong> जब एक पूर्ण चक्र में रक्त हृदय से दो बार गुजरता है, तो उसे दोहरा परिसंचरण कहते हैं।</p>
+
+<p><strong>प्रश्न 10:</strong> उत्सर्जन क्यों आवश्यक है?</p>
+<p><strong>उत्तर:</strong> शरीर से अपशिष्ट पदार्थों को निकालने और आंतरिक संतुलन बनाए रखने के लिए उत्सर्जन आवश्यक है।</p>
+</section>
+
+<section class="note-card" id="quiz">
+<h2>14. अपना ज्ञान जाँचें – MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<strong>1. जीवन को बनाए रखने वाली आवश्यक क्रियाएँ क्या कहलाती हैं?</strong>
+<label><input type="radio" name="q1" value="a"> प्रजनन</label>
+<label><input type="radio" name="q1" value="b"> जैव प्रक्रम</label>
+<label><input type="radio" name="q1" value="c"> उत्सर्जन</label>
+<label><input type="radio" name="q1" value="d"> गति</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>2. प्रकाश संश्लेषण के लिए हरे पौधों में कौन-सा वर्णक आवश्यक है?</strong>
+<label><input type="radio" name="q2" value="a"> क्लोरोफिल</label>
+<label><input type="radio" name="q2" value="b"> हीमोग्लोबिन</label>
+<label><input type="radio" name="q2" value="c"> इंसुलिन</label>
+<label><input type="radio" name="q2" value="d"> पेप्सिन</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<strong>3. मानव में भोजन का अधिकतर अवशोषण कहाँ होता है?</strong>
+<label><input type="radio" name="q3" value="a"> आमाशय</label>
+<label><input type="radio" name="q3" value="b"> बड़ी आँत</label>
+<label><input type="radio" name="q3" value="c"> छोटी आँत</label>
+<label><input type="radio" name="q3" value="d"> ग्रासनली</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<strong>4. कोशिका की ऊर्जा मुद्रा किसे कहते हैं?</strong>
+<label><input type="radio" name="q4" value="a"> DNA</label>
+<label><input type="radio" name="q4" value="b"> ATP</label>
+<label><input type="radio" name="q4" value="c"> RNA</label>
+<label><input type="radio" name="q4" value="d"> HCl</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<strong>5. मनुष्य के हृदय में कितने कक्ष होते हैं?</strong>
+<label><input type="radio" name="q5" value="a"> दो</label>
+<label><input type="radio" name="q5" value="b"> तीन</label>
+<label><input type="radio" name="q5" value="c"> पाँच</label>
+<label><input type="radio" name="q5" value="d"> चार</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>6. रक्त में ऑक्सीजन का परिवहन मुख्यतः कौन करता है?</strong>
+<label><input type="radio" name="q6" value="a"> लाल रक्त कणिकाएँ</label>
+<label><input type="radio" name="q6" value="b"> प्लेटलेट्स</label>
+<label><input type="radio" name="q6" value="c"> प्लाज्मा प्रोटीन</label>
+<label><input type="radio" name="q6" value="d"> श्वेत रक्त कणिकाएँ</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<strong>7. पौधों में जल का परिवहन कौन करता है?</strong>
+<label><input type="radio" name="q7" value="a"> फ्लोएम</label>
+<label><input type="radio" name="q7" value="b"> रंध्र</label>
+<label><input type="radio" name="q7" value="c"> जाइलम</label>
+<label><input type="radio" name="q7" value="d"> क्लोरोफिल</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<strong>8. वृक्क की संरचनात्मक एवं क्रियात्मक इकाई क्या है?</strong>
+<label><input type="radio" name="q8" value="a"> न्यूरॉन</label>
+<label><input type="radio" name="q8" value="b"> नेफ्रॉन</label>
+<label><input type="radio" name="q8" value="c"> वायुकोष</label>
+<label><input type="radio" name="q8" value="d"> विलस</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<strong>9. रक्त का थक्का जमाने में कौन सहायता करता है?</strong>
+<label><input type="radio" name="q9" value="a"> RBC</label>
+<label><input type="radio" name="q9" value="b"> WBC</label>
+<label><input type="radio" name="q9" value="c"> प्लाज्मा</label>
+<label><input type="radio" name="q9" value="d"> प्लेटलेट्स</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>10. पौधों में भोजन का परिवहन कौन करता है?</strong>
+<label><input type="radio" name="q10" value="a"> फ्लोएम</label>
+<label><input type="radio" name="q10" value="b"> जाइलम</label>
+<label><input type="radio" name="q10" value="c"> जड़</label>
+<label><input type="radio" name="q10" value="d"> रंध्र</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#64748b">Reset</button>
+
+<div id="result" class="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+    <a href="biology10.html" class="preview-btn">⬅ Preview</a>
+    <a href="biology10.html" class="home-btn">🏠 All Chapters</a>
+    <a href="biology10-chapter-02.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    let questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+
+    questions.forEach(question=>{
+        let correct=question.dataset.answer;
+        let selected=question.querySelector("input:checked");
+        let labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            let input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+
+            if(selected && input===selected && input.value!==correct){
+                label.classList.add("wrong-answer");
+            }
+        });
+
+        if(selected && selected.value===correct){
+            score++;
+        }
+    });
+
+    let result=document.getElementById("result");
+    result.innerHTML="आपका स्कोर: "+score+"/10";
+
+    if(score>=8){
+        result.style.background="#dcfce7";
+        result.style.color="#166534";
+        result.innerHTML+=" — शानदार! बहुत अच्छा प्रदर्शन।";
+    }else if(score>=5){
+        result.style.background="#fef3c7";
+        result.style.color="#92400e";
+        result.innerHTML+=" — अच्छा प्रयास! Notes दोबारा पढ़ें।";
+    }else{
+        result.style.background="#fee2e2";
+        result.style.color="#991b1b";
+        result.innerHTML+=" — अभ्यास जारी रखें। आप बेहतर कर सकते हैं।";
+    }
+}
+
+function resetQuiz(){
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

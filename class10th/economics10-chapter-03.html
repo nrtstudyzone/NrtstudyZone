@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मुद्रा, बचत एवं साख | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#263238;line-height:1.7}
+header{text-align:center;padding:32px 15px;background:linear-gradient(135deg,#4338ca,#7c3aed,#db2777);color:white;border-bottom:6px solid #facc15}
+header h1{margin:0;font-size:29px;color:white}
+header p{margin:7px 0 0;color:white}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#4338ca;color:white;border:0;padding:10px 14px;border-radius:7px;font-size:21px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow-y:auto;background:#172554;color:white;padding:65px 15px 20px;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;text-align:center}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;margin:7px 0;background:#263b75;border-radius:7px}
+.sidebar a:hover{background:#7c3aed}
+.container{max-width:1000px;margin:25px auto;padding:0 15px}
+.topic{background:white;padding:18px;margin:22px 0;border-radius:10px;box-shadow:0 3px 12px #00000012}
+.module-title{font-size:23px;color:white;background:linear-gradient(90deg,#2563eb,#7c3aed);padding:13px 15px;border-left:7px solid #facc15;border-radius:7px;margin:0 0 18px}
+.yellow{background:linear-gradient(90deg,#facc15,#fde68a);color:#633c00;padding:10px 14px;font-size:19px;font-weight:bold;border-left:6px solid #e68a00;border-radius:5px;margin:15px 0 10px}
+.green{background:linear-gradient(90deg,#65c957,#b5ec8b);color:#17451a;padding:9px 13px;font-size:17px;font-weight:bold;border-left:5px solid #238b35;border-radius:5px;margin:15px 0 9px}
+.note{background:#fff;padding:10px 12px;border-radius:7px}
+.info{background:#eff6ff;border-left:5px solid #2563eb;padding:12px;margin:12px 0;border-radius:6px}
+.important{background:#fff7ed;border-left:5px solid #f97316;padding:12px;margin:12px 0;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f8fafc;padding:12px;margin:12px 0;border-radius:7px;border-left:4px solid #7c3aed}
+.quiz-question{background:#f8fafc;padding:15px;margin:15px 0;border-radius:8px;border:1px solid #ddd}
+.quiz-question label{display:block;padding:8px;margin:6px 0;background:#fff;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.submit-btn,.reset-btn{border:0;padding:12px 20px;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+.submit-btn{background:#16a34a}
+.reset-btn{background:#64748b}
+.result{font-size:19px;font-weight:bold;margin-top:15px}
+.chapter-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:145px;text-align:center;text-decoration:none;color:white;padding:12px;border-radius:8px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{text-align:center;padding:18px;background:#172554;color:white;margin-top:30px}
+@media(max-width:600px){header h1{font-size:23px}.module-title{font-size:20px}.chapter-navigation{flex-direction:column}.chapter-navigation a{width:100%}table{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. मुद्रा का अर्थ एवं विकास</a>
+<a href="#topic2">2. मुद्रा के कार्य</a>
+<a href="#topic3">3. मुद्रा के प्रकार</a>
+<a href="#topic4">4. बैंक और उनके कार्य</a>
+<a href="#topic5">5. बचत का अर्थ एवं महत्व</a>
+<a href="#topic6">6. साख का अर्थ एवं प्रकार</a>
+<a href="#topic7">7. ऋण के स्रोत</a>
+<a href="#topic8">8. स्वयं सहायता समूह</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#quiz">10. MCQ टेस्ट</a>
+</aside>
+
+<header>
+<h1>मुद्रा, बचत एवं साख</h1>
+<p>Chapter 03 | Money, Savings and Credit</p>
+<p><b>NRT Study Zone – Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<section class="topic" id="topic1">
+<h2 class="module-title">📘 1. मुद्रा का अर्थ एवं विकास</h2>
+
+<h3 class="yellow">मुद्रा किसे कहते हैं?</h3>
+<div class="note">
+<p>मुद्रा वह वस्तु या माध्यम है जिसे सामान्य रूप से वस्तुओं और सेवाओं के खरीदने-बेचने तथा भुगतान करने के लिए स्वीकार किया जाता है।</p>
+<div class="info"><b>सरल भाषा में:</b> जिस माध्यम से हम बाजार में सामान खरीदते हैं और भुगतान करते हैं, उसे मुद्रा कहते हैं। जैसे रुपये और पैसे।</div>
+</div>
+
+<h3 class="yellow">मुद्रा का विकास</h3>
+<div class="note">
+<p>आज मुद्रा का उपयोग करना बहुत आसान है, लेकिन प्राचीन समय में लोग वस्तुओं का लेन-देन वस्तुओं से ही करते थे। मुद्रा का विकास धीरे-धीरे हुआ।</p>
+
+<h3 class="green">1. वस्तु विनिमय प्रणाली</h3>
+<p>जब एक वस्तु के बदले दूसरी वस्तु का आदान-प्रदान किया जाता है, तो इसे वस्तु विनिमय प्रणाली कहते हैं।</p>
+<div class="info"><b>उदाहरण:</b> किसान गेहूँ देकर बदले में कपड़ा प्राप्त करता था।</div>
+
+<h3 class="green">2. धातु मुद्रा</h3>
+<p>वस्तु विनिमय की कठिनाइयों को दूर करने के लिए सोना, चाँदी, ताँबा जैसी धातुओं के सिक्कों का उपयोग शुरू हुआ।</p>
+
+<h3 class="green">3. कागजी मुद्रा</h3>
+<p>धातु के सिक्कों के स्थान पर कागज के नोटों का उपयोग बढ़ा। इससे अधिक धन को ले जाना और भुगतान करना आसान हुआ।</p>
+
+<h3 class="green">4. आधुनिक मुद्रा</h3>
+<p>आज नोटों और सिक्कों के साथ-साथ बैंक जमा, चेक, कार्ड और डिजिटल भुगतान का भी उपयोग किया जाता है।</p>
+</div>
+
+<h3 class="yellow">वस्तु विनिमय प्रणाली की कठिनाइयाँ</h3>
+<div class="note">
+<ul>
+<li>आवश्यकताओं का दोहरा संयोग होना जरूरी था।</li>
+<li>वस्तुओं के मूल्य का सही निर्धारण कठिन था।</li>
+<li>वस्तुओं को लंबे समय तक सुरक्षित रखना मुश्किल था।</li>
+<li>वस्तुओं को छोटे भागों में बाँटना आसान नहीं था।</li>
+<li>बड़े लेन-देन में कठिनाई होती थी।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>याद रखें:</b> मुद्रा ने वस्तुओं और सेवाओं के लेन-देन को आसान और सुविधाजनक बनाया।
+</div>
+</section>
+
+<section class="topic" id="topic2">
+<h2 class="module-title">📘 2. मुद्रा के कार्य</h2>
+
+<h3 class="yellow">मुद्रा के प्रमुख कार्य</h3>
+<div class="note">
+<h3 class="green">1. विनिमय का माध्यम</h3>
+<p>मुद्रा के माध्यम से वस्तुओं और सेवाओं को आसानी से खरीदा और बेचा जा सकता है।</p>
+
+<h3 class="green">2. मूल्य का मापक</h3>
+<p>मुद्रा के द्वारा अलग-अलग वस्तुओं और सेवाओं के मूल्य को रुपये में मापा जाता है।</p>
+
+<h3 class="green">3. मूल्य का संचय</h3>
+<p>मुद्रा को भविष्य की जरूरतों के लिए बचाकर रखा जा सकता है।</p>
+
+<h3 class="green">4. भुगतान का स्थगित मान</h3>
+<p>भविष्य में किए जाने वाले भुगतान और ऋण चुकाने का हिसाब मुद्रा में रखा जा सकता है।</p>
+</div>
+
+<h3 class="yellow">मुद्रा के महत्व</h3>
+<div class="note">
+<ul>
+<li>व्यापार को सरल बनाती है।</li>
+<li>बचत करने में मदद करती है।</li>
+<li>वस्तुओं के मूल्य की तुलना आसान बनाती है।</li>
+<li>ऋण और भुगतान में सुविधा देती है।</li>
+<li>आर्थिक गतिविधियों को बढ़ावा देती है।</li>
+</ul>
+</div>
+</section>
+
+<section class="topic" id="topic3">
+<h2 class="module-title">📘 3. मुद्रा के प्रकार</h2>
+
+<h3 class="yellow">मुद्रा के प्रमुख प्रकार</h3>
+<div class="note">
+<h3 class="green">1. धातु मुद्रा</h3>
+<p>सोना, चाँदी, ताँबा आदि धातुओं से बने सिक्कों को धातु मुद्रा कहते हैं।</p>
+
+<h3 class="green">2. कागजी मुद्रा</h3>
+<p>सरकार या अधिकृत केंद्रीय बैंक द्वारा जारी किए गए नोट कागजी मुद्रा कहलाते हैं। भारत में भारतीय रिजर्व बैंक अधिकांश बैंक नोट जारी करता है।</p>
+
+<h3 class="green">3. बैंक मुद्रा</h3>
+<p>बैंकों में जमा धन का उपयोग चेक, बैंक ड्राफ्ट और अन्य बैंकिंग माध्यमों से भुगतान के लिए किया जा सकता है। इसे बैंक मुद्रा कहा जाता है।</p>
+
+<h3 class="green">4. प्लास्टिक मुद्रा</h3>
+<p>डेबिट कार्ड और क्रेडिट कार्ड जैसे कार्डों के माध्यम से भुगतान करने की सुविधा को सामान्य रूप से प्लास्टिक मुद्रा कहा जाता है।</p>
+
+<h3 class="green">5. डिजिटल मुद्रा भुगतान</h3>
+<p>मोबाइल और इंटरनेट की सहायता से डिजिटल माध्यमों द्वारा भुगतान करना डिजिटल भुगतान कहलाता है। जैसे UPI और मोबाइल बैंकिंग।</p>
+</div>
+
+<h3 class="yellow">डिजिटल भुगतान के लाभ</h3>
+<div class="note">
+<ul>
+<li>भुगतान जल्दी किया जा सकता है।</li>
+<li>नकद धन साथ रखने की आवश्यकता कम होती है।</li>
+<li>लेन-देन का रिकॉर्ड मिल सकता है।</li>
+<li>दूर बैठे व्यक्ति को भी भुगतान किया जा सकता है।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>सावधानी:</b> अपना ATM PIN, OTP और बैंक पासवर्ड किसी के साथ साझा नहीं करना चाहिए।
+</div>
+</section>
+
+<section class="topic" id="topic4">
+<h2 class="module-title">📘 4. बैंक और उनके कार्य</h2>
+
+<h3 class="yellow">बैंक किसे कहते हैं?</h3>
+<div class="note">
+<p>बैंक एक वित्तीय संस्था है जो लोगों से जमा स्वीकार करती है और जरूरतमंद व्यक्तियों तथा संस्थाओं को नियमों के अनुसार ऋण देती है। बैंक भुगतान और धन हस्तांतरण की सुविधाएँ भी प्रदान करते हैं।</p>
+</div>
+
+<h3 class="yellow">बैंकों के प्रमुख कार्य</h3>
+<div class="note">
+<h3 class="green">1. जमा स्वीकार करना</h3>
+<p>बैंक लोगों की बचत को सुरक्षित रखने के लिए विभिन्न प्रकार के खाते उपलब्ध कराते हैं।</p>
+
+<h3 class="green">2. ऋण देना</h3>
+<p>बैंक व्यक्तियों, किसानों और व्यापारियों को जरूरत के अनुसार ऋण प्रदान करते हैं।</p>
+
+<h3 class="green">3. धन का हस्तांतरण</h3>
+<p>बैंक एक स्थान से दूसरे स्थान पर धन भेजने की सुविधा देते हैं।</p>
+
+<h3 class="green">4. भुगतान की सुविधा</h3>
+<p>बैंक चेक, कार्ड, UPI और अन्य माध्यमों से भुगतान की सुविधा देते हैं।</p>
+
+<h3 class="green">5. बचत को प्रोत्साहन</h3>
+<p>बैंक लोगों को अपनी आय का कुछ हिस्सा जमा करने के लिए प्रोत्साहित करते हैं।</p>
+</div>
+
+<h3 class="yellow">बैंक में जमा के प्रमुख प्रकार</h3>
+<table>
+<tr>
+<th>खाता</th>
+<th>मुख्य विशेषता</th>
+</tr>
+<tr>
+<td>बचत खाता</td>
+<td>व्यक्तियों की बचत जमा करने के लिए।</td>
+</tr>
+<tr>
+<td>चालू खाता</td>
+<td>व्यापार और अधिक लेन-देन के लिए।</td>
+</tr>
+<tr>
+<td>सावधि जमा खाता</td>
+<td>निश्चित अवधि के लिए धन जमा करना।</td>
+</tr>
+<tr>
+<td>आवर्ती जमा खाता</td>
+<td>नियमित अंतराल पर निश्चित राशि जमा करना।</td>
+</tr>
+</table>
+
+<h3 class="yellow">भारतीय रिजर्व बैंक</h3>
+<div class="note">
+<p>भारतीय रिजर्व बैंक (RBI) भारत का केंद्रीय बैंक है। इसकी स्थापना 1 अप्रैल 1935 को हुई थी। इसका मुख्य कार्य देश की मुद्रा और बैंकिंग व्यवस्था को नियंत्रित तथा व्यवस्थित करना है।</p>
+<ul>
+<li>मौद्रिक नीति का संचालन करना।</li>
+<li>बैंकों का नियमन और निगरानी करना।</li>
+<li>मुद्रा जारी करने का कार्य करना।</li>
+<li>देश के विदेशी मुद्रा भंडार का प्रबंधन करना।</li>
+</ul>
+</div>
+</section>
+
+<section class="topic" id="topic5">
+<h2 class="module-title">📘 5. बचत का अर्थ एवं महत्व</h2>
+
+<h3 class="yellow">बचत किसे कहते हैं?</h3>
+<div class="note">
+<p>आय का वह हिस्सा जिसे वर्तमान खर्चों को पूरा करने के बाद भविष्य की आवश्यकताओं के लिए सुरक्षित रखा जाता है, बचत कहलाता है।</p>
+<div class="info"><b>सूत्र:</b> बचत = कुल आय − कुल उपभोग व्यय</div>
+</div>
+
+<h3 class="yellow">बचत का उदाहरण</h3>
+<div class="note">
+<p>यदि किसी परिवार की मासिक आय 20,000 रुपये है और उसका मासिक खर्च 16,000 रुपये है, तो:</p>
+<p>बचत = 20,000 − 16,000</p>
+<p><b>मासिक बचत = 4,000 रुपये</b></p>
+</div>
+
+<h3 class="yellow">बचत का महत्व</h3>
+<div class="note">
+<ul>
+<li>भविष्य की जरूरतों को पूरा करने में मदद करती है।</li>
+<li>आपातकालीन परिस्थितियों में उपयोगी होती है।</li>
+<li>बच्चों की शिक्षा और परिवार की योजनाओं में सहायता करती है।</li>
+<li>निवेश के लिए धन उपलब्ध कराती है।</li>
+<li>आर्थिक सुरक्षा बढ़ाती है।</li>
+</ul>
+</div>
+
+<h3 class="green">बचत के प्रमुख माध्यम</h3>
+<div class="note">
+<ul>
+<li>बैंक बचत खाता।</li>
+<li>आवर्ती जमा और सावधि जमा।</li>
+<li>डाकघर की बचत योजनाएँ।</li>
+<li>सरकार द्वारा संचालित छोटी बचत योजनाएँ।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>याद रखें:</b> बचत का अर्थ केवल पैसा जमा करना नहीं है, बल्कि आय और खर्च में संतुलन बनाना भी है।
+</div>
+</section>
+
+<section class="topic" id="topic6">
+<h2 class="module-title">📘 6. साख का अर्थ एवं प्रकार</h2>
+
+<h3 class="yellow">साख किसे कहते हैं?</h3>
+<div class="note">
+<p>जब कोई व्यक्ति या संस्था किसी दूसरे व्यक्ति को इस विश्वास पर धन या वस्तु उधार देती है कि वह भविष्य में उसे वापस कर देगा, तो इस व्यवस्था को साख कहते हैं।</p>
+<div class="info"><b>सरल भाषा में:</b> उधार लेने और उसे तय समय पर वापस करने के विश्वास पर आधारित व्यवस्था साख कहलाती है।</div>
+</div>
+
+<h3 class="yellow">साख के प्रमुख प्रकार</h3>
+<div class="note">
+<h3 class="green">1. औपचारिक साख</h3>
+<p>बैंक और सहकारी समितियों जैसी पंजीकृत वित्तीय संस्थाओं से मिलने वाला ऋण औपचारिक साख कहलाता है।</p>
+
+<h3 class="green">2. अनौपचारिक साख</h3>
+<p>साहूकारों, व्यापारियों, रिश्तेदारों या मित्रों से लिया गया ऋण अनौपचारिक साख कहलाता है।</p>
+</div>
+
+<h3 class="yellow">औपचारिक और अनौपचारिक साख में अंतर</h3>
+<table>
+<tr>
+<th>आधार</th>
+<th>औपचारिक साख</th>
+<th>अनौपचारिक साख</th>
+</tr>
+<tr>
+<td>स्रोत</td>
+<td>बैंक और सहकारी समितियाँ</td>
+<td>साहूकार, व्यापारी, मित्र आदि</td>
+</tr>
+<tr>
+<td>नियंत्रण</td>
+<td>नियमों और संस्थागत निगरानी के अंतर्गत</td>
+<td>सामान्यतः प्रत्यक्ष संस्थागत नियंत्रण कम</td>
+</tr>
+<tr>
+<td>ब्याज</td>
+<td>नियमों के अनुसार निर्धारित</td>
+<td>अलग-अलग और कभी-कभी अधिक</td>
+</tr>
+<tr>
+<td>उदाहरण</td>
+<td>बैंक ऋण</td>
+<td>साहूकार से उधार</td>
+</tr>
+</table>
+
+<h3 class="yellow">साख की उपयोगिता</h3>
+<div class="note">
+<ul>
+<li>किसान बीज, खाद और कृषि उपकरण खरीद सकते हैं।</li>
+<li>व्यापारी अपना व्यवसाय बढ़ा सकते हैं।</li>
+<li>छोटे उद्योगों को पूँजी मिल सकती है।</li>
+<li>लोग अपनी जरूरी आवश्यकताओं को पूरा कर सकते हैं।</li>
+</ul>
+</div>
+</section>
+
+<section class="topic" id="topic7">
+<h2 class="module-title">📘 7. ऋण के स्रोत</h2>
+
+<h3 class="yellow">ऋण किसे कहते हैं?</h3>
+<div class="note">
+<p>जब कोई व्यक्ति या संस्था किसी दूसरे व्यक्ति या संस्था से निश्चित शर्तों पर धन उधार लेती है और उसे भविष्य में वापस करने का वादा करती है, तो इसे ऋण कहते हैं।</p>
+</div>
+
+<h3 class="yellow">ऋण के प्रमुख स्रोत</h3>
+<div class="note">
+<h3 class="green">1. बैंक</h3>
+<p>बैंक कृषि, शिक्षा, आवास, व्यवसाय और अन्य आवश्यकताओं के लिए नियमों के अनुसार ऋण प्रदान करते हैं।</p>
+
+<h3 class="green">2. सहकारी समितियाँ</h3>
+<p>सहकारी समितियाँ अपने सदस्यों को कृषि और अन्य जरूरतों के लिए ऋण उपलब्ध करा सकती हैं।</p>
+
+<h3 class="green">3. साहूकार</h3>
+<p>साहूकार निजी रूप से लोगों को धन उधार देते हैं। इनके ऋण पर ब्याज की शर्तें अलग-अलग हो सकती हैं।</p>
+
+<h3 class="green">4. व्यापारी और नियोक्ता</h3>
+<p>कुछ परिस्थितियों में व्यापारी या नियोक्ता भी लोगों को उधार या अग्रिम धन देते हैं।</p>
+
+<h3 class="green">5. मित्र और रिश्तेदार</h3>
+<p>लोग अपनी जरूरत के समय परिचितों और रिश्तेदारों से भी धन उधार ले सकते हैं।</p>
+</div>
+
+<h3 class="yellow">ऋण की शर्तें</h3>
+<div class="note">
+<p>ऋण लेते समय सामान्यतः निम्नलिखित शर्तें हो सकती हैं:</p>
+<ul>
+<li><b>ब्याज दर:</b> ऋण पर देय अतिरिक्त राशि की दर।</li>
+<li><b>जमानत:</b> ऋण की सुरक्षा के लिए रखी गई संपत्ति या गारंटी।</li>
+<li><b>दस्तावेज:</b> ऋण से जुड़े आवश्यक कागजात।</li>
+<li><b>भुगतान अवधि:</b> ऋण वापस करने के लिए तय समय।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>सावधानी:</b> ऋण लेने से पहले ब्याज दर, कुल भुगतान, समय-सीमा और सभी शर्तों को समझना जरूरी है।
+</div>
+</section>
+
+<section class="topic" id="topic8">
+<h2 class="module-title">📘 8. स्वयं सहायता समूह</h2>
+
+<h3 class="yellow">स्वयं सहायता समूह क्या है?</h3>
+<div class="note">
+<p>स्वयं सहायता समूह (Self Help Group – SHG) सामान्यतः समान आर्थिक और सामाजिक परिस्थितियों वाले लोगों का छोटा समूह होता है। इसके सदस्य नियमित रूप से थोड़ी-थोड़ी बचत करते हैं और जरूरत पड़ने पर समूह के माध्यम से ऋण प्राप्त कर सकते हैं।</p>
+</div>
+
+<h3 class="yellow">स्वयं सहायता समूह के कार्य</h3>
+<div class="note">
+<ul>
+<li>सदस्यों में बचत की आदत विकसित करना।</li>
+<li>जरूरतमंद सदस्यों को समूह से ऋण देना।</li>
+<li>बैंक से जुड़कर वित्तीय सुविधाएँ प्राप्त करना।</li>
+<li>छोटे व्यवसाय और स्वरोजगार को बढ़ावा देना।</li>
+<li>सदस्यों में सहयोग और आत्मनिर्भरता बढ़ाना।</li>
+</ul>
+</div>
+
+<h3 class="green">स्वयं सहायता समूह के लाभ</h3>
+<div class="note">
+<ol>
+<li>कम आय वाले लोगों को वित्तीय सहायता मिल सकती है।</li>
+<li>छोटी बचत को प्रोत्साहन मिलता है।</li>
+<li>सदस्यों में आत्मविश्वास बढ़ता है।</li>
+<li>महिलाओं की आर्थिक भागीदारी को बढ़ावा मिलता है।</li>
+<li>सामूहिक जिम्मेदारी और सहयोग की भावना विकसित होती है।</li>
+</ol>
+</div>
+
+<div class="info">
+<b>उदाहरण:</b> किसी गाँव की 10 महिलाएँ मिलकर स्वयं सहायता समूह बनाती हैं। वे नियमित बचत करती हैं और समूह के नियमों के अनुसार जरूरतमंद सदस्य को ऋण देती हैं।
+</div>
+</section>
+
+<section class="topic" id="topic9">
+<h2 class="module-title">📝 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. मुद्रा किसे कहते हैं?</b>
+<p>उत्तर: मुद्रा वह माध्यम है जिसे वस्तुओं और सेवाओं के खरीदने-बेचने तथा भुगतान करने के लिए सामान्य रूप से स्वीकार किया जाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. वस्तु विनिमय प्रणाली क्या है?</b>
+<p>उत्तर: जब एक वस्तु के बदले दूसरी वस्तु का आदान-प्रदान किया जाता है, तो उसे वस्तु विनिमय प्रणाली कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. वस्तु विनिमय प्रणाली की दो कठिनाइयाँ लिखिए।</b>
+<p>उत्तर: आवश्यकताओं का दोहरा संयोग और वस्तुओं के मूल्य का निर्धारण करने में कठिनाई इसकी दो प्रमुख समस्याएँ थीं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. मुद्रा के चार प्रमुख कार्य कौन-से हैं?</b>
+<p>उत्तर: विनिमय का माध्यम, मूल्य का मापक, मूल्य का संचय और स्थगित भुगतान का मान।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. बैंक किसे कहते हैं?</b>
+<p>उत्तर: बैंक एक वित्तीय संस्था है जो लोगों से जमा स्वीकार करती है और जरूरतमंद व्यक्तियों तथा संस्थाओं को ऋण देती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. भारतीय रिजर्व बैंक की स्थापना कब हुई?</b>
+<p>उत्तर: भारतीय रिजर्व बैंक की स्थापना 1 अप्रैल 1935 को हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. बचत किसे कहते हैं?</b>
+<p>उत्तर: कुल आय में से उपभोग और अन्य खर्च घटाने के बाद बची राशि को बचत कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. बचत का सूत्र लिखिए।</b>
+<p>उत्तर: बचत = कुल आय − कुल उपभोग व्यय।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. साख किसे कहते हैं?</b>
+<p>उत्तर: विश्वास के आधार पर धन या वस्तु उधार देने और भविष्य में वापस प्राप्त करने की व्यवस्था को साख कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. औपचारिक साख के दो स्रोत लिखिए।</b>
+<p>उत्तर: बैंक और सहकारी समितियाँ औपचारिक साख के दो प्रमुख स्रोत हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. अनौपचारिक साख के दो स्रोत लिखिए।</b>
+<p>उत्तर: साहूकार और व्यापारी अनौपचारिक साख के स्रोत हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. ऋण की चार प्रमुख शर्तें कौन-सी हैं?</b>
+<p>उत्तर: ब्याज दर, जमानत, दस्तावेज और भुगतान अवधि ऋण की प्रमुख शर्तें हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. स्वयं सहायता समूह क्या है?</b>
+<p>उत्तर: समान आर्थिक परिस्थितियों वाले लोगों का ऐसा समूह जिसके सदस्य नियमित बचत करते हैं और जरूरत के समय समूह से ऋण प्राप्त कर सकते हैं, स्वयं सहायता समूह कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. स्वयं सहायता समूह का एक लाभ लिखिए।</b>
+<p>उत्तर: यह कम आय वाले लोगों को बचत करने और जरूरत के समय ऋण प्राप्त करने में सहायता करता है।</p>
+</div>
+</section>
+
+<section class="topic" id="quiz">
+<h2 class="module-title">🎯 10. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p><b>निर्देश:</b> प्रत्येक प्रश्न का एक सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+<div id="quiz-container"></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a href="economics10-chapter-02.html" class="preview-btn">⬅ Previous Chapter</a>
+<a href="economics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="economics10-chapter-04.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions=[
+{q:"मुद्रा का मुख्य कार्य क्या है?",o:["विनिमय का माध्यम","केवल सजावट","केवल उत्पादन","केवल बचत"],a:0},
+{q:"वस्तु विनिमय प्रणाली में क्या होता है?",o:["नकद भुगतान","वस्तु के बदले वस्तु","केवल बैंक भुगतान","केवल डिजिटल भुगतान"],a:1},
+{q:"भारत का केंद्रीय बैंक कौन-सा है?",o:["SBI","पंजाब नेशनल बैंक","भारतीय रिजर्व बैंक","ग्रामीण बैंक"],a:2},
+{q:"RBI की स्थापना कब हुई थी?",o:["1947","1935","1950","1969"],a:1},
+{q:"आय में से खर्च घटाने पर क्या प्राप्त होता है?",o:["ऋण","कर","बचत","जुर्माना"],a:2},
+{q:"बैंक का एक प्रमुख कार्य क्या है?",o:["जमा स्वीकार करना","फसल उगाना","सड़क बनाना","कपड़ा बनाना"],a:0},
+{q:"बैंक और सहकारी समितियाँ किस साख के स्रोत हैं?",o:["अनौपचारिक","औपचारिक","निजी साहूकारी","इनमें से कोई नहीं"],a:1},
+{q:"साहूकार किस साख का स्रोत है?",o:["औपचारिक","अनौपचारिक","सरकारी","अंतरराष्ट्रीय"],a:1},
+{q:"SHG का पूरा नाम क्या है?",o:["Small Home Group","Self Help Group","Social Health Group","State Help Group"],a:1},
+{q:"ऋण की एक प्रमुख शर्त क्या है?",o:["ब्याज दर","मौसम","त्योहार","भाषा"],a:0}
+];
+
+function loadQuiz(){
+    const box=document.getElementById("quiz-container");
+    box.innerHTML="";
+    questions.forEach((item,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+        <b>प्रश्न ${i+1}. ${item.q}</b>`;
+        item.o.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+            <input type="radio" name="q${i}" value="${j}">
+            ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+        html+="</div>";
+        box.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+    questions.forEach((item,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+        item.o.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+            if(j===item.a){label.classList.add("correct");}
+        });
+        if(selected){
+            if(Number(selected.value)===item.a){score++;}
+            else{
+                document.getElementById(`label${i}_${selected.value}`).classList.add("wrong");
+            }
+        }
+    });
+    document.getElementById("result").innerText=`आपका स्कोर: ${score} / ${questions.length}`;
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+    document.querySelectorAll(".quiz-question label").forEach(label=>label.classList.remove("correct","wrong"));
+    document.getElementById("result").innerText="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polythene Bag | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#e0f2fe,#dcfce7,#fff7ed);
+    color:#243047;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(120deg,#064e3b,#0d9488,#2563eb);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+    box-shadow:0 4px 15px #0002;
+}
+header h1{font-size:28px}
+header p{font-size:14px;margin-top:5px}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#047857;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #0003;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:linear-gradient(180deg,#064e3b,#047857,#0e7490);
+    color:white;
+    padding:70px 18px 25px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+    box-shadow:4px 0 15px #0003;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    text-align:center;
+    margin-bottom:18px;
+    color:#fef08a;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 12px;
+    margin:7px 0;
+    background:#ffffff20;
+    border-radius:9px;
+    transition:.2s;
+}
+.sidebar a:hover{
+    background:#ecfeff;
+    color:#064e3b;
+    transform:translateX(5px);
+}
+
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+
+.card{
+    background:white;
+    margin:20px 0;
+    padding:22px;
+    border-radius:16px;
+    box-shadow:0 5px 18px #064e3b18;
+    border-left:6px solid #10b981;
+}
+.card h2{
+    color:#047857;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{color:#ea580c;margin:12px 0 6px}
+
+.highlight{
+    background:linear-gradient(100deg,#dcfce7,#e0f2fe);
+    padding:13px;
+    border-radius:10px;
+    margin:12px 0;
+}
+.word{
+    background:#ecfdf5;
+    padding:12px;
+    margin:9px 0;
+    border-radius:9px;
+    border-left:4px solid #10b981;
+}
+.qa{
+    background:#eff6ff;
+    padding:13px;
+    margin:12px 0;
+    border-radius:10px;
+}
+.qa b{color:#075985}
+
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+
+.quiz-question{
+    background:#f0fdfa;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+    border:1px solid #99f6e4;
+}
+.quiz-question p{
+    font-weight:bold;
+    color:#065f46;
+    margin-bottom:8px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px 10px;
+    margin:6px 0;
+    background:white;
+    border:1px solid #ccfbf1;
+    border-radius:7px;
+    cursor:pointer;
+}
+.quiz-question label:hover{background:#ccfbf1}
+.quiz-question input{margin-right:7px}
+.correct-answer{
+    background:#dcfce7!important;
+    border-color:#16a34a!important;
+}
+.wrong-answer{
+    background:#fee2e2!important;
+    border-color:#dc2626!important;
+}
+
+.submit-btn{
+    background:linear-gradient(100deg,#047857,#0284c7);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:9px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px 5px 0 0;
+}
+.result{
+    margin-top:15px;
+    padding:13px;
+    background:#dcfce7;
+    border-radius:10px;
+    font-weight:bold;
+    display:none;
+}
+.back{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background:#065f46;
+    padding:10px 20px;
+    border-radius:9px;
+    margin:20px 0;
+}
+footer{
+    background:#064e3b;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Poetry Topics</h3>
+    <a href="#intro" onclick="toggleMenu()">🌿 Introduction</a>
+    <a href="#poet" onclick="toggleMenu()">✍️ About the Poet</a>
+    <a href="#theme" onclick="toggleMenu()">💡 Central Theme</a>
+    <a href="#summary" onclick="toggleMenu()">📖 Summary</a>
+    <a href="#hindi" onclick="toggleMenu()">🇮🇳 Hindi Explanation</a>
+    <a href="#comparison" onclick="toggleMenu()">🔍 Hurt and Polythene</a>
+    <a href="#words" onclick="toggleMenu()">🔤 Word Meanings</a>
+    <a href="#features" onclick="toggleMenu()">🎨 Poetic Devices</a>
+    <a href="#points" onclick="toggleMenu()">⭐ Important Points</a>
+    <a href="#short" onclick="toggleMenu()">❓ Short Questions</a>
+    <a href="#long" onclick="toggleMenu()">📝 Long Questions</a>
+    <a href="#revision" onclick="toggleMenu()">⚡ Quick Revision</a>
+    <a href="#quiz" onclick="toggleMenu()">🧠 Online MCQ Test</a>
+</nav>
+
+<header>
+    <h1>🌿 POLYTHENE BAG 🌿</h1>
+    <p>Poetry 03 | Class 10 Bihar Board English</p>
+    <p>NRT DIGITAL CLASSROOM</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>🌿 1. Introduction</h2>
+    <p><b>Polythene Bag</b> is a meaningful poem written by Durga Prasad Panda. The poet discusses the harmful effects of polythene on the environment.</p>
+    <p>He also compares a polythene bag with the feeling of emotional hurt. Just as a polythene bag does not easily disappear, emotional pain may also remain inside a person.</p>
+    <div class="highlight">
+        <b>सरल शब्दों में:</b><br>
+        इस कविता में कवि ने पॉलिथीन से होने वाले प्रदूषण और मनुष्य के मन में छिपे दुख की तुलना की है।
+    </div>
+</section>
+
+<section class="card" id="poet">
+    <h2>✍️ 2. About the Poet</h2>
+    <h3>Durga Prasad Panda</h3>
+    <p>Durga Prasad Panda is an Indian poet associated with Oriya literature. He is also a linguist and writes poetry in English. He sometimes translates poems between Oriya and English.</p>
+    <div class="highlight">
+        <b>याद रखें:</b>
+        <ul>
+            <li>Poet: Durga Prasad Panda</li>
+            <li>Known for: Oriya and English poetry</li>
+            <li>Famous works: Sawarani and Rays</li>
+            <li>Poem: Polythene Bag</li>
+        </ul>
+    </div>
+</section>
+
+<section class="card" id="theme">
+    <h2>💡 3. Central Theme</h2>
+    <p>The central theme of the poem is the harmful nature of polythene and the lasting effect of emotional hurt.</p>
+    <p>The poet explains that polythene does not easily mix with the earth. Similarly, emotional hurt does not disappear easily. A little warmth and kindness may soften the pain, but hidden grief can remain inside.</p>
+    <div class="highlight">
+        <b>मुख्य संदेश:</b><br>
+        हमें पर्यावरण को प्रदूषण से बचाना चाहिए और दूसरों की भावनाओं को समझकर उनके प्रति दयालु होना चाहिए।
+    </div>
+</section>
+
+<section class="card" id="summary">
+    <h2>📖 4. Summary in Easy English</h2>
+    <p>The poet compares emotional hurt to a polythene bag. A polythene bag does not easily dissolve into the earth. When touched, it makes a squeaky noise. When burnt, it gives out a pungent smell. If left carelessly, it pollutes the environment.</p>
+    <p>In the same way, emotional hurt can remain inside a person for a long time. A little warmth, love and kindness may make the hurt feel softer.</p>
+    <p>However, deep inside the person's grief, the pain may continue to grow unnoticed. The polythene bag remains buried, but the pain caused by hurt keeps returning again and again.</p>
+    <div class="highlight">
+        <b>Summary in one line:</b><br>
+        The poem compares non-disappearing polythene with lasting emotional hurt.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>🇮🇳 5. हिंदी में पूरी व्याख्या</h2>
+
+    <h3>🛍️ पॉलिथीन और भावनात्मक चोट</h3>
+    <p>कवि ने इस कविता की शुरुआत में 'Hurt' अर्थात मन की चोट की तुलना पॉलिथीन बैग से की है। पॉलिथीन मिट्टी में आसानी से नष्ट नहीं होती। उसी तरह किसी के द्वारा दी गई भावनात्मक चोट भी मन में लंबे समय तक रह सकती है।</p>
+
+    <h3>🔊 छूने पर आवाज करना</h3>
+    <p>जब पॉलिथीन को छुआ जाता है, तो उससे चरमराने जैसी आवाज आती है। कवि इस उदाहरण से समझाता है कि जब किसी व्यक्ति के पुराने दुख को फिर से छुआ जाता है, तो उसका दर्द दोबारा महसूस हो सकता है।</p>
+
+    <h3>🌫️ जलने पर तीखी गंध</h3>
+    <p>पॉलिथीन जलने पर तीखी और अप्रिय गंध छोड़ती है। कवि इसे मनुष्य के अंदर छिपे गुस्से और दुख से जोड़ता है। जब मन का दर्द बढ़ता है, तो उसका असर व्यवहार पर भी दिखाई दे सकता है।</p>
+
+    <h3>🌍 पर्यावरण को प्रदूषित करना</h3>
+    <p>यदि पॉलिथीन को लापरवाही से फेंक दिया जाए, तो वह पर्यावरण को प्रदूषित करती है। उसी प्रकार मन के दुख को बिना समझे दबाकर रखने से वह व्यक्ति के विचारों और उसके आसपास के वातावरण को प्रभावित कर सकता है।</p>
+
+    <h3>❤️ प्यार और अपनापन</h3>
+    <p>कवि बताता है कि थोड़ी-सी गर्मजोशी और अपनापन मिलने से मन की चोट कुछ कम हो सकती है। प्रेम, दया और समझदारी व्यक्ति को भावनात्मक सहारा देते हैं।</p>
+
+    <h3>😔 छिपा हुआ दर्द</h3>
+    <p>कविता के अंत में कवि बताता है कि दुख कभी-कभी मन के अंदर छिपा रहता है। बाहर से सब सामान्य दिखाई दे सकता है, लेकिन पुरानी चोट का दर्द बार-बार लौट सकता है।</p>
+
+    <div class="highlight">
+        <b>पूरी कविता का सार:</b><br>
+        पॉलिथीन और मन की चोट दोनों लंबे समय तक बने रह सकते हैं। इसलिए पर्यावरण की रक्षा करना और एक-दूसरे की भावनाओं का सम्मान करना जरूरी है।
+    </div>
+</section>
+
+<section class="card" id="comparison">
+    <h2>🔍 6. Hurt and Polythene Bag</h2>
+    <p>The poet compares two different things to explain his message.</p>
+
+    <div class="word">
+        <b>Polythene Bag:</b><br>
+        It does not easily dissolve into the earth.
+    </div>
+    <div class="word">
+        <b>Emotional Hurt:</b><br>
+        It may remain in a person's mind for a long time.
+    </div>
+    <div class="word">
+        <b>Polythene Bag:</b><br>
+        It pollutes the environment when carelessly discarded.
+    </div>
+    <div class="word">
+        <b>Emotional Hurt:</b><br>
+        Unresolved pain may affect a person's thoughts and relationships.
+    </div>
+    <div class="word">
+        <b>Warmth:</b><br>
+        Heat softens polythene, while love and kindness can comfort a hurt person.
+    </div>
+
+    <div class="highlight">
+        <b>ध्यान दें:</b> कविता में पॉलिथीन केवल एक वस्तु नहीं है। यह मनुष्य के अंदर छिपे पुराने दुख का प्रतीक भी है।
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>🔤 7. Word Meanings</h2>
+    <div class="word"><b>Hurt:</b> चोट / मानसिक पीड़ा</div>
+    <div class="word"><b>Dissolved:</b> घुलना / समाप्त होना</div>
+    <div class="word"><b>Crust:</b> बाहरी सतह / पपड़ी</div>
+    <div class="word"><b>Squeaky:</b> चरमराने जैसी तेज आवाज</div>
+    <div class="word"><b>Exudes:</b> बाहर निकालना / छोड़ना</div>
+    <div class="word"><b>Pungent:</b> तीखा / तेज गंध वाला</div>
+    <div class="word"><b>Pollutes:</b> प्रदूषित करता है</div>
+    <div class="word"><b>Warmth:</b> गर्माहट / अपनापन</div>
+    <div class="word"><b>Grief:</b> गहरा दुख</div>
+    <div class="word"><b>Garbage:</b> कचरा</div>
+    <div class="word"><b>Bin:</b> कूड़ेदान</div>
+    <div class="word"><b>Gaze:</b> नजर / दृष्टि</div>
+    <div class="word"><b>Germs:</b> रोगाणु</div>
+    <div class="word"><b>Growing:</b> बढ़ना / विकसित होना</div>
+    <div class="word"><b>Buried:</b> दबा हुआ / दफन</div>
+</section>
+
+<section class="card" id="features">
+    <h2>🎨 8. Poetic Devices</h2>
+
+    <h3>1. Metaphor (रूपक)</h3>
+    <p>The poet directly compares emotional hurt with a polythene bag. This comparison is called a metaphor.</p>
+
+    <h3>2. Extended Metaphor</h3>
+    <p>The comparison between hurt and polythene continues throughout the poem. Therefore, it is an extended metaphor.</p>
+
+    <h3>3. Imagery</h3>
+    <p>The poet uses descriptions of sound, smell and the environment to create pictures in the reader's mind.</p>
+
+    <div class="highlight">
+        <b>Exam Point:</b><br>
+        The most important poetic device in this poem is Metaphor.
+    </div>
+</section>
+
+<section class="card" id="points">
+    <h2>⭐ 9. Important Points for Exam</h2>
+    <ul>
+        <li>The poem is written by Durga Prasad Panda.</li>
+        <li>It deals with environmental pollution.</li>
+        <li>Polythene does not easily dissolve into the earth.</li>
+        <li>A polythene bag makes a squeaky noise when touched.</li>
+        <li>When burnt, it gives out a pungent smell.</li>
+        <li>Carelessly discarded polythene pollutes the environment.</li>
+        <li>The poet compares hurt with a polythene bag.</li>
+        <li>Warmth represents love and kindness.</li>
+        <li>The main poetic device is metaphor.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>❓ 10. Short Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. Who has composed the poem "Polythene Bag"?</b>
+        <p>Ans. The poem "Polythene Bag" has been composed by Durga Prasad Panda.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. Does a polythene bag get dissolved?</b>
+        <p>Ans. No, a polythene bag does not easily dissolve into the earth.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. When does a polythene bag make a noise?</b>
+        <p>Ans. It makes a squeaky noise when touched.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q4. What does it give out when burnt?</b>
+        <p>Ans. It gives out a pungent smell when burnt.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q5. How does polythene affect the environment?</b>
+        <p>Ans. It pollutes the environment when left carelessly.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q6. What does the word "Hurt" stand for?</b>
+        <p>Ans. It stands for emotional pain or suffering.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q7. What does the poet compare with a polythene bag?</b>
+        <p>Ans. The poet compares emotional hurt with a polythene bag.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q8. What does warmth symbolize in the poem?</b>
+        <p>Ans. Warmth symbolizes love, kindness and affection.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q9. What is the meaning of "Grief"?</b>
+        <p>Ans. Grief means deep sorrow or sadness.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q10. What is the main poetic device used in the poem?</b>
+        <p>Ans. Metaphor is the main poetic device used in the poem.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>📝 11. Long Question Answers</h2>
+
+    <div class="qa">
+        <b>Q1. How does a polythene bag pollute our environment?</b>
+        <p>Ans. A polythene bag does not easily dissolve into the earth. When it is thrown carelessly, it remains in the environment for a long time. It creates pollution and can harm soil, animals and other living things. Therefore, we should avoid unnecessary use of polythene and use reusable bags instead.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q2. Why does the poet compare "hurt" with a polythene bag? Give any two reasons.</b>
+        <p>Ans. The poet compares hurt with a polythene bag because both can remain for a long time. A polythene bag does not easily dissolve into the earth, and emotional hurt may not disappear easily from the mind. Secondly, polythene pollutes the environment, while unresolved hurt can affect a person's thoughts and relationships. Thus, the poet uses this comparison to explain the lasting nature of emotional pain.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q3. Explain the message of the poem "Polythene Bag".</b>
+        <p>Ans. The poem gives two important messages. First, polythene is harmful to the environment and should not be thrown carelessly. Second, emotional hurt can remain inside a person for a long time. Love, kindness and understanding can provide comfort. The poem teaches us to protect nature and respect the feelings of others.</p>
+    </div>
+
+    <div class="qa">
+        <b>Q4. What is the significance of warmth in the poem?</b>
+        <p>Ans. Warmth represents love, kindness and affection. The poet suggests that a little warmth can soften emotional hurt, just as heat can soften polythene. It shows that understanding and care can help people deal with their pain.</p>
+    </div>
+</section>
+
+<section class="card" id="revision">
+    <h2>⚡ 12. Quick Revision</h2>
+    <div class="highlight">
+        <h3>One-Minute Revision</h3>
+        <ul>
+            <li><b>Poem:</b> Polythene Bag</li>
+            <li><b>Poet:</b> Durga Prasad Panda</li>
+            <li><b>Main Topic:</b> Pollution and emotional hurt</li>
+            <li><b>Dissolved:</b> Does not easily dissolve</li>
+            <li><b>When touched:</b> Squeaky noise</li>
+            <li><b>When burnt:</b> Pungent smell</li>
+            <li><b>Warmth:</b> Love and kindness</li>
+            <li><b>Grief:</b> Deep sorrow</li>
+            <li><b>Poetic Device:</b> Metaphor</li>
+            <li><b>Message:</b> Protect nature and understand others.</li>
+        </ul>
+    </div>
+    <p><b>Exam Tip:</b> Poet's name, central idea, comparison between hurt and polythene, and poetic device जरूर याद करें।</p>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🧠 13. Online MCQ Test</h2>
+    <p>सभी प्रश्नों के सही उत्तर चुनकर Submit Test पर क्लिक करें।</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question" data-answer="b">
+            <p>1. Who is the poet of "Polythene Bag"?</p>
+            <label><input type="radio" name="q1" value="a"> Alexander Pope</label>
+            <label><input type="radio" name="q1" value="b"> Durga Prasad Panda</label>
+            <label><input type="radio" name="q1" value="c"> William Cowper</label>
+            <label><input type="radio" name="q1" value="d"> Puran Singh</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>2. What does the polythene bag not easily do?</p>
+            <label><input type="radio" name="q2" value="a"> Dissolve into the earth</label>
+            <label><input type="radio" name="q2" value="b"> Make noise</label>
+            <label><input type="radio" name="q2" value="c"> Move in air</label>
+            <label><input type="radio" name="q2" value="d"> Change colour</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>3. When does a polythene bag make a squeaky noise?</p>
+            <label><input type="radio" name="q3" value="a"> When buried</label>
+            <label><input type="radio" name="q3" value="b"> When washed</label>
+            <label><input type="radio" name="q3" value="c"> When touched</label>
+            <label><input type="radio" name="q3" value="d"> When folded in water</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>4. What does it give out when burnt?</p>
+            <label><input type="radio" name="q4" value="a"> Sweet smell</label>
+            <label><input type="radio" name="q4" value="b"> Pungent smell</label>
+            <label><input type="radio" name="q4" value="c"> Fresh air</label>
+            <label><input type="radio" name="q4" value="d"> Fragrance</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>5. What does "Hurt" mean in the poem?</p>
+            <label><input type="radio" name="q5" value="a"> Happiness</label>
+            <label><input type="radio" name="q5" value="b"> Wealth</label>
+            <label><input type="radio" name="q5" value="c"> Celebration</label>
+            <label><input type="radio" name="q5" value="d"> Emotional pain</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>6. What does warmth symbolize?</p>
+            <label><input type="radio" name="q6" value="a"> Love and kindness</label>
+            <label><input type="radio" name="q6" value="b"> Anger</label>
+            <label><input type="radio" name="q6" value="c"> Pollution</label>
+            <label><input type="radio" name="q6" value="d"> Fear</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>7. What is the meaning of "Grief"?</p>
+            <label><input type="radio" name="q7" value="a"> Joy</label>
+            <label><input type="radio" name="q7" value="b"> Excitement</label>
+            <label><input type="radio" name="q7" value="c"> Deep sorrow</label>
+            <label><input type="radio" name="q7" value="d"> Success</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>8. Which poetic device is mainly used?</p>
+            <label><input type="radio" name="q8" value="a"> Simile</label>
+            <label><input type="radio" name="q8" value="b"> Metaphor</label>
+            <label><input type="radio" name="q8" value="c"> Hyperbole</label>
+            <label><input type="radio" name="q8" value="d"> Alliteration</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>9. What does a polythene bag pollute?</p>
+            <label><input type="radio" name="q9" value="a"> Only books</label>
+            <label><input type="radio" name="q9" value="b"> Only houses</label>
+            <label><input type="radio" name="q9" value="c"> Only clothes</label>
+            <label><input type="radio" name="q9" value="d"> The environment</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>10. What is the main message of the poem?</p>
+            <label><input type="radio" name="q10" value="a"> Protect nature and understand feelings</label>
+            <label><input type="radio" name="q10" value="b"> Run after fame</label>
+            <label><input type="radio" name="q10" value="c"> Ignore everyone</label>
+            <label><input type="radio" name="q10" value="d"> Use more polythene</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</section>
+
+<center>
+    <a class="back" href="english10.html">⬅ Back to English</a>
+</center>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="block";
+    result.innerHTML=
+        "🎉 Your Score: "+score+" / "+questions.length+
+        "<br>Attempted: "+attempted+" / "+questions.length+
+        (score>=8?"<br>Excellent! बहुत अच्छा! 🌟":
+        score>=5?"<br>Good! थोड़ा और अभ्यास करें। 👍":
+        "<br>Notes फिर से पढ़ें और कोशिश करें। 💪");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+
+    const result=document.getElementById("result");
+    result.style.display="none";
+    result.innerHTML="";
+}
+</script>
+
+</body>
+</html>

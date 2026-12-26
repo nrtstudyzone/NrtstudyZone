@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 04 - Quadratic Equations | NRT Study Zone</title>
+
+<style>
+    .chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.preview-btn{
+    background:linear-gradient(135deg,#0891b2,#2563eb);
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.home-btn{
+    background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+
+@media(max-width:600px){
+    .chapter-navigation{
+        flex-direction:column;
+    }
+    .chapter-navigation a{
+        width:100%;
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#fff7ed;
+    color:#3f342b;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#7c2d12,#ea580c,#f59e0b);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+header h1{font-size:27px}
+header p{margin-top:8px}
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#9a3412;
+    color:white;
+    border:none;
+    padding:9px 14px;
+    border-radius:9px;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #0003;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:#7c2d12;
+    padding:75px 15px 20px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#fed7aa;
+    text-align:center;
+    margin-bottom:15px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    background:#c2410c;
+    padding:10px 13px;
+    border-radius:8px;
+    margin:8px 0;
+}
+.sidebar a:hover{background:#f97316}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:22px;
+    box-shadow:0 4px 14px #9a341215;
+    border-left:5px solid #f97316;
+}
+.card h2{
+    color:#c2410c;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{
+    color:#9a3412;
+    margin:14px 0 7px;
+}
+.formula{
+    background:#ffedd5;
+    border:1px solid #fdba74;
+    color:#9a3412;
+    padding:14px;
+    border-radius:10px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
+}
+.example{
+    background:#fff7ed;
+    border-left:5px solid #fb923c;
+    padding:15px;
+    border-radius:9px;
+    margin:12px 0;
+}
+.note{
+    background:#fefce8;
+    border-left:5px solid #eab308;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.answer{color:#15803d;font-weight:bold}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+.quiz-question{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+    display:block;
+    padding:7px 10px;
+    margin:5px 0;
+    border-radius:6px;
+    cursor:pointer;
+    background:white;
+    border:1px solid #d1d5db;
+}
+.quiz-question input{margin-right:8px}
+.quiz-question label.correct{
+    background:#dcfce7;
+    border-color:#16a34a;
+    color:#166534;
+}
+.quiz-question label.wrong{
+    background:#fee2e2;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+.submit-btn{
+    background:#ea580c;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+.result{
+    margin-top:15px;
+    font-size:19px;
+    font-weight:bold;
+}
+footer{
+    background:#7c2d12;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .card h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro" onclick="toggleMenu()">01. परिचय</a>
+    <a href="#meaning" onclick="toggleMenu()">02. द्विघात समीकरण</a>
+    <a href="#standard" onclick="toggleMenu()">03. मानक रूप</a>
+    <a href="#roots" onclick="toggleMenu()">04. मूल और शून्यक</a>
+    <a href="#factor" onclick="toggleMenu()">05. गुणनखंड विधि</a>
+    <a href="#formula" onclick="toggleMenu()">06. द्विघात सूत्र</a>
+    <a href="#discriminant" onclick="toggleMenu()">07. विविक्तकर</a>
+    <a href="#examples" onclick="toggleMenu()">08. हल किए उदाहरण</a>
+    <a href="#word" onclick="toggleMenu()">09. दैनिक जीवन के प्रश्न</a>
+    <a href="#formulas" onclick="toggleMenu()">10. महत्वपूर्ण सूत्र</a>
+    <a href="#practice" onclick="toggleMenu()">11. अभ्यास प्रश्न</a>
+    <a href="#quiz" onclick="toggleMenu()">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 04: Quadratic Equations</h1>
+    <p>द्विघात समीकरण</p>
+    <p>Class 10 Mathematics | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+    <h2>📘 1. परिचय (Introduction)</h2>
+    <p>गणित में कुछ समीकरण ऐसे होते हैं जिनमें चर की सबसे बड़ी घात 2 होती है। ऐसे समीकरणों को द्विघात समीकरण कहते हैं।</p>
+
+    <div class="formula">उदाहरण: x² + 5x + 6 = 0</div>
+
+    <p>इस अध्याय में हम द्विघात समीकरणों को अलग-अलग विधियों से हल करना सीखेंगे।</p>
+
+    <div class="note">
+        <b>याद रखें:</b> Quadratic का अर्थ है द्विघात अर्थात चर की उच्चतम घात 2 होना।
+    </div>
+</section>
+
+<section class="card" id="meaning">
+    <h2>📗 2. द्विघात समीकरण क्या है?</h2>
+    <p>जिस समीकरण में चर की उच्चतम घात 2 होती है, उसे द्विघात समीकरण कहते हैं।</p>
+
+    <div class="formula">ax² + bx + c = 0</div>
+
+    <ul>
+        <li>a, b और c वास्तविक संख्याएँ हैं।</li>
+        <li>a ≠ 0 होना आवश्यक है।</li>
+        <li>x अज्ञात चर है।</li>
+        <li>x की उच्चतम घात 2 है।</li>
+    </ul>
+
+    <h3>उदाहरण</h3>
+    <div class="example">
+        <p>x² + 3x + 2 = 0</p>
+        <p>2x² - 5x + 3 = 0</p>
+        <p>3x² - 12 = 0</p>
+        <p class="answer">ये सभी द्विघात समीकरण हैं।</p>
+    </div>
+</section>
+
+<section class="card" id="standard">
+    <h2>📙 3. द्विघात समीकरण का मानक रूप</h2>
+    <p>द्विघात समीकरण का मानक रूप है:</p>
+
+    <div class="formula">ax² + bx + c = 0, जहाँ a ≠ 0</div>
+
+    <h3>उदाहरण</h3>
+    <div class="example">
+        <p>2x² + 7x + 3 = 0</p>
+        <p>a = 2, b = 7, c = 3</p>
+    </div>
+
+    <div class="example">
+        <p>x² - 9x + 20 = 0</p>
+        <p>a = 1, b = -9, c = 20</p>
+    </div>
+
+    <div class="note">
+        <b>ध्यान दें:</b> समीकरण को मानक रूप में लिखने के बाद ही a, b और c के मान पहचानें। ऋणात्मक चिह्न का विशेष ध्यान रखें।
+    </div>
+</section>
+
+<section class="card" id="roots">
+    <h2>📕 4. मूल (Roots) और शून्यक</h2>
+    <p>द्विघात समीकरण में x का वह मान, जिसे रखने पर समीकरण का मान शून्य हो जाए, उसका मूल कहलाता है।</p>
+
+    <div class="example">
+        <h3>उदाहरण</h3>
+        <p>x² - 5x + 6 = 0</p>
+        <p>(x - 2)(x - 3) = 0</p>
+        <p>x = 2 या x = 3</p>
+        <p class="answer">मूल: 2 और 3</p>
+    </div>
+
+    <p>एक द्विघात समीकरण के अधिकतम दो वास्तविक मूल हो सकते हैं।</p>
+</section>
+
+<section class="card" id="factor">
+    <h2>📒 5. गुणनखंड विधि (Factorisation Method)</h2>
+    <p>इस विधि में समीकरण को दो गुणनखंडों के गुणनफल के रूप में लिखा जाता है। फिर प्रत्येक गुणनखंड को शून्य के बराबर रखते हैं।</p>
+
+    <div class="example">
+        <h3>उदाहरण: x² - 5x + 6 = 0</h3>
+        <p>ऐसी दो संख्याएँ चाहिए जिनका गुणनफल 6 और योग -5 हो।</p>
+        <p>वे संख्याएँ -2 और -3 हैं।</p>
+        <p>x² - 2x - 3x + 6 = 0</p>
+        <p>x(x - 2) - 3(x - 2) = 0</p>
+        <p>(x - 2)(x - 3) = 0</p>
+        <p>x - 2 = 0 या x - 3 = 0</p>
+        <p class="answer">अतः x = 2 या x = 3</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण: x² + 7x + 12 = 0</h3>
+        <p>ऐसी दो संख्याएँ जिनका गुणनफल 12 और योग 7 हो: 3 और 4</p>
+        <p>(x + 3)(x + 4) = 0</p>
+        <p>x = -3 या x = -4</p>
+        <p class="answer">उत्तर: -3 और -4</p>
+    </div>
+</section>
+
+<section class="card" id="formula">
+    <h2>📐 6. द्विघात सूत्र (Quadratic Formula)</h2>
+    <p>जब गुणनखंड करना आसान न हो, तब द्विघात सूत्र का प्रयोग किया जाता है।</p>
+
+    <div class="formula">
+        x = [-b ± √(b² - 4ac)] / 2a
+    </div>
+
+    <p>यहाँ:</p>
+    <ul>
+        <li>a = x² का गुणांक</li>
+        <li>b = x का गुणांक</li>
+        <li>c = अचर पद</li>
+        <li>± का अर्थ है जोड़ या घटाव, इसलिए दो मान मिल सकते हैं।</li>
+    </ul>
+
+    <div class="example">
+        <h3>उदाहरण: x² - 5x + 6 = 0</h3>
+        <p>a = 1, b = -5, c = 6</p>
+        <p>सूत्र में मान रखने पर:</p>
+        <p>x = [-(-5) ± √((-5)² - 4×1×6)] / 2×1</p>
+        <p>x = [5 ± √(25 - 24)] / 2</p>
+        <p>x = (5 ± 1)/2</p>
+        <p>x = 6/2 या 4/2</p>
+        <p class="answer">उत्तर: x = 3 या x = 2</p>
+    </div>
+</section>
+
+<section class="card" id="discriminant">
+    <h2>🔍 7. विविक्तकर (Discriminant)</h2>
+    <p>द्विघात सूत्र के अंदर वर्गमूल के नीचे आने वाली राशि को विविक्तकर कहते हैं।</p>
+
+    <div class="formula">D = b² - 4ac</div>
+
+    <h3>विविक्तकर के आधार पर मूलों की प्रकृति</h3>
+
+    <div class="example">
+        <p><b>1. यदि D &gt; 0</b></p>
+        <p>दो भिन्न वास्तविक मूल होते हैं।</p>
+    </div>
+
+    <div class="example">
+        <p><b>2. यदि D = 0</b></p>
+        <p>दो समान वास्तविक मूल होते हैं।</p>
+    </div>
+
+    <div class="example">
+        <p><b>3. यदि D &lt; 0</b></p>
+        <p>कोई वास्तविक मूल नहीं होता है।</p>
+    </div>
+
+    <div class="note">
+        <b>महत्वपूर्ण:</b> D ऋणात्मक होने पर मूल वास्तविक नहीं होते। उन्हें सम्मिश्र संख्याओं के रूप में समझा जाता है, जो आगे की कक्षाओं में विस्तार से पढ़ेंगे।
+    </div>
+</section>
+
+<section class="card" id="examples">
+    <h2>✍️ 8. हल किए गए उदाहरण (Solved Examples)</h2>
+
+    <div class="example">
+        <h3>उदाहरण 1: गुणनखंड विधि से हल करें</h3>
+        <p>x² - 7x + 12 = 0</p>
+        <p>ऐसी दो संख्याएँ जिनका गुणनफल 12 और योग -7 हो: -3 और -4</p>
+        <p>(x - 3)(x - 4) = 0</p>
+        <p>x = 3 या x = 4</p>
+        <p class="answer">उत्तर: 3 और 4</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2: द्विघात सूत्र से हल करें</h3>
+        <p>2x² - 5x + 3 = 0</p>
+        <p>a = 2, b = -5, c = 3</p>
+        <p>D = (-5)² - 4×2×3</p>
+        <p>D = 25 - 24 = 1</p>
+        <p>x = [5 ± √1]/4</p>
+        <p>x = (5 ± 1)/4</p>
+        <p>x = 6/4 या 4/4</p>
+        <p class="answer">उत्तर: x = 3/2 या x = 1</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 3: मूलों की प्रकृति बताइए</h3>
+        <p>x² + 4x + 4 = 0</p>
+        <p>a = 1, b = 4, c = 4</p>
+        <p>D = b² - 4ac</p>
+        <p>D = 16 - 16 = 0</p>
+        <p class="answer">उत्तर: दो समान वास्तविक मूल होंगे।</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 4: मूलों की प्रकृति बताइए</h3>
+        <p>x² + x + 1 = 0</p>
+        <p>a = 1, b = 1, c = 1</p>
+        <p>D = 1² - 4×1×1</p>
+        <p>D = 1 - 4 = -3</p>
+        <p class="answer">उत्तर: कोई वास्तविक मूल नहीं है।</p>
+    </div>
+</section>
+
+<section class="card" id="word">
+    <h2>🏫 9. दैनिक जीवन के प्रश्न (Word Problems)</h2>
+
+    <div class="example">
+        <h3>उदाहरण 1</h3>
+        <p>दो क्रमागत धनात्मक पूर्णांकों का गुणनफल 56 है। वे संख्याएँ ज्ञात करें।</p>
+        <p>मान लें पहली संख्या x है।</p>
+        <p>दूसरी संख्या x + 1 होगी।</p>
+        <p>x(x + 1) = 56</p>
+        <p>x² + x - 56 = 0</p>
+        <p>(x + 8)(x - 7) = 0</p>
+        <p>x = -8 या x = 7</p>
+        <p>क्योंकि संख्याएँ धनात्मक हैं, इसलिए x = 7।</p>
+        <p class="answer">उत्तर: 7 और 8</p>
+    </div>
+
+    <div class="example">
+        <h3>उदाहरण 2</h3>
+        <p>एक आयत की लंबाई उसकी चौड़ाई से 3 सेमी अधिक है। उसका क्षेत्रफल 40 वर्ग सेमी है। आयत की लंबाई और चौड़ाई ज्ञात करें।</p>
+        <p>मान लें चौड़ाई x सेमी है।</p>
+        <p>लंबाई = x + 3 सेमी</p>
+        <p>क्षेत्रफल = लंबाई × चौड़ाई</p>
+        <p>x(x + 3) = 40</p>
+        <p>x² + 3x - 40 = 0</p>
+        <p>(x + 8)(x - 5) = 0</p>
+        <p>x = -8 या x = 5</p>
+        <p>चौड़ाई ऋणात्मक नहीं हो सकती, इसलिए x = 5।</p>
+        <p class="answer">उत्तर: चौड़ाई 5 सेमी और लंबाई 8 सेमी।</p>
+    </div>
+</section>
+
+<section class="card" id="formulas">
+    <h2>⭐ 10. महत्वपूर्ण सूत्र (Important Formulas)</h2>
+
+    <div class="formula">ax² + bx + c = 0, a ≠ 0</div>
+    <p>द्विघात समीकरण का मानक रूप।</p>
+
+    <div class="formula">D = b² - 4ac</div>
+    <p>विविक्तकर का सूत्र।</p>
+
+    <div class="formula">x = [-b ± √(b² - 4ac)] / 2a</div>
+    <p>द्विघात सूत्र।</p>
+
+    <div class="formula">α + β = -b/a</div>
+    <p>मूलों का योग।</p>
+
+    <div class="formula">αβ = c/a</div>
+    <p>मूलों का गुणनफल।</p>
+
+    <div class="note">
+        यहाँ α और β समीकरण के दोनों मूल हैं।
+    </div>
+</section>
+
+<section class="card" id="practice">
+    <h2>📝 11. अभ्यास प्रश्न (Practice Questions)</h2>
+    <ol>
+        <li>x² - 9x + 20 = 0 को गुणनखंड विधि से हल करें।</li>
+        <li>x² + 7x + 12 = 0 को हल करें।</li>
+        <li>2x² - 5x + 3 = 0 को द्विघात सूत्र से हल करें।</li>
+        <li>x² + 6x + 9 = 0 के मूलों की प्रकृति बताइए।</li>
+        <li>x² + 2x + 5 = 0 के मूलों की प्रकृति बताइए।</li>
+        <li>दो क्रमागत धनात्मक पूर्णांकों का गुणनफल 72 है। संख्याएँ ज्ञात करें।</li>
+    </ol>
+</section>
+
+<section class="card" id="quiz">
+    <h2>🎯 12. MCQ टेस्ट (10 Questions)</h2>
+    <p>सभी प्रश्नों के उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question" data-answer="b">
+            <p>1. द्विघात समीकरण का मानक रूप क्या है?</p>
+            <label><input type="radio" name="q1" value="a"> ax + b = 0</label>
+            <label><input type="radio" name="q1" value="b"> ax² + bx + c = 0</label>
+            <label><input type="radio" name="q1" value="c"> ax³ + bx + c = 0</label>
+            <label><input type="radio" name="q1" value="d"> ax⁴ + bx = 0</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>2. द्विघात समीकरण में a का मान कैसा होना चाहिए?</p>
+            <label><input type="radio" name="q2" value="a"> शून्य</label>
+            <label><input type="radio" name="q2" value="b"> ऋणात्मक ही</label>
+            <label><input type="radio" name="q2" value="c"> शून्य नहीं</label>
+            <label><input type="radio" name="q2" value="d"> कोई भी नहीं</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>3. विविक्तकर का सूत्र क्या है?</p>
+            <label><input type="radio" name="q3" value="a"> b² - 4ac</label>
+            <label><input type="radio" name="q3" value="b"> b² + 4ac</label>
+            <label><input type="radio" name="q3" value="c"> a² - 4bc</label>
+            <label><input type="radio" name="q3" value="d"> 4a² - bc</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>4. यदि D = 0 हो, तो मूल कैसे होंगे?</p>
+            <label><input type="radio" name="q4" value="a"> दो भिन्न वास्तविक मूल</label>
+            <label><input type="radio" name="q4" value="b"> दो समान वास्तविक मूल</label>
+            <label><input type="radio" name="q4" value="c"> कोई वास्तविक मूल नहीं</label>
+            <label><input type="radio" name="q4" value="d"> केवल एक चर</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>5. x² - 5x + 6 = 0 के मूल क्या हैं?</p>
+            <label><input type="radio" name="q5" value="a"> 1 और 6</label>
+            <label><input type="radio" name="q5" value="b"> 2 और 4</label>
+            <label><input type="radio" name="q5" value="c"> 2 और 3</label>
+            <label><input type="radio" name="q5" value="d"> 3 और 4</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>6. यदि D &lt; 0 हो, तो वास्तविक मूलों की संख्या कितनी होगी?</p>
+            <label><input type="radio" name="q6" value="a"> शून्य</label>
+            <label><input type="radio" name="q6" value="b"> एक</label>
+            <label><input type="radio" name="q6" value="c"> दो</label>
+            <label><input type="radio" name="q6" value="d"> अनंत</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+            <p>7. मूलों का योग क्या होता है?</p>
+            <label><input type="radio" name="q7" value="a"> c/a</label>
+            <label><input type="radio" name="q7" value="b"> -b/a</label>
+            <label><input type="radio" name="q7" value="c"> b/a</label>
+            <label><input type="radio" name="q7" value="d"> -c/a</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+            <p>8. मूलों का गुणनफल क्या होता है?</p>
+            <label><input type="radio" name="q8" value="a"> -b/a</label>
+            <label><input type="radio" name="q8" value="b"> b/a</label>
+            <label><input type="radio" name="q8" value="c"> c/a</label>
+            <label><input type="radio" name="q8" value="d"> -c/a</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+            <p>9. x² + 7x + 12 = 0 के मूल क्या हैं?</p>
+            <label><input type="radio" name="q9" value="a"> -3 और -4</label>
+            <label><input type="radio" name="q9" value="b"> 3 और 4</label>
+            <label><input type="radio" name="q9" value="c"> -2 और -6</label>
+            <label><input type="radio" name="q9" value="d"> 2 और 6</label>
+        </div>
+
+        <div class="quiz-question" data-answer="d">
+            <p>10. गुणनखंड विधि में प्रत्येक गुणनखंड को किसके बराबर रखते हैं?</p>
+            <label><input type="radio" name="q10" value="a"> 1</label>
+            <label><input type="radio" name="q10" value="b"> 2</label>
+            <label><input type="radio" name="q10" value="c"> x</label>
+            <label><input type="radio" name="q10" value="d"> 0</label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <div class="result" id="result"></div>
+    </form>
+</section>
+<!-- Chapter Navigation -->
+<div class="chapter-navigation">
+
+    <a href="math10-chapter-03.html" class="preview-btn">
+        ⬅ Preview
+    </a>
+
+    <a href="mathematics10.html" class="home-btn">
+        🏠 All Chapters
+    </a>
+
+    <a href="math10-chapter-05.html" class="next-btn">
+        Next Chapter ➜
+    </a>
+
+</div>
+</div>
+
+<footer>
+    <p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Mathematics - Chapter 04</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    let questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach(function(question){
+        let correctAnswer = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label){
+            label.classList.remove("correct","wrong");
+            let input = label.querySelector("input");
+
+            if(input.value === correctAnswer){
+                label.classList.add("correct");
+            }
+
+            if(selected && input.checked && input.value !== correctAnswer){
+                label.classList.add("wrong");
+            }
+        });
+
+        if(selected && selected.value === correctAnswer){
+            score++;
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / 10" +
+        (score >= 7 ? " 🎉 बहुत अच्छा!" : " 👍 अभ्यास जारी रखें!");
+}
+</script>
+
+</body>
+</html>

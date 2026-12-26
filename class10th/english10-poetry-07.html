@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sleeping Porter | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#eff6ff,#f5f3ff,#ecfeff);
+ color:#26334d;line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#172554,#4338ca,#0891b2);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:30px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#4338ca;color:white;border:none;
+ border-radius:10px;padding:9px 15px;
+ font-size:25px;cursor:pointer;
+ box-shadow:0 4px 12px #777;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;width:260px;height:100%;
+ background:linear-gradient(180deg,#172554,#4338ca);
+ padding:75px 18px 25px;overflow-y:auto;
+ z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#fde68a;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:10px 12px;margin:7px 0;
+ border-radius:9px;background:#ffffff20;
+}
+.sidebar a:hover{background:#bae6fd;color:#172554}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:16px;box-shadow:0 5px 18px #00000012;
+ border-left:6px solid #6366f1;
+}
+.card h2{color:#3730a3;margin-bottom:12px}
+.card h3{color:#0e7490;margin:12px 0 5px}
+.highlight{
+ background:#e0e7ff;padding:14px;
+ border-radius:10px;margin:12px 0;
+}
+.blue{background:#dbeafe}
+.yellow{background:#fef3c7}
+.green{background:#dcfce7}
+.purple{background:#ede9fe}
+.word{
+ display:inline-block;background:#eef2ff;
+ padding:5px 10px;border-radius:7px;
+ margin:4px;color:#3730a3;font-weight:bold;
+}
+.qa{
+ background:#f0f9ff;padding:13px;
+ border-radius:10px;margin:12px 0;
+}
+.qa b{color:#1e40af}
+button{
+ background:linear-gradient(90deg,#4338ca,#0891b2);
+ color:white;border:none;padding:11px 20px;
+ border-radius:9px;cursor:pointer;font-size:15px;
+ margin:5px 3px;
+}
+.option{
+ display:block;background:#f3f4f6;
+ padding:10px;margin:7px 0;
+ border-radius:8px;cursor:pointer;
+}
+.option input{margin-right:8px}
+.correct{background:#bbf7d0!important;color:#166534}
+.wrong{background:#fecaca!important;color:#991b1b}
+#result{
+ font-size:18px;font-weight:bold;
+ margin-top:15px;padding:12px;border-radius:10px;
+}
+footer{
+ background:#172554;color:white;
+ text-align:center;padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .container{padding:10px}
+ .card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>🌙 Poetry 07 Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#poet">2. About the Poet</a>
+<a href="#theme">3. Central Theme</a>
+<a href="#summary">4. English Summary</a>
+<a href="#hindi">5. Hindi Explanation</a>
+<a href="#porter">6. Life of the Porter</a>
+<a href="#words">7. Word Meanings</a>
+<a href="#devices">8. Poetic Devices</a>
+<a href="#points">9. Important Points</a>
+<a href="#short">10. Short Questions</a>
+<a href="#long">11. Long Questions</a>
+<a href="#revision">12. Quick Revision</a>
+<a href="#quiz">13. MCQ Test</a>
+</nav>
+
+<header>
+<h1>🌙 Poetry 07 : The Sleeping Porter</h1>
+<p>Poet: Laxmi Prasad Devkota</p>
+<p>NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+
+<p><b>The Sleeping Porter</b> is a beautiful and meaningful poem written by Laxmi Prasad Devkota. The poem describes the difficult life of a poor porter who carries heavy loads in the mountains.</p>
+
+<p>He carries a heavy load on his back and climbs a snowy mountain in winter. His body is weak, but his courage and determination are strong.</p>
+
+<p>The poet also describes the poor condition of the porter's family. At night, after a hard day's work, the porter sleeps peacefully under the starry sky.</p>
+
+<div class="highlight">
+<b>Main Idea:</b> The poem highlights hard work, poverty, courage, family responsibility and the dignity of labour.
+</div>
+</section>
+
+<section class="card" id="poet">
+<h2>👨‍🏫 2. About the Poet</h2>
+
+<h3>Laxmi Prasad Devkota (1909–1959)</h3>
+
+<p>Laxmi Prasad Devkota was a famous Nepali poet and story writer. He was born in Kathmandu, Nepal, on 12 November 1909.</p>
+
+<p>He obtained his Bachelor of Arts degree from Patna University in 1929. He is remembered as one of the greatest poets of Nepal.</p>
+
+<div class="highlight blue">
+<b>Important Facts:</b>
+<ul>
+<li>Name: Laxmi Prasad Devkota</li>
+<li>Born: 12 November 1909</li>
+<li>Birthplace: Kathmandu, Nepal</li>
+<li>Education: Bachelor of Arts from Patna University</li>
+<li>Famous as a poet and story writer.</li>
+<li>Died: 1959</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="theme">
+<h2>💡 3. Central Theme</h2>
+
+<p>The central theme of the poem is <b>hard work, poverty and human dignity</b>.</p>
+
+<p>The porter works very hard despite his weak body and difficult surroundings. He carries heavy goods through snowy mountains to earn a living for his family.</p>
+
+<p>The poem shows that workers deserve respect because their labour supports their families and society.</p>
+
+<div class="highlight green">
+<b>Message of the Poem:</b>
+Hard work, courage and determination are valuable qualities. We should respect every worker and understand the difficulties faced by poor people.
+</div>
+</section>
+
+<section class="card" id="summary">
+<h2>📖 4. Easy English Summary</h2>
+
+<p>The poem describes a poor porter who carries a twenty-five-kilo load on his back. His spine is bent under the heavy weight. He climbs six miles through the snow in winter.</p>
+
+<p>His body is very thin and weak, almost like a skeleton. He wears a dirty black cap stained with sweat. His body has fleas and lice, and he gives off a sour smell. Yet the poet calls him a strong human figure because he bravely faces the mountain.</p>
+
+<p>His heart beats like a little bird. He sweats and becomes breathless while climbing.</p>
+
+<p>The poet then describes his family. There is a small hut on the cliff. His son is shivering with cold and suffering from hunger. His mother is searching for nettles and vines for food.</p>
+
+<p>Below the porter are snow-covered mountain peaks. Above him is the star-filled night sky. After all his hard work, the porter falls into a deep sleep.</p>
+
+<div class="highlight yellow">
+<b>Conclusion:</b> The porter is poor and tired, but he is brave and hardworking. The poet describes him as a hero and a proud conqueror of nature.
+</div>
+</section>
+
+<section class="card" id="hindi">
+<h2>🇮🇳 5. हिंदी में व्याख्या</h2>
+
+<h3>पहला भाग – कुली की कठिन मेहनत</h3>
+
+<p>कवि एक गरीब कुली का वर्णन करते हैं। उसकी पीठ पर 25 किलो का भारी बोझ है। भारी वजन के कारण उसकी रीढ़ की हड्डी झुक गई है। वह सर्दियों में बर्फ के बीच छह मील की चढ़ाई करता है।</p>
+
+<p>उसका शरीर बहुत कमजोर और हड्डियों का ढाँचा जैसा दिखाई देता है। इसके बावजूद वह पहाड़ को चुनौती देता है।</p>
+
+<h3>दूसरा भाग – कुली की हालत</h3>
+
+<p>कुली ने एक काली टोपी पहन रखी है, जो गंदी और पसीने से भरी हुई है। उसके शरीर पर पिस्सू और जूँ हैं। उसका शरीर बहुत कठिन परिस्थितियों में रहता है।</p>
+
+<p>कवि उसकी कमजोर हालत देखकर भी उसे एक मजबूत इंसान बताते हैं, क्योंकि वह कठिनाइयों से हार नहीं मानता।</p>
+
+<h3>तीसरा भाग – कुली का परिवार</h3>
+
+<p>पहाड़ की चट्टान पर एक छोटी झोपड़ी है। उसका बेटा ठंड से काँप रहा है और भूख से परेशान है। उसकी माँ खाने के लिए बिच्छू बूटी और लताओं की तलाश कर रही है। इससे परिवार की गरीबी का पता चलता है।</p>
+
+<h3>चौथा भाग – गहरी नींद</h3>
+
+<p>कवि कुली को पहाड़ का नायक और प्रकृति का विजेता कहते हैं। उसके नीचे बर्फ से ढकी पहाड़ियाँ हैं और ऊपर तारों से भरा आकाश है।</p>
+
+<p>दिनभर की कठिन मेहनत के बाद कुली गहरी नींद में सो जाता है। कवि कहते हैं कि वह नींद के समृद्ध राज्य पर शासन कर रहा है।</p>
+
+<div class="highlight green">
+<b>कविता से सीख:</b>
+हमें मेहनत करने वाले हर व्यक्ति का सम्मान करना चाहिए। गरीब मजदूर भी अपने साहस और मेहनत से जीवन की कठिनाइयों का सामना करते हैं।
+</div>
+</section>
+
+<section class="card" id="porter">
+<h2>🏔️ 6. Life of the Porter</h2>
+
+<div class="highlight blue">
+<h3>1. Heavy Load</h3>
+<p>The porter carries a twenty-five-kilo load on his back.</p>
+</div>
+
+<div class="highlight purple">
+<h3>2. Difficult Journey</h3>
+<p>He climbs six miles through the snow in winter.</p>
+</div>
+
+<div class="highlight yellow">
+<h3>3. Physical Condition</h3>
+<p>His body is thin and weak. His cap is dirty and sweat-stained.</p>
+</div>
+
+<div class="highlight green">
+<h3>4. Family Condition</h3>
+<p>His son is shivering with cold and suffering from hunger. His mother searches for nettles and vines.</p>
+</div>
+
+<div class="highlight">
+<h3>5. Deep Sleep</h3>
+<p>After working hard all day, the porter sleeps deeply under the starry sky.</p>
+</div>
+</section>
+
+<section class="card" id="words">
+<h2>📚 7. Word Meanings</h2>
+
+<p><span class="word">Porter</span> कुली / सामान ढोने वाला</p>
+<p><span class="word">Load</span> बोझ</p>
+<p><span class="word">Spine</span> रीढ़ की हड्डी</p>
+<p><span class="word">Bent</span> झुका हुआ</p>
+<p><span class="word">Snows</span> बर्फ</p>
+<p><span class="word">Skeleton</span> कंकाल</p>
+<p><span class="word">Frail</span> कमजोर</p>
+<p><span class="word">Uphill</span> कठिन चढ़ाई</p>
+<p><span class="word">Abode</span> निवास स्थान</p>
+<p><span class="word">Fleas</span> पिस्सू</p>
+<p><span class="word">Lice</span> जूँ</p>
+<p><span class="word">Stout</span> मजबूत</p>
+<p><span class="word">Twittering</span> चहचहाना</p>
+<p><span class="word">Panting</span> हाँफना</p>
+<p><span class="word">Woe</span> दुख</p>
+<p><span class="word">Nettle</span> बिच्छू बूटी</p>
+<p><span class="word">Vines</span> लताएँ</p>
+<p><span class="word">Conqueror</span> विजेता</p>
+<p><span class="word">Clad</span> ढका हुआ</p>
+<p><span class="word">Studded</span> जड़ा हुआ</p>
+<p><span class="word">Lid</span> ढक्कन</p>
+<p><span class="word">Slumber</span> गहरी नींद</p>
+</section>
+
+<section class="card" id="devices">
+<h2>🎨 8. Poetic Devices</h2>
+
+<h3>1. Simile (उपमा)</h3>
+<p>The poet compares the porter's body to a skeleton. He also compares his heart's movement to a twittering bird.</p>
+
+<h3>2. Metaphor (रूपक)</h3>
+<p>The expression "rich kingdom of sleep" compares deep sleep to a rich kingdom.</p>
+
+<h3>3. Imagery (चित्रात्मकता)</h3>
+<p>The poem creates pictures of snowy mountains, a small hut, a hungry child and a star-filled sky.</p>
+
+<h3>4. Personification (मानवीकरण)</h3>
+<p>The porter is described as a hero and conqueror of nature, giving him heroic qualities.</p>
+
+<h3>5. Contrast (विरोधाभास)</h3>
+<p>The poem contrasts the porter's weak physical condition with his strong courage and determination.</p>
+</section>
+
+<section class="card" id="points">
+<h2>⭐ 9. Important Points for Exam</h2>
+
+<ul>
+<li>The poet is Laxmi Prasad Devkota.</li>
+<li>The porter carries a 25-kilo load.</li>
+<li>He climbs six miles in winter snow.</li>
+<li>His spine is double bent.</li>
+<li>His body is described as skeleton-like.</li>
+<li>He wears a dirty, sweat-stained black cap.</li>
+<li>His body is an abode of fleas and lice.</li>
+<li>His son is shivering with cold.</li>
+<li>The mother searches for nettles and vines.</li>
+<li>The porter is called the hero of the mountain.</li>
+<li>He sleeps deeply under the starry sky.</li>
+<li>The poem respects hard work and human dignity.</li>
+</ul>
+</section>
+
+<section class="card" id="short">
+<h2>✍️ 10. Short Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Who is the poet of 'The Sleeping Porter'?</b>
+<p>Ans. Laxmi Prasad Devkota is the poet of 'The Sleeping Porter'.</p>
+</div>
+
+<div class="qa">
+<b>Q2. How much load does the porter carry?</b>
+<p>Ans. The porter carries a twenty-five-kilo load on his back.</p>
+</div>
+
+<div class="qa">
+<b>Q3. What distance does the porter cover in winter snow?</b>
+<p>Ans. He covers a distance of six miles in the snow of winter.</p>
+</div>
+
+<div class="qa">
+<b>Q4. Who is challenging the mountain?</b>
+<p>Ans. The porter is challenging the mountain.</p>
+</div>
+
+<div class="qa">
+<b>Q5. What type of cap is the porter wearing?</b>
+<p>Ans. He is wearing a dirty, sweat-stained black cap.</p>
+</div>
+
+<div class="qa">
+<b>Q6. What type of smell does the porter emit?</b>
+<p>Ans. He emits a sulphur-like sour smell.</p>
+</div>
+
+<div class="qa">
+<b>Q7. What is there on the cliff?</b>
+<p>Ans. There is a hut on the cliff.</p>
+</div>
+
+<div class="qa">
+<b>Q8. What is the mother searching for?</b>
+<p>Ans. The mother is searching for nettles and vines.</p>
+</div>
+
+<div class="qa">
+<b>Q9. Who is the hero of the mountain?</b>
+<p>Ans. The porter is the hero of the mountain.</p>
+</div>
+
+<div class="qa">
+<b>Q10. What is meant by 'lid of night'?</b>
+<p>Ans. It refers to the night sky spread above the porter like a lid.</p>
+</div>
+
+<div class="qa">
+<b>Q11. Who is reigning over the rich kingdom of sleep?</b>
+<p>Ans. The porter is reigning over the rich kingdom of sleep.</p>
+</div>
+</section>
+
+<section class="card" id="long">
+<h2>📝 11. Long Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Describe the trials and tribulations of the porter.</b>
+<p>Ans. The porter faces many difficulties in his life. He carries a twenty-five-kilo load on his back and climbs six miles through the snow in winter. His body is very thin and weak, and his spine is bent under the heavy load. He wears a dirty, sweat-stained cap. His body has fleas and lice. His family is also poor. His son suffers from cold and hunger, while his mother searches for nettles and vines. Despite these difficulties, he continues to work hard for his family.</p>
+</div>
+
+<div class="qa">
+<b>Q2. Who is the mother searching for nettles and vines? Why?</b>
+<p>Ans. The mother is the porter's wife. She is searching for nettles and vines to arrange food for her family. Her son is shivering with cold and suffering from hunger. This shows the poverty and difficult living conditions of the porter's family.</p>
+</div>
+
+<div class="qa">
+<b>Q3. Why is the porter called the hero of the mountain?</b>
+<p>Ans. The porter is called the hero of the mountain because he carries a heavy load and climbs a difficult snowy mountain. Although his body is weak, he has great courage and determination. He faces the challenges of nature and works hard for his family. His bravery makes him a hero.</p>
+</div>
+
+<div class="qa">
+<b>Q4. Explain the expression 'reigning over the rich kingdom of sleep'.</b>
+<p>Ans. This expression means that the porter is enjoying deep and peaceful sleep after a very hard day's work. The poet compares sleep to a rich kingdom. Although the porter is poor in his real life, he becomes the king of this peaceful kingdom while sleeping.</p>
+</div>
+
+<div class="qa">
+<b>Q5. What message does the poem give us?</b>
+<p>Ans. The poem teaches us to respect workers and their labour. It shows the difficult lives of poor people who work hard to support their families. It also highlights courage, determination and human dignity. We should never look down upon people because of their poverty or occupation.</p>
+</div>
+
+<div class="qa">
+<b>Q6. Do you agree that determination and hard work help people succeed?</b>
+<p>Ans. Yes, I agree. Determination and hard work help people face difficult situations. The porter carries a heavy load through snowy mountains despite his weak body. He does not give up because he has responsibilities towards his family. His example teaches us to remain courageous and hardworking.</p>
+</div>
+</section>
+
+<section class="card" id="revision">
+<h2>⚡ 12. Quick Revision</h2>
+
+<div class="highlight yellow">
+<h3>Remember These Facts</h3>
+<p><b>Poem:</b> The Sleeping Porter</p>
+<p><b>Poet:</b> Laxmi Prasad Devkota</p>
+<p><b>Porter's Load:</b> 25 kilograms</p>
+<p><b>Distance:</b> Six miles</p>
+<p><b>Season:</b> Winter</p>
+<p><b>Clothing:</b> Dirty, sweat-stained black cap</p>
+<p><b>Family House:</b> A hut on the cliff</p>
+<p><b>Son:</b> Shivering with cold and hungry</p>
+<p><b>Mother:</b> Searching for nettles and vines</p>
+<p><b>Hero:</b> The porter</p>
+<p><b>Rich Kingdom:</b> Kingdom of sleep</p>
+<p><b>Main Theme:</b> Hard work, poverty and human dignity</p>
+</div>
+
+<div class="highlight green">
+<b>One-line Lesson:</b>
+We should respect every hardworking person because labour has dignity.
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 13. MCQ Test</h2>
+<p>Choose the correct answer and click Submit Test.</p>
+
+<form id="quizForm">
+
+<div class="qa">
+<b>1. Who wrote 'The Sleeping Porter'?</b>
+<label class="option"><input type="radio" name="q1" value="a"> William Cowper</label>
+<label class="option"><input type="radio" name="q1" value="b"> Laxmi Prasad Devkota</label>
+<label class="option"><input type="radio" name="q1" value="c"> Puran Singh</label>
+<label class="option"><input type="radio" name="q1" value="d"> Alexander Pope</label>
+</div>
+
+<div class="qa">
+<b>2. How much load does the porter carry?</b>
+<label class="option"><input type="radio" name="q2" value="a"> 10 kilos</label>
+<label class="option"><input type="radio" name="q2" value="b"> 15 kilos</label>
+<label class="option"><input type="radio" name="q2" value="c"> 25 kilos</label>
+<label class="option"><input type="radio" name="q2" value="d"> 30 kilos</label>
+</div>
+
+<div class="qa">
+<b>3. How many miles does the porter climb?</b>
+<label class="option"><input type="radio" name="q3" value="a"> Two miles</label>
+<label class="option"><input type="radio" name="q3" value="b"> Four miles</label>
+<label class="option"><input type="radio" name="q3" value="c"> Six miles</label>
+<label class="option"><input type="radio" name="q3" value="d"> Eight miles</label>
+</div>
+
+<div class="qa">
+<b>4. In which season does the porter climb the mountain?</b>
+<label class="option"><input type="radio" name="q4" value="a"> Summer</label>
+<label class="option"><input type="radio" name="q4" value="b"> Rainy season</label>
+<label class="option"><input type="radio" name="q4" value="c"> Spring</label>
+<label class="option"><input type="radio" name="q4" value="d"> Winter</label>
+</div>
+
+<div class="qa">
+<b>5. What type of cap is he wearing?</b>
+<label class="option"><input type="radio" name="q5" value="a"> White cap</label>
+<label class="option"><input type="radio" name="q5" value="b"> Dirty black cap</label>
+<label class="option"><input type="radio" name="q5" value="c"> Red cap</label>
+<label class="option"><input type="radio" name="q5" value="d"> Blue cap</label>
+</div>
+
+<div class="qa">
+<b>6. What is there on the cliff?</b>
+<label class="option"><input type="radio" name="q6" value="a"> A school</label>
+<label class="option"><input type="radio" name="q6" value="b"> A palace</label>
+<label class="option"><input type="radio" name="q6" value="c"> A hut</label>
+<label class="option"><input type="radio" name="q6" value="d"> A temple</label>
+</div>
+
+<div class="qa">
+<b>7. What is the mother searching for?</b>
+<label class="option"><input type="radio" name="q7" value="a"> Flowers</label>
+<label class="option"><input type="radio" name="q7" value="b"> Nettles and vines</label>
+<label class="option"><input type="radio" name="q7" value="c"> Gold</label>
+<label class="option"><input type="radio" name="q7" value="d"> Clothes</label>
+</div>
+
+<div class="qa">
+<b>8. Who is called the hero of the mountain?</b>
+<label class="option"><input type="radio" name="q8" value="a"> The mother</label>
+<label class="option"><input type="radio" name="q8" value="b"> The son</label>
+<label class="option"><input type="radio" name="q8" value="c"> The porter</label>
+<label class="option"><input type="radio" name="q8" value="d"> The king</label>
+</div>
+
+<div class="qa">
+<b>9. What does 'slumber' mean?</b>
+<label class="option"><input type="radio" name="q9" value="a"> Running</label>
+<label class="option"><input type="radio" name="q9" value="b"> Deep sleep</label>
+<label class="option"><input type="radio" name="q9" value="c"> Crying</label>
+<label class="option"><input type="radio" name="q9" value="d"> Working</label>
+</div>
+
+<div class="qa">
+<b>10. What is the main theme of the poem?</b>
+<label class="option"><input type="radio" name="q10" value="a"> Wealth and luxury</label>
+<label class="option"><input type="radio" name="q10" value="b"> War and peace</label>
+<label class="option"><input type="radio" name="q10" value="c"> Hard work and human dignity</label>
+<label class="option"><input type="radio" name="q10" value="d"> City life</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" onclick="resetQuiz()">Try Again</button>
+
+<div id="result"></div>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>🌙 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Keep Learning • Keep Growing</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+const answers={
+ q1:"b",q2:"c",q3:"c",q4:"d",q5:"b",
+ q6:"c",q7:"b",q8:"c",q9:"b",q10:"c"
+};
+
+function checkQuiz(){
+ let score=0;
+
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  let correctInput=document.querySelector('input[name="'+q+'"][value="'+answers[q]+'"]');
+
+  if(selected){
+   if(selected.value===answers[q]){
+    score++;
+   }else{
+    selected.parentElement.classList.add("wrong");
+   }
+  }
+  correctInput.parentElement.classList.add("correct");
+ }
+
+ let result=document.getElementById("result");
+ result.innerHTML="Your Score: "+score+" / 10";
+
+ if(score>=8){
+  result.style.background="#bbf7d0";
+  result.style.color="#166534";
+ }else if(score>=5){
+  result.style.background="#fef3c7";
+  result.style.color="#92400e";
+ }else{
+  result.style.background="#fecaca";
+  result.style.color="#991b1b";
+ }
+}
+
+function resetQuiz(){
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>उपभोक्ता जागरण एवं संरक्षण | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a, .complete-box a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover, .complete-box a:hover {
+    background: #283593;
+}
+
+.complete-box {
+    background: linear-gradient(135deg, #e1f5fe, #e8f5e9);
+    border: 2px solid #66bb6a;
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px 15px;
+    margin: 25px 0;
+}
+
+.complete-box h2 {
+    color: #176b32;
+    margin-bottom: 10px;
+}
+
+.complete-box p {
+    margin-bottom: 15px;
+}
+
+.complete-box a {
+    margin: 5px;
+    background: #218838;
+}
+
+.complete-box a:hover {
+    background: #176b32;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. उपभोक्ता का अर्थ</a>
+    <a href="#topic2">2. उपभोक्ता शोषण</a>
+    <a href="#topic3">3. उपभोक्ता जागरण</a>
+    <a href="#topic4">4. उपभोक्ता के अधिकार</a>
+    <a href="#topic5">5. उपभोक्ता के कर्तव्य</a>
+    <a href="#topic6">6. उपभोक्ता संरक्षण कानून</a>
+    <a href="#topic7">7. उपभोक्ता शिकायत निवारण</a>
+    <a href="#topic8">8. मानकीकरण के चिह्न</a>
+    <a href="#topic9">9. अध्याय सारांश</a>
+    <a href="#topic10">10. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic11">11. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>उपभोक्ता जागरण एवं संरक्षण</h1>
+    <p>Class 10th | Economics (अर्थशास्त्र) | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. उपभोक्ता का अर्थ (Meaning of Consumer)</h2>
+
+        <h3 class="yellow">उपभोक्ता कौन होता है?</h3>
+        <p>जो व्यक्ति अपनी आवश्यकताओं की पूर्ति के लिए बाजार से वस्तुएँ खरीदता है या सेवाओं का उपयोग करता है, उसे <b>उपभोक्ता</b> कहते हैं।</p>
+
+        <div class="note">
+            <b>उदाहरण:</b> बाजार से किताब खरीदने वाला विद्यार्थी, दुकान से कपड़े खरीदने वाला व्यक्ति तथा मोबाइल सेवा का उपयोग करने वाला ग्राहक उपभोक्ता हैं।
+        </div>
+
+        <h3 class="yellow">उपभोक्ता की आवश्यकता</h3>
+        <p>हम अपनी दैनिक जरूरतों के लिए अनेक वस्तुएँ और सेवाएँ खरीदते हैं। इसलिए बाजार में उपभोक्ताओं के हितों की रक्षा करना आवश्यक है।</p>
+
+        <ul>
+            <li>उपभोक्ता को सही वस्तु मिलनी चाहिए।</li>
+            <li>वस्तु की उचित कीमत ली जानी चाहिए।</li>
+            <li>वस्तु की गुणवत्ता सही होनी चाहिए।</li>
+            <li>उपभोक्ता को अपने अधिकारों की जानकारी होनी चाहिए।</li>
+        </ul>
+
+        <div class="info">
+            <b>याद रखें:</b> उपभोक्ता बाजार का महत्वपूर्ण हिस्सा है। उपभोक्ता के बिना वस्तुओं और सेवाओं की मांग नहीं होगी।
+        </div>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. उपभोक्ता शोषण (Consumer Exploitation)</h2>
+
+        <h3 class="yellow">उपभोक्ता शोषण का अर्थ</h3>
+        <p>जब दुकानदार या उत्पादक उपभोक्ता को गलत जानकारी देकर, अधिक कीमत लेकर या खराब वस्तु बेचकर नुकसान पहुँचाते हैं, तो इसे <b>उपभोक्ता शोषण</b> कहते हैं।</p>
+
+        <h3 class="yellow">उपभोक्ता शोषण के प्रमुख तरीके</h3>
+        <ol>
+            <li><b>मिलावट:</b> खाद्य पदार्थों में घटिया या हानिकारक पदार्थ मिलाना।</li>
+            <li><b>कम तौलना:</b> निर्धारित मात्रा से कम सामान देना।</li>
+            <li><b>अधिक कीमत लेना:</b> वस्तु के अंकित मूल्य से अधिक पैसा लेना।</li>
+            <li><b>नकली वस्तु बेचना:</b> असली बताकर नकली सामान बेचना।</li>
+            <li><b>भ्रामक विज्ञापन:</b> वस्तु के बारे में गलत या बढ़ा-चढ़ाकर जानकारी देना।</li>
+            <li><b>दोषपूर्ण वस्तु:</b> खराब या निर्धारित गुणवत्ता से कम वस्तु बेचना।</li>
+            <li><b>जमाखोरी:</b> वस्तुओं को छिपाकर कृत्रिम कमी पैदा करना।</li>
+        </ol>
+
+        <h3 class="green">उपभोक्ता शोषण के कारण</h3>
+        <ul>
+            <li>उपभोक्ताओं में जागरूकता की कमी।</li>
+            <li>वस्तुओं की गुणवत्ता की जानकारी न होना।</li>
+            <li>बिल या रसीद न लेना।</li>
+            <li>बाजार में अनुचित व्यापारिक गतिविधियाँ।</li>
+            <li>शिकायत करने की प्रक्रिया की जानकारी न होना।</li>
+        </ul>
+
+        <div class="important">
+            <b>महत्वपूर्ण:</b> खरीदारी करते समय बिल लेना, वस्तु की मात्रा और कीमत जाँचना तथा समाप्ति तिथि देखना उपभोक्ता को शोषण से बचा सकता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. उपभोक्ता जागरण (Consumer Awareness)</h2>
+
+        <h3 class="yellow">उपभोक्ता जागरण का अर्थ</h3>
+        <p>उपभोक्ताओं को अपने अधिकारों, कर्तव्यों, वस्तुओं की गुणवत्ता और शिकायत करने के तरीकों की जानकारी होना <b>उपभोक्ता जागरण</b> कहलाता है।</p>
+
+        <h3 class="yellow">उपभोक्ता जागरण का महत्व</h3>
+        <ol>
+            <li>उपभोक्ता को धोखाधड़ी से बचाता है।</li>
+            <li>सही वस्तु और सेवा चुनने में सहायता करता है।</li>
+            <li>अनुचित व्यापारिक गतिविधियों पर रोक लगाने में मदद करता है।</li>
+            <li>उपभोक्ता को अपने अधिकारों के प्रति सजग बनाता है।</li>
+            <li>बाजार में पारदर्शिता और निष्पक्षता बढ़ाता है।</li>
+        </ol>
+
+        <h3 class="green">उपभोक्ता जागरूक कैसे बनें?</h3>
+        <ul>
+            <li>वस्तु खरीदते समय उसका मूल्य और गुणवत्ता जाँचें।</li>
+            <li>पैकिंग पर लिखी निर्माण और समाप्ति तिथि देखें।</li>
+            <li>वस्तु का बिल या रसीद अवश्य लें।</li>
+            <li>मानक गुणवत्ता चिह्नों की पहचान करें।</li>
+            <li>गलत सामान मिलने पर शिकायत करें।</li>
+        </ul>
+
+        <div class="note">
+            <b>नारा:</b> जागो ग्राहक जागो! — यह उपभोक्ताओं को उनके अधिकारों के प्रति जागरूक करने वाला प्रसिद्ध संदेश है।
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. उपभोक्ता के अधिकार (Rights of Consumers)</h2>
+
+        <p>उपभोक्ताओं को शोषण से बचाने और सुरक्षित वस्तुएँ एवं सेवाएँ प्राप्त करने के लिए कुछ महत्वपूर्ण अधिकार दिए गए हैं।</p>
+
+        <h3 class="yellow">प्रमुख उपभोक्ता अधिकार</h3>
+
+        <h3 class="green">1. सुरक्षा का अधिकार (Right to Safety)</h3>
+        <p>उपभोक्ता को ऐसी वस्तुओं और सेवाओं से सुरक्षा पाने का अधिकार है जो उसके जीवन और संपत्ति के लिए हानिकारक हो सकती हैं।</p>
+
+        <h3 class="green">2. सूचना पाने का अधिकार (Right to be Informed)</h3>
+        <p>उपभोक्ता को वस्तु की कीमत, मात्रा, गुणवत्ता, निर्माण तिथि, समाप्ति तिथि और अन्य आवश्यक जानकारी प्राप्त करने का अधिकार है।</p>
+
+        <h3 class="green">3. चुनाव का अधिकार (Right to Choose)</h3>
+        <p>उपभोक्ता को अपनी पसंद और आवश्यकता के अनुसार विभिन्न वस्तुओं और सेवाओं में से चुनाव करने का अधिकार है।</p>
+
+        <h3 class="green">4. सुने जाने का अधिकार (Right to be Heard)</h3>
+        <p>उपभोक्ता की शिकायत और समस्या को उचित मंच पर सुना जाना चाहिए।</p>
+
+        <h3 class="green">5. शिकायत निवारण का अधिकार (Right to Seek Redressal)</h3>
+        <p>यदि उपभोक्ता को खराब वस्तु या अनुचित सेवा से नुकसान होता है, तो उसे उचित समाधान और मुआवजा पाने के लिए शिकायत करने का अधिकार है।</p>
+
+        <h3 class="green">6. उपभोक्ता शिक्षा का अधिकार (Right to Consumer Education)</h3>
+        <p>उपभोक्ता को अपने अधिकारों और जिम्मेदारियों की जानकारी प्राप्त करने का अधिकार है।</p>
+
+        <div class="info">
+            <b>याद रखने योग्य:</b> सुरक्षा, सूचना, चुनाव, सुने जाने, शिकायत निवारण और उपभोक्ता शिक्षा — ये छह प्रमुख उपभोक्ता अधिकार हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. उपभोक्ता के कर्तव्य (Responsibilities of Consumers)</h2>
+
+        <p>अधिकारों के साथ-साथ उपभोक्ता के कुछ कर्तव्य भी होते हैं। एक जागरूक उपभोक्ता को खरीदारी करते समय सावधानी रखनी चाहिए।</p>
+
+        <h3 class="yellow">उपभोक्ता के प्रमुख कर्तव्य</h3>
+        <ol>
+            <li>वस्तु खरीदने से पहले उसकी गुणवत्ता जाँचें।</li>
+            <li>वस्तु का बिल या पक्का रसीद अवश्य लें।</li>
+            <li>पैकिंग पर लिखी कीमत और मात्रा देखें।</li>
+            <li>निर्माण तिथि और समाप्ति तिथि जाँचें।</li>
+            <li>मानक गुणवत्ता चिह्नों को पहचानें।</li>
+            <li>विज्ञापनों पर आँख बंद करके विश्वास न करें।</li>
+            <li>खराब वस्तु मिलने पर उचित स्थान पर शिकायत करें।</li>
+            <li>वस्तुओं का उपयोग निर्देशों के अनुसार करें।</li>
+        </ol>
+
+        <div class="note">
+            <b>उदाहरण:</b> यदि आप बाजार से कोई खाद्य पदार्थ खरीदते हैं, तो उसकी पैकिंग, समाप्ति तिथि, मूल्य और गुणवत्ता चिह्न देखकर ही खरीदना चाहिए।
+        </div>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. उपभोक्ता संरक्षण कानून (Consumer Protection Law)</h2>
+
+        <h3 class="yellow">उपभोक्ता संरक्षण का अर्थ</h3>
+        <p>उपभोक्ताओं को धोखाधड़ी, मिलावट, अनुचित व्यापार और खराब वस्तुओं से बचाने के लिए बनाए गए नियमों और कानूनों को <b>उपभोक्ता संरक्षण</b> कहते हैं।</p>
+
+        <h3 class="yellow">उपभोक्ता संरक्षण अधिनियम, 1986</h3>
+        <p>भारत में उपभोक्ताओं के हितों की रक्षा के लिए वर्ष 1986 में उपभोक्ता संरक्षण अधिनियम बनाया गया था। इस कानून ने उपभोक्ताओं को शिकायत और समाधान प्राप्त करने का कानूनी आधार दिया।</p>
+
+        <h3 class="yellow">उपभोक्ता संरक्षण अधिनियम, 2019</h3>
+        <p>वर्ष 2019 में नया उपभोक्ता संरक्षण अधिनियम बनाया गया, जिसने 1986 के कानून का स्थान लिया। इसका उद्देश्य आधुनिक बाजार, ऑनलाइन खरीदारी और उपभोक्ताओं की बदलती जरूरतों के अनुसार बेहतर संरक्षण देना है।</p>
+
+        <h3 class="green">नए कानून की कुछ प्रमुख विशेषताएँ</h3>
+        <ul>
+            <li>उपभोक्ताओं के अधिकारों की रक्षा।</li>
+            <li>भ्रामक विज्ञापनों पर कार्रवाई का प्रावधान।</li>
+            <li>ई-कॉमर्स और ऑनलाइन खरीदारी से जुड़े उपभोक्ता हितों का संरक्षण।</li>
+            <li>उपभोक्ता विवादों के समाधान के लिए आयोगों की व्यवस्था।</li>
+            <li>उत्पाद की जिम्मेदारी से संबंधित प्रावधान।</li>
+        </ul>
+
+        <div class="important">
+            <b>परीक्षा के लिए:</b> उपभोक्ता संरक्षण अधिनियम 1986 भारत में उपभोक्ता संरक्षण का एक महत्वपूर्ण ऐतिहासिक कानून था। वर्तमान में उपभोक्ता संरक्षण अधिनियम 2019 लागू है।
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. उपभोक्ता शिकायत निवारण व्यवस्था</h2>
+
+        <h3 class="yellow">शिकायत निवारण का अर्थ</h3>
+        <p>जब किसी उपभोक्ता को खराब वस्तु, गलत सेवा या अनुचित व्यापार के कारण नुकसान होता है, तो उसकी शिकायत सुनकर उचित समाधान देने की व्यवस्था को <b>शिकायत निवारण व्यवस्था</b> कहते हैं।</p>
+
+        <h3 class="yellow">उपभोक्ता विवाद निवारण आयोग</h3>
+        <p>उपभोक्ता संरक्षण अधिनियम के अंतर्गत उपभोक्ताओं की शिकायतों के समाधान के लिए तीन स्तरों पर आयोगों की व्यवस्था है।</p>
+
+        <table>
+            <tr>
+                <th>स्तर</th>
+                <th>आयोग का नाम</th>
+                <th>कार्य क्षेत्र</th>
+            </tr>
+            <tr>
+                <td>जिला स्तर</td>
+                <td>जिला उपभोक्ता विवाद निवारण आयोग</td>
+                <td>जिले के स्तर पर उपभोक्ता विवादों का समाधान</td>
+            </tr>
+            <tr>
+                <td>राज्य स्तर</td>
+                <td>राज्य उपभोक्ता विवाद निवारण आयोग</td>
+                <td>राज्य स्तर पर निर्धारित मामलों का समाधान और जिला आयोग के आदेशों के विरुद्ध अपील</td>
+            </tr>
+            <tr>
+                <td>राष्ट्रीय स्तर</td>
+                <td>राष्ट्रीय उपभोक्ता विवाद निवारण आयोग</td>
+                <td>राष्ट्रीय स्तर पर निर्धारित मामलों का समाधान और राज्य आयोग के आदेशों के विरुद्ध अपील</td>
+            </tr>
+        </table>
+
+        <h3 class="green">उपभोक्ता शिकायत कहाँ कर सकता है?</h3>
+        <ul>
+            <li>संबंधित विक्रेता या सेवा प्रदाता के पास।</li>
+            <li>राष्ट्रीय उपभोक्ता हेल्पलाइन के माध्यम से।</li>
+            <li>उपयुक्त जिला, राज्य या राष्ट्रीय उपभोक्ता आयोग में।</li>
+        </ul>
+
+        <div class="note">
+            <b>ध्यान दें:</b> शिकायत करते समय बिल, भुगतान का प्रमाण, वारंटी कार्ड और समस्या से जुड़े अन्य दस्तावेज सुरक्षित रखना उपयोगी होता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. मानकीकरण के चिह्न (Standardization Marks)</h2>
+
+        <h3 class="yellow">मानकीकरण का अर्थ</h3>
+        <p>वस्तुओं की गुणवत्ता, सुरक्षा और निर्धारित मानकों को प्रमाणित करने के लिए उपयोग किए जाने वाले चिह्नों को मानकीकरण चिह्न कहते हैं।</p>
+
+        <h3 class="yellow">प्रमुख गुणवत्ता चिह्न</h3>
+
+        <table>
+            <tr>
+                <th>चिह्न</th>
+                <th>उपयोग</th>
+            </tr>
+            <tr>
+                <td><b>ISI Mark</b></td>
+                <td>निर्धारित भारतीय मानकों के अनुरूप कई औद्योगिक उत्पादों की गुणवत्ता दर्शाता है।</td>
+            </tr>
+            <tr>
+                <td><b>AGMARK</b></td>
+                <td>कृषि उत्पादों की निर्धारित गुणवत्ता और श्रेणी से संबंधित प्रमाणन चिह्न।</td>
+            </tr>
+            <tr>
+                <td><b>Hallmark</b></td>
+                <td>सोने और चाँदी के आभूषणों की शुद्धता से संबंधित प्रमाणन।</td>
+            </tr>
+            <tr>
+                <td><b>FSSAI</b></td>
+                <td>खाद्य व्यवसायों के पंजीकरण या लाइसेंस से संबंधित पहचान संख्या।</td>
+            </tr>
+        </table>
+
+        <h3 class="green">इन चिह्नों का महत्व</h3>
+        <ul>
+            <li>उपभोक्ता को गुणवत्ता पहचानने में सहायता मिलती है।</li>
+            <li>सुरक्षित और मानक वस्तुओं के चुनाव में मदद मिलती है।</li>
+            <li>नकली और घटिया वस्तुओं से बचने में सहायता मिलती है।</li>
+            <li>उत्पादकों को निर्धारित मानकों का पालन करने के लिए प्रोत्साहन मिलता है।</li>
+        </ul>
+
+        <div class="important">
+            <b>याद रखें:</b> ISI — औद्योगिक उत्पादों के मानक, AGMARK — कृषि उत्पाद, Hallmark — सोना-चाँदी की शुद्धता।
+        </div>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. अध्याय सारांश (Chapter Summary)</h2>
+
+        <ul>
+            <li>वस्तुएँ खरीदने या सेवाओं का उपयोग करने वाला व्यक्ति उपभोक्ता कहलाता है।</li>
+            <li>गलत तौल, मिलावट, अधिक कीमत और नकली सामान बेचना उपभोक्ता शोषण के उदाहरण हैं।</li>
+            <li>उपभोक्ता जागरण से लोग अपने अधिकारों और कर्तव्यों को समझते हैं।</li>
+            <li>उपभोक्ता के छह प्रमुख अधिकार हैं — सुरक्षा, सूचना, चुनाव, सुने जाने, शिकायत निवारण और उपभोक्ता शिक्षा।</li>
+            <li>बिल लेना और वस्तु की गुणवत्ता जाँचना उपभोक्ता के महत्वपूर्ण कर्तव्य हैं।</li>
+            <li>भारत में उपभोक्ता संरक्षण अधिनियम 2019 वर्तमान प्रमुख कानून है।</li>
+            <li>उपभोक्ता विवादों के समाधान के लिए जिला, राज्य और राष्ट्रीय स्तर पर आयोग हैं।</li>
+            <li>ISI, AGMARK और Hallmark प्रमुख गुणवत्ता चिह्न हैं।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> एक जागरूक उपभोक्ता ही अपने अधिकारों की रक्षा कर सकता है। इसलिए खरीदारी करते समय हमेशा सावधान रहें।
+        </div>
+    </section>
+
+    <!-- TOPIC 10 -->
+    <section class="topic" id="topic10">
+        <h2 class="module-title">10. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. उपभोक्ता किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> जो व्यक्ति अपनी आवश्यकता की पूर्ति के लिए वस्तुएँ खरीदता है या सेवाओं का उपयोग करता है, उसे उपभोक्ता कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. उपभोक्ता शोषण क्या है?</b></p>
+            <p><b>उत्तर:</b> जब विक्रेता या उत्पादक गलत जानकारी, मिलावट, कम तौल या अधिक कीमत के माध्यम से उपभोक्ता को नुकसान पहुँचाते हैं, तो इसे उपभोक्ता शोषण कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. उपभोक्ता जागरण से क्या अभिप्राय है?</b></p>
+            <p><b>उत्तर:</b> उपभोक्ताओं को अपने अधिकारों, कर्तव्यों और बाजार से संबंधित आवश्यक जानकारियों के प्रति जागरूक बनाना उपभोक्ता जागरण कहलाता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. उपभोक्ता के कोई चार अधिकार लिखिए।</b></p>
+            <p><b>उत्तर:</b> सुरक्षा का अधिकार, सूचना पाने का अधिकार, चुनाव का अधिकार और शिकायत निवारण का अधिकार।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. उपभोक्ता के कोई चार कर्तव्य लिखिए।</b></p>
+            <p><b>उत्तर:</b> वस्तु की गुणवत्ता जाँचना, बिल लेना, समाप्ति तिथि देखना और गलत वस्तु मिलने पर शिकायत करना उपभोक्ता के प्रमुख कर्तव्य हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. उपभोक्ता संरक्षण अधिनियम 2019 का क्या उद्देश्य है?</b></p>
+            <p><b>उत्तर:</b> इसका उद्देश्य उपभोक्ताओं के हितों की रक्षा करना, अनुचित व्यापार पर रोक लगाना और शिकायतों के समाधान की व्यवस्था उपलब्ध कराना है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. भारत में उपभोक्ता विवाद निवारण आयोग कितने स्तरों पर हैं?</b></p>
+            <p><b>उत्तर:</b> ये तीन स्तरों पर हैं — जिला, राज्य और राष्ट्रीय स्तर।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. AGMARK का उपयोग किसके लिए किया जाता है?</b></p>
+            <p><b>उत्तर:</b> AGMARK कृषि उत्पादों की निर्धारित गुणवत्ता और श्रेणी से संबंधित प्रमाणन चिह्न है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. Hallmark किसकी शुद्धता से संबंधित है?</b></p>
+            <p><b>उत्तर:</b> Hallmark सोने और चाँदी के आभूषणों की शुद्धता से संबंधित प्रमाणन चिह्न है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. खरीदारी करते समय बिल लेना क्यों आवश्यक है?</b></p>
+            <p><b>उत्तर:</b> बिल खरीदारी का प्रमाण होता है। खराब वस्तु या गलत सेवा मिलने पर शिकायत करते समय यह उपयोगी होता है।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 11 -->
+    <section class="topic" id="topic11">
+        <h2 class="module-title">11. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>नीचे दिए गए प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करके अपना परिणाम देखें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="complete-box">
+        <h2>🎉 बधाई हो! अर्थशास्त्र विषय पूरा हुआ।</h2>
+        <p>आपने कक्षा 10वीं के अर्थशास्त्र के सभी 7 अध्यायों का अध्ययन पूरा कर लिया है। अब अपने ज्ञान को मजबूत करने के लिए प्रश्नों और MCQ का अभ्यास करें।</p>
+        <a href="economics10.html">⬅ Back to Economics Chapters</a>
+        <a href="../class10th/class10.html">Continue to Class 10 Subjects ➜</a>
+    </section>
+
+    <div class="navigation">
+        <a href="economics10-chapter-06.html">⬅ Previous Chapter</a>
+        <a href="economics10.html">All Chapters</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "उपभोक्ता किसे कहते हैं?",
+        options: [
+            "वस्तु बनाने वाले को",
+            "वस्तु खरीदने या सेवा उपयोग करने वाले को",
+            "केवल दुकानदार को",
+            "केवल उत्पादक को"
+        ],
+        answer: 1
+    },
+    {
+        q: "उपभोक्ता शोषण का उदाहरण कौन-सा है?",
+        options: [
+            "सही तौल देना",
+            "उचित मूल्य लेना",
+            "वस्तुओं में मिलावट करना",
+            "पक्का बिल देना"
+        ],
+        answer: 2
+    },
+    {
+        q: "उपभोक्ता जागरण का मुख्य उद्देश्य क्या है?",
+        options: [
+            "दुकानदारों की आय बढ़ाना",
+            "उपभोक्ताओं को अधिकारों के प्रति जागरूक करना",
+            "वस्तुओं की कीमत बढ़ाना",
+            "बाजार बंद करना"
+        ],
+        answer: 1
+    },
+    {
+        q: "उपभोक्ता के प्रमुख अधिकार कितने माने जाते हैं?",
+        options: ["चार", "पाँच", "छह", "आठ"],
+        answer: 2
+    },
+    {
+        q: "बिल या रसीद लेना किसका उदाहरण है?",
+        options: [
+            "उपभोक्ता का कर्तव्य",
+            "उपभोक्ता का शोषण",
+            "जमाखोरी",
+            "मिलावट"
+        ],
+        answer: 0
+    },
+    {
+        q: "भारत में वर्तमान उपभोक्ता संरक्षण अधिनियम किस वर्ष का है?",
+        options: ["1986", "1991", "2005", "2019"],
+        answer: 3
+    },
+    {
+        q: "उपभोक्ता विवाद निवारण आयोग कितने स्तरों पर हैं?",
+        options: ["एक", "दो", "तीन", "चार"],
+        answer: 2
+    },
+    {
+        q: "AGMARK किससे संबंधित है?",
+        options: [
+            "सोने के आभूषण",
+            "कृषि उत्पाद",
+            "कंप्यूटर",
+            "वाहन"
+        ],
+        answer: 1
+    },
+    {
+        q: "Hallmark किसकी शुद्धता से संबंधित है?",
+        options: [
+            "कपड़े",
+            "खाद्य पदार्थ",
+            "सोने और चाँदी के आभूषण",
+            "दवाइयाँ"
+        ],
+        answer: 2
+    },
+    {
+        q: "ISI चिह्न का संबंध किससे है?",
+        options: [
+            "निर्धारित भारतीय मानकों के अनुरूप औद्योगिक उत्पादों से",
+            "केवल कृषि उत्पादों से",
+            "केवल सोने से",
+            "केवल पुस्तकों से"
+        ],
+        answer: 0
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

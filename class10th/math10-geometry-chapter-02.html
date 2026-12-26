@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Chapter 02 - Circles | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f0fdfa;
+ color:#263238;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#064e3b,#059669,#14b8a6);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:28px}
+header p{margin-top:6px}
+.menu-btn{
+ position:fixed;top:12px;left:12px;z-index:1001;
+ background:#064e3b;color:white;border:0;
+ padding:9px 15px;border-radius:8px;
+ font-size:23px;cursor:pointer;
+}
+.sidebar{
+ position:fixed;top:0;left:-290px;
+ width:275px;height:100%;
+ background:#022c22;color:white;
+ padding:65px 15px 20px;
+ overflow-y:auto;transition:.3s;z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#6ee7b7;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ background:#065f46;padding:10px 12px;
+ border-radius:8px;margin:8px 0;
+}
+.sidebar a:hover{background:#10b981}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{
+ background:white;padding:21px;margin:20px 0;
+ border-radius:15px;
+ border-left:6px solid #10b981;
+ box-shadow:0 4px 15px #00000012;
+}
+h2{color:#047857;margin-bottom:12px}
+h3{color:#065f46;margin:15px 0 7px}
+h4{color:#0f766e;margin:10px 0}
+p{margin:7px 0}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+.formula{
+ background:#ecfdf5;border:1px dashed #059669;
+ padding:13px;border-radius:10px;
+ margin:12px 0;color:#065f46;font-weight:bold;
+}
+.example{
+ background:#eff6ff;border-left:5px solid #3b82f6;
+ padding:14px;border-radius:9px;margin:13px 0;
+}
+.note{
+ background:#fff7ed;border-left:5px solid #f59e0b;
+ padding:13px;border-radius:9px;margin:12px 0;
+}
+.proof{
+ background:#f5f3ff;border-left:5px solid #8b5cf6;
+ padding:14px;border-radius:9px;margin:13px 0;
+}
+.definition{
+ background:#f0fdfa;padding:12px;
+ border-radius:9px;margin:10px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #a7f3d0;padding:9px;text-align:left}
+th{background:#d1fae5;color:#065f46}
+.quiz-question{
+ background:#f0fdfa;padding:15px;
+ border-radius:10px;margin:14px 0;
+}
+.quiz-question label{
+ display:block;padding:6px;margin:5px 0;
+ border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.btn{
+ border:0;padding:12px 19px;border-radius:9px;
+ color:white;font-size:15px;font-weight:bold;
+ cursor:pointer;margin:7px 5px 7px 0;
+ text-decoration:none;display:inline-block;
+}
+.submit-btn{background:#059669}
+.reset-btn{background:#64748b}
+.back-btn{background:#2563eb}
+.result{
+ display:none;background:#ecfdf5;
+ border:1px solid #10b981;padding:15px;
+ border-radius:10px;margin-top:15px;font-weight:bold;
+}
+footer{
+ background:#022c22;color:white;
+ text-align:center;padding:22px;margin-top:25px;
+}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:10px}
+ .card{padding:15px}
+ table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">01. वृत्त का परिचय</a>
+<a href="#basic">02. मूल अवधारणाएँ</a>
+<a href="#terms">03. महत्वपूर्ण शब्द</a>
+<a href="#tangent">04. स्पर्श रेखा</a>
+<a href="#position">05. स्पर्श रेखाओं की संख्या</a>
+<a href="#theorem1">06. प्रमेय 1</a>
+<a href="#theorem2">07. प्रमेय 2</a>
+<a href="#proof">08. प्रमेयों के प्रमाण</a>
+<a href="#formula">09. महत्वपूर्ण सूत्र</a>
+<a href="#examples">10. हल किए उदाहरण</a>
+<a href="#advanced">11. Advanced प्रश्न</a>
+<a href="#mistakes">12. सामान्य गलतियाँ</a>
+<a href="#practice">13. अभ्यास प्रश्न</a>
+<a href="#quiz">14. MCQ टेस्ट</a>
+<a href="#back">⬅ Back to Chapter</a>
+</nav>
+
+<header>
+<h1>Geometry Chapter 02</h1>
+<p>वृत्त (Circles)</p>
+<p>NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</header>
+
+<div class="container">
+
+<!-- INTRO -->
+<section class="card" id="intro">
+<h2>📘 1. वृत्त का परिचय (Introduction to Circle)</h2>
+
+<p>हम अपने आसपास कई गोल वस्तुएँ देखते हैं, जैसे सिक्का, पहिया, घड़ी और प्लेट। इनका आकार वृत्त जैसा होता है।</p>
+
+<div class="definition">
+<b>वृत्त की परिभाषा:</b><br>
+समतल में एक निश्चित बिंदु से समान दूरी पर स्थित सभी बिंदुओं के समूह को वृत्त कहते हैं।
+</div>
+
+<p>वृत्त के अंदर मौजूद निश्चित बिंदु को <b>केंद्र</b> और केंद्र से वृत्त की सीमा तक की समान दूरी को <b>त्रिज्या</b> कहते हैं।</p>
+
+<div class="formula">
+व्यास = 2 × त्रिज्या<br>
+d = 2r
+</div>
+
+<div class="note">
+<b>आसान भाषा में:</b> यदि किसी वृत्त की त्रिज्या 5 cm है, तो उसके केंद्र से सीमा के प्रत्येक बिंदु की दूरी 5 cm होगी।
+</div>
+</section>
+
+<!-- BASIC -->
+<section class="card" id="basic">
+<h2>📗 2. वृत्त की मूल अवधारणाएँ (Basic Concepts)</h2>
+
+<h3>1. केंद्र (Centre)</h3>
+<p>वृत्त के बीच में स्थित निश्चित बिंदु को केंद्र कहते हैं। इसे सामान्यतः O से दर्शाते हैं।</p>
+
+<h3>2. त्रिज्या (Radius)</h3>
+<p>केंद्र से वृत्त की सीमा तक खींचे गए रेखाखंड को त्रिज्या कहते हैं।</p>
+
+<h3>3. व्यास (Diameter)</h3>
+<p>वृत्त के केंद्र से होकर जाने वाली जीवा को व्यास कहते हैं। यह वृत्त की सबसे बड़ी जीवा होती है।</p>
+
+<h3>4. जीवा (Chord)</h3>
+<p>वृत्त की सीमा पर स्थित किन्हीं दो बिंदुओं को मिलाने वाले रेखाखंड को जीवा कहते हैं।</p>
+
+<div class="formula">
+व्यास = 2r<br>
+त्रिज्या = व्यास ÷ 2
+</div>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+एक वृत्त की त्रिज्या 8 cm है। व्यास ज्ञात करें।<br>
+हल: व्यास = 2 × 8 = <b>16 cm</b>
+</div>
+</section>
+
+<!-- TERMS -->
+<section class="card" id="terms">
+<h2>📌 3. वृत्त के महत्वपूर्ण शब्द (Important Terms)</h2>
+
+<h3>1. चाप (Arc)</h3>
+<p>वृत्त की परिधि के किसी भाग को चाप कहते हैं।</p>
+
+<h3>2. अर्धवृत्त (Semicircle)</h3>
+<p>व्यास द्वारा वृत्त के बने दो बराबर भागों में से प्रत्येक भाग अर्धवृत्त कहलाता है।</p>
+
+<h3>3. छेदक रेखा (Secant)</h3>
+<p>वह रेखा जो वृत्त को दो अलग-अलग बिंदुओं पर काटती है, छेदक रेखा कहलाती है।</p>
+
+<h3>4. स्पर्श रेखा (Tangent)</h3>
+<p>वह रेखा जो वृत्त को केवल एक बिंदु पर छूती है, स्पर्श रेखा कहलाती है।</p>
+
+<h3>5. स्पर्श बिंदु (Point of Contact)</h3>
+<p>जिस बिंदु पर स्पर्श रेखा वृत्त को छूती है, उसे स्पर्श बिंदु कहते हैं।</p>
+
+<h3>6. संकेंद्रित वृत्त (Concentric Circles)</h3>
+<p>जिन वृत्तों का केंद्र एक ही होता है, उन्हें संकेंद्रित वृत्त कहते हैं।</p>
+
+<div class="note">
+<b>याद रखें:</b> जीवा के दोनों अंतिम बिंदु वृत्त पर होते हैं, जबकि व्यास वह जीवा है जो केंद्र से होकर गुजरती है।
+</div>
+</section>
+
+<!-- TANGENT -->
+<section class="card" id="tangent">
+<h2>📐 4. स्पर्श रेखा (Tangent)</h2>
+
+<div class="definition">
+<b>परिभाषा:</b> वह सीधी रेखा जो वृत्त को केवल एक बिंदु पर छूती है, स्पर्श रेखा कहलाती है।
+</div>
+
+<p>मान लीजिए O एक वृत्त का केंद्र है और P वृत्त पर स्पर्श बिंदु है। P से गुजरने वाली स्पर्श रेखा PT है।</p>
+
+<h3>स्पर्श रेखा की मुख्य विशेषताएँ</h3>
+<ul>
+<li>स्पर्श रेखा वृत्त को केवल एक बिंदु पर छूती है।</li>
+<li>स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा एक-दूसरे पर लंब होती हैं।</li>
+<li>स्पर्श बिंदु पर बनने वाला कोण 90° होता है।</li>
+<li>एक वृत्त पर अनंत स्पर्श रेखाएँ हो सकती हैं, लेकिन किसी निश्चित बाहरी बिंदु से अधिकतम दो स्पर्श रेखाएँ खींची जा सकती हैं।</li>
+</ul>
+
+<div class="formula">
+यदि PT स्पर्श रेखा है और OP त्रिज्या है, तो:<br>
+OP ⟂ PT<br>
+∠OPT = 90°
+</div>
+</section>
+
+<!-- NUMBER -->
+<section class="card" id="position">
+<h2>🔢 5. किसी बिंदु से खींची जाने वाली स्पर्श रेखाओं की संख्या</h2>
+
+<p>किसी बिंदु की वृत्त के सापेक्ष स्थिति के अनुसार स्पर्श रेखाओं की संख्या बदलती है।</p>
+
+<table>
+<tr><th>बिंदु की स्थिति</th><th>स्पर्श रेखाओं की संख्या</th></tr>
+<tr><td>वृत्त के अंदर</td><td>0</td></tr>
+<tr><td>वृत्त पर</td><td>1</td></tr>
+<tr><td>वृत्त के बाहर</td><td>2</td></tr>
+</table>
+
+<h3>इसे उदाहरण से समझें</h3>
+<ul>
+<li>यदि कोई बिंदु वृत्त के अंदर है, तो उससे कोई स्पर्श रेखा नहीं खींची जा सकती।</li>
+<li>यदि बिंदु वृत्त की सीमा पर है, तो वहाँ केवल एक स्पर्श रेखा होगी।</li>
+<li>यदि बिंदु वृत्त के बाहर है, तो उससे दो स्पर्श रेखाएँ खींची जा सकती हैं।</li>
+</ul>
+
+<div class="note">
+<b>परीक्षा में महत्वपूर्ण:</b> बाहरी बिंदु से वृत्त पर खींची गई दो स्पर्श रेखाओं की लंबाइयाँ बराबर होती हैं।
+</div>
+</section>
+
+<!-- THEOREM 1 -->
+<section class="card" id="theorem1">
+<h2>📖 6. प्रमेय 1 – त्रिज्या और स्पर्श रेखा</h2>
+
+<h3>प्रमेय का कथन</h3>
+<p>वृत्त के किसी बिंदु पर खींची गई स्पर्श रेखा, उस बिंदु से जाने वाली त्रिज्या पर लंब होती है।</p>
+
+<h3>दिए गए तथ्य</h3>
+<ul>
+<li>O वृत्त का केंद्र है।</li>
+<li>P वृत्त पर स्पर्श बिंदु है।</li>
+<li>PT स्पर्श रेखा है।</li>
+</ul>
+
+<h3>सिद्ध करना है</h3>
+<p>OP ⟂ PT अर्थात ∠OPT = 90°</p>
+
+<div class="formula">
+मुख्य परिणाम: त्रिज्या ⟂ स्पर्श रेखा
+</div>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+यदि किसी वृत्त की त्रिज्या OP = 7 cm है और P पर स्पर्श रेखा खींची गई है, तो त्रिज्या और स्पर्श रेखा के बीच कोण 90° होगा।
+</div>
+</section>
+
+<!-- THEOREM 2 -->
+<section class="card" id="theorem2">
+<h2>📖 7. प्रमेय 2 – बाहरी बिंदु से खींची गई स्पर्श रेखाएँ</h2>
+
+<h3>प्रमेय का कथन</h3>
+<p>किसी वृत्त के बाहर स्थित बिंदु से वृत्त पर खींची गई दोनों स्पर्श रेखाओं की लंबाइयाँ बराबर होती हैं।</p>
+
+<h3>मान लीजिए</h3>
+<ul>
+<li>P वृत्त के बाहर स्थित बिंदु है।</li>
+<li>PA और PB वृत्त की दो स्पर्श रेखाएँ हैं।</li>
+<li>O वृत्त का केंद्र है।</li>
+</ul>
+
+<div class="formula">
+PA = PB
+</div>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+यदि P से खींची गई पहली स्पर्श रेखा PA = 9 cm है, तो दूसरी स्पर्श रेखा PB भी 9 cm होगी।
+</div>
+
+<div class="note">
+<b>महत्वपूर्ण:</b> यह बराबरी तभी लागू होती है जब दोनों स्पर्श रेखाएँ एक ही बाहरी बिंदु से खींची गई हों।
+</div>
+</section>
+
+<!-- PROOFS -->
+<section class="card" id="proof">
+<h2>🧠 8. महत्वपूर्ण प्रमेयों के प्रमाण (Proofs)</h2>
+
+<h3>प्रमेय 1 का प्रमाण</h3>
+<p>वृत्त का केंद्र O और स्पर्श बिंदु P मानें। P पर खींची गई स्पर्श रेखा PT है।</p>
+<ol>
+<li>मान लें OP, PT पर लंब नहीं है।</li>
+<li>O से PT पर लंब OQ खींचें।</li>
+<li>किसी बिंदु से रेखा पर खींचा गया लंब सबसे छोटी दूरी होता है, इसलिए OQ < OP होगा।</li>
+<li>क्योंकि OP त्रिज्या है, इसलिए OQ < वृत्त की त्रिज्या।</li>
+<li>इसका अर्थ Q वृत्त के अंदर होगा।</li>
+<li>इसलिए रेखा PT वृत्त के अंदर से होकर गुजरेगी और वृत्त को दो बिंदुओं पर काटेगी।</li>
+<li>लेकिन PT स्पर्श रेखा है, जो वृत्त को केवल एक बिंदु पर छूती है। यह विरोधाभास है।</li>
+</ol>
+<p><b>अतः OP ⟂ PT सिद्ध हुआ।</b></p>
+
+<div class="proof">
+<b>प्रमेय 2 का प्रमाण:</b><br>
+मान लें P बाहरी बिंदु है और PA तथा PB दो स्पर्श रेखाएँ हैं। O केंद्र है। OA और OB त्रिज्याएँ हैं।<br><br>
+त्रिभुज OAP और OBP में:<br>
+1. OA = OB (एक ही वृत्त की त्रिज्याएँ)<br>
+2. OP = OP (उभयनिष्ठ भुजा)<br>
+3. ∠OAP = ∠OBP = 90° (त्रिज्या और स्पर्श रेखा लंब)<br><br>
+अतः RHS सर्वांगसमता नियम से:<br>
+△OAP ≅ △OBP<br><br>
+इसलिए संगत भुजाएँ बराबर होंगी।<br>
+<b>PA = PB सिद्ध हुआ।</b>
+</div>
+</section>
+
+<!-- FORMULAS -->
+<section class="card" id="formula">
+<h2>📚 9. महत्वपूर्ण सूत्र (Important Formulas)</h2>
+
+<div class="formula">
+1. व्यास = 2r<br>
+2. त्रिज्या = d/2<br>
+3. वृत्त की परिधि = 2πr<br>
+4. वृत्त का क्षेत्रफल = πr²<br>
+5. स्पर्श बिंदु पर त्रिज्या ⟂ स्पर्श रेखा<br>
+6. बाहरी बिंदु से PA = PB
+</div>
+
+<h3>स्पर्श रेखा की लंबाई का सूत्र</h3>
+<p>यदि P बाहरी बिंदु है, O केंद्र है और T स्पर्श बिंदु है, तो समकोण त्रिभुज OPT में पाइथागोरस प्रमेय लागू होगा।</p>
+
+<div class="formula">
+PT² = OP² − OT²<br>
+PT = √(OP² − r²)
+</div>
+
+<p>यहाँ OP = केंद्र से बाहरी बिंदु की दूरी और OT = त्रिज्या है।</p>
+<div class="note">
+ध्यान दें: यह सूत्र तभी उपयोग होगा जब P वृत्त के बाहर हो और PT स्पर्श रेखा हो।
+</div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="card" id="examples">
+<h2>✍️ 10. हल किए हुए उदाहरण (Solved Examples)</h2>
+
+<div class="example">
+<b>प्रश्न 1:</b> एक वृत्त की त्रिज्या 6 cm है। उसका व्यास ज्ञात करें।<br><br>
+हल:<br>
+व्यास = 2 × त्रिज्या<br>
+= 2 × 6<br>
+<b>उत्तर = 12 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 2:</b> एक वृत्त का व्यास 20 cm है। त्रिज्या ज्ञात करें।<br><br>
+हल:<br>
+त्रिज्या = व्यास ÷ 2<br>
+= 20 ÷ 2<br>
+<b>उत्तर = 10 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 3:</b> बाहरी बिंदु P से दो स्पर्श रेखाएँ PA और PB खींची गई हैं। यदि PA = 12 cm है, तो PB ज्ञात करें।<br><br>
+हल:<br>
+PA = PB<br>
+PB = 12 cm<br>
+<b>उत्तर = 12 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 4:</b> किसी वृत्त की त्रिज्या 5 cm है। स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच कोण ज्ञात करें।<br><br>
+हल:<br>
+त्रिज्या स्पर्श रेखा पर लंब होती है।<br>
+<b>उत्तर = 90°</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 5:</b> एक वृत्त का केंद्र O है। बाहरी बिंदु P की केंद्र से दूरी 13 cm और त्रिज्या 5 cm है। स्पर्श रेखा की लंबाई ज्ञात करें।<br><br>
+हल:<br>
+PT² = OP² − OT²<br>
+= 13² − 5²<br>
+= 169 − 25<br>
+= 144<br>
+PT = √144<br>
+<b>उत्तर = 12 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 6:</b> OP = 10 cm और वृत्त की त्रिज्या 6 cm है। स्पर्श रेखा की लंबाई ज्ञात करें।<br><br>
+हल:<br>
+PT² = 10² − 6²<br>
+= 100 − 36 = 64<br>
+PT = √64<br>
+<b>उत्तर = 8 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 7:</b> दो स्पर्श रेखाओं PA और PB की लंबाइयाँ क्रमशः (3x + 2) cm और (5x − 6) cm हैं। x ज्ञात करें।<br><br>
+हल:<br>
+PA = PB<br>
+3x + 2 = 5x − 6<br>
+8 = 2x<br>
+<b>x = 4</b><br>
+स्पर्श रेखा की लंबाई = 3(4)+2 = <b>14 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 8:</b> यदि किसी बाहरी बिंदु से खींची गई दो स्पर्श रेखाओं में एक की लंबाई 15 cm है, तो दूसरी की लंबाई क्या होगी?<br><br>
+हल:<br>
+दोनों स्पर्श रेखाएँ बराबर होती हैं।<br>
+<b>उत्तर = 15 cm</b>
+</div>
+</section>
+
+<!-- ADVANCED -->
+<section class="card" id="advanced">
+<h2>🚀 11. Advanced स्तर के प्रश्न</h2>
+
+<div class="example">
+<b>प्रश्न 1:</b> एक वृत्त की त्रिज्या 9 cm है और केंद्र से बाहरी बिंदु की दूरी 15 cm है। स्पर्श रेखा की लंबाई ज्ञात करें।<br><br>
+हल:<br>
+PT² = 15² − 9²<br>
+= 225 − 81<br>
+= 144<br>
+PT = √144<br>
+<b>उत्तर = 12 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 2:</b> दो स्पर्श रेखाओं की लंबाइयाँ (2x + 5) cm और (4x − 7) cm हैं। x तथा प्रत्येक स्पर्श रेखा की लंबाई ज्ञात करें।<br><br>
+हल:<br>
+2x + 5 = 4x − 7<br>
+12 = 2x<br>
+x = 6<br>
+लंबाई = 2(6)+5 = <b>17 cm</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 3:</b> किसी वृत्त की त्रिज्या 7 cm और केंद्र से बाहरी बिंदु की दूरी 25 cm है। स्पर्श रेखा की लंबाई ज्ञात करें।<br><br>
+हल:<br>
+PT² = 25² − 7²<br>
+= 625 − 49<br>
+= 576<br>
+PT = √576<br>
+<b>उत्तर = 24 cm</b>
+</div>
+
+<div class="note">
+<b>Advanced प्रश्न हल करने की ट्रिक:</b><br>
+1. सबसे पहले केंद्र, त्रिज्या और बाहरी बिंदु पहचानें।<br>
+2. स्पर्श बिंदु पर 90° का कोण बनाएँ।<br>
+3. पाइथागोरस प्रमेय लगाएँ।<br>
+4. दिए गए मान रखकर उत्तर निकालें।
+</div>
+</section>
+
+<!-- MISTAKES -->
+<section class="card" id="mistakes">
+<h2>⚠️ 12. परीक्षा में होने वाली सामान्य गलतियाँ</h2>
+<ul>
+<li>त्रिज्या और व्यास को एक जैसा न समझें।</li>
+<li>स्पर्श रेखा और छेदक रेखा में अंतर याद रखें।</li>
+<li>90° का कोण केवल स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच होता है।</li>
+<li>PA = PB का नियम एक ही बाहरी बिंदु से खींची गई स्पर्श रेखाओं पर लागू होता है।</li>
+<li>PT² = OP² − r² में OP केंद्र से बाहरी बिंदु की दूरी है।</li>
+<li>वर्गमूल निकालते समय उत्तर की इकाई cm लिखना न भूलें।</li>
+</ul>
+</section>
+
+<!-- PRACTICE -->
+<section class="card" id="practice">
+<h2>📝 13. अभ्यास प्रश्न (Practice Questions)</h2>
+
+<h3>भाग A – अति लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>वृत्त की परिभाषा लिखिए।</li>
+<li>त्रिज्या किसे कहते हैं?</li>
+<li>व्यास किसे कहते हैं?</li>
+<li>स्पर्श रेखा किसे कहते हैं?</li>
+<li>स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच कितना कोण होता है?</li>
+</ol>
+
+<h3>भाग B – लघु उत्तरीय प्रश्न</h3>
+<ol start="6">
+<li>वृत्त की त्रिज्या 12 cm है। व्यास ज्ञात करें।</li>
+<li>व्यास 30 cm है। त्रिज्या ज्ञात करें।</li>
+<li>एक बाहरी बिंदु से खींची गई एक स्पर्श रेखा 18 cm है। दूसरी की लंबाई ज्ञात करें।</li>
+<li>किसी वृत्त के अंदर, बाहर और वृत्त पर स्थित बिंदु से खींची जा सकने वाली स्पर्श रेखाओं की संख्या लिखिए।</li>
+</ol>
+
+<h3>भाग C – गणितीय प्रश्न</h3>
+<ol start="10">
+<li>एक वृत्त की त्रिज्या 8 cm और केंद्र से बाहरी बिंदु की दूरी 17 cm है। स्पर्श रेखा की लंबाई ज्ञात करें।</li>
+<li>OP = 25 cm और त्रिज्या 7 cm है। स्पर्श रेखा की लंबाई निकालें।</li>
+<li>दो स्पर्श रेखाओं की लंबाइयाँ 3x + 4 और 5x − 8 हैं। x ज्ञात करें।</li>
+<li>प्रमेय सिद्ध कीजिए कि बाहरी बिंदु से खींची गई स्पर्श रेखाओं की लंबाइयाँ बराबर होती हैं।</li>
+</ol>
+
+<div class="note">
+<b>अभ्यास के उत्तर:</b><br>
+प्रश्न 6 = 24 cm, प्रश्न 7 = 15 cm, प्रश्न 8 = 18 cm, प्रश्न 10 = 15 cm, प्रश्न 11 = 24 cm, प्रश्न 12 = 6।
+</div>
+</section>
+
+<!-- MCQ -->
+<section class="card" id="quiz">
+<h2>🎯 14. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test दबाएँ।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<b>1. वृत्त के केंद्र से सीमा तक की दूरी कहलाती है?</b>
+<label><input type="radio" name="q1" value="a"> व्यास</label>
+<label><input type="radio" name="q1" value="b"> त्रिज्या</label>
+<label><input type="radio" name="q1" value="c"> जीवा</label>
+<label><input type="radio" name="q1" value="d"> चाप</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>2. व्यास किसके बराबर होता है?</b>
+<label><input type="radio" name="q2" value="a"> 2 × त्रिज्या</label>
+<label><input type="radio" name="q2" value="b"> त्रिज्या ÷ 2</label>
+<label><input type="radio" name="q2" value="c"> 3 × त्रिज्या</label>
+<label><input type="radio" name="q2" value="d"> त्रिज्या + 1</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>3. स्पर्श रेखा वृत्त को कितने बिंदुओं पर छूती है?</b>
+<label><input type="radio" name="q3" value="a"> दो</label>
+<label><input type="radio" name="q3" value="b"> तीन</label>
+<label><input type="radio" name="q3" value="c"> एक</label>
+<label><input type="radio" name="q3" value="d"> चार</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<b>4. स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच कोण होता है?</b>
+<label><input type="radio" name="q4" value="a"> 45°</label>
+<label><input type="radio" name="q4" value="b"> 90°</label>
+<label><input type="radio" name="q4" value="c"> 60°</label>
+<label><input type="radio" name="q4" value="d"> 180°</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>5. बाहरी बिंदु से कितनी स्पर्श रेखाएँ खींची जा सकती हैं?</b>
+<label><input type="radio" name="q5" value="a"> दो</label>
+<label><input type="radio" name="q5" value="b"> एक</label>
+<label><input type="radio" name="q5" value="c"> तीन</label>
+<label><input type="radio" name="q5" value="d"> शून्य</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>6. बाहरी बिंदु से खींची गई दोनों स्पर्श रेखाएँ होती हैं?</b>
+<label><input type="radio" name="q6" value="a"> असमान</label>
+<label><input type="radio" name="q6" value="b"> लंबवत</label>
+<label><input type="radio" name="q6" value="c"> बराबर</label>
+<label><input type="radio" name="q6" value="d"> समानांतर</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<b>7. त्रिज्या 9 cm है तो व्यास कितना होगा?</b>
+<label><input type="radio" name="q7" value="a"> 9 cm</label>
+<label><input type="radio" name="q7" value="b"> 18 cm</label>
+<label><input type="radio" name="q7" value="c"> 27 cm</label>
+<label><input type="radio" name="q7" value="d"> 4.5 cm</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<b>8. वृत्त के अंदर स्थित बिंदु से कितनी स्पर्श रेखाएँ खींची जा सकती हैं?</b>
+<label><input type="radio" name="q8" value="a"> एक</label>
+<label><input type="radio" name="q8" value="b"> दो</label>
+<label><input type="radio" name="q8" value="c"> तीन</label>
+<label><input type="radio" name="q8" value="d"> शून्य</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>9. यदि OP = 13 cm और त्रिज्या 5 cm है, तो स्पर्श रेखा की लंबाई होगी?</b>
+<label><input type="radio" name="q9" value="a"> 12 cm</label>
+<label><input type="radio" name="q9" value="b"> 10 cm</label>
+<label><input type="radio" name="q9" value="c"> 8 cm</label>
+<label><input type="radio" name="q9" value="d"> 18 cm</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>10. बाहरी बिंदु P से PA और PB दो स्पर्श रेखाएँ हैं। सही संबंध है?</b>
+<label><input type="radio" name="q10" value="a"> PA > PB</label>
+<label><input type="radio" name="q10" value="b"> PA < PB</label>
+<label><input type="radio" name="q10" value="c"> PA = PB</label>
+<label><input type="radio" name="q10" value="d"> PA = 2PB</label>
+</div>
+
+<button type="button" class="btn submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="btn reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+</form>
+<div class="result" id="result"></div>
+</section>
+
+<!-- BACK BUTTON -->
+<section class="card" id="back" style="text-align:center">
+<h2>🎉 Chapter 02 पूरा हुआ!</h2>
+<p>आपने वृत्त (Circles) का Basic से Advanced तक अध्ययन किया।</p>
+<p>अब अभ्यास प्रश्न हल करें और अपना MCQ टेस्ट दें।</p>
+
+<a href="mathematics10.html" class="btn back-btn">⬅ Back to Chapter List</a>
+<a href="math10-geometry-chapter-01.html" class="btn back-btn">Previous Chapter</a>
+<a href="math10-geometry-chapter-03.html" class="btn back-btn">Next Chapter ➜</a>
+</section>
+
+</div>
+
+<footer>
+<p>© NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ let questions=document.querySelectorAll(".quiz-question");
+ let score=0;
+ let attempted=0;
+
+ questions.forEach(q=>{
+  let correct=q.dataset.answer;
+  let selected=q.querySelector("input:checked");
+
+  q.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+   let input=label.querySelector("input");
+
+   if(input.value===correct){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==correct){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected){
+   attempted++;
+   if(selected.value===correct) score++;
+  }
+ });
+
+ let result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+ "आपका स्कोर: "+score+"/10<br>"+
+ "Attempted: "+attempted+"/10<br>"+
+ (score>=8?"🌟 शानदार! आपकी तैयारी बहुत अच्छी है।":
+ score>=5?"👍 अच्छा प्रयास! थोड़ा और अभ्यास करें।":
+ "📚 नोट्स दोबारा पढ़ें और फिर प्रयास करें।");
+
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetQuiz(){
+ setTimeout(()=>{
+  document.querySelectorAll(".quiz-question label").forEach(label=>{
+   label.classList.remove("correct","wrong");
+  });
+  let result=document.getElementById("result");
+  result.style.display="none";
+  result.innerHTML="";
+ },0);
+}
+</script>
+
+</body>
+</html>

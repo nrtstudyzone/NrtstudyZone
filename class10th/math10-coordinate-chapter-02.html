@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distance Formula | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0fdfa;color:#243447;line-height:1.8}
+header{background:linear-gradient(120deg,#064e3b,#0d9488,#14b8a6);color:white;text-align:center;padding:25px 15px}
+header h1{font-size:27px}
+header p{margin-top:5px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#064e3b;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#064e3b;color:white;padding:65px 18px 20px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{margin-bottom:12px;color:#99f6e4}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px 10px;border-bottom:1px solid #ffffff25}
+.sidebar a:hover{background:#0f766e;border-radius:7px}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.section{background:white;margin:18px 0;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0000000c;border-left:5px solid #0d9488}
+.section h2{color:#0f766e;margin-bottom:12px;font-size:22px}
+.section h3{color:#0f766e;margin:15px 0 7px}
+.highlight{background:#ccfbf1;padding:13px;border-radius:9px;margin:12px 0}
+.formula{background:#ecfdf5;border:2px dashed #0d9488;padding:15px;text-align:center;border-radius:10px;margin:13px 0;font-size:19px;font-weight:bold;color:#065f46}
+.example{background:#f0fdfa;padding:14px;border-radius:10px;margin:12px 0;border-left:4px solid #14b8a6}
+.note{background:#fff7ed;padding:13px;border-left:4px solid #f59e0b;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #99f6e4;padding:9px;text-align:center}
+th{background:#ccfbf1;color:#064e3b}
+.quiz-question{background:#f8fafc;padding:14px;margin:14px 0;border-radius:10px;border:1px solid #e2e8f0}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{display:block;padding:5px 8px;margin:5px 0;border-radius:6px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.correct-answer{background:#bbf7d0!important;color:#166534}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn{background:#0f766e;color:white;border:0;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.result{font-weight:bold;margin-top:15px;color:#065f46}
+.chapter-navigation{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:white;padding:13px 16px;border-radius:10px;font-weight:bold;transition:.3s}
+.chapter-navigation a:hover{transform:translateY(-4px);box-shadow:0 5px 14px #0003}
+.preview-btn{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.next-btn{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.home-btn{background:linear-gradient(135deg,#059669,#0d9488)}
+footer{text-align:center;background:#064e3b;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){
+ header h1{font-size:22px}
+ .section{padding:15px}
+ .chapter-navigation{flex-direction:column}
+ .chapter-navigation a{width:100%}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 02 Topics</h3>
+<a href="#intro">1. दूरी सूत्र का परिचय</a>
+<a href="#plane">2. निर्देशांक तल पर दूरी</a>
+<a href="#formula">3. दूरी सूत्र</a>
+<a href="#derivation">4. सूत्र की व्युत्पत्ति</a>
+<a href="#axis">5. अक्षों पर दूरी</a>
+<a href="#origin">6. मूल बिंदु से दूरी</a>
+<a href="#examples">7. हल किए उदाहरण</a>
+<a href="#advanced">8. Advanced Questions</a>
+<a href="#mistakes">9. सामान्य गलतियाँ</a>
+<a href="#practice">10. अभ्यास प्रश्न</a>
+<a href="#quiz">11. Online MCQ Test</a>
+</nav>
+
+<header>
+<h1>📏 Chapter 02: Distance Formula</h1>
+<p>दूरी सूत्र | Class 10 Mathematics</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="section" id="intro">
+<h2>1. दूरी सूत्र का परिचय</h2>
+<p>निर्देशांक ज्यामिति में दो बिंदुओं के बीच की सीधी दूरी ज्ञात करने के लिए दूरी सूत्र (Distance Formula) का प्रयोग किया जाता है।</p>
+<div class="highlight">
+<b>उदाहरण:</b> मान लीजिए नक्शे पर दो स्थान A और B दिए गए हैं। उनके निर्देशांक पता हों, तो हम उनके बीच की सीधी दूरी निकाल सकते हैं।
+</div>
+<p>दो बिंदुओं के निर्देशांक सामान्यतः A(x₁, y₁) और B(x₂, y₂) लिखे जाते हैं।</p>
+</section>
+
+<section class="section" id="plane">
+<h2>2. निर्देशांक तल पर दूरी</h2>
+<p>दो बिंदुओं के बीच क्षैतिज अंतर और ऊर्ध्वाधर अंतर मिलकर एक समकोण त्रिभुज बनाते हैं। पाइथागोरस प्रमेय से दोनों बिंदुओं की दूरी ज्ञात होती है।</p>
+<div class="example">
+<b>समझिए:</b>
+<ul>
+<li>क्षैतिज अंतर = x₂ − x₁</li>
+<li>ऊर्ध्वाधर अंतर = y₂ − y₁</li>
+<li>सीधी दूरी = कर्ण (Hypotenuse)</li>
+</ul>
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2>3. दूरी सूत्र (Distance Formula)</h2>
+<p>यदि दो बिंदु A(x₁, y₁) और B(x₂, y₂) हों, तो उनके बीच की दूरी:</p>
+<div class="formula">
+AB = √[(x₂ − x₁)² + (y₂ − y₁)²]
+</div>
+<p><b>जहाँ:</b></p>
+<ul>
+<li>x₁, y₁ = पहले बिंदु के निर्देशांक</li>
+<li>x₂, y₂ = दूसरे बिंदु के निर्देशांक</li>
+<li>AB = दोनों बिंदुओं के बीच की दूरी</li>
+</ul>
+<div class="note">ध्यान दें: x और y के अंतर का वर्ग किया जाता है, इसलिए बिंदुओं का क्रम बदलने पर भी दूरी समान रहती है।</div>
+</section>
+
+<section class="section" id="derivation">
+<h2>4. दूरी सूत्र की व्युत्पत्ति</h2>
+<p>मान लीजिए A(x₁,y₁) और B(x₂,y₂) दो बिंदु हैं। इनसे समकोण त्रिभुज बनता है।</p>
+<p>पाइथागोरस प्रमेय के अनुसार:</p>
+<div class="formula">कर्ण² = आधार² + लंब²</div>
+<p>इसलिए,</p>
+<div class="formula">
+AB² = (x₂ − x₁)² + (y₂ − y₁)²
+</div>
+<p>दोनों तरफ वर्गमूल लेने पर:</p>
+<div class="formula">
+AB = √[(x₂ − x₁)² + (y₂ − y₁)²]
+</div>
+<p>यही दूरी सूत्र है।</p>
+</section>
+
+<section class="section" id="axis">
+<h2>5. अक्षों पर दूरी</h2>
+<h3>(A) x-अक्ष पर दूरी</h3>
+<p>यदि दोनों बिंदु x-अक्ष पर हों, तो उनके y-निर्देशांक शून्य होंगे।</p>
+<div class="formula">A(x₁,0), B(x₂,0) ⇒ दूरी = |x₂ − x₁|</div>
+<h3>(B) y-अक्ष पर दूरी</h3>
+<p>यदि दोनों बिंदु y-अक्ष पर हों, तो उनके x-निर्देशांक शून्य होंगे।</p>
+<div class="formula">A(0,y₁), B(0,y₂) ⇒ दूरी = |y₂ − y₁|</div>
+</section>
+
+<section class="section" id="origin">
+<h2>6. मूल बिंदु से दूरी</h2>
+<p>यदि बिंदु P(x,y) हो और मूल बिंदु O(0,0) हो, तो:</p>
+<div class="formula">OP = √(x² + y²)</div>
+<div class="example">
+<b>उदाहरण:</b> बिंदु P(3,4) की मूल बिंदु से दूरी ज्ञात करें।<br>
+हल: OP = √(3² + 4²)<br>
+= √(9 + 16)<br>
+= √25<br>
+<b>उत्तर = 5 इकाई</b>
+</div>
+</section>
+
+<section class="section" id="examples">
+<h2>7. हल किए हुए उदाहरण</h2>
+
+<div class="example">
+<h3>उदाहरण 1: A(2,3) और B(5,7) के बीच दूरी ज्ञात करें।</h3>
+हल:<br>
+AB = √[(5−2)² + (7−3)²]<br>
+= √[3² + 4²]<br>
+= √[9 + 16]<br>
+= √25<br>
+<b>उत्तर = 5 इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 2: P(−2,4) और Q(4,−4) के बीच दूरी ज्ञात करें।</h3>
+हल:<br>
+PQ = √[(4−(−2))² + (−4−4)²]<br>
+= √[6² + (−8)²]<br>
+= √[36 + 64]<br>
+= √100<br>
+<b>उत्तर = 10 इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 3: A(−3,0) और B(5,0) के बीच दूरी ज्ञात करें।</h3>
+हल:<br>
+AB = √[(5+3)² + (0−0)²]<br>
+= √64<br>
+<b>उत्तर = 8 इकाई</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 4: A(1,2) और B(1,8) के बीच दूरी ज्ञात करें।</h3>
+हल:<br>
+AB = √[(1−1)² + (8−2)²]<br>
+= √36<br>
+<b>उत्तर = 6 इकाई</b>
+</div>
+</section>
+
+<section class="section" id="advanced">
+<h2>8. Advanced Questions</h2>
+
+<div class="example">
+<h3>प्रश्न 1: बिंदु A(2,3), B(4,7), C(6,3) से बने त्रिभुज की भुजाएँ ज्ञात करें।</h3>
+AB = √[(4−2)² + (7−3)²] = √20 = 2√5<br>
+BC = √[(6−4)² + (3−7)²] = √20 = 2√5<br>
+AC = √[(6−2)² + (3−3)²] = 4<br>
+<b>उत्तर:</b> भुजाएँ 2√5, 2√5 और 4 इकाई हैं।
+</div>
+
+<div class="example">
+<h3>प्रश्न 2: सिद्ध करें कि A(0,0), B(3,0), C(0,4) समकोण त्रिभुज बनाते हैं।</h3>
+AB = 3, AC = 4<br>
+BC = √[(3−0)² + (0−4)²] = 5<br>
+अब AB² + AC² = 3² + 4² = 25 = BC²<br>
+<b>अतः पाइथागोरस प्रमेय से त्रिभुज समकोण त्रिभुज है।</b>
+</div>
+
+<div class="example">
+<h3>प्रश्न 3: यदि A(x,2) और B(3,2) के बीच दूरी 5 इकाई है, तो x के मान ज्ञात करें।</h3>
+5 = √[(3−x)² + (2−2)²]<br>
+25 = (3−x)²<br>
+3−x = ±5<br>
+इसलिए x = −2 या x = 8<br>
+<b>उत्तर: x = −2 या 8</b>
+</div>
+</section>
+
+<section class="section" id="mistakes">
+<h2>9. सामान्य गलतियाँ</h2>
+<ul>
+<li>निर्देशांकों के अंतर का वर्ग करना न भूलें।</li>
+<li>ऋणात्मक संख्या का वर्ग हमेशा धनात्मक होता है।</li>
+<li>वर्गमूल लेना न भूलें।</li>
+<li>पहले बिंदु के x को दूसरे बिंदु के y से घटाने जैसी गलती न करें।</li>
+<li>दूरी हमेशा शून्य या धनात्मक होती है।</li>
+</ul>
+<div class="note"><b>याद रखें:</b> दूरी कभी भी ऋणात्मक नहीं हो सकती।</div>
+</section>
+
+<section class="section" id="practice">
+<h2>10. अभ्यास प्रश्न</h2>
+<ol>
+<li>A(1,2) और B(4,6) के बीच दूरी ज्ञात करें।</li>
+<li>P(−1,−2) और Q(2,2) के बीच दूरी ज्ञात करें।</li>
+<li>A(0,0) और B(6,8) के बीच दूरी ज्ञात करें।</li>
+<li>A(−4,0) और B(3,0) के बीच दूरी ज्ञात करें।</li>
+<li>P(0,5) की मूल बिंदु से दूरी ज्ञात करें।</li>
+<li>जाँचें कि A(1,1), B(4,5), C(7,1) समद्विबाहु त्रिभुज बनाते हैं या नहीं।</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<h2>11. Online MCQ Test</h2>
+<p>सभी प्रश्नों के उत्तर चुनकर Submit Test पर क्लिक करें।</p>
+<form id="quizForm">
+
+<div class="quiz-question">
+<p>1. दूरी सूत्र में किस प्रमेय का प्रयोग होता है?</p>
+<label><input type="radio" name="q1" value="a"> थेल्स प्रमेय</label>
+<label><input type="radio" name="q1" value="b"> पाइथागोरस प्रमेय</label>
+<label><input type="radio" name="q1" value="c"> यूक्लिड प्रमेय</label>
+<label><input type="radio" name="q1" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="quiz-question">
+<p>2. A(0,0) और B(3,4) के बीच दूरी कितनी है?</p>
+<label><input type="radio" name="q2" value="a"> 4</label>
+<label><input type="radio" name="q2" value="b"> 5</label>
+<label><input type="radio" name="q2" value="c"> 6</label>
+<label><input type="radio" name="q2" value="d"> 7</label>
+</div>
+
+<div class="quiz-question">
+<p>3. मूल बिंदु से P(x,y) की दूरी क्या है?</p>
+<label><input type="radio" name="q3" value="a"> x+y</label>
+<label><input type="radio" name="q3" value="b"> x−y</label>
+<label><input type="radio" name="q3" value="c"> √(x²+y²)</label>
+<label><input type="radio" name="q3" value="d"> x²−y²</label>
+</div>
+
+<div class="quiz-question">
+<p>4. दो बिंदुओं के बीच दूरी कैसी होती है?</p>
+<label><input type="radio" name="q4" value="a"> हमेशा ऋणात्मक</label>
+<label><input type="radio" name="q4" value="b"> हमेशा धनात्मक या शून्य</label>
+<label><input type="radio" name="q4" value="c"> हमेशा शून्य</label>
+<label><input type="radio" name="q4" value="d"> हमेशा 1</label>
+</div>
+
+<div class="quiz-question">
+<p>5. A(1,2), B(1,7) की दूरी कितनी है?</p>
+<label><input type="radio" name="q5" value="a"> 3</label>
+<label><input type="radio" name="q5" value="b"> 4</label>
+<label><input type="radio" name="q5" value="c"> 5</label>
+<label><input type="radio" name="q5" value="d"> 6</label>
+</div>
+
+<div class="quiz-question">
+<p>6. √(9+16) का मान क्या है?</p>
+<label><input type="radio" name="q6" value="a"> 4</label>
+<label><input type="radio" name="q6" value="b"> 5</label>
+<label><input type="radio" name="q6" value="c"> 6</label>
+<label><input type="radio" name="q6" value="d"> 7</label>
+</div>
+
+<div class="quiz-question">
+<p>7. x-अक्ष पर स्थित किसी बिंदु का y-निर्देशांक क्या होता है?</p>
+<label><input type="radio" name="q7" value="a"> 1</label>
+<label><input type="radio" name="q7" value="b"> −1</label>
+<label><input type="radio" name="q7" value="c"> 0</label>
+<label><input type="radio" name="q7" value="d"> 2</label>
+</div>
+
+<div class="quiz-question">
+<p>8. A(−2,0), B(3,0) की दूरी क्या है?</p>
+<label><input type="radio" name="q8" value="a"> 3</label>
+<label><input type="radio" name="q8" value="b"> 4</label>
+<label><input type="radio" name="q8" value="c"> 5</label>
+<label><input type="radio" name="q8" value="d"> 6</label>
+</div>
+
+<div class="quiz-question">
+<p>9. (−3)² का मान क्या है?</p>
+<label><input type="radio" name="q9" value="a"> −9</label>
+<label><input type="radio" name="q9" value="b"> −6</label>
+<label><input type="radio" name="q9" value="c"> 6</label>
+<label><input type="radio" name="q9" value="d"> 9</label>
+</div>
+
+<div class="quiz-question">
+<p>10. A(2,3), B(5,7) की दूरी क्या है?</p>
+<label><input type="radio" name="q10" value="a"> 4</label>
+<label><input type="radio" name="q10" value="b"> 5</label>
+<label><input type="radio" name="q10" value="c"> 6</label>
+<label><input type="radio" name="q10" value="d"> 7</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+<a href="math10-coordinate-chapter-01.html" class="preview-btn">⬅ Preview</a>
+<a href="mathematics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="math10-coordinate-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+  q1:"b",q2:"b",q3:"c",q4:"b",q5:"c",
+  q6:"b",q7:"c",q8:"c",q9:"d",q10:"b"
+ };
+ let score=0;
+ let attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(question=>{
+  question.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct-answer","wrong-answer");
+  });
+ });
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const correctInput=document.querySelector('input[name="q'+i+'"][value="'+answers["q"+i]+'"]');
+  correctInput.parentElement.classList.add("correct-answer");
+
+  if(selected){
+   attempted++;
+   if(selected.value===answers["q"+i]){
+    score++;
+   }else{
+    selected.parentElement.classList.add("wrong-answer");
+   }
+  }
+ }
+ document.getElementById("result").innerHTML=
+ "आपका स्कोर: "+score+"/10 | Attempted: "+attempted+"/10";
+}
+</script>
+</body>
+</html>

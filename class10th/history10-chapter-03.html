@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हिन्द-चीन में राष्ट्रवादी आंदोलन | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7ff;color:#263247;line-height:1.8}
+header{background:linear-gradient(120deg,#0f766e,#2563eb);color:white;text-align:center;padding:28px 15px}
+header h1{font-size:26px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#064e3b;color:white;border:0;padding:10px 14px;border-radius:8px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#064e3b;color:white;padding:65px 18px 20px;overflow-y:auto;z-index:1000;transition:.3s}
+.sidebar.active{left:0}
+.sidebar h3{color:#5eead4;margin-bottom:15px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px 11px;margin:5px 0;border-radius:7px;background:#11665b;font-size:14px}
+.sidebar a:hover{background:#2563eb}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:22px;margin:18px 0;border-radius:15px;border-left:6px solid #0d9488;box-shadow:0 4px 15px #17255412}
+.card h2{color:#0f766e;margin-bottom:12px;font-size:21px}
+.card h3{color:#2563eb;margin:15px 0 7px}
+p{margin:7px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.highlight{background:#ecfeff;border-left:4px solid #0891b2;padding:12px 15px;border-radius:8px;margin:12px 0}
+.fact{background:#ecfdf5;border-left:4px solid #10b981;padding:12px 15px;border-radius:8px;margin:12px 0}
+.warning{background:#fff7ed;border-left:4px solid #f97316;padding:12px 15px;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #dbe2f0;padding:10px;text-align:left}
+th{background:#ccfbf1;color:#134e4a}
+.question{background:#f8fafc;border:1px solid #dbe3ef;padding:13px;margin:12px 0;border-radius:10px}
+.question label{display:block;padding:7px;margin:5px 0;border-radius:6px;cursor:pointer}
+.question label.correct{background:#bbf7d0;color:#166534}
+.question label.wrong{background:#fecaca;color:#991b1b}
+.question input{margin-right:7px}
+.submit-btn,.reset-btn{border:0;padding:12px 20px;border-radius:8px;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+.submit-btn{background:#0f766e}
+.reset-btn{background:#64748b}
+#result{font-weight:bold;margin-top:15px;padding:12px;border-radius:8px;display:none}
+.chapter-navigation{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:28px 0}
+.chapter-navigation a{flex:1;min-width:145px;text-align:center;text-decoration:none;color:white;padding:12px;border-radius:9px;font-weight:bold}
+.preview-btn{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.home-btn{background:linear-gradient(135deg,#059669,#0d9488)}
+.next-btn{background:linear-gradient(135deg,#7c3aed,#db2777)}
+footer{text-align:center;background:#064e3b;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:22px}.card{padding:16px}.chapter-navigation{flex-direction:column}.chapter-navigation a{width:100%}table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. हिन्द-चीन का परिचय</a>
+<a href="#colonial">2. फ्रांसीसी उपनिवेशवाद</a>
+<a href="#education">3. शिक्षा और संस्कृति</a>
+<a href="#resistance">4. प्रतिरोध आंदोलन</a>
+<a href="#phandong">5. फान बोई चाऊ और फान चू त्रिन्ह</a>
+<a href="#war">6. प्रथम विश्व युद्ध का प्रभाव</a>
+<a href="#communism">7. साम्यवाद का उदय</a>
+<a href="#ho">8. हो-ची-मिन्ह</a>
+<a href="#japan">9. जापानी कब्जा और संघर्ष</a>
+<a href="#dienbien">10. डिएन बिएन फू और स्वतंत्रता</a>
+<a href="#dates">11. महत्वपूर्ण तिथियाँ</a>
+<a href="#questions">12. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">13. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>🌏 हिन्द-चीन में राष्ट्रवादी आंदोलन</h1>
+<p>Nationalist Movement in Indo-China | Class 10 History</p>
+<p>📖 NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>1. हिन्द-चीन का परिचय (Introduction)</h2>
+<p>हिन्द-चीन दक्षिण-पूर्व एशिया का एक ऐतिहासिक क्षेत्र है। इसमें मुख्य रूप से आज के वियतनाम, लाओस और कंबोडिया के क्षेत्र शामिल थे। इस क्षेत्र पर लंबे समय तक फ्रांस का औपनिवेशिक शासन रहा।</p>
+<div class="highlight"><b>सरल शब्दों में:</b> हिन्द-चीन में राष्ट्रवादी आंदोलन का अर्थ है विदेशी शासन से मुक्ति पाने और स्वतंत्र राष्ट्र बनाने के लिए वहाँ के लोगों द्वारा किया गया संघर्ष।</div>
+<h3>हिन्द-चीन के प्रमुख देश</h3>
+<ul>
+<li><b>वियतनाम:</b> इस क्षेत्र के राष्ट्रवादी आंदोलन का प्रमुख केंद्र।</li>
+<li><b>लाओस:</b> फ्रांसीसी शासन के अधीन रहा।</li>
+<li><b>कंबोडिया:</b> फ्रांस के नियंत्रण में रहा और वहाँ भी स्वतंत्रता आंदोलन विकसित हुआ।</li>
+</ul>
+<h3>राष्ट्रवादी आंदोलन के मुख्य उद्देश्य</h3>
+<ul>
+<li>फ्रांसीसी औपनिवेशिक शासन से स्वतंत्रता प्राप्त करना।</li>
+<li>अपनी भाषा, संस्कृति और परंपराओं की रक्षा करना।</li>
+<li>राजनीतिक अधिकार और स्वशासन प्राप्त करना।</li>
+<li>आर्थिक शोषण और भेदभाव का विरोध करना।</li>
+</ul>
+</div>
+
+<div class="card" id="colonial">
+<h2>2. हिन्द-चीन में फ्रांसीसी उपनिवेशवाद</h2>
+<p>19वीं शताब्दी में फ्रांस ने हिन्द-चीन के क्षेत्रों पर अपना नियंत्रण बढ़ाना शुरू किया। फ्रांस का उद्देश्य राजनीतिक प्रभुत्व के साथ-साथ आर्थिक लाभ प्राप्त करना भी था।</p>
+<h3>फ्रांसीसी शासन के उद्देश्य</h3>
+<ul>
+<li>प्राकृतिक संसाधनों का उपयोग करना।</li>
+<li>कृषि उत्पादों और खनिजों से लाभ कमाना।</li>
+<li>व्यापार और बाजारों पर नियंत्रण स्थापित करना।</li>
+<li>अपने राजनीतिक और सांस्कृतिक प्रभाव का विस्तार करना।</li>
+</ul>
+<h3>औपनिवेशिक शासन के प्रभाव</h3>
+<ul>
+<li>किसानों पर करों का बोझ बढ़ा।</li>
+<li>कई किसानों को नकदी फसलें उगाने के लिए प्रोत्साहित या मजबूर किया गया।</li>
+<li>भूमि और संसाधनों पर विदेशी नियंत्रण बढ़ा।</li>
+<li>स्थानीय लोगों को प्रशासन में सीमित अवसर मिले।</li>
+<li>आर्थिक असमानता और शोषण बढ़ा।</li>
+</ul>
+<div class="fact"><b>याद रखें:</b> औपनिवेशिक शासन में स्थानीय संसाधनों का उपयोग मुख्य रूप से उपनिवेशवादी देश के आर्थिक हितों के लिए किया जाता था।</div>
+</div>
+
+<div class="card" id="education">
+<h2>3. शिक्षा और संस्कृति पर फ्रांसीसी प्रभाव</h2>
+<p>फ्रांसीसी शासन ने हिन्द-चीन में शिक्षा व्यवस्था को अपने प्रशासनिक और सांस्कृतिक उद्देश्यों के अनुसार बदलने का प्रयास किया।</p>
+<h3>शिक्षा व्यवस्था में बदलाव</h3>
+<ul>
+<li>फ्रांसीसी भाषा और शिक्षा को बढ़ावा दिया गया।</li>
+<li>फ्रांसीसी संस्कृति को श्रेष्ठ बताने का प्रयास हुआ।</li>
+<li>स्थानीय भाषाओं और परंपराओं की भूमिका सीमित करने की कोशिश हुई।</li>
+<li>शिक्षा के अवसर सभी लोगों को समान रूप से उपलब्ध नहीं थे।</li>
+</ul>
+<h3>शिक्षा को लेकर विरोधाभास</h3>
+<p>फ्रांसीसी शासक चाहते थे कि स्थानीय लोग फ्रांसीसी संस्कृति से प्रभावित हों, लेकिन वे उन्हें पूरी राजनीतिक समानता और उच्च प्रशासनिक पद देने से हिचकते थे। इससे शिक्षित स्थानीय लोगों में असंतोष बढ़ा।</p>
+<h3>राष्ट्रवादी भावना पर प्रभाव</h3>
+<p>शिक्षा प्राप्त लोगों ने अपने समाज की स्थिति पर सवाल उठाए। उन्होंने स्वतंत्रता, समानता और राष्ट्रीय पहचान के विचारों को फैलाया।</p>
+</div>
+
+<div class="card" id="resistance">
+<h2>4. फ्रांसीसी शासन के विरुद्ध प्रतिरोध</h2>
+<p>हिन्द-चीन के लोगों ने विदेशी शासन के विरुद्ध अलग-अलग तरीकों से विरोध किया। कुछ लोगों ने राजनीतिक संगठन बनाए, कुछ ने लेखन और शिक्षा के माध्यम से जागरूकता फैलाई और कुछ ने सशस्त्र संघर्ष का रास्ता अपनाया।</p>
+<h3>प्रतिरोध के प्रमुख रूप</h3>
+<ul>
+<li>राष्ट्रवादी संगठनों का निर्माण।</li>
+<li>समाचार पत्रों और पुस्तकों के माध्यम से जागरूकता।</li>
+<li>शिक्षा और सांस्कृतिक आंदोलनों के जरिए विरोध।</li>
+<li>राजनीतिक अधिकारों और स्वतंत्रता की माँग।</li>
+<li>विदेशी शासन के विरुद्ध संगठित आंदोलन।</li>
+</ul>
+<div class="highlight"><b>मुख्य विचार:</b> राष्ट्रवाद केवल युद्ध से नहीं, बल्कि शिक्षा, साहित्य, पत्रकारिता और राजनीतिक जागरूकता से भी फैलता है।</div>
+</div>
+
+<div class="card" id="phandong">
+<h2>5. फान बोई चाऊ और फान चू त्रिन्ह</h2>
+<p>वियतनाम के राष्ट्रवादी आंदोलन में कई नेताओं ने महत्वपूर्ण भूमिका निभाई। इनमें फान बोई चाऊ और फान चू त्रिन्ह विशेष रूप से उल्लेखनीय हैं।</p>
+<h3>फान बोई चाऊ (Phan Boi Chau)</h3>
+<ul>
+<li>वे वियतनाम के प्रमुख राष्ट्रवादी नेता और लेखक थे।</li>
+<li>उन्होंने विदेशी शासन से मुक्ति के लिए लोगों को प्रेरित किया।</li>
+<li>उन्होंने युवाओं को शिक्षा और संगठन के माध्यम से राष्ट्रवादी आंदोलन से जोड़ने का प्रयास किया।</li>
+<li>उन्होंने वियतनाम के स्वतंत्र भविष्य की कल्पना प्रस्तुत की।</li>
+</ul>
+<h3>फान चू त्रिन्ह (Phan Chu Trinh)</h3>
+<ul>
+<li>वे सामाजिक और राजनीतिक सुधारों के समर्थक थे।</li>
+<li>उन्होंने शिक्षा, लोकतंत्र और सामाजिक बदलाव पर जोर दिया।</li>
+<li>वे निरंकुश शासन और सामाजिक कुरीतियों के विरोधी थे।</li>
+<li>वे जनता के अधिकारों और आधुनिक शिक्षा को महत्व देते थे।</li>
+</ul>
+<table>
+<tr><th>फान बोई चाऊ</th><th>फान चू त्रिन्ह</th></tr>
+<tr><td>राष्ट्रीय स्वतंत्रता पर अधिक जोर।</td><td>सामाजिक और राजनीतिक सुधारों पर जोर।</td></tr>
+<tr><td>राष्ट्रवादी संगठन और आंदोलन के समर्थक।</td><td>शिक्षा और लोकतांत्रिक बदलाव के समर्थक।</td></tr>
+</table>
+</div>
+
+<div class="card" id="war">
+<h2>6. प्रथम विश्व युद्ध का प्रभाव</h2>
+<p>1914 से 1918 तक चले प्रथम विश्व युद्ध ने फ्रांसीसी उपनिवेशों की अर्थव्यवस्था और समाज को प्रभावित किया। हिन्द-चीन के लोगों पर भी इसका असर पड़ा।</p>
+<ul>
+<li>युद्ध के लिए संसाधनों और धन की आवश्यकता बढ़ी।</li>
+<li>स्थानीय लोगों पर आर्थिक दबाव बढ़ा।</li>
+<li>कई लोगों को युद्ध से संबंधित कामों में लगाया गया।</li>
+<li>युद्ध के बाद स्वतंत्रता और राजनीतिक अधिकारों की माँग तेज हुई।</li>
+</ul>
+<div class="fact"><b>महत्वपूर्ण:</b> प्रथम विश्व युद्ध 1914 में शुरू हुआ और 1918 में समाप्त हुआ।</div>
+</div>
+
+<div class="card" id="communism">
+<h2>7. हिन्द-चीन में साम्यवाद का उदय</h2>
+<p>20वीं शताब्दी में समाजवादी और साम्यवादी विचारों का प्रभाव वियतनाम में बढ़ने लगा। मजदूरों और किसानों की समस्याओं ने इन विचारों को लोकप्रिय बनाने में भूमिका निभाई।</p>
+<h3>साम्यवादी विचारों के फैलने के कारण</h3>
+<ul>
+<li>किसानों और मजदूरों का आर्थिक शोषण।</li>
+<li>औपनिवेशिक शासन के विरुद्ध असंतोष।</li>
+<li>रूस की 1917 की क्रांति का प्रभाव।</li>
+<li>समानता और स्वतंत्रता के विचारों का प्रसार।</li>
+<li>राष्ट्रवादी नेताओं और संगठनों की सक्रियता।</li>
+</ul>
+<h3>वियतनामी क्रांतिकारी आंदोलन</h3>
+<p>वियतनाम में राष्ट्रवादी और साम्यवादी विचारों से प्रेरित संगठनों ने स्वतंत्रता के लिए संघर्ष किया। इन संगठनों ने किसानों, मजदूरों और युवाओं को आंदोलन से जोड़ने का प्रयास किया।</p>
+</div>
+
+<div class="card" id="ho">
+<h2>8. हो-ची-मिन्ह (Ho Chi Minh)</h2>
+<p>हो-ची-मिन्ह वियतनाम के प्रमुख राष्ट्रवादी और साम्यवादी नेता थे। उन्होंने वियतनाम की स्वतंत्रता के आंदोलन में महत्वपूर्ण भूमिका निभाई।</p>
+<h3>हो-ची-मिन्ह का योगदान</h3>
+<ul>
+<li>उन्होंने वियतनाम की स्वतंत्रता के लिए राजनीतिक संगठन और आंदोलन को मजबूत किया।</li>
+<li>उन्होंने साम्यवादी विचारों के आधार पर स्वतंत्रता संघर्ष को दिशा दी।</li>
+<li>1941 में वियत मिन्ह (Viet Minh) के गठन में उनकी महत्वपूर्ण भूमिका थी।</li>
+<li>उन्होंने विदेशी शासन से मुक्ति और स्वतंत्र वियतनाम की स्थापना का नेतृत्व किया।</li>
+</ul>
+<div class="highlight"><b>याद रखें:</b> हो-ची-मिन्ह वियतनाम के स्वतंत्रता आंदोलन के सबसे प्रमुख नेताओं में से एक थे।</div>
+</div>
+
+<div class="card" id="japan">
+<h2>9. द्वितीय विश्व युद्ध और जापानी कब्जा</h2>
+<p>द्वितीय विश्व युद्ध के दौरान जापान ने हिन्द-चीन के बड़े हिस्से पर अपना प्रभाव और नियंत्रण स्थापित किया। इस समय फ्रांसीसी औपनिवेशिक शासन भी कमजोर हुआ।</p>
+<ul>
+<li>1940 के बाद जापान ने हिन्द-चीन में अपना नियंत्रण बढ़ाया।</li>
+<li>स्थानीय लोगों को युद्ध और आर्थिक कठिनाइयों का सामना करना पड़ा।</li>
+<li>जापानी कब्जे के विरुद्ध स्वतंत्रता आंदोलन मजबूत हुआ।</li>
+<li>1945 में जापान की हार के बाद वियतनामी राष्ट्रवादियों को स्वतंत्रता की घोषणा का अवसर मिला।</li>
+</ul>
+<h3>वियतनाम की स्वतंत्रता की घोषणा</h3>
+<p>2 सितंबर 1945 को हो-ची-मिन्ह ने हनोई में वियतनाम की स्वतंत्रता की घोषणा की और लोकतांत्रिक गणराज्य वियतनाम की स्थापना की घोषणा की।</p>
+</div>
+
+<div class="card" id="dienbien">
+<h2>10. डिएन बिएन फू और वियतनाम की स्वतंत्रता</h2>
+<h3>फ्रांस और वियतनाम के बीच संघर्ष</h3>
+<p>1945 की स्वतंत्रता घोषणा के बाद फ्रांस ने फिर से वियतनाम पर अपना नियंत्रण स्थापित करने का प्रयास किया। इससे फ्रांस और वियतनामी राष्ट्रवादियों के बीच संघर्ष शुरू हुआ।</p>
+<h3>डिएन बिएन फू की लड़ाई (1954)</h3>
+<p>1954 में डिएन बिएन फू में वियतनामी सेनाओं ने फ्रांसीसी सेना को निर्णायक रूप से पराजित किया। यह फ्रांसीसी औपनिवेशिक शासन के अंत की दिशा में एक महत्वपूर्ण घटना थी।</p>
+<h3>जिनेवा समझौता (1954)</h3>
+<ul>
+<li>1954 के जिनेवा समझौते के बाद वियतनाम को अस्थायी रूप से 17वें समानांतर के पास दो भागों में बाँटा गया।</li>
+<li>उत्तर में हो-ची-मिन्ह के नेतृत्व वाली सरकार थी।</li>
+<li>दक्षिण में अलग राजनीतिक व्यवस्था स्थापित हुई।</li>
+<li>देश के भविष्य के लिए चुनाव कराने की योजना बनी, लेकिन परिस्थितियों के कारण एकीकरण नहीं हो सका।</li>
+</ul>
+<h3>वियतनाम का पुनः एकीकरण</h3>
+<p>आगे चलकर वियतनाम युद्ध हुआ। 1975 में साइगॉन पर उत्तरी वियतनामी सेनाओं के नियंत्रण के बाद युद्ध समाप्ति की दिशा बनी। 1976 में समाजवादी गणराज्य वियतनाम के रूप में देश का औपचारिक एकीकरण हुआ।</p>
+<div class="fact"><b>महत्वपूर्ण:</b> 1954 में डिएन बिएन फू की जीत ने फ्रांसीसी औपनिवेशिक शासन को समाप्त करने में निर्णायक भूमिका निभाई।</div>
+</div>
+
+<div class="card" id="dates">
+<h2>11. महत्वपूर्ण तिथियाँ (Important Dates)</h2>
+<table>
+<tr><th>वर्ष / तिथि</th><th>घटना</th></tr>
+<tr><td>1858</td><td>फ्रांस ने वियतनाम पर सैन्य आक्रमण शुरू किया।</td></tr>
+<tr><td>1887</td><td>फ्रांसीसी हिन्द-चीन संघ की स्थापना।</td></tr>
+<tr><td>1914</td><td>प्रथम विश्व युद्ध की शुरुआत।</td></tr>
+<tr><td>1918</td><td>प्रथम विश्व युद्ध का अंत।</td></tr>
+<tr><td>1930</td><td>वियतनाम कम्युनिस्ट पार्टी की स्थापना।</td></tr>
+<tr><td>1941</td><td>वियत मिन्ह संगठन का गठन।</td></tr>
+<tr><td>2 सितंबर 1945</td><td>हो-ची-मिन्ह द्वारा वियतनाम की स्वतंत्रता की घोषणा।</td></tr>
+<tr><td>1954</td><td>डिएन बिएन फू में फ्रांस की हार और जिनेवा समझौता।</td></tr>
+<tr><td>1975</td><td>वियतनाम युद्ध का अंत।</td></tr>
+<tr><td>1976</td><td>वियतनाम का औपचारिक एकीकरण।</td></tr>
+</table>
+</div>
+
+<div class="card" id="questions">
+<h2>12. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. हिन्द-चीन में कौन-कौन से देश शामिल थे?</h3>
+<p><b>उत्तर:</b> हिन्द-चीन में मुख्य रूप से वियतनाम, लाओस और कंबोडिया शामिल थे।</p>
+
+<h3>प्रश्न 2. हिन्द-चीन पर किस यूरोपीय देश का शासन था?</h3>
+<p><b>उत्तर:</b> हिन्द-चीन के बड़े हिस्से पर फ्रांस का औपनिवेशिक शासन था।</p>
+
+<h3>प्रश्न 3. फ्रांसीसी शासन का मुख्य उद्देश्य क्या था?</h3>
+<p><b>उत्तर:</b> फ्रांस का उद्देश्य हिन्द-चीन के संसाधनों, कृषि उत्पादों और व्यापार से आर्थिक लाभ प्राप्त करना तथा राजनीतिक नियंत्रण बनाए रखना था।</p>
+
+<h3>प्रश्न 4. फान बोई चाऊ कौन थे?</h3>
+<p><b>उत्तर:</b> फान बोई चाऊ वियतनाम के राष्ट्रवादी नेता और लेखक थे। उन्होंने स्वतंत्रता के विचारों को फैलाने में योगदान दिया।</p>
+
+<h3>प्रश्न 5. फान चू त्रिन्ह के विचार क्या थे?</h3>
+<p><b>उत्तर:</b> फान चू त्रिन्ह शिक्षा, लोकतंत्र और सामाजिक सुधारों के समर्थक थे। वे निरंकुश शासन और सामाजिक कुरीतियों का विरोध करते थे।</p>
+
+<h3>प्रश्न 6. हो-ची-मिन्ह कौन थे?</h3>
+<p><b>उत्तर:</b> हो-ची-मिन्ह वियतनाम के प्रमुख राष्ट्रवादी और साम्यवादी नेता थे। उन्होंने स्वतंत्रता आंदोलन का नेतृत्व किया।</p>
+
+<h3>प्रश्न 7. वियत मिन्ह क्या था?</h3>
+<p><b>उत्तर:</b> वियत मिन्ह वियतनाम की स्वतंत्रता के लिए बनाया गया राष्ट्रवादी मोर्चा था। इसका गठन 1941 में हुआ था।</p>
+
+<h3>प्रश्न 8. वियतनाम की स्वतंत्रता की घोषणा कब हुई?</h3>
+<p><b>उत्तर:</b> 2 सितंबर 1945 को हो-ची-मिन्ह ने वियतनाम की स्वतंत्रता की घोषणा की।</p>
+
+<h3>प्रश्न 9. डिएन बिएन फू की लड़ाई का क्या महत्व था?</h3>
+<p><b>उत्तर:</b> 1954 में डिएन बिएन फू में फ्रांस की हार ने हिन्द-चीन में फ्रांसीसी औपनिवेशिक शासन के अंत का मार्ग प्रशस्त किया।</p>
+
+<h3>प्रश्न 10. वियतनाम का एकीकरण कब हुआ?</h3>
+<p><b>उत्तर:</b> 1976 में वियतनाम का औपचारिक एकीकरण हुआ और समाजवादी गणराज्य वियतनाम की स्थापना हुई।</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>13. अपना ज्ञान जाँचें – MCQ Test 📝</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p><b>1. हिन्द-चीन में मुख्य रूप से कौन से देश शामिल थे?</b></p>
+<label><input type="radio" name="q1" value="a"> भारत, नेपाल और भूटान</label>
+<label><input type="radio" name="q1" value="b"> वियतनाम, लाओस और कंबोडिया</label>
+<label><input type="radio" name="q1" value="c"> चीन, जापान और कोरिया</label>
+<label><input type="radio" name="q1" value="d"> थाईलैंड, मलेशिया और सिंगापुर</label>
+</div>
+
+<div class="question">
+<p><b>2. हिन्द-चीन पर मुख्य रूप से किस देश का औपनिवेशिक शासन था?</b></p>
+<label><input type="radio" name="q2" value="a"> ब्रिटेन</label>
+<label><input type="radio" name="q2" value="b"> जर्मनी</label>
+<label><input type="radio" name="q2" value="c"> फ्रांस</label>
+<label><input type="radio" name="q2" value="d"> रूस</label>
+</div>
+
+<div class="question">
+<p><b>3. फान बोई चाऊ किस देश के राष्ट्रवादी नेता थे?</b></p>
+<label><input type="radio" name="q3" value="a"> भारत</label>
+<label><input type="radio" name="q3" value="b"> वियतनाम</label>
+<label><input type="radio" name="q3" value="c"> जापान</label>
+<label><input type="radio" name="q3" value="d"> चीन</label>
+</div>
+
+<div class="question">
+<p><b>4. हो-ची-मिन्ह किस देश के स्वतंत्रता आंदोलन के प्रमुख नेता थे?</b></p>
+<label><input type="radio" name="q4" value="a"> वियतनाम</label>
+<label><input type="radio" name="q4" value="b"> कंबोडिया</label>
+<label><input type="radio" name="q4" value="c"> लाओस</label>
+<label><input type="radio" name="q4" value="d"> फ्रांस</label>
+</div>
+
+<div class="question">
+<p><b>5. वियत मिन्ह का गठन किस वर्ष हुआ?</b></p>
+<label><input type="radio" name="q5" value="a"> 1914</label>
+<label><input type="radio" name="q5" value="b"> 1930</label>
+<label><input type="radio" name="q5" value="c"> 1941</label>
+<label><input type="radio" name="q5" value="d"> 1954</label>
+</div>
+
+<div class="question">
+<p><b>6. वियतनाम की स्वतंत्रता की घोषणा कब हुई?</b></p>
+<label><input type="radio" name="q6" value="a"> 2 सितंबर 1945</label>
+<label><input type="radio" name="q6" value="b"> 15 अगस्त 1947</label>
+<label><input type="radio" name="q6" value="c"> 26 जनवरी 1950</label>
+<label><input type="radio" name="q6" value="d"> 2 अक्टूबर 1954</label>
+</div>
+
+<div class="question">
+<p><b>7. डिएन बिएन फू की लड़ाई किस वर्ष हुई?</b></p>
+<label><input type="radio" name="q7" value="a"> 1945</label>
+<label><input type="radio" name="q7" value="b"> 1950</label>
+<label><input type="radio" name="q7" value="c"> 1954</label>
+<label><input type="radio" name="q7" value="d"> 1976</label>
+</div>
+
+<div class="question">
+<p><b>8. प्रथम विश्व युद्ध कब शुरू हुआ?</b></p>
+<label><input type="radio" name="q8" value="a"> 1905</label>
+<label><input type="radio" name="q8" value="b"> 1914</label>
+<label><input type="radio" name="q8" value="c"> 1918</label>
+<label><input type="radio" name="q8" value="d"> 1939</label>
+</div>
+
+<div class="question">
+<p><b>9. फान चू त्रिन्ह किस बात पर विशेष जोर देते थे?</b></p>
+<label><input type="radio" name="q9" value="a"> केवल सैन्य विस्तार</label>
+<label><input type="radio" name="q9" value="b"> शिक्षा और सामाजिक सुधार</label>
+<label><input type="radio" name="q9" value="c"> राजतंत्र का विस्तार</label>
+<label><input type="radio" name="q9" value="d"> विदेशी शासन का समर्थन</label>
+</div>
+
+<div class="question">
+<p><b>10. वियतनाम का औपचारिक एकीकरण किस वर्ष हुआ?</b></p>
+<label><input type="radio" name="q10" value="a"> 1954</label>
+<label><input type="radio" name="q10" value="b"> 1965</label>
+<label><input type="radio" name="q10" value="c"> 1975</label>
+<label><input type="radio" name="q10" value="d"> 1976</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+<div id="result"></div>
+</div>
+
+<div class="chapter-navigation">
+<a href="history10-chapter-02.html" class="preview-btn">⬅ Preview</a>
+<a href="history10.html" class="home-btn">🏠 All Chapters</a>
+<a href="history10-chapter-04.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(function(link){
+link.addEventListener("click",function(){
+document.getElementById("sidebar").classList.remove("active");
+});
+});
+
+const answers={
+q1:"b",q2:"c",q3:"b",q4:"a",q5:"c",
+q6:"a",q7:"c",q8:"b",q9:"b",q10:"d"
+};
+
+function checkQuiz(){
+let score=0,attempted=0;
+
+document.querySelectorAll(".question").forEach(function(question,index){
+let name="q"+(index+1);
+let selected=document.querySelector('input[name="'+name+'"]:checked');
+
+question.querySelectorAll("label").forEach(function(label){
+label.classList.remove("correct","wrong");
+let input=label.querySelector("input");
+if(input.value===answers[name]){
+label.classList.add("correct");
+}
+});
+
+if(selected){
+attempted++;
+if(selected.value===answers[name]){
+score++;
+}else{
+selected.parentElement.classList.add("wrong");
+}
+}
+});
+
+let result=document.getElementById("result");
+result.style.display="block";
+result.style.background=score>=7?"#dcfce7":"#fee2e2";
+result.style.color=score>=7?"#166534":"#991b1b";
+result.innerHTML="आपका स्कोर: "+score+"/10"+
+"<br>प्रयास किए गए प्रश्न: "+attempted+"/10"+
+"<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! नोट्स दोबारा पढ़कर फिर कोशिश करें।");
+}
+
+function resetQuiz(){
+document.getElementById("quizForm").reset();
+document.querySelectorAll(".question label").forEach(function(label){
+label.classList.remove("correct","wrong");
+});
+let result=document.getElementById("result");
+result.style.display="none";
+result.innerHTML="";
+}
+</script>
+</body>
+</html>

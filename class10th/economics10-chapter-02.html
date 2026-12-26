@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राज्य एवं राष्ट्र की आय | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#263238;line-height:1.7}
+header{text-align:center;padding:32px 15px;background:linear-gradient(135deg,#4338ca,#7c3aed,#db2777);color:white;border-bottom:6px solid #facc15}
+header h1{margin:0;font-size:29px;color:white}
+header p{margin:7px 0 0;color:white}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#4338ca;color:white;border:0;padding:10px 14px;border-radius:7px;font-size:21px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow-y:auto;background:#172554;color:white;padding:65px 15px 20px;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;text-align:center}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;margin:7px 0;background:#263b75;border-radius:7px}
+.sidebar a:hover{background:#7c3aed}
+.container{max-width:1000px;margin:25px auto;padding:0 15px}
+.topic{background:white;padding:18px;margin:22px 0;border-radius:10px;box-shadow:0 3px 12px #00000012}
+.module-title{font-size:23px;color:white;background:linear-gradient(90deg,#2563eb,#7c3aed);padding:13px 15px;border-left:7px solid #facc15;border-radius:7px;margin:0 0 18px}
+.yellow{background:linear-gradient(90deg,#facc15,#fde68a);color:#633c00;padding:10px 14px;font-size:19px;font-weight:bold;border-left:6px solid #e68a00;border-radius:5px;margin:15px 0 10px}
+.green{background:linear-gradient(90deg,#65c957,#b5ec8b);color:#17451a;padding:9px 13px;font-size:17px;font-weight:bold;border-left:5px solid #238b35;border-radius:5px;margin:15px 0 9px}
+.note{background:#fff;padding:10px 12px;border-radius:7px}
+.info{background:#eff6ff;border-left:5px solid #2563eb;padding:12px;margin:12px 0;border-radius:6px}
+.important{background:#fff7ed;border-left:5px solid #f97316;padding:12px;margin:12px 0;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f8fafc;padding:12px;margin:12px 0;border-radius:7px;border-left:4px solid #7c3aed}
+.quiz-question{background:#f8fafc;padding:15px;margin:15px 0;border-radius:8px;border:1px solid #ddd}
+.quiz-question label{display:block;padding:8px;margin:6px 0;background:#fff;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.submit-btn,.reset-btn{border:0;padding:12px 20px;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+.submit-btn{background:#16a34a}
+.reset-btn{background:#64748b}
+.result{font-size:19px;font-weight:bold;margin-top:15px}
+.chapter-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:145px;text-align:center;text-decoration:none;color:white;padding:12px;border-radius:8px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{text-align:center;padding:18px;background:#172554;color:white;margin-top:30px}
+@media(max-width:600px){header h1{font-size:23px}.module-title{font-size:20px}.chapter-navigation{flex-direction:column}.chapter-navigation a{width:100%}table{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. आय का अर्थ</a>
+<a href="#topic2">2. राष्ट्रीय आय</a>
+<a href="#topic3">3. घरेलू आय और राष्ट्रीय आय</a>
+<a href="#topic4">4. प्रति व्यक्ति आय</a>
+<a href="#topic5">5. GDP और GNP</a>
+<a href="#topic6">6. राष्ट्रीय आय की गणना</a>
+<a href="#topic7">7. भारत में आय का वितरण</a>
+<a href="#topic8">8. आय और आर्थिक विकास</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#quiz">10. MCQ टेस्ट</a>
+</aside>
+
+<header>
+<h1>राज्य एवं राष्ट्र की आय</h1>
+<p>Chapter 02 | Income of State and Nation</p>
+<p><b>NRT Study Zone – Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<section class="topic" id="topic1">
+<h2 class="module-title">📘 1. आय का अर्थ</h2>
+
+<h3 class="yellow">आय किसे कहते हैं?</h3>
+<div class="note">
+<p>किसी व्यक्ति, परिवार, संस्था या देश को एक निश्चित समय में काम, व्यवसाय, उत्पादन या अन्य आर्थिक गतिविधियों से जो धन प्राप्त होता है, उसे आय कहते हैं।</p>
+<div class="info"><b>सरल भाषा में:</b> किसी व्यक्ति या परिवार को नौकरी, खेती, व्यापार या अन्य कामों से जो पैसा मिलता है, वह उसकी आय कहलाता है।</div>
+</div>
+
+<h3 class="yellow">आय के प्रमुख स्रोत</h3>
+<div class="note">
+<ul>
+<li><b>वेतन:</b> नौकरी करने के बदले मिलने वाला धन।</li>
+<li><b>मजदूरी:</b> श्रम या काम करने के बदले मिलने वाला भुगतान।</li>
+<li><b>किराया:</b> मकान, दुकान या जमीन किराये पर देने से मिलने वाला धन।</li>
+<li><b>ब्याज:</b> जमा धन या ऋण पर मिलने वाला अतिरिक्त धन।</li>
+<li><b>लाभ:</b> व्यापार या व्यवसाय से खर्च घटाने के बाद बची राशि।</li>
+</ul>
+</div>
+
+<h3 class="green">आय का उदाहरण</h3>
+<div class="note">
+<p>यदि कोई व्यक्ति नौकरी से हर महीने 20,000 रुपये प्राप्त करता है, तो यह उसकी मासिक आय है। यदि वह साल भर नौकरी करता है, तो उसकी वार्षिक आय 2,40,000 रुपये होगी।</p>
+</div>
+</section>
+
+<section class="topic" id="topic2">
+<h2 class="module-title">📘 2. राष्ट्रीय आय</h2>
+
+<h3 class="yellow">राष्ट्रीय आय क्या है?</h3>
+<div class="note">
+<p>एक निश्चित अवधि, सामान्यतः एक वर्ष में, किसी देश के सामान्य निवासियों द्वारा अर्जित कारक आय के कुल योग को राष्ट्रीय आय कहा जाता है।</p>
+<div class="info"><b>सरल भाषा में:</b> एक साल में देश के निवासियों द्वारा उत्पादन के साधनों से अर्जित कुल आय राष्ट्रीय आय कहलाती है।</div>
+</div>
+
+<h3 class="yellow">राष्ट्रीय आय का महत्व</h3>
+<div class="note">
+<ul>
+<li>देश की आर्थिक स्थिति जानने में सहायता मिलती है।</li>
+<li>विकास की गति का आकलन किया जाता है।</li>
+<li>सरकार को आर्थिक योजनाएँ बनाने में मदद मिलती है।</li>
+<li>अलग-अलग वर्षों की आर्थिक स्थिति की तुलना की जा सकती है।</li>
+<li>देश के उत्पादन और आय की जानकारी मिलती है।</li>
+</ul>
+</div>
+
+<h3 class="green">राष्ट्रीय आय की विशेषताएँ</h3>
+<div class="note">
+<ol>
+<li>इसकी गणना सामान्यतः एक वर्ष के लिए की जाती है।</li>
+<li>इसमें अंतिम वस्तुओं और सेवाओं का मूल्य शामिल किया जाता है।</li>
+<li>इसका संबंध देश के सामान्य निवासियों की आय से होता है।</li>
+<li>इससे देश की आर्थिक स्थिति समझने में मदद मिलती है।</li>
+</ol>
+</div>
+</section>
+
+<section class="topic" id="topic3">
+<h2 class="module-title">📘 3. घरेलू आय और राष्ट्रीय आय</h2>
+
+<h3 class="yellow">घरेलू आय क्या है?</h3>
+<div class="note">
+<p>एक निश्चित अवधि में किसी देश की घरेलू सीमा के भीतर उत्पादन के साधनों द्वारा अर्जित कुल कारक आय को घरेलू आय कहते हैं। इसमें देश की सीमा के अंदर होने वाली आर्थिक गतिविधियों से प्राप्त कारक आय शामिल होती है।</p>
+</div>
+
+<h3 class="green">राष्ट्रीय आय और घरेलू आय में अंतर</h3>
+<table>
+<tr>
+<th>आधार</th>
+<th>घरेलू आय</th>
+<th>राष्ट्रीय आय</th>
+</tr>
+<tr>
+<td>अर्थ</td>
+<td>देश की घरेलू सीमा के अंदर अर्जित कारक आय</td>
+<td>देश के सामान्य निवासियों की कुल कारक आय</td>
+</tr>
+<tr>
+<td>आधार</td>
+<td>देश की भौगोलिक सीमा</td>
+<td>निवासियों का आर्थिक योगदान</td>
+</tr>
+<tr>
+<td>विदेश से आय</td>
+<td>विदेश से प्राप्त कारक आय सीधे शामिल नहीं होती</td>
+<td>विदेश से शुद्ध कारक आय का समायोजन होता है</td>
+</tr>
+</table>
+
+<h3 class="yellow">विदेश से शुद्ध कारक आय</h3>
+<div class="note">
+<p>देश के निवासियों द्वारा विदेश से प्राप्त कारक आय और विदेशियों द्वारा देश से प्राप्त कारक आय के अंतर को विदेश से शुद्ध कारक आय कहते हैं।</p>
+<div class="info"><b>सूत्र:</b> विदेश से शुद्ध कारक आय = विदेश से प्राप्त कारक आय − विदेशियों को दी गई कारक आय</div>
+</div>
+</section>
+
+<section class="topic" id="topic4">
+<h2 class="module-title">📘 4. प्रति व्यक्ति आय</h2>
+
+<h3 class="yellow">प्रति व्यक्ति आय किसे कहते हैं?</h3>
+<div class="note">
+<p>किसी देश की राष्ट्रीय आय को उस देश की कुल जनसंख्या से भाग देने पर जो औसत आय प्राप्त होती है, उसे प्रति व्यक्ति आय कहते हैं।</p>
+<div class="info"><b>सूत्र:</b><br>प्रति व्यक्ति आय = राष्ट्रीय आय ÷ कुल जनसंख्या</div>
+</div>
+
+<h3 class="yellow">प्रति व्यक्ति आय का उदाहरण</h3>
+<div class="note">
+<p>मान लीजिए किसी देश की राष्ट्रीय आय 50,00,000 रुपये है और उसकी जनसंख्या 5,000 है।</p>
+<p>प्रति व्यक्ति आय = 50,00,000 ÷ 5,000</p>
+<p><b>प्रति व्यक्ति आय = 1,000 रुपये</b></p>
+</div>
+
+<h3 class="green">प्रति व्यक्ति आय का महत्व</h3>
+<div class="note">
+<ul>
+<li>औसत आय का पता चलता है।</li>
+<li>अलग-अलग देशों की औसत आय की तुलना की जा सकती है।</li>
+<li>आर्थिक विकास का एक संकेत मिलता है।</li>
+<li>लोगों की आर्थिक स्थिति का सामान्य अनुमान मिलता है।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>ध्यान दें:</b> प्रति व्यक्ति आय केवल औसत बताती है। इससे यह पता नहीं चलता कि देश की आय सभी लोगों में समान रूप से बाँटी गई है या नहीं।
+</div>
+</section>
+
+<section class="topic" id="topic5">
+<h2 class="module-title">📘 5. GDP और GNP</h2>
+
+<h3 class="yellow">GDP क्या है?</h3>
+<div class="note">
+<p>GDP का पूरा नाम Gross Domestic Product है। हिंदी में इसे सकल घरेलू उत्पाद कहते हैं। एक निश्चित अवधि में देश की घरेलू सीमा के अंदर उत्पादित सभी अंतिम वस्तुओं और सेवाओं के बाजार मूल्य का कुल योग GDP कहलाता है।</p>
+</div>
+
+<h3 class="green">GDP की विशेषताएँ</h3>
+<div class="note">
+<ul>
+<li>इसकी गणना सामान्यतः एक वर्ष में की जाती है।</li>
+<li>इसमें देश की सीमा के अंदर हुए उत्पादन को शामिल किया जाता है।</li>
+<li>इसमें अंतिम वस्तुओं और सेवाओं का मूल्य जोड़ा जाता है।</li>
+<li>यह देश के उत्पादन का महत्वपूर्ण माप है।</li>
+</ul>
+</div>
+
+<h3 class="yellow">GNP क्या है?</h3>
+<div class="note">
+<p>GNP का पूरा नाम Gross National Product है। हिंदी में इसे सकल राष्ट्रीय उत्पाद कहते हैं। इसमें देश की घरेलू सीमा में उत्पादित अंतिम वस्तुओं और सेवाओं के मूल्य के साथ विदेश से प्राप्त शुद्ध कारक आय का समायोजन किया जाता है।</p>
+<div class="info"><b>सरल सूत्र:</b> GNP = GDP + विदेश से शुद्ध कारक आय</div>
+</div>
+
+<h3 class="yellow">GDP और GNP में अंतर</h3>
+<table>
+<tr>
+<th>GDP</th>
+<th>GNP</th>
+</tr>
+<tr>
+<td>सकल घरेलू उत्पाद</td>
+<td>सकल राष्ट्रीय उत्पाद</td>
+</tr>
+<tr>
+<td>देश की घरेलू सीमा के अंदर उत्पादन पर आधारित</td>
+<td>देश के सामान्य निवासियों की आय से संबंधित</td>
+</tr>
+<tr>
+<td>विदेश से शुद्ध कारक आय का समायोजन नहीं</td>
+<td>विदेश से शुद्ध कारक आय का समायोजन होता है</td>
+</tr>
+</table>
+</section>
+
+<section class="topic" id="topic6">
+<h2 class="module-title">📘 6. राष्ट्रीय आय की गणना</h2>
+
+<h3 class="yellow">राष्ट्रीय आय की गणना की विधियाँ</h3>
+<div class="note">
+<p>राष्ट्रीय आय की गणना मुख्य रूप से तीन विधियों से की जाती है।</p>
+
+<h3 class="green">1. उत्पादन विधि</h3>
+<p>इस विधि में एक वर्ष में उत्पादित अंतिम वस्तुओं और सेवाओं के मूल्य के आधार पर आय की गणना की जाती है।</p>
+
+<h3 class="green">2. आय विधि</h3>
+<p>इस विधि में उत्पादन के साधनों को प्राप्त वेतन, मजदूरी, किराया, ब्याज और लाभ जैसी आय को जोड़कर गणना की जाती है।</p>
+
+<h3 class="green">3. व्यय विधि</h3>
+<p>इस विधि में एक निश्चित अवधि में अंतिम वस्तुओं और सेवाओं पर किए गए कुल व्यय के आधार पर गणना की जाती है।</p>
+</div>
+
+<h3 class="yellow">तीनों विधियों में अंतर</h3>
+<table>
+<tr>
+<th>विधि</th>
+<th>आधार</th>
+<th>उदाहरण</th>
+</tr>
+<tr>
+<td>उत्पादन विधि</td>
+<td>उत्पादन का मूल्य</td>
+<td>कृषि और उद्योग का उत्पादन</td>
+</tr>
+<tr>
+<td>आय विधि</td>
+<td>कारक आय</td>
+<td>वेतन, किराया, ब्याज, लाभ</td>
+</tr>
+<tr>
+<td>व्यय विधि</td>
+<td>कुल अंतिम व्यय</td>
+<td>उपभोग और निवेश व्यय</td>
+</tr>
+</table>
+
+<div class="important">
+<b>महत्वपूर्ण:</b> सही गणना में एक ही वस्तु के मूल्य को बार-बार नहीं जोड़ा जाता। इसलिए मध्यवर्ती वस्तुओं के बजाय अंतिम वस्तुओं का मूल्य लिया जाता है।
+</div>
+</section>
+
+<section class="topic" id="topic7">
+<h2 class="module-title">📘 7. भारत में आय का वितरण</h2>
+
+<h3 class="yellow">आय का वितरण क्या है?</h3>
+<div class="note">
+<p>किसी देश में उत्पन्न कुल आय अलग-अलग व्यक्तियों, परिवारों और उत्पादन के साधनों के बीच किस प्रकार बाँटी जाती है, इसे आय का वितरण कहते हैं।</p>
+</div>
+
+<h3 class="green">आय के वितरण में असमानता</h3>
+<div class="note">
+<p>जब समाज के कुछ लोगों के पास बहुत अधिक आय और संपत्ति होती है, जबकि कई लोगों के पास आवश्यक जरूरतें पूरी करने के लिए भी पर्याप्त आय नहीं होती, तो इसे आय की असमानता कहते हैं।</p>
+</div>
+
+<h3 class="yellow">आय की असमानता के कारण</h3>
+<div class="note">
+<ul>
+<li>शिक्षा और कौशल में अंतर।</li>
+<li>रोजगार के अवसरों में असमानता।</li>
+<li>भूमि और संपत्ति का असमान वितरण।</li>
+<li>क्षेत्रों के बीच विकास का अंतर।</li>
+<li>सामाजिक और आर्थिक अवसरों की कमी।</li>
+</ul>
+</div>
+
+<h3 class="yellow">आय की असमानता कम करने के उपाय</h3>
+<div class="note">
+<ul>
+<li>सभी के लिए शिक्षा के अवसर बढ़ाना।</li>
+<li>रोजगार के नए अवसर पैदा करना।</li>
+<li>गरीब और कमजोर वर्गों के लिए कल्याणकारी योजनाएँ चलाना।</li>
+<li>ग्रामीण क्षेत्रों का विकास करना।</li>
+<li>स्वास्थ्य और कौशल प्रशिक्षण की सुविधाएँ बढ़ाना।</li>
+</ul>
+</div>
+</section>
+
+<section class="topic" id="topic8">
+<h2 class="module-title">📘 8. आय और आर्थिक विकास</h2>
+
+<h3 class="yellow">आय और विकास का संबंध</h3>
+<div class="note">
+<p>किसी देश की आय में वृद्धि से आर्थिक विकास को बढ़ावा मिल सकता है। अधिक आय से सरकार शिक्षा, स्वास्थ्य, सड़क, बिजली और अन्य सुविधाओं पर खर्च कर सकती है। लेकिन केवल आय बढ़ना ही पूर्ण विकास नहीं है।</p>
+</div>
+
+<h3 class="green">आय बढ़ने के लाभ</h3>
+<div class="note">
+<ul>
+<li>लोगों की क्रय शक्ति बढ़ सकती है।</li>
+<li>उत्पादन और व्यापार को प्रोत्साहन मिलता है।</li>
+<li>सरकार को विकास कार्यों के लिए अधिक संसाधन मिल सकते हैं।</li>
+<li>रोजगार के अवसर बढ़ सकते हैं।</li>
+<li>जीवन स्तर में सुधार हो सकता है।</li>
+</ul>
+</div>
+
+<h3 class="yellow">आय के साथ अन्य विकास सूचक</h3>
+<div class="note">
+<p>किसी देश के वास्तविक विकास को समझने के लिए इन बातों पर भी ध्यान देना चाहिए:</p>
+<ol>
+<li>शिक्षा और साक्षरता का स्तर।</li>
+<li>स्वास्थ्य सुविधाएँ और जीवन प्रत्याशा।</li>
+<li>रोजगार की उपलब्धता।</li>
+<li>गरीबी और आय की असमानता।</li>
+<li>स्वच्छ पानी, बिजली और आवास की सुविधा।</li>
+</ol>
+</div>
+
+<div class="important">
+<b>निष्कर्ष:</b> राष्ट्रीय आय और प्रति व्यक्ति आय देश की आर्थिक स्थिति समझने में उपयोगी हैं, लेकिन सही विकास के लिए आय का उचित वितरण और बेहतर जीवन सुविधाएँ भी जरूरी हैं।
+</div>
+</section>
+
+<section class="topic" id="topic9">
+<h2 class="module-title">📝 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. आय किसे कहते हैं?</b>
+<p>उत्तर: किसी व्यक्ति या संस्था को एक निश्चित अवधि में आर्थिक गतिविधियों से प्राप्त धन को आय कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. राष्ट्रीय आय क्या है?</b>
+<p>उत्तर: एक निश्चित अवधि में देश के सामान्य निवासियों द्वारा अर्जित कुल कारक आय को राष्ट्रीय आय कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. घरेलू आय किसे कहते हैं?</b>
+<p>उत्तर: देश की घरेलू सीमा के अंदर उत्पादन के साधनों द्वारा अर्जित कुल कारक आय को घरेलू आय कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. प्रति व्यक्ति आय का सूत्र लिखिए।</b>
+<p>उत्तर: प्रति व्यक्ति आय = राष्ट्रीय आय ÷ कुल जनसंख्या।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. GDP का पूरा नाम क्या है?</b>
+<p>उत्तर: GDP का पूरा नाम Gross Domestic Product है। हिंदी में इसे सकल घरेलू उत्पाद कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. GNP का पूरा नाम क्या है?</b>
+<p>उत्तर: GNP का पूरा नाम Gross National Product है। हिंदी में इसे सकल राष्ट्रीय उत्पाद कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. GDP और GNP में क्या अंतर है?</b>
+<p>उत्तर: GDP देश की घरेलू सीमा के अंदर हुए उत्पादन का मूल्य बताता है, जबकि GNP में GDP के साथ विदेश से शुद्ध कारक आय का समायोजन किया जाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. राष्ट्रीय आय की गणना की तीन विधियाँ कौन-सी हैं?</b>
+<p>उत्तर: उत्पादन विधि, आय विधि और व्यय विधि।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. आय का वितरण क्या है?</b>
+<p>उत्तर: देश में उत्पन्न कुल आय का अलग-अलग व्यक्तियों और परिवारों के बीच बँटवारा आय का वितरण कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. आय की असमानता के दो कारण लिखिए।</b>
+<p>उत्तर: शिक्षा और कौशल में अंतर तथा रोजगार के अवसरों में असमानता आय की असमानता के प्रमुख कारण हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. राष्ट्रीय आय का महत्व क्या है?</b>
+<p>उत्तर: राष्ट्रीय आय से देश की आर्थिक स्थिति, उत्पादन और विकास की गति का आकलन करने में सहायता मिलती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. क्या प्रति व्यक्ति आय से आय के समान वितरण का पता चलता है?</b>
+<p>उत्तर: नहीं। प्रति व्यक्ति आय केवल औसत आय बताती है। इससे यह पता नहीं चलता कि आय सभी लोगों में समान रूप से बाँटी गई है या नहीं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. राष्ट्रीय आय की आय विधि क्या है?</b>
+<p>उत्तर: इस विधि में वेतन, मजदूरी, किराया, ब्याज और लाभ जैसी कारक आय को जोड़कर राष्ट्रीय आय की गणना की जाती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. आर्थिक विकास के लिए केवल आय पर्याप्त क्यों नहीं है?</b>
+<p>उत्तर: क्योंकि वास्तविक विकास के लिए शिक्षा, स्वास्थ्य, रोजगार, समान अवसर और बेहतर जीवन स्तर भी जरूरी हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="quiz">
+<h2 class="module-title">🎯 10. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p><b>निर्देश:</b> प्रत्येक प्रश्न का एक सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+<div id="quiz-container"></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a href="economics10-chapter-01.html" class="preview-btn">⬅ Previous Chapter</a>
+<a href="economics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="economics10-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions=[
+{q:"राष्ट्रीय आय की गणना सामान्यतः कितनी अवधि के लिए की जाती है?",o:["एक दिन","एक महीने","एक वर्ष","दस वर्ष"],a:2},
+{q:"प्रति व्यक्ति आय निकालने का सही सूत्र क्या है?",o:["राष्ट्रीय आय × जनसंख्या","राष्ट्रीय आय ÷ जनसंख्या","जनसंख्या ÷ राष्ट्रीय आय","राष्ट्रीय आय + जनसंख्या"],a:1},
+{q:"GDP का पूरा नाम क्या है?",o:["Gross Domestic Product","General Domestic Price","Gross Development Plan","General Development Product"],a:0},
+{q:"GNP का पूरा नाम क्या है?",o:["General National Price","Gross National Product","Gross New Product","General National Plan"],a:1},
+{q:"GDP किस पर आधारित होता है?",o:["देश की घरेलू सीमा के अंदर उत्पादन","केवल विदेशों का उत्पादन","केवल सरकारी आय","केवल कृषि उत्पादन"],a:0},
+{q:"राष्ट्रीय आय की गणना की कितनी प्रमुख विधियाँ हैं?",o:["एक","दो","तीन","चार"],a:2},
+{q:"वेतन और मजदूरी किस प्रकार की आय हैं?",o:["कारक आय","कर","अनुदान","उपहार"],a:0},
+{q:"आय की असमानता का एक कारण क्या है?",o:["समान शिक्षा","समान अवसर","रोजगार के अवसरों में अंतर","समान वेतन"],a:2},
+{q:"प्रति व्यक्ति आय क्या बताती है?",o:["औसत आय","कुल जनसंख्या","केवल सरकारी आय","कुल रोजगार"],a:0},
+{q:"राष्ट्रीय आय का उपयोग किसमें होता है?",o:["आर्थिक स्थिति का आकलन","केवल मौसम जानने में","केवल चुनाव कराने में","केवल खेलों में"],a:0}
+];
+
+function loadQuiz(){
+    const box=document.getElementById("quiz-container");
+    box.innerHTML="";
+    questions.forEach((item,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+        <b>प्रश्न ${i+1}. ${item.q}</b>`;
+        item.o.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+            <input type="radio" name="q${i}" value="${j}">
+            ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+        html+="</div>";
+        box.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+    questions.forEach((item,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+        item.o.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+            if(j===item.a){label.classList.add("correct");}
+        });
+        if(selected){
+            if(Number(selected.value)===item.a){score++;}
+            else{
+                document.getElementById(`label${i}_${selected.value}`).classList.add("wrong");
+            }
+        }
+    });
+    document.getElementById("result").innerText=`आपका स्कोर: ${score} / ${questions.length}`;
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+    document.querySelectorAll(".quiz-question label").forEach(label=>label.classList.remove("correct","wrong"));
+    document.getElementById("result").innerText="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

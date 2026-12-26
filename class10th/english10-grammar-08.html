@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepositions | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f0fdf9;color:#173c35;line-height:1.8}
+
+header{
+ background:linear-gradient(120deg,#064e3b,#059669,#14b8a6);
+ color:white;text-align:center;padding:45px 20px;
+}
+header h1{font-size:29px;margin-bottom:8px}
+
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#047857;color:white;border:0;border-radius:10px;
+ padding:10px 15px;font-size:23px;cursor:pointer;
+ box-shadow:0 3px 12px #0003;
+}
+
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:linear-gradient(180deg,#022c22,#047857,#0f766e);
+ padding:75px 18px 25px;overflow-y:auto;
+ transition:.35s;z-index:1000;box-shadow:4px 0 15px #0003;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+ color:white;text-align:center;margin-bottom:18px;
+ border-bottom:1px solid #ffffff66;padding-bottom:12px;
+}
+.sidebar a{
+ display:block;color:white;text-decoration:none;padding:10px 13px;
+ margin:7px 0;border-radius:8px;background:#ffffff18;transition:.3s;
+}
+.sidebar a:hover{background:#ccfbf1;color:#064e3b;padding-left:20px}
+
+.container{max-width:1000px;margin:auto;padding:22px}
+.card{
+ background:white;padding:23px;margin:22px 0;border-radius:15px;
+ box-shadow:0 4px 15px #05966918;border-left:6px solid #10b981;
+}
+.card h2{color:#047857;margin-bottom:12px;font-size:22px}
+.card h3{color:#0f766e;margin:15px 0 8px}
+
+.highlight{background:#d1fae5;padding:13px;border-radius:10px;margin:12px 0}
+.example{
+ background:#ecfdf5;border-left:4px solid #10b981;
+ padding:12px;margin:12px 0;border-radius:7px;
+}
+.note{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:8px;margin:12px 0;
+}
+
+table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
+th,td{border:1px solid #a7f3d0;padding:10px;text-align:left}
+th{background:#047857;color:white}
+tr:nth-child(even){background:#f0fdf4}
+
+.question{
+ background:#f0fdf4;padding:15px;border-radius:10px;
+ margin:15px 0;border:1px solid #a7f3d0;
+}
+.question label{display:block;padding:6px;cursor:pointer;border-radius:5px}
+.question label.correct{background:#dcfce7;color:#166534}
+.question label.wrong{background:#fee2e2;color:#991b1b}
+.question input{margin-right:8px}
+
+.submit-btn{
+ background:linear-gradient(120deg,#047857,#0d9488);
+ color:white;border:0;padding:12px 22px;border-radius:8px;
+ font-size:16px;cursor:pointer;margin:8px 5px 0 0;
+}
+.result{font-weight:bold;margin-top:15px;font-size:18px;color:#047857}
+.back-btn{
+ display:inline-block;background:#064e3b;color:white;
+ padding:10px 20px;text-decoration:none;border-radius:8px;
+ margin:15px 0 25px;
+}
+footer{background:#022c22;color:white;text-align:center;padding:20px;margin-top:30px}
+
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:13px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro" onclick="closeMenu()">1. Introduction</a>
+<a href="#meaning" onclick="closeMenu()">2. Meaning of Preposition</a>
+<a href="#types" onclick="closeMenu()">3. Types of Prepositions</a>
+<a href="#time" onclick="closeMenu()">4. Prepositions of Time</a>
+<a href="#place" onclick="closeMenu()">5. Prepositions of Place</a>
+<a href="#direction" onclick="closeMenu()">6. Prepositions of Direction</a>
+<a href="#other" onclick="closeMenu()">7. Other Prepositions</a>
+<a href="#difference" onclick="closeMenu()">8. Important Differences</a>
+<a href="#rules" onclick="closeMenu()">9. Important Rules</a>
+<a href="#examples" onclick="closeMenu()">10. Examples</a>
+<a href="#practice" onclick="closeMenu()">11. Practice Questions</a>
+<a href="#quiz" onclick="closeMenu()">12. MCQ Test</a>
+</nav>
+
+<header>
+<h1>Chapter 08: Prepositions</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English Grammar में Preposition एक महत्वपूर्ण Part of Speech है। यह किसी Noun या Pronoun का संबंध वाक्य के दूसरे शब्दों से बताता है।</p>
+
+<div class="highlight">
+<b>Examples:</b><br>
+1. The book is on the table.<br>
+2. Ram is in the room.<br>
+3. She goes to school.<br>
+4. The cat is under the chair.
+</div>
+
+<p>इन वाक्यों में On, In, To और Under Prepositions हैं।</p>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Preposition</h2>
+<p><b>Definition:</b> A preposition is a word placed before a noun or pronoun to show its relationship with another word in a sentence.</p>
+
+<p><b>हिंदी में:</b> जो शब्द किसी Noun या Pronoun का संबंध वाक्य के दूसरे शब्दों से बताते हैं, उन्हें Prepositions कहते हैं।</p>
+
+<div class="highlight">
+<b>Examples:</b><br>
+The pen is on the table.<br>
+He is in the classroom.<br>
+She is sitting beside me.
+</div>
+</section>
+
+<section class="card" id="types">
+<h2>📚 3. Types of Prepositions</h2>
+<p>Prepositions के मुख्य प्रकार उनके अर्थ और प्रयोग के आधार पर समझे जाते हैं।</p>
+
+<div class="highlight">
+1. Prepositions of Time<br>
+2. Prepositions of Place<br>
+3. Prepositions of Direction / Movement<br>
+4. Prepositions of Agent<br>
+5. Prepositions of Instrument<br>
+6. Prepositions of Manner
+</div>
+</section>
+
+<section class="card" id="time">
+<h2>🕒 4. Prepositions of Time</h2>
+<p>इनका प्रयोग समय बताने के लिए होता है।</p>
+
+<h3>1. At</h3>
+<p>किसी निश्चित समय के लिए At का प्रयोग होता है।</p>
+<div class="example">
+At 5 o'clock<br>
+At noon<br>
+At midnight<br>
+At night
+</div>
+
+<h3>2. On</h3>
+<p>दिन और तारीख के लिए On का प्रयोग होता है।</p>
+<div class="example">
+On Monday<br>
+On Sunday<br>
+On 15 August<br>
+On my birthday
+</div>
+
+<h3>3. In</h3>
+<p>महीने, साल, मौसम और लंबे समय के लिए In का प्रयोग होता है।</p>
+<div class="example">
+In January<br>
+In 2026<br>
+In summer<br>
+In the morning
+</div>
+
+<h3>4. Since</h3>
+<p>किसी काम के शुरू होने के निश्चित समय को बताने के लिए Since का प्रयोग होता है।</p>
+<div class="example">
+Since Monday<br>
+Since 2020<br>
+Since morning
+</div>
+
+<h3>5. For</h3>
+<p>किसी काम की अवधि बताने के लिए For का प्रयोग होता है।</p>
+<div class="example">
+For two hours<br>
+For five days<br>
+For three years
+</div>
+
+<h3>6. By और Until</h3>
+<div class="example">
+Finish the work by 5 PM. (5 बजे तक काम पूरा कर दो।)<br>
+Wait until 5 PM. (5 बजे तक इंतजार करो।)
+</div>
+
+<div class="note">
+<b>याद रखें:</b> By का अर्थ किसी समय तक काम पूरा हो जाना है। Until का अर्थ उस समय तक जारी रहना है।
+</div>
+</section>
+
+<section class="card" id="place">
+<h2>📍 5. Prepositions of Place</h2>
+<p>इनका प्रयोग किसी वस्तु या व्यक्ति का स्थान बताने के लिए होता है।</p>
+
+<table>
+<tr><th>Preposition</th><th>अर्थ</th><th>Example</th></tr>
+<tr><td>In</td><td>में</td><td>He is in the room.</td></tr>
+<tr><td>On</td><td>के ऊपर / सतह पर</td><td>The book is on the table.</td></tr>
+<tr><td>At</td><td>पर / किसी स्थान पर</td><td>He is at school.</td></tr>
+<tr><td>Under</td><td>के नीचे</td><td>The cat is under the chair.</td></tr>
+<tr><td>Above</td><td>से ऊपर</td><td>The fan is above us.</td></tr>
+<tr><td>Below</td><td>से नीचे</td><td>The temperature is below zero.</td></tr>
+<tr><td>Behind</td><td>के पीछे</td><td>He is behind the door.</td></tr>
+<tr><td>Beside</td><td>के बगल में</td><td>She sits beside me.</td></tr>
+<tr><td>Between</td><td>दो के बीच</td><td>Ram sits between two boys.</td></tr>
+<tr><td>Among</td><td>कई के बीच</td><td>He is among friends.</td></tr>
+<tr><td>Near</td><td>के पास</td><td>My house is near the school.</td></tr>
+<tr><td>Opposite</td><td>के सामने</td><td>The bank is opposite the school.</td></tr>
+</table>
+</section>
+
+<section class="card" id="direction">
+<h2>➡️ 6. Prepositions of Direction</h2>
+<p>ये किसी व्यक्ति या वस्तु की दिशा या गति बताते हैं।</p>
+
+<table>
+<tr><th>Preposition</th><th>अर्थ</th><th>Example</th></tr>
+<tr><td>To</td><td>की ओर / तक</td><td>He goes to school.</td></tr>
+<tr><td>Into</td><td>के अंदर की ओर</td><td>He jumped into the river.</td></tr>
+<tr><td>Onto</td><td>ऊपर की ओर</td><td>The cat jumped onto the table.</td></tr>
+<tr><td>From</td><td>से</td><td>He came from Delhi.</td></tr>
+<tr><td>Through</td><td>के अंदर से होकर</td><td>We walked through the forest.</td></tr>
+<tr><td>Across</td><td>एक ओर से दूसरी ओर</td><td>He walked across the road.</td></tr>
+<tr><td>Towards</td><td>की तरफ</td><td>She walked towards me.</td></tr>
+<tr><td>Along</td><td>के साथ-साथ</td><td>We walked along the river.</td></tr>
+<tr><td>Out of</td><td>के बाहर</td><td>He came out of the room.</td></tr>
+</table>
+</section>
+
+<section class="card" id="other">
+<h2>🧭 7. Other Important Prepositions</h2>
+
+<h3>1. By</h3>
+<p>कर्ता या साधन बताने के लिए By का प्रयोग होता है।</p>
+<div class="example">
+The letter was written by Ram.<br>
+The poem was written by him.
+</div>
+
+<h3>2. With</h3>
+<p>किसी साधन या साथ को बताने के लिए With का प्रयोग होता है।</p>
+<div class="example">
+He cuts the apple with a knife.<br>
+I went with my friend.
+</div>
+
+<h3>3. About</h3>
+<p>किसी विषय के बारे में बताने के लिए About का प्रयोग होता है।</p>
+<div class="example">We talked about education.</div>
+
+<h3>4. Of</h3>
+<p>संबंध, अधिकार या किसी चीज के भाग को बताने के लिए Of का प्रयोग होता है।</p>
+<div class="example">The colour of the sky is blue.</div>
+
+<h3>5. For</h3>
+<p>उद्देश्य या लाभ बताने के लिए For का प्रयोग होता है।</p>
+<div class="example">This gift is for you.</div>
+
+<h3>6. Against</h3>
+<p>विरोध या किसी चीज के सहारे के अर्थ में Against का प्रयोग होता है।</p>
+<div class="example">They played against our team.</div>
+</section>
+
+<section class="card" id="difference">
+<h2>⚖️ 8. Important Differences</h2>
+
+<h3>1. In और Into</h3>
+<div class="example">
+In = पहले से अंदर होना।<br>
+The boy is in the room.<br><br>
+Into = बाहर से अंदर जाना।<br>
+The boy went into the room.
+</div>
+
+<h3>2. On और Onto</h3>
+<div class="example">
+On = सतह पर होना।<br>
+The book is on the table.<br><br>
+Onto = किसी सतह पर जाने की गति।<br>
+The cat jumped onto the table.
+</div>
+
+<h3>3. Between और Among</h3>
+<div class="example">
+Between = सामान्यतः दो अलग-अलग व्यक्तियों या वस्तुओं के बीच।<br>
+The ball is between Ram and Mohan.<br><br>
+Among = किसी समूह के सदस्यों के बीच।<br>
+He was sitting among his friends.
+</div>
+
+<h3>4. Since और For</h3>
+<div class="example">
+Since = निश्चित समय।<br>
+I have lived here since 2020.<br><br>
+For = समय की अवधि।<br>
+I have lived here for six years.
+</div>
+
+<h3>5. Beside और Besides</h3>
+<div class="example">
+Beside = बगल में।<br>
+He sat beside me.<br><br>
+Besides = के अलावा।<br>
+Besides English, I study Hindi.
+</div>
+
+<h3>6. Above और Over</h3>
+<div class="example">
+Above = किसी चीज से ऊंचाई पर।<br>
+The picture is above the sofa.<br><br>
+Over = ऊपर, अक्सर सीधे ऊपर या ढकने के अर्थ में।<br>
+The plane flew over the city.
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📌 9. Important Rules of Prepositions</h2>
+
+<h3>Rule 1: Good at</h3>
+<div class="example">She is good at English.</div>
+
+<h3>Rule 2: Interested in</h3>
+<div class="example">I am interested in music.</div>
+
+<h3>Rule 3: Afraid of</h3>
+<div class="example">He is afraid of dogs.</div>
+
+<h3>Rule 4: Depend on</h3>
+<div class="example">Children depend on their parents.</div>
+
+<h3>Rule 5: Listen to</h3>
+<div class="example">Listen to your teacher.</div>
+
+<h3>Rule 6: Wait for</h3>
+<div class="example">I am waiting for my friend.</div>
+
+<h3>Rule 7: Married to</h3>
+<div class="example">She is married to a doctor.</div>
+
+<h3>Rule 8: Different from</h3>
+<div class="example">My opinion is different from yours.</div>
+
+<h3>Rule 9: Prefer to</h3>
+<div class="example">I prefer tea to coffee.</div>
+
+<h3>Rule 10: Apologize to / for</h3>
+<div class="example">
+He apologized to his teacher.<br>
+He apologized for his mistake.
+</div>
+
+<div class="note">
+<b>Exam Tip:</b> कुछ Verbs और Adjectives के साथ निश्चित Prepositions का प्रयोग होता है। ऐसे combinations याद करना जरूरी है।
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 10. Important Examples</h2>
+
+<div class="example">1. The book is <b>on</b> the table.</div>
+<div class="example">2. He lives <b>in</b> India.</div>
+<div class="example">3. She goes <b>to</b> school.</div>
+<div class="example">4. I wake up <b>at</b> 6 AM.</div>
+<div class="example">5. He was born <b>in</b> January.</div>
+<div class="example">6. The meeting is <b>on</b> Monday.</div>
+<div class="example">7. The cat is <b>under</b> the chair.</div>
+<div class="example">8. Ram is sitting <b>between</b> two boys.</div>
+<div class="example">9. She is good <b>at</b> Mathematics.</div>
+<div class="example">10. I have been studying <b>for</b> two hours.</div>
+<div class="example">11. He came <b>from</b> Patna.</div>
+<div class="example">12. The train passed <b>through</b> the tunnel.</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 11. Practice Questions</h2>
+<p>खाली स्थानों में सही Preposition भरें।</p>
+
+<ol>
+<li>He lives ___ India. (in/on)</li>
+<li>The book is ___ the table. (on/at)</li>
+<li>I wake up ___ 6 AM. (at/in)</li>
+<li>She was born ___ January. (on/in)</li>
+<li>We go to school ___ Monday. (on/at)</li>
+<li>He is good ___ English. (at/in)</li>
+<li>I have lived here ___ 2020. (since/for)</li>
+<li>She is waiting ___ her friend. (to/for)</li>
+<li>The cat is hiding ___ the bed. (under/over)</li>
+<li>He jumped ___ the river. (into/on)</li>
+</ol>
+
+<details>
+<summary style="cursor:pointer;color:#047857;font-weight:bold;padding:10px">
+📖 Show Answers
+</summary>
+<div class="highlight">
+1. In<br>
+2. On<br>
+3. At<br>
+4. In<br>
+5. On<br>
+6. At<br>
+7. Since<br>
+8. For<br>
+9. Under<br>
+10. Into
+</div>
+</details>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 12. Chapter Test – 10 MCQ</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. Preposition किसका संबंध बताता है?</b></p>
+<label><input type="radio" name="q1" value="a"> केवल Verb का</label>
+<label><input type="radio" name="q1" value="b"> Noun या Pronoun का दूसरे शब्दों से</label>
+<label><input type="radio" name="q1" value="c"> केवल Adjective का</label>
+<label><input type="radio" name="q1" value="d"> केवल Adverb का</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>2. I wake up ___ 6 AM.</b></p>
+<label><input type="radio" name="q2" value="a"> At</label>
+<label><input type="radio" name="q2" value="b"> On</label>
+<label><input type="radio" name="q2" value="c"> In</label>
+<label><input type="radio" name="q2" value="d"> By</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>3. He was born ___ January.</b></p>
+<label><input type="radio" name="q3" value="a"> At</label>
+<label><input type="radio" name="q3" value="b"> On</label>
+<label><input type="radio" name="q3" value="c"> In</label>
+<label><input type="radio" name="q3" value="d"> By</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>4. She is good ___ English.</b></p>
+<label><input type="radio" name="q4" value="a"> In</label>
+<label><input type="radio" name="q4" value="b"> At</label>
+<label><input type="radio" name="q4" value="c"> On</label>
+<label><input type="radio" name="q4" value="d"> For</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>5. I have lived here ___ five years.</b></p>
+<label><input type="radio" name="q5" value="a"> Since</label>
+<label><input type="radio" name="q5" value="b"> At</label>
+<label><input type="radio" name="q5" value="c"> On</label>
+<label><input type="radio" name="q5" value="d"> For</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>6. The cat is ___ the table.</b></p>
+<label><input type="radio" name="q6" value="a"> Under</label>
+<label><input type="radio" name="q6" value="b"> Since</label>
+<label><input type="radio" name="q6" value="c"> During</label>
+<label><input type="radio" name="q6" value="d"> From</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>7. He jumped ___ the river.</b></p>
+<label><input type="radio" name="q7" value="a"> On</label>
+<label><input type="radio" name="q7" value="b"> At</label>
+<label><input type="radio" name="q7" value="c"> Into</label>
+<label><input type="radio" name="q7" value="d"> Beside</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>8. Ram is sitting ___ two boys.</b></p>
+<label><input type="radio" name="q8" value="a"> Among</label>
+<label><input type="radio" name="q8" value="b"> Between</label>
+<label><input type="radio" name="q8" value="c"> Under</label>
+<label><input type="radio" name="q8" value="d"> Through</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>9. Listen ___ your teacher.</b></p>
+<label><input type="radio" name="q9" value="a"> At</label>
+<label><input type="radio" name="q9" value="b"> On</label>
+<label><input type="radio" name="q9" value="c"> For</label>
+<label><input type="radio" name="q9" value="d"> To</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>10. He came ___ Patna.</b></p>
+<label><input type="radio" name="q10" value="a"> From</label>
+<label><input type="radio" name="q10" value="b"> At</label>
+<label><input type="radio" name="q10" value="c"> On</label>
+<label><input type="radio" name="q10" value="d"> Into</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="submit-btn" onclick="resetQuiz()">Try Again</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<a href="english10.html" class="back-btn">⬅ Back to English</a>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+ document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+ const questions=document.querySelectorAll(".question");
+ let score=0;
+
+ questions.forEach(question=>{
+  const correct=question.dataset.answer;
+  const selected=question.querySelector("input:checked");
+  const labels=question.querySelectorAll("label");
+
+  labels.forEach(label=>{
+   label.classList.remove("correct","wrong");
+   const input=label.querySelector("input");
+
+   if(input.value===correct){
+    label.classList.add("correct");
+   }
+
+   if(selected && input===selected && input.value!==correct){
+    label.classList.add("wrong");
+   }
+  });
+
+  if(selected && selected.value===correct){
+   score++;
+  }
+ });
+
+ document.getElementById("result").innerHTML=
+ "Your Score: "+score+" / 10 "+
+ (score>=8?"🎉 Excellent!":score>=5?"👍 Good Try!":"📚 Keep Practising!");
+}
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+
+ document.querySelectorAll(".question label").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

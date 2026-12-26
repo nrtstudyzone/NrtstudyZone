@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modals | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#fff7ed;
+ color:#3b3545;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#9a3412,#ea580c,#f59e0b);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:30px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#ea580c;color:white;border:0;
+ padding:10px 15px;font-size:24px;
+ border-radius:10px;cursor:pointer;
+ box-shadow:0 3px 12px #999;
+}
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:white;z-index:1000;padding:75px 15px 20px;
+ overflow-y:auto;transition:.3s;box-shadow:3px 0 15px #aaa;
+}
+.sidebar.active{left:0}
+.sidebar h3{text-align:center;color:#c2410c;margin-bottom:15px}
+.sidebar a{
+ display:block;text-decoration:none;color:#9a3412;
+ background:#ffedd5;padding:10px 13px;margin:8px 0;
+ border-radius:9px;font-weight:bold;transition:.2s;
+}
+.sidebar a:hover{background:#ea580c;color:white;transform:translateX(5px)}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:15px;box-shadow:0 4px 14px #ead9c8;
+ border-left:6px solid #f97316;scroll-margin-top:15px;
+}
+.card h2{color:#c2410c;margin-bottom:12px}
+.card p{margin:8px 0}
+.highlight{
+ background:#ffedd5;padding:13px;border-radius:10px;margin:12px 0;
+}
+.type{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:16px;margin:15px 0;border-radius:10px;
+}
+.example{
+ background:#f0fdfa;border-left:4px solid #0d9488;
+ padding:12px;margin:10px 0;border-radius:8px;
+}
+.note{
+ background:#fef9c3;border-left:5px solid #eab308;
+ padding:13px;border-radius:9px;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ffedd5;color:#9a3412}
+.quiz{background:#fff7ed;padding:15px;border-radius:10px;margin:12px 0}
+.quiz label{display:block;padding:5px;cursor:pointer}
+button.action{
+ background:#ea580c;color:white;border:0;padding:11px 20px;
+ border-radius:8px;cursor:pointer;margin-top:12px;
+}
+.result{font-weight:bold;margin-top:12px;color:#c2410c}
+footer{text-align:center;padding:25px;background:#9a3412;color:white;margin-top:30px}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:10px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#meaning">2. Meaning of Modals</a>
+<a href="#can">3. Can and Could</a>
+<a href="#may">4. May and Might</a>
+<a href="#must">5. Must and Have to</a>
+<a href="#should">6. Should and Ought to</a>
+<a href="#will">7. Will and Would</a>
+<a href="#shall">8. Shall and Need</a>
+<a href="#dare">9. Dare and Used to</a>
+<a href="#rules">10. Important Rules</a>
+<a href="#examples">11. Examples</a>
+<a href="#practice">12. Practice Questions</a>
+<a href="#mcq">13. MCQ Test</a>
+<a href="english10.html">⬅ Back to English</a>
+</nav>
+
+<header>
+<h1>📙 Chapter 03: MODALS</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English Grammar में Modals बहुत महत्वपूर्ण Helping Verbs हैं। इनका प्रयोग क्षमता, अनुमति, संभावना, सलाह, आवश्यकता और इच्छा बताने के लिए किया जाता है।</p>
+<div class="highlight">
+<b>कुछ प्रमुख Modals:</b>
+<p>Can, Could, May, Might, Must, Should, Ought to, Will, Would, Shall, Need, Dare.</p>
+</div>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Modals</h2>
+<p><b>Definition:</b> Modals are auxiliary verbs used to express ability, permission, possibility, advice, obligation and intention.</p>
+<p><b>हिंदी अर्थ:</b> वे सहायक क्रियाएँ जो क्षमता, अनुमति, संभावना, सलाह या आवश्यकता का भाव व्यक्त करती हैं, Modals कहलाती हैं।</p>
+<div class="example">
+I <b>can</b> swim. – मैं तैर सकता हूँ।<br>
+You <b>should</b> study. – तुम्हें पढ़ना चाहिए।<br>
+It <b>may</b> rain. – बारिश हो सकती है।
+</div>
+</section>
+
+<section class="card" id="can">
+<h2>🟢 3. Can and Could</h2>
+
+<div class="type">
+<h3>Can</h3>
+<p><b>प्रयोग:</b> वर्तमान क्षमता, अनौपचारिक अनुमति और संभावना।</p>
+<div class="example">
+I can speak English. – मैं अंग्रेजी बोल सकता हूँ।<br>
+Can I come in? – क्या मैं अंदर आ सकता हूँ?<br>
+This road can be dangerous. – यह सड़क खतरनाक हो सकती है।
+</div>
+</div>
+
+<div class="type">
+<h3>Could</h3>
+<p><b>प्रयोग:</b> भूतकाल की क्षमता, विनम्र अनुरोध और संभावना।</p>
+<div class="example">
+I could run fast when I was young.<br>
+जब मैं छोटा था, तेज दौड़ सकता था।
+<br><br>
+Could you help me? – क्या आप मेरी मदद कर सकते हैं?
+</div>
+</div>
+</section>
+
+<section class="card" id="may">
+<h2>🔵 4. May and Might</h2>
+
+<div class="type">
+<h3>May</h3>
+<p><b>प्रयोग:</b> अनुमति और संभावना।</p>
+<div class="example">
+May I come in? – क्या मैं अंदर आ सकता हूँ?<br>
+It may rain today. – आज बारिश हो सकती है।
+</div>
+</div>
+
+<div class="type">
+<h3>Might</h3>
+<p><b>प्रयोग:</b> कम निश्चित संभावना या विनम्र सुझाव।</p>
+<div class="example">
+He might come tomorrow.<br>
+वह कल आ सकता है।
+<br><br>
+You might try again. – तुम फिर से प्रयास कर सकते हो।
+</div>
+</div>
+
+<div class="note">
+May और Might दोनों संभावना बताते हैं। Might अक्सर कम निश्चित संभावना दिखाता है, लेकिन यह अंतर हमेशा कठोर नहीं होता।
+</div>
+</section>
+
+<section class="card" id="must">
+<h2>🔴 5. Must and Have to</h2>
+
+<div class="type">
+<h3>Must</h3>
+<p><b>प्रयोग:</b> मजबूत आवश्यकता, नियम या दृढ़ निष्कर्ष।</p>
+<div class="example">
+You must obey the rules.<br>
+तुम्हें नियमों का पालन अवश्य करना चाहिए।
+<br><br>
+She must be tired. – वह अवश्य थकी हुई होगी।
+</div>
+</div>
+
+<div class="type">
+<h3>Have to / Has to</h3>
+<p><b>प्रयोग:</b> आवश्यकता या बाहरी मजबूरी।</p>
+<div class="example">
+I have to go to school. – मुझे स्कूल जाना पड़ता है।<br>
+He has to work hard. – उसे मेहनत करनी पड़ती है।
+</div>
+</div>
+
+<div class="note">
+<b>ध्यान दें:</b> Must not का अर्थ है मना होना, जबकि don't have to का अर्थ है आवश्यकता नहीं होना।
+</div>
+</section>
+
+<section class="card" id="should">
+<h2>🟣 6. Should and Ought to</h2>
+
+<div class="type">
+<h3>Should</h3>
+<p><b>प्रयोग:</b> सलाह, उचित कार्य और अपेक्षा।</p>
+<div class="example">
+You should respect your parents.<br>
+तुम्हें अपने माता-पिता का सम्मान करना चाहिए।
+<br><br>
+We should help the poor. – हमें गरीबों की मदद करनी चाहिए।
+</div>
+</div>
+
+<div class="type">
+<h3>Ought to</h3>
+<p><b>प्रयोग:</b> नैतिक कर्तव्य या उचित कार्य।</p>
+<div class="example">
+We ought to respect our teachers.<br>
+हमें अपने शिक्षकों का सम्मान करना चाहिए।
+</div>
+</div>
+</section>
+
+<section class="card" id="will">
+<h2>🟡 7. Will and Would</h2>
+
+<div class="type">
+<h3>Will</h3>
+<p><b>प्रयोग:</b> भविष्य, इच्छा, वादा और तत्परता।</p>
+<div class="example">
+I will help you. – मैं तुम्हारी मदद करूँगा।<br>
+She will come tomorrow. – वह कल आएगी।
+</div>
+</div>
+
+<div class="type">
+<h3>Would</h3>
+<p><b>प्रयोग:</b> विनम्र अनुरोध, काल्पनिक स्थिति और Past में भविष्य।</p>
+<div class="example">
+Would you like some tea? – क्या आप चाय लेना चाहेंगे?<br>
+I would travel if I had money.<br>
+यदि मेरे पास पैसे होते तो मैं यात्रा करता।
+</div>
+</div>
+</section>
+
+<section class="card" id="shall">
+<h2>🟤 8. Shall and Need</h2>
+
+<div class="type">
+<h3>Shall</h3>
+<p><b>प्रयोग:</b> सुझाव, प्रस्ताव और औपचारिक भविष्य।</p>
+<div class="example">
+Shall we start? – क्या हम शुरू करें?<br>
+I shall return. – मैं लौटूँगा।
+</div>
+</div>
+
+<div class="type">
+<h3>Need</h3>
+<p><b>प्रयोग:</b> आवश्यकता बताने के लिए।</p>
+<div class="example">
+You need not worry. – तुम्हें चिंता करने की आवश्यकता नहीं है।<br>
+Need I wait? – क्या मुझे इंतजार करना चाहिए?
+</div>
+</div>
+</section>
+
+<section class="card" id="dare">
+<h2>📌 9. Dare and Used to</h2>
+
+<div class="type">
+<h3>Dare</h3>
+<p><b>प्रयोग:</b> साहस या हिम्मत बताने के लिए।</p>
+<div class="example">
+He dare not speak against the teacher.<br>
+उसकी शिक्षक के विरुद्ध बोलने की हिम्मत नहीं है।
+</div>
+</div>
+
+<div class="type">
+<h3>Used to</h3>
+<p><b>प्रयोग:</b> भूतकाल की ऐसी आदत या स्थिति जो अब सामान्यतः नहीं है।</p>
+<div class="example">
+I used to play cricket.<br>
+मैं पहले क्रिकेट खेला करता था।
+<br><br>
+She used to live here.<br>
+वह पहले यहाँ रहती थी।
+</div>
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📚 10. Important Rules</h2>
+
+<div class="highlight">
+<h3>Rule 1: Modal + V1</h3>
+<p>सामान्य Modals के बाद Verb की पहली form आती है।</p>
+<p>He can <b>sing</b>. ✔</p>
+<p>He can sings. ✘</p>
+</div>
+
+<div class="highlight">
+<h3>Rule 2: Modal के साथ s/es नहीं</h3>
+<p>She can dance. ✔</p>
+<p>She cans dance. ✘</p>
+</div>
+
+<div class="highlight">
+<h3>Rule 3: Modal के बाद सामान्यतः To नहीं</h3>
+<p>I must go. ✔</p>
+<p>I must to go. ✘</p>
+<p><b>अपवाद:</b> Ought to, have to और used to जैसे रूपों में To आता है।</p>
+</div>
+
+<div class="highlight">
+<h3>Rule 4: Modal + Be + V-ing</h3>
+<p>He may be sleeping. – वह सो रहा हो सकता है।</p>
+</div>
+
+<div class="highlight">
+<h3>Rule 5: Modal + Have + V3</h3>
+<p>She may have forgotten. – संभव है कि वह भूल गई हो।</p>
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 11. Examples</h2>
+<div class="example">I can drive a car. – मैं कार चला सकता हूँ।</div>
+<div class="example">You should work hard. – तुम्हें मेहनत करनी चाहिए।</div>
+<div class="example">May I ask a question? – क्या मैं एक प्रश्न पूछ सकता हूँ?</div>
+<div class="example">He must follow the rules. – उसे नियमों का पालन अवश्य करना चाहिए।</div>
+<div class="example">Would you help me? – क्या आप मेरी मदद करेंगे?</div>
+<div class="example">We ought to help others. – हमें दूसरों की मदद करनी चाहिए।</div>
+<div class="example">She used to sing. – वह पहले गाया करती थी।</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 12. Practice Questions</h2>
+<p>खाली स्थानों में उचित Modal भरिए:</p>
+<ol>
+<li>You _____ obey your parents. (advice)</li>
+<li>_____ I come in? (permission)</li>
+<li>He _____ swim very well. (ability)</li>
+<li>It _____ rain tomorrow. (possibility)</li>
+<li>We _____ help the poor. (moral duty)</li>
+<li>She _____ speak English when she was young. (past ability)</li>
+<li>You _____ not smoke here. (prohibition)</li>
+<li>_____ we go for a walk? (suggestion)</li>
+</ol>
+<p><b>कार्य:</b> अपनी कॉपी में उत्तर लिखिए और हर Modal का कारण भी बताइए।</p>
+</section>
+
+<section class="card" id="mcq">
+<h2>🎯 13. MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz">
+<p><b>1. Ability बताने के लिए कौन-सा Modal प्रयोग होता है?</b></p>
+<label><input type="radio" name="q1" value="a"> Can</label>
+<label><input type="radio" name="q1" value="b"> Must</label>
+<label><input type="radio" name="q1" value="c"> Should</label>
+</div>
+
+<div class="quiz">
+<p><b>2. Advice देने के लिए कौन-सा Modal सही है?</b></p>
+<label><input type="radio" name="q2" value="a"> May</label>
+<label><input type="radio" name="q2" value="b"> Should</label>
+<label><input type="radio" name="q2" value="c"> Might</label>
+</div>
+
+<div class="quiz">
+<p><b>3. Permission के लिए कौन-सा Modal प्रयोग हो सकता है?</b></p>
+<label><input type="radio" name="q3" value="a"> May</label>
+<label><input type="radio" name="q3" value="b"> Must</label>
+<label><input type="radio" name="q3" value="c"> Would</label>
+</div>
+
+<div class="quiz">
+<p><b>4. Past ability के लिए कौन-सा Modal प्रयोग होता है?</b></p>
+<label><input type="radio" name="q4" value="a"> Can</label>
+<label><input type="radio" name="q4" value="b"> Could</label>
+<label><input type="radio" name="q4" value="c"> Must</label>
+</div>
+
+<div class="quiz">
+<p><b>5. Modal के बाद सामान्यतः Verb की कौन-सी Form आती है?</b></p>
+<label><input type="radio" name="q5" value="a"> V1</label>
+<label><input type="radio" name="q5" value="b"> V2</label>
+<label><input type="radio" name="q5" value="c"> V3</label>
+</div>
+
+<div class="quiz">
+<p><b>6. Strong obligation के लिए कौन-सा Modal है?</b></p>
+<label><input type="radio" name="q6" value="a"> Might</label>
+<label><input type="radio" name="q6" value="b"> Must</label>
+<label><input type="radio" name="q6" value="c"> Could</label>
+</div>
+
+<div class="quiz">
+<p><b>7. "Would you help me?" किसका उदाहरण है?</b></p>
+<label><input type="radio" name="q7" value="a"> Polite request</label>
+<label><input type="radio" name="q7" value="b"> Prohibition</label>
+<label><input type="radio" name="q7" value="c"> Past ability</label>
+</div>
+
+<div class="quiz">
+<p><b>8. "You must not enter." का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q8" value="a"> प्रवेश कर सकते हो</label>
+<label><input type="radio" name="q8" value="b"> प्रवेश करना जरूरी नहीं है</label>
+<label><input type="radio" name="q8" value="c"> प्रवेश करना मना है</label>
+</div>
+
+<div class="quiz">
+<p><b>9. "I used to play cricket." किस समय की आदत बताता है?</b></p>
+<label><input type="radio" name="q9" value="a"> Present</label>
+<label><input type="radio" name="q9" value="b"> Past</label>
+<label><input type="radio" name="q9" value="c"> Future</label>
+</div>
+
+<div class="quiz">
+<p><b>10. "Shall we start?" किसका उदाहरण है?</b></p>
+<label><input type="radio" name="q10" value="a"> Suggestion</label>
+<label><input type="radio" name="q10" value="b"> Past ability</label>
+<label><input type="radio" name="q10" value="c"> Prohibition</label>
+</div>
+
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="action" onclick="resetQuiz()">Reset</button>
+<p class="result" id="result"></p>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+ q1:"a",q2:"b",q3:"a",q4:"b",q5:"a",
+ q6:"b",q7:"a",q8:"c",q9:"b",q10:"a"
+ };
+ let score=0;
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected && selected.value===answers[q]) score++;
+ }
+ document.getElementById("result").innerHTML=
+ "आपका Score: "+score+" / 10 "+
+ (score>=8?"🌟 बहुत अच्छा!":score>=5?"👍 अच्छा प्रयास!":"📚 फिर से अभ्यास करें!");
+}
+
+function resetQuiz(){
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 - Our Environment | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f0fdf4;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(135deg,#065f46,#059669,#0e7490);
+    color:white;text-align:center;padding:35px 18px;
+}
+header h1{font-size:27px;margin-bottom:8px}
+.menu-btn{
+    position:fixed;top:15px;left:15px;z-index:1001;
+    background:#065f46;color:white;border:0;
+    border-radius:8px;padding:10px 14px;font-size:22px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    background:#064e3b;color:white;padding:65px 18px 25px;
+    overflow-y:auto;transition:.3s;z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#a7f3d0;margin-bottom:15px}
+.sidebar a{
+    display:block;color:white;text-decoration:none;padding:10px;
+    border-radius:7px;margin:5px 0;background:#065f46;
+}
+.sidebar a:hover{background:#0e7490}
+.overlay{
+    display:none;position:fixed;inset:0;background:#0008;z-index:999;
+}
+.overlay.active{display:block}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.card{
+    background:white;padding:22px;border-radius:15px;
+    margin-bottom:22px;box-shadow:0 4px 15px #064e3b12;
+    border-left:5px solid #059669;
+}
+.card h2{color:#047857;margin-bottom:12px;font-size:22px}
+.card h3{color:#0e7490;margin:15px 0 8px}
+.card p{margin:8px 0}
+.card ul,.card ol{padding-left:25px}
+.definition{
+    background:#d1fae5;border-left:4px solid #059669;
+    padding:13px;border-radius:8px;margin:12px 0;
+}
+.example{
+    background:#ecfeff;border-left:4px solid #0891b2;
+    padding:14px;border-radius:8px;margin:12px 0;
+}
+.important{
+    background:#fef3c7;border-left:4px solid #d97706;
+    padding:14px;border-radius:8px;margin:12px 0;
+}
+.formula{
+    background:#ecfdf5;color:#065f46;padding:13px;
+    border-radius:8px;text-align:center;font-size:18px;
+    font-weight:bold;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#d1fae5;color:#065f46}
+.quiz-question{
+    background:#f0fdf4;padding:15px;margin:15px 0;
+    border-radius:10px;border:1px solid #bbf7d0;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+    display:block;padding:7px 9px;margin:5px 0;
+    border-radius:6px;cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn,.reset-btn{
+    border:0;padding:12px 22px;border-radius:8px;
+    color:white;cursor:pointer;font-weight:bold;margin:8px 5px 8px 0;
+}
+.submit-btn{background:#047857}
+.reset-btn{background:#475569}
+#result{font-weight:bold;font-size:18px;margin-top:15px}
+.chapter-navigation{
+    display:flex;justify-content:space-between;flex-wrap:wrap;
+    gap:12px;margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;min-width:150px;text-align:center;text-decoration:none;
+    color:white;padding:13px;border-radius:10px;font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{background:#064e3b;color:white;text-align:center;padding:20px;margin-top:35px}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+    table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. हमारा पर्यावरण</a>
+    <a href="#ecosystem">2. पारितंत्र</a>
+    <a href="#components">3. पारितंत्र के घटक</a>
+    <a href="#foodchain">4. खाद्य श्रृंखला</a>
+    <a href="#trophic">5. पोषी स्तर</a>
+    <a href="#energy">6. ऊर्जा प्रवाह</a>
+    <a href="#web">7. खाद्य जाल</a>
+    <a href="#biomagnification">8. जैव आवर्धन</a>
+    <a href="#ozone">9. ओजोन परत</a>
+    <a href="#waste">10. कचरा प्रबंधन</a>
+    <a href="#questions">11. महत्त्वपूर्ण प्रश्न</a>
+    <a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 02 : Our Environment</h1>
+    <p>हमारा पर्यावरण</p>
+    <p>Class 10 Science | Energy & Environment</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. हमारा पर्यावरण (Our Environment)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> हमारे चारों ओर उपस्थित सभी सजीव और निर्जीव वस्तुओं तथा उनके बीच होने वाली पारस्परिक क्रियाओं के समूह को पर्यावरण कहते हैं।
+</div>
+
+<p>हमारे पर्यावरण में मनुष्य, पशु-पक्षी, पेड़-पौधे, जल, वायु, मिट्टी और सूर्य का प्रकाश शामिल हैं।</p>
+
+<h3>पर्यावरण के मुख्य भाग</h3>
+<ul>
+<li><strong>जैविक घटक:</strong> सभी जीवित वस्तुएँ, जैसे मनुष्य, पशु, पौधे और सूक्ष्मजीव।</li>
+<li><strong>अजैविक घटक:</strong> निर्जीव वस्तुएँ, जैसे जल, वायु, मिट्टी, प्रकाश और तापमान।</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> एक तालाब में मछलियाँ, पौधे और सूक्ष्मजीव जैविक घटक हैं, जबकि पानी, सूर्य का प्रकाश और मिट्टी अजैविक घटक हैं।
+</div>
+</section>
+
+<section class="card" id="ecosystem">
+<h2>2. पारितंत्र (Ecosystem)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> किसी क्षेत्र के सभी जीवित जीवों और उनके निर्जीव पर्यावरण के बीच पारस्परिक संबंधों से बनी कार्यात्मक इकाई को पारितंत्र कहते हैं।
+</div>
+
+<h3>पारितंत्र के प्रकार</h3>
+<table>
+<tr><th>प्राकृतिक पारितंत्र</th><th>कृत्रिम पारितंत्र</th></tr>
+<tr><td>प्रकृति द्वारा निर्मित</td><td>मनुष्य द्वारा बनाया गया</td></tr>
+<tr><td>जंगल, तालाब, नदी, समुद्र</td><td>बगीचा, खेत, एक्वेरियम</td></tr>
+</table>
+
+<h3>पारितंत्र के कार्य</h3>
+<ul>
+<li>जीवों को भोजन और आवास उपलब्ध कराना।</li>
+<li>ऊर्जा का प्रवाह बनाए रखना।</li>
+<li>पोषक तत्वों का पुनर्चक्रण करना।</li>
+<li>जीवों और पर्यावरण के बीच संतुलन बनाए रखना।</li>
+</ul>
+</section>
+
+<section class="card" id="components">
+<h2>3. पारितंत्र के घटक</h2>
+
+<h3>1. उत्पादक (Producers)</h3>
+<p>वे जीव जो सूर्य के प्रकाश की सहायता से अपना भोजन स्वयं बनाते हैं, उत्पादक कहलाते हैं।</p>
+<p><strong>उदाहरण:</strong> हरे पौधे और शैवाल।</p>
+
+<h3>2. उपभोक्ता (Consumers)</h3>
+<p>वे जीव जो भोजन के लिए दूसरे जीवों पर निर्भर रहते हैं, उपभोक्ता कहलाते हैं।</p>
+<ul>
+<li><strong>प्राथमिक उपभोक्ता:</strong> पौधे खाने वाले जीव, जैसे हिरण और खरगोश।</li>
+<li><strong>द्वितीयक उपभोक्ता:</strong> प्राथमिक उपभोक्ताओं को खाने वाले जीव, जैसे मेंढक।</li>
+<li><strong>तृतीयक उपभोक्ता:</strong> उच्च स्तर के उपभोक्ता, जैसे बाज।</li>
+</ul>
+
+<h3>3. अपघटक (Decomposers)</h3>
+<p>वे सूक्ष्मजीव जो मृत पौधों और जीवों के अवशेषों को सरल पदार्थों में तोड़ते हैं, अपघटक कहलाते हैं।</p>
+<p><strong>उदाहरण:</strong> बैक्टीरिया और कवक।</p>
+
+<div class="important">
+<strong>महत्त्व:</strong> अपघटक पोषक तत्वों को मिट्टी और पर्यावरण में वापस पहुँचाते हैं। इससे पदार्थों का पुनर्चक्रण होता है।
+</div>
+</section>
+
+<section class="card" id="foodchain">
+<h2>4. खाद्य श्रृंखला (Food Chain)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जीवों की वह क्रमबद्ध श्रृंखला जिसमें एक जीव दूसरे जीव को भोजन के रूप में ग्रहण करता है, खाद्य श्रृंखला कहलाती है।
+</div>
+
+<h3>खाद्य श्रृंखला का उदाहरण</h3>
+<div class="formula">
+घास → हिरण → शेर
+</div>
+
+<p>इस उदाहरण में:</p>
+<ul>
+<li>घास उत्पादक है।</li>
+<li>हिरण प्राथमिक उपभोक्ता है।</li>
+<li>शेर द्वितीयक उपभोक्ता है।</li>
+</ul>
+
+<h3>एक अन्य उदाहरण</h3>
+<div class="formula">
+घास → टिड्डा → मेंढक → साँप → बाज
+</div>
+
+<h3>खाद्य श्रृंखला का महत्त्व</h3>
+<ul>
+<li>जीवों के भोजन संबंध को दर्शाती है।</li>
+<li>ऊर्जा के प्रवाह को समझाती है।</li>
+<li>पारितंत्र का संतुलन बनाए रखने में मदद करती है।</li>
+</ul>
+</section>
+
+<section class="card" id="trophic">
+<h2>5. पोषी स्तर (Trophic Levels)</h2>
+
+<div class="definition">
+खाद्य श्रृंखला में प्रत्येक भोजन स्तर को पोषी स्तर कहते हैं।
+</div>
+
+<table>
+<tr><th>पोषी स्तर</th><th>जीव</th><th>उदाहरण</th></tr>
+<tr><td>प्रथम</td><td>उत्पादक</td><td>घास</td></tr>
+<tr><td>द्वितीय</td><td>प्राथमिक उपभोक्ता</td><td>टिड्डा</td></tr>
+<tr><td>तृतीय</td><td>द्वितीयक उपभोक्ता</td><td>मेंढक</td></tr>
+<tr><td>चतुर्थ</td><td>तृतीयक उपभोक्ता</td><td>साँप</td></tr>
+</table>
+
+<div class="important">
+<strong>ध्यान दें:</strong> सामान्यतः खाद्य श्रृंखला में पोषी स्तरों की संख्या सीमित होती है, क्योंकि प्रत्येक स्तर पर ऊर्जा का बड़ा भाग पर्यावरण में ऊष्मा के रूप में निकल जाता है।
+</div>
+</section>
+
+<section class="card" id="energy">
+<h2>6. ऊर्जा प्रवाह (Flow of Energy)</h2>
+
+<p>पारितंत्र में ऊर्जा का मुख्य स्रोत सूर्य है। हरे पौधे सूर्य के प्रकाश की सहायता से भोजन बनाते हैं। फिर यह ऊर्जा खाद्य श्रृंखला के माध्यम से दूसरे जीवों तक पहुँचती है।</p>
+
+<h3>10 प्रतिशत का नियम (10% Law)</h3>
+
+<div class="definition">
+<strong>नियम:</strong> एक पोषी स्तर से अगले पोषी स्तर तक औसतन केवल लगभग 10% ऊर्जा ही पहुँचती है। शेष ऊर्जा का बड़ा भाग जीवों की जीवन क्रियाओं में खर्च होता है और ऊष्मा के रूप में निकल जाता है।
+</div>
+
+<h3>उदाहरण</h3>
+<table>
+<tr><th>पोषी स्तर</th><th>उपलब्ध ऊर्जा</th></tr>
+<tr><td>घास</td><td>10,000 J</td></tr>
+<tr><td>टिड्डा</td><td>1,000 J</td></tr>
+<tr><td>मेंढक</td><td>100 J</td></tr>
+<tr><td>साँप</td><td>10 J</td></tr>
+</table>
+
+<div class="important">
+<strong>महत्त्वपूर्ण:</strong> ऊर्जा का प्रवाह एक दिशा में होता है। यह सामान्यतः सूर्य से उत्पादक और फिर उपभोक्ताओं की ओर जाता है।
+</div>
+</section>
+
+<section class="card" id="web">
+<h2>7. खाद्य जाल (Food Web)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जब किसी पारितंत्र में अनेक खाद्य श्रृंखलाएँ आपस में जुड़ जाती हैं, तो उन्हें खाद्य जाल कहते हैं।
+</div>
+
+<h3>खाद्य जाल की विशेषताएँ</h3>
+<ul>
+<li>एक जीव एक से अधिक प्रकार का भोजन खा सकता है।</li>
+<li>किसी जीव को एक से अधिक जीव खा सकते हैं।</li>
+<li>यह पारितंत्र में भोजन संबंधों को अधिक वास्तविक रूप में दिखाता है।</li>
+<li>यह पारितंत्र की स्थिरता में सहायता करता है।</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> घास को खरगोश और चूहा दोनों खा सकते हैं। खरगोश को लोमड़ी खा सकती है और चूहे को साँप खा सकता है। इस तरह कई खाद्य श्रृंखलाएँ जुड़कर खाद्य जाल बनाती हैं।
+</div>
+</section>
+
+<section class="card" id="biomagnification">
+<h2>8. जैव आवर्धन (Biological Magnification)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> खाद्य श्रृंखला में ऊपर के पोषी स्तरों पर कुछ हानिकारक और आसानी से न टूटने वाले रसायनों की सांद्रता बढ़ती जाती है। इस घटना को जैव आवर्धन कहते हैं।
+</div>
+
+<h3>उदाहरण</h3>
+<p>यदि जल में कोई स्थायी हानिकारक रसायन उपस्थित हो, तो वह छोटे जलीय जीवों में पहुँच सकता है। उन्हें खाने वाली मछलियों में उसकी सांद्रता बढ़ सकती है और बड़ी मछलियों या मछली खाने वाले पक्षियों में यह और अधिक हो सकती है।</p>
+
+<h3>प्रभाव</h3>
+<ul>
+<li>जीवों के स्वास्थ्य पर बुरा प्रभाव पड़ सकता है।</li>
+<li>प्रजनन और विकास प्रभावित हो सकते हैं।</li>
+<li>खाद्य श्रृंखला के ऊपरी स्तर के जीव अधिक प्रभावित हो सकते हैं।</li>
+</ul>
+
+<div class="important">
+<strong>याद रखें:</strong> जैव आवर्धन विशेष रूप से उन प्रदूषकों में देखा जाता है जो आसानी से विघटित नहीं होते और जीवों के शरीर में जमा हो सकते हैं।
+</div>
+</section>
+
+<section class="card" id="ozone">
+<h2>9. ओजोन परत (Ozone Layer)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> वायुमंडल के समताप मंडल में उपस्थित ओजोन गैस की अधिक मात्रा वाले क्षेत्र को ओजोन परत कहते हैं।
+</div>
+
+<h3>ओजोन का सूत्र</h3>
+<div class="formula">O<sub>3</sub></div>
+
+<h3>ओजोन परत का महत्त्व</h3>
+<ul>
+<li>यह सूर्य से आने वाली हानिकारक पराबैंगनी (UV) किरणों का बड़ा भाग अवशोषित करती है।</li>
+<li>जीव-जंतुओं और पौधों को UV किरणों के नुकसान से बचाने में मदद करती है।</li>
+</ul>
+
+<h3>ओजोन परत का क्षय</h3>
+<p>कुछ मानव निर्मित रसायन, विशेषकर क्लोरोफ्लोरोकार्बन (CFCs), ओजोन के क्षय में योगदान कर सकते हैं।</p>
+
+<h3>ओजोन क्षय के संभावित प्रभाव</h3>
+<ul>
+<li>त्वचा और आँखों को नुकसान का खतरा बढ़ सकता है।</li>
+<li>पौधों और समुद्री सूक्ष्मजीवों पर बुरा प्रभाव पड़ सकता है।</li>
+<li>पारिस्थितिक संतुलन प्रभावित हो सकता है।</li>
+</ul>
+
+<div class="important">
+<strong>महत्त्वपूर्ण:</strong> ओजोन परत पृथ्वी के लिए प्राकृतिक सुरक्षा कवच की तरह कार्य करती है।
+</div>
+</section>
+
+<section class="card" id="waste">
+<h2>10. कचरा प्रबंधन (Waste Management)</h2>
+
+<p>कचरे को सही तरीके से अलग करना, इकट्ठा करना, उपयोगी पदार्थों का पुनः उपयोग करना और सुरक्षित निपटान करना कचरा प्रबंधन कहलाता है।</p>
+
+<h3>कचरे के प्रकार</h3>
+<table>
+<tr><th>जैव निम्नीकरणीय</th><th>अजैव निम्नीकरणीय</th></tr>
+<tr><td>सूक्ष्मजीवों द्वारा आसानी से विघटित हो सकता है।</td><td>आसानी से विघटित नहीं होता।</td></tr>
+<tr><td>सब्जियों के छिलके, पत्तियाँ, कागज</td><td>प्लास्टिक, काँच, कुछ धातुएँ</td></tr>
+</table>
+
+<h3>कचरा कम करने के उपाय</h3>
+<ul>
+<li><strong>Reduce:</strong> अनावश्यक वस्तुओं का उपयोग कम करना।</li>
+<li><strong>Reuse:</strong> वस्तुओं का दोबारा उपयोग करना।</li>
+<li><strong>Recycle:</strong> पुराने पदार्थों से नई उपयोगी वस्तुएँ बनाना।</li>
+</ul>
+
+<h3>कम्पोस्टिंग (Composting)</h3>
+<p>जैव निम्नीकरणीय कचरे को सूक्ष्मजीवों की सहायता से खाद में बदलने की प्रक्रिया कम्पोस्टिंग कहलाती है।</p>
+
+<h3>कचरा प्रबंधन के लाभ</h3>
+<ul>
+<li>प्रदूषण कम होता है।</li>
+<li>प्राकृतिक संसाधनों की बचत होती है।</li>
+<li>मिट्टी और जल को स्वच्छ रखने में मदद मिलती है।</li>
+<li>कचरे का उपयोगी पदार्थों में परिवर्तन किया जा सकता है।</li>
+</ul>
+</section>
+
+<section class="card" id="questions">
+<h2>11. महत्त्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. पर्यावरण किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> हमारे चारों ओर उपस्थित सजीव और निर्जीव वस्तुओं तथा उनके पारस्परिक संबंधों को पर्यावरण कहते हैं।</p>
+
+<h3>प्रश्न 2. पारितंत्र क्या है?</h3>
+<p><strong>उत्तर:</strong> जीवित जीवों और उनके निर्जीव पर्यावरण के बीच पारस्परिक संबंधों से बनी कार्यात्मक इकाई पारितंत्र कहलाती है।</p>
+
+<h3>प्रश्न 3. उत्पादक किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> वे जीव जो प्रकाश संश्लेषण द्वारा अपना भोजन स्वयं बनाते हैं, उत्पादक कहलाते हैं।</p>
+
+<h3>प्रश्न 4. अपघटक का क्या कार्य है?</h3>
+<p><strong>उत्तर:</strong> अपघटक मृत जीवों और जैविक अवशेषों को सरल पदार्थों में तोड़कर पोषक तत्वों का पुनर्चक्रण करते हैं।</p>
+
+<h3>प्रश्न 5. खाद्य श्रृंखला क्या है?</h3>
+<p><strong>उत्तर:</strong> जीवों का वह क्रम जिसमें एक जीव दूसरे जीव को भोजन के रूप में ग्रहण करता है, खाद्य श्रृंखला कहलाता है।</p>
+
+<h3>प्रश्न 6. पोषी स्तर किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> खाद्य श्रृंखला में प्रत्येक भोजन स्तर को पोषी स्तर कहते हैं।</p>
+
+<h3>प्रश्न 7. 10 प्रतिशत का नियम क्या है?</h3>
+<p><strong>उत्तर:</strong> एक पोषी स्तर से अगले पोषी स्तर तक औसतन लगभग 10% ऊर्जा पहुँचती है।</p>
+
+<h3>प्रश्न 8. खाद्य जाल क्या है?</h3>
+<p><strong>उत्तर:</strong> अनेक खाद्य श्रृंखलाओं के आपस में जुड़ने से खाद्य जाल बनता है।</p>
+
+<h3>प्रश्न 9. जैव आवर्धन क्या है?</h3>
+<p><strong>उत्तर:</strong> खाद्य श्रृंखला के ऊपरी पोषी स्तरों पर कुछ स्थायी हानिकारक रसायनों की सांद्रता बढ़ने की घटना जैव आवर्धन कहलाती है।</p>
+
+<h3>प्रश्न 10. ओजोन परत का क्या कार्य है?</h3>
+<p><strong>उत्तर:</strong> ओजोन परत सूर्य की हानिकारक पराबैंगनी किरणों का बड़ा भाग अवशोषित करती है।</p>
+
+<h3>प्रश्न 11. जैव निम्नीकरणीय कचरा क्या है?</h3>
+<p><strong>उत्तर:</strong> ऐसा कचरा जिसे सूक्ष्मजीव प्राकृतिक रूप से विघटित कर सकते हैं, जैव निम्नीकरणीय कचरा कहलाता है।</p>
+
+<h3>प्रश्न 12. Reduce, Reuse और Recycle का क्या अर्थ है?</h3>
+<p><strong>उत्तर:</strong> Reduce का अर्थ उपयोग कम करना, Reuse का अर्थ दोबारा उपयोग करना और Recycle का अर्थ पुनर्चक्रण करना है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. Chapter Test – 10 MCQ</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p>1. पर्यावरण में कौन-कौन से घटक शामिल होते हैं?</p>
+<label><input type="radio" name="q1" value="a"> केवल सजीव</label>
+<label><input type="radio" name="q1" value="b"> सजीव और निर्जीव दोनों</label>
+<label><input type="radio" name="q1" value="c"> केवल निर्जीव</label>
+<label><input type="radio" name="q1" value="d"> केवल मनुष्य</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>2. पारितंत्र में उत्पादक कौन होते हैं?</p>
+<label><input type="radio" name="q2" value="a"> हरे पौधे</label>
+<label><input type="radio" name="q2" value="b"> शेर</label>
+<label><input type="radio" name="q2" value="c"> साँप</label>
+<label><input type="radio" name="q2" value="d"> मनुष्य</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>3. अपघटक का उदाहरण कौन है?</p>
+<label><input type="radio" name="q3" value="a"> हिरण</label>
+<label><input type="radio" name="q3" value="b"> शेर</label>
+<label><input type="radio" name="q3" value="c"> बैक्टीरिया</label>
+<label><input type="radio" name="q3" value="d"> घास</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>4. खाद्य श्रृंखला में प्रथम पोषी स्तर पर कौन होता है?</p>
+<label><input type="radio" name="q4" value="a"> मांसाहारी</label>
+<label><input type="radio" name="q4" value="b"> उत्पादक</label>
+<label><input type="radio" name="q4" value="c"> अपघटक</label>
+<label><input type="radio" name="q4" value="d"> सर्वाहारी</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>5. 10 प्रतिशत का नियम किससे संबंधित है?</p>
+<label><input type="radio" name="q5" value="a"> जल चक्र</label>
+<label><input type="radio" name="q5" value="b"> वायु प्रदूषण</label>
+<label><input type="radio" name="q5" value="c"> ध्वनि</label>
+<label><input type="radio" name="q5" value="d"> ऊर्जा का स्थानांतरण</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>6. अनेक खाद्य श्रृंखलाओं के जुड़ने से क्या बनता है?</p>
+<label><input type="radio" name="q6" value="a"> खाद्य जाल</label>
+<label><input type="radio" name="q6" value="b"> जल चक्र</label>
+<label><input type="radio" name="q6" value="c"> वायु मंडल</label>
+<label><input type="radio" name="q6" value="d"> ओजोन</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>7. जैव आवर्धन में किसकी सांद्रता बढ़ती है?</p>
+<label><input type="radio" name="q7" value="a"> शुद्ध जल</label>
+<label><input type="radio" name="q7" value="b"> ऑक्सीजन</label>
+<label><input type="radio" name="q7" value="c"> स्थायी हानिकारक रसायन</label>
+<label><input type="radio" name="q7" value="d"> सूर्य का प्रकाश</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>8. ओजोन गैस का रासायनिक सूत्र क्या है?</p>
+<label><input type="radio" name="q8" value="a"> O₂</label>
+<label><input type="radio" name="q8" value="b"> O₃</label>
+<label><input type="radio" name="q8" value="c"> CO₂</label>
+<label><input type="radio" name="q8" value="d"> N₂</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>9. इनमें से कौन जैव निम्नीकरणीय है?</p>
+<label><input type="radio" name="q9" value="a"> प्लास्टिक</label>
+<label><input type="radio" name="q9" value="b"> काँच</label>
+<label><input type="radio" name="q9" value="c"> एल्युमिनियम का डिब्बा</label>
+<label><input type="radio" name="q9" value="d"> सब्जियों के छिलके</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>10. Recycle का अर्थ क्या है?</p>
+<label><input type="radio" name="q10" value="a"> पुनर्चक्रण करना</label>
+<label><input type="radio" name="q10" value="b"> उपयोग कम करना</label>
+<label><input type="radio" name="q10" value="c"> कचरा फैलाना</label>
+<label><input type="radio" name="q10" value="d"> वस्तु फेंक देना</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div id="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+    <a href="energy-environment-chapter-01.html" class="preview-btn">⬅ Preview</a>
+    <a href="energy-environment.html" class="home-btn">🏠 All Chapters</a>
+    <a href="energy-environment-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Science | Energy & Environment</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+    });
+});
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका स्कोर: "+score+" / 10<br>"+
+        "प्रयास किए गए प्रश्न: "+attempted+" / 10<br>"+
+        (score>=8?"बहुत शानदार! 🌟":
+        score>=5?"अच्छा प्रयास! 👍":"अभी और अभ्यास करें। 📚");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

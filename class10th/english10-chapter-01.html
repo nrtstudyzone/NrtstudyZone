@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pace for Living | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#eff6ff;
+    color:#26334d;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#1e3a8a,#2563eb,#06b6d4);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px}
+header p{font-size:14px}
+.layout{
+    display:flex;
+    max-width:1200px;
+    margin:20px auto;
+    padding:0 12px;
+    gap:18px;
+    align-items:flex-start;
+}
+.sidebar{
+    width:255px;
+    min-width:255px;
+    background:#172554;
+    color:white;
+    border-radius:13px;
+    padding:15px;
+    position:sticky;
+    top:12px;
+    max-height:calc(100vh - 24px);
+    overflow-y:auto;
+}
+.sidebar-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:5px 3px 14px;
+    border-bottom:1px solid #475569;
+}
+.sidebar-head h3{color:white;margin:0;font-size:17px}
+.menu-btn{
+    border:0;background:#334155;color:white;
+    font-size:23px;padding:2px 10px;
+    border-radius:6px;cursor:pointer;
+}
+.topic-list{margin-top:12px}
+.topic-list a{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#e2e8f0;
+    text-decoration:none;
+    padding:9px 10px;
+    margin:4px 0;
+    border-radius:7px;
+    font-size:14px;
+}
+.topic-list a:hover,
+.topic-list a.active{
+    background:#2563eb;
+    color:white;
+}
+.topic-list a span{font-size:17px}
+.main-content{flex:1;min-width:0}
+.card{
+    background:white;
+    margin:0 0 18px;
+    padding:20px;
+    border-radius:14px;
+    border-left:6px solid #2563eb;
+    box-shadow:0 4px 14px #00000012;
+    scroll-margin-top:15px;
+}
+h2{color:#1d4ed8;font-size:22px;margin-bottom:12px}
+h3{color:#0891b2;margin:15px 0 7px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+.highlight{
+    background:#dbeafe;padding:13px;border-radius:9px;
+    margin:12px 0;border-left:4px solid #0891b2;
+}
+.word-table{width:100%;border-collapse:collapse;margin:12px 0}
+.word-table th,.word-table td{
+    border:1px solid #bfdbfe;padding:9px;text-align:left;
+}
+.word-table th{background:#dbeafe;color:#1e40af}
+.meaning{
+    background:#f0f9ff;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #bae6fd;
+}
+.question{
+    background:#f8fbff;padding:14px;border-radius:10px;
+    margin:12px 0;border:1px solid #bfdbfe;
+}
+.answer{color:#166534;font-weight:bold;margin-top:7px}
+.option{display:block;margin:5px 0;cursor:pointer}
+.result{
+    background:#dbeafe;padding:15px;border-radius:10px;
+    margin-top:15px;font-weight:bold;
+}
+.btn{
+    display:inline-block;background:#2563eb;color:white;
+    padding:10px 15px;border-radius:8px;border:0;
+    font-weight:bold;cursor:pointer;margin:5px 3px;
+}
+.btn:hover{background:#1e40af}
+.back{
+    display:inline-block;margin:20px 0;padding:12px 24px;
+    background:#2563eb;color:white;text-decoration:none;
+    border-radius:10px;font-weight:bold;
+}
+footer{text-align:center;padding:20px;color:#64748b}
+.sidebar.closed{display:none}
+.layout.full .main-content{width:100%}
+
+@media(max-width:700px){
+    .layout{display:block}
+    .sidebar{
+        position:relative;
+        top:0;
+        width:100%;
+        min-width:0;
+        max-height:none;
+        margin-bottom:15px;
+    }
+    .topic-list{
+        display:none;
+        max-height:300px;
+        overflow-y:auto;
+    }
+    .sidebar.open .topic-list{display:block}
+    .card{padding:15px}
+    h2{font-size:20px}
+    header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 NRT DIGITAL CLASSROOM</h1>
+    <p>Class 10th | Bihar Board | English – Panorama Part-II</p>
+    <h2 style="color:white;margin-top:10px">Chapter 01: The Pace for Living</h2>
+    <p>Writer – R. C. Hutchinson</p>
+</header>
+
+<div class="layout" id="pageLayout">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar open" id="sidebar">
+
+    <div class="sidebar-head">
+        <h3>📂 Chapter Topics</h3>
+        <button class="menu-btn" onclick="toggleMenu()" title="Open or Close Topics">⋮</button>
+    </div>
+
+    <nav class="topic-list" id="topicList">
+        <a href="#intro" onclick="selectTopic(this)">📄 Introduction</a>
+        <a href="#writer" onclick="selectTopic(this)">📄 Writer Introduction</a>
+        <a href="#summary" onclick="selectTopic(this)">📄 Chapter Summary</a>
+        <a href="#hindi" onclick="selectTopic(this)">📄 Hindi Explanation</a>
+        <a href="#words" onclick="selectTopic(this)">📄 Word Meanings</a>
+        <a href="#characters" onclick="selectTopic(this)">📄 Important Points</a>
+        <a href="#short" onclick="selectTopic(this)">📄 Short Questions</a>
+        <a href="#long" onclick="selectTopic(this)">📄 Long Questions</a>
+        <a href="#revision" onclick="selectTopic(this)">📄 Quick Revision</a>
+        <a href="#quiz" onclick="selectTopic(this)">📄 MCQ Test</a>
+    </nav>
+
+</aside>
+
+<!-- NOTES CONTENT -->
+<main class="main-content">
+
+<section class="card" id="intro">
+    <h2>1. Introduction of the Chapter</h2>
+    <p>
+        <b>The Pace for Living</b> is an essay written by
+        <b>R. C. Hutchinson</b>. In this essay, the writer discusses
+        the fast speed of modern life.
+    </p>
+    <p>
+        Modern machines have made travelling and communication faster.
+        But people are also expected to think and work very quickly.
+        The writer explains how this fast lifestyle creates pressure
+        on ordinary people.
+    </p>
+    <div class="highlight">
+        <b>Central Idea:</b>
+        The essay teaches us that speed is useful, but life should not
+        become a race. We should also enjoy the simple pleasures of life.
+    </div>
+</section>
+
+<section class="card" id="writer">
+    <h2>2. About the Writer – R. C. Hutchinson</h2>
+    <p>
+        R. C. Hutchinson was a British novelist and writer.
+        He wrote about social life and the problems of modern society.
+        His writing often presents serious ideas in a humorous way.
+    </p>
+    <ul>
+        <li><b>Name:</b> R. C. Hutchinson</li>
+        <li><b>Nationality:</b> British</li>
+        <li><b>Profession:</b> Novelist and writer</li>
+        <li><b>Famous Essay:</b> The Pace for Living</li>
+    </ul>
+    <div class="highlight">
+        <b>Remember:</b> R. C. Hutchinson is the writer of
+        "The Pace for Living".
+    </div>
+</section>
+
+<section class="card" id="summary">
+    <h2>3. Summary in Easy English</h2>
+    <p>
+        The essay describes the fast pace of modern life.
+        The writer begins with an incident from a play that he watched
+        in Dublin. The main character of the play was an old corn merchant
+        living in a small Irish town.
+    </p>
+    <p>
+        The old man had many problems. His heart was weak, his nephew
+        was cheating him, and his wife wanted to spend money on a holiday.
+        He became very worried about modern life. In despair, he complained
+        that an aeroplane travelling at 1,000 miles per hour was too fast.
+    </p>
+    <p>
+        The writer enjoys some forms of speed. He likes travelling fast
+        in a car and appreciates the convenience of modern transport.
+        However, he believes that fast travelling sometimes takes away
+        the real pleasure of a journey.
+    </p>
+    <p>
+        The writer calls himself a slow thinker. He takes time to understand
+        things and to give clever replies. He explains that modern society
+        gives importance to quick thinking.
+    </p>
+    <p>
+        He also describes his experience at a cinema. He cannot follow
+        the fast-changing scenes of a film and asks his wife to explain
+        the characters and story.
+    </p>
+    <p>
+        Through humour, the writer shows that the speed of machines should
+        not become the speed of the human mind. People should have enough
+        time to think, understand and enjoy life.
+    </p>
+    <div class="highlight">
+        <b>Summary in One Line:</b>
+        Modern life is very fast, but human beings also need time,
+        peace and enjoyment.
+    </div>
+</section>
+
+<section class="card" id="hindi">
+    <h2>4. हिंदी में सरल व्याख्या</h2>
+
+    <div class="meaning">
+        <h3>भाग 1 – आधुनिक जीवन की तेज गति</h3>
+        <p>
+            लेखक बताते हैं कि आज का जीवन बहुत तेज हो गया है।
+            मशीनों और यातायात के साधनों ने हमारी जिंदगी की रफ्तार
+            बढ़ा दी है। इसके कारण लोगों पर जल्दी काम करने का दबाव
+            भी बढ़ गया है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 2 – बूढ़ा अनाज व्यापारी</h3>
+        <p>
+            लेखक ने डबलिन में एक नाटक देखा था। उसमें एक बूढ़ा
+            अनाज व्यापारी मुख्य पात्र था। उसका स्वास्थ्य ठीक नहीं था,
+            उसका भतीजा उसे धोखा दे रहा था और उसकी पत्नी छुट्टी पर
+            पैसे खर्च करना चाहती थी।
+        </p>
+        <p>
+            इन परेशानियों से वह बहुत दुखी था। उसने कहा कि
+            1,000 मील प्रति घंटे की गति से चलने वाला हवाई जहाज
+            बहुत तेज है। यह घटना आधुनिक जीवन की बेचैनी को दिखाती है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 3 – तेज यात्रा के फायदे और नुकसान</h3>
+        <p>
+            लेखक मानते हैं कि तेज यात्रा से हम कम समय में लंबी दूरी
+            तय कर सकते हैं। लेकिन बहुत तेज यात्रा करने पर रास्ते का
+            आनंद और प्राकृतिक सुंदरता देखने का अवसर कम हो जाता है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 4 – Slow Thinkers</h3>
+        <p>
+            लेखक स्वयं को Slow Thinker कहते हैं। ऐसे लोग किसी बात
+            को समझने या उसका उत्तर देने में थोड़ा अधिक समय लेते हैं।
+            लेखक मजाकिया अंदाज में बताते हैं कि कभी-कभी उन्हें किसी
+            बात का सही जवाब बहुत देर बाद सूझता है।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 5 – सिनेमा का अनुभव</h3>
+        <p>
+            लेखक अपनी पत्नी के साथ फिल्म देखने जाते हैं। फिल्म के
+            दृश्य तेजी से बदलते हैं, इसलिए लेखक कहानी ठीक से नहीं
+            समझ पाते। वे अपनी पत्नी से बार-बार सवाल पूछते हैं।
+            उनकी पत्नी कहानी को जल्दी समझ लेती हैं।
+        </p>
+    </div>
+
+    <div class="meaning">
+        <h3>भाग 6 – लेखक का मुख्य विचार</h3>
+        <p>
+            लेखक का मानना है कि मशीनें तेज चलें तो ठीक है, लेकिन
+            मनुष्य के विचारों पर भी मशीन जैसी गति का दबाव नहीं होना
+            चाहिए। हर व्यक्ति की सोचने और समझने की अपनी गति होती है।
+        </p>
+    </div>
+
+    <div class="highlight">
+        <b>पाठ की सीख:</b>
+        जीवन में गति जरूरी है, लेकिन जल्दबाजी में जीवन का आनंद
+        और शांति नहीं खोनी चाहिए।
+    </div>
+</section>
+
+<section class="card" id="words">
+    <h2>5. Important Word Meanings</h2>
+    <table class="word-table">
+        <tr><th>English Word</th><th>Hindi Meaning</th></tr>
+        <tr><td>Pace</td><td>गति / रफ्तार</td></tr>
+        <tr><td>Living</td><td>जीवन</td></tr>
+        <tr><td>Agony</td><td>पीड़ा / कष्ट</td></tr>
+        <tr><td>Anxiety</td><td>चिंता</td></tr>
+        <tr><td>Elderly</td><td>बुजुर्ग</td></tr>
+        <tr><td>Merchant</td><td>व्यापारी</td></tr>
+        <tr><td>Corn</td><td>अनाज</td></tr>
+        <tr><td>Dicky</td><td>कमजोर / अस्वस्थ</td></tr>
+        <tr><td>Cheating</td><td>धोखा देना</td></tr>
+        <tr><td>Despair</td><td>निराशा</td></tr>
+        <tr><td>Enchanted</td><td>मंत्रमुग्ध</td></tr>
+        <tr><td>Irrelevant</td><td>असंबंधित</td></tr>
+        <tr><td>Superficial</td><td>ऊपरी / सतही</td></tr>
+        <tr><td>Ancestors</td><td>पूर्वज</td></tr>
+        <tr><td>Slow Thinker</td><td>धीरे सोचने वाला व्यक्ति</td></tr>
+        <tr><td>Intelligence</td><td>बुद्धिमत्ता</td></tr>
+        <tr><td>Handicapped</td><td>किसी काम में बाधित</td></tr>
+        <tr><td>Enjoyment</td><td>आनंद</td></tr>
+        <tr><td>Repartee</td><td>हाजिरजवाबी</td></tr>
+        <tr><td>Modern</td><td>आधुनिक</td></tr>
+    </table>
+</section>
+
+<section class="card" id="characters">
+    <h2>6. Important Points to Remember</h2>
+    <ul>
+        <li>The writer of the essay is R. C. Hutchinson.</li>
+        <li>The writer watched a play in Dublin.</li>
+        <li>The main character of the play was an elderly corn merchant.</li>
+        <li>The corn merchant lived in a small Irish country town.</li>
+        <li>His nephew was cheating him.</li>
+        <li>His wife wanted to spend £10 on a holiday.</li>
+        <li>The writer calls himself a slow thinker.</li>
+        <li>The writer went to the cinema with his wife.</li>
+        <li>His wife understood the film faster than him.</li>
+        <li>The essay discusses the fast pace of modern life.</li>
+    </ul>
+</section>
+
+<section class="card" id="short">
+    <h2>7. Short Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. Who is the writer of "The Pace for Living"?</b>
+        <p class="answer">Answer: R. C. Hutchinson is the writer of "The Pace for Living".</p>
+    </div>
+    <div class="question">
+        <b>Q2. Where did the writer see the play?</b>
+        <p class="answer">Answer: The writer saw the play in Dublin.</p>
+    </div>
+    <div class="question">
+        <b>Q3. Who was the chief character in the play?</b>
+        <p class="answer">Answer: An elderly corn merchant was the chief character in the play.</p>
+    </div>
+    <div class="question">
+        <b>Q4. Where did the corn merchant live?</b>
+        <p class="answer">Answer: He lived in a small Irish country town.</p>
+    </div>
+    <div class="question">
+        <b>Q5. Who was cheating the corn merchant?</b>
+        <p class="answer">Answer: His nephew was cheating him.</p>
+    </div>
+    <div class="question">
+        <b>Q6. What did the corn merchant's wife want?</b>
+        <p class="answer">Answer: She wanted to spend £10 on a holiday.</p>
+    </div>
+    <div class="question">
+        <b>Q7. What does the writer call himself?</b>
+        <p class="answer">Answer: The writer calls himself a slow thinker.</p>
+    </div>
+    <div class="question">
+        <b>Q8. What is a slow thinker?</b>
+        <p class="answer">Answer: A slow thinker is a person who takes more time to understand and respond.</p>
+    </div>
+    <div class="question">
+        <b>Q9. With whom did the writer go to the cinema?</b>
+        <p class="answer">Answer: The writer went to the cinema with his wife.</p>
+    </div>
+    <div class="question">
+        <b>Q10. What is the central theme of the essay?</b>
+        <p class="answer">Answer: The essay describes the fast pace of modern life and its effects on people.</p>
+    </div>
+    <div class="question">
+        <b>Q11. What does the aeroplane symbolize in the essay?</b>
+        <p class="answer">Answer: The aeroplane symbolizes the increasing speed of modern life.</p>
+    </div>
+    <div class="question">
+        <b>Q12. What is the meaning of "Pace"?</b>
+        <p class="answer">Answer: "Pace" means speed or rate of movement.</p>
+    </div>
+</section>
+
+<section class="card" id="long">
+    <h2>8. Long Answer Questions</h2>
+
+    <div class="question">
+        <b>Q1. Describe the condition of the elderly corn merchant.</b>
+        <p class="answer">
+            Answer: The elderly corn merchant was the chief character
+            in a play watched by the writer in Dublin. He lived in a
+            small Irish town. He had many worries. His heart was weak,
+            his nephew was cheating him, and his wife wanted to spend
+            £10 on a holiday. He was unable to bear the pressure of
+            modern life. In despair, he complained that an aeroplane
+            travelling at 1,000 miles an hour was too fast.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q2. Why does the writer call himself a slow thinker?</b>
+        <p class="answer">
+            Answer: The writer calls himself a slow thinker because
+            he takes more time to understand things and to give quick
+            replies. Sometimes a clever answer comes to his mind long
+            after a conversation has ended. He also finds it difficult
+            to follow the fast scenes of a film. Therefore, he considers
+            himself a member of the slow-thinking group.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q3. What does the essay tell us about modern life?</b>
+        <p class="answer">
+            Answer: The essay tells us that modern life has become
+            very fast because of machines and technology. People are
+            expected to travel, work and think quickly. This creates
+            pressure on ordinary people. The writer believes that speed
+            has advantages, but too much speed can reduce peace and
+            enjoyment in life.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q4. What happened when the writer went to the cinema?</b>
+        <p class="answer">
+            Answer: The writer went to the cinema with his wife.
+            He could not follow the fast-changing scenes and characters
+            of the film. He repeatedly asked his wife for explanations.
+            His wife understood the story quickly and explained it to him.
+            This incident shows the difference between a slow thinker
+            and a quick thinker.
+        </p>
+    </div>
+
+    <div class="question">
+        <b>Q5. What is the message of "The Pace for Living"?</b>
+        <p class="answer">
+            Answer: The message of the essay is that speed should not
+            control every part of human life. Modern technology makes
+            many things easier, but people should not forget the value
+            of patience, careful thinking and enjoyment. Everyone should
+            get enough time to understand and experience life.
+        </p>
+    </div>
+</section>
+
+<section class="card" id="revision">
+    <h2>9. Quick Revision</h2>
+    <ul>
+        <li><b>Chapter:</b> The Pace for Living</li>
+        <li><b>Writer:</b> R. C. Hutchinson</li>
+        <li><b>Type:</b> Essay</li>
+        <li><b>Place of the play:</b> Dublin</li>
+        <li><b>Main character:</b> An elderly corn merchant</li>
+        <li><b>Merchant's problem:</b> Weak heart, cheating nephew and worried family life</li>
+        <li><b>Writer's description of himself:</b> Slow thinker</li>
+        <li><b>Cinema companion:</b> His wife</li>
+        <li><b>Main topic:</b> Fast pace of modern life</li>
+        <li><b>Message:</b> Enjoy life and do not let speed create unnecessary pressure.</li>
+    </ul>
+    <div class="highlight">
+        <b>Exam Tip:</b>
+        Writer's name, corn merchant, Dublin, slow thinker and cinema
+        incident are important points to revise.
+    </div>
+</section>
+
+<section class="card" id="quiz">
+    <h2>10. Online MCQ Test</h2>
+    <p>Choose the correct answer and click Submit Test.</p>
+
+    <div id="quizBox">
+
+        <div class="question">
+            <b>1. Who wrote "The Pace for Living"?</b>
+            <label class="option"><input type="radio" name="q1" value="a"> R. C. Hutchinson</label>
+            <label class="option"><input type="radio" name="q1" value="b"> R. K. Narayan</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Mulk Raj Anand</label>
+        </div>
+
+        <div class="question">
+            <b>2. Where did the writer see the play?</b>
+            <label class="option"><input type="radio" name="q2" value="a"> London</label>
+            <label class="option"><input type="radio" name="q2" value="b"> Dublin</label>
+            <label class="option"><input type="radio" name="q2" value="c"> Paris</label>
+        </div>
+
+        <div class="question">
+            <b>3. Who was the chief character in the play?</b>
+            <label class="option"><input type="radio" name="q3" value="a"> A doctor</label>
+            <label class="option"><input type="radio" name="q3" value="b"> An elderly corn merchant</label>
+            <label class="option"><input type="radio" name="q3" value="c"> A teacher</label>
+        </div>
+
+        <div class="question">
+            <b>4. Who was cheating the corn merchant?</b>
+            <label class="option"><input type="radio" name="q4" value="a"> His son</label>
+            <label class="option"><input type="radio" name="q4" value="b"> His nephew</label>
+            <label class="option"><input type="radio" name="q4" value="c"> His friend</label>
+        </div>
+
+        <div class="question">
+            <b>5. What did the merchant's wife want?</b>
+            <label class="option"><input type="radio" name="q5" value="a"> A new house</label>
+            <label class="option"><input type="radio" name="q5" value="b"> A holiday</label>
+            <label class="option"><input type="radio" name="q5" value="c"> A new car</label>
+        </div>
+
+        <div class="question">
+            <b>6. What does the writer call himself?</b>
+            <label class="option"><input type="radio" name="q6" value="a"> A fast thinker</label>
+            <label class="option"><input type="radio" name="q6" value="b"> A slow thinker</label>
+            <label class="option"><input type="radio" name="q6" value="c"> A great scientist</label>
+        </div>
+
+        <div class="question">
+            <b>7. With whom did the writer go to the cinema?</b>
+            <label class="option"><input type="radio" name="q7" value="a"> His brother</label>
+            <label class="option"><input type="radio" name="q7" value="b"> His friend</label>
+            <label class="option"><input type="radio" name="q7" value="c"> His wife</label>
+        </div>
+
+        <div class="question">
+            <b>8. What does "Pace" mean?</b>
+            <label class="option"><input type="radio" name="q8" value="a"> Speed</label>
+            <label class="option"><input type="radio" name="q8" value="b"> Sleep</label>
+            <label class="option"><input type="radio" name="q8" value="c"> Food</label>
+        </div>
+
+        <div class="question">
+            <b>9. What is the essay mainly about?</b>
+            <label class="option"><input type="radio" name="q9" value="a"> Village festivals</label>
+            <label class="option"><input type="radio" name="q9" value="b"> Modern life's speed</label>
+            <label class="option"><input type="radio" name="q9" value="c"> Sports</label>
+        </div>
+
+        <div class="question">
+            <b>10. What should people not lose in a fast life?</b>
+            <label class="option"><input type="radio" name="q10" value="a"> Their patience and enjoyment</label>
+            <label class="option"><input type="radio" name="q10" value="b"> Their machines</label>
+            <label class="option"><input type="radio" name="q10" value="c"> Their vehicles</label>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="checkQuiz()">✅ Submit Test</button>
+    <button class="btn" onclick="resetQuiz()">🔄 Reset Test</button>
+
+    <div class="result" id="result">
+        Your result will appear here.
+    </div>
+</section>
+
+<div style="text-align:center">
+    <a class="back" href="english10.html">⬅ Back to English Chapters</a>
+</div>
+
+</main>
+</div>
+
+<footer>
+    © NRT Study Zone | Class 10 Bihar Board English
+</footer>
+
+<script>
+function toggleMenu(){
+    const sidebar=document.getElementById("sidebar");
+    sidebar.classList.toggle("open");
+}
+
+function selectTopic(link){
+    document.querySelectorAll(".topic-list a").forEach(a=>{
+        a.classList.remove("active");
+    });
+    link.classList.add("active");
+
+    if(window.innerWidth<=700){
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+function checkQuiz(){
+    const answers={
+        q1:"a",q2:"b",q3:"b",q4:"b",q5:"b",
+        q6:"b",q7:"c",q8:"a",q9:"b",q10:"a"
+    };
+
+    let score=0;
+    let attempted=0;
+
+    for(let q in answers){
+        const selected=document.querySelector(
+            'input[name="'+q+'"]:checked'
+        );
+
+        if(selected){
+            attempted++;
+            if(selected.value===answers[q]){
+                score++;
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML=
+        "Total Questions: 10<br>"+
+        "Attempted: "+attempted+"<br>"+
+        "Correct Answers: "+score+"<br>"+
+        "Wrong Answers: "+(attempted-score)+"<br>"+
+        "Your Score: "+score+"/10";
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quizBox input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.getElementById("result").innerHTML=
+        "Your result will appear here.";
+}
+</script>
+
+</body>
+</html>

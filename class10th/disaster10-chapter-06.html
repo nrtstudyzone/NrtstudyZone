@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आपदा और सह-अस्तित्व | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover {
+    background: #283593;
+}
+
+/* Topic Completion */
+.completion-box {
+    background: linear-gradient(135deg, #e0f7fa, #e8f5e9, #fff8e1);
+    border: 2px solid #43a047;
+    border-radius: 12px;
+    padding: 25px 18px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.completion-box h2 {
+    color: #176b32;
+    margin-bottom: 10px;
+}
+
+.completion-box p {
+    margin-bottom: 15px;
+}
+
+.completion-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.completion-buttons a {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-topic {
+    background: #3949ab;
+}
+
+.next-topic {
+    background: #159447;
+}
+
+.completion-buttons a:hover {
+    opacity: 0.85;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+
+    .completion-buttons {
+        flex-direction: column;
+    }
+
+    .completion-buttons a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. आपदा और सह-अस्तित्व का अर्थ</a>
+    <a href="#topic2">2. मनुष्य और प्रकृति का संबंध</a>
+    <a href="#topic3">3. आपदा के प्राकृतिक एवं मानवीय कारण</a>
+    <a href="#topic4">4. पर्यावरण संतुलन का महत्व</a>
+    <a href="#topic5">5. आपदा और समाज</a>
+    <a href="#topic6">6. कमजोर वर्गों की सुरक्षा</a>
+    <a href="#topic7">7. सह-अस्तित्व के सिद्धांत</a>
+    <a href="#topic8">8. सतत विकास एवं आपदा प्रबंधन</a>
+    <a href="#topic9">9. नागरिकों की भूमिका</a>
+    <a href="#topic10">10. अध्याय सारांश</a>
+    <a href="#topic11">11. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic12">12. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>आपदा और सह-अस्तित्व</h1>
+    <p>Class 10th | Disaster Management (आपदा प्रबंधन) | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. आपदा और सह-अस्तित्व का अर्थ</h2>
+
+        <h3 class="yellow">आपदा का अर्थ</h3>
+        <p>ऐसी गंभीर घटना जिससे जन-धन, पर्यावरण और सामान्य जीवन को व्यापक नुकसान पहुँचता है, आपदा कहलाती है। बाढ़, भूकंप, सूखा, चक्रवात और आग इसके उदाहरण हैं।</p>
+
+        <h3 class="yellow">सह-अस्तित्व का अर्थ</h3>
+        <p>मनुष्य, जीव-जंतु, पेड़-पौधे और प्रकृति का एक-दूसरे के साथ संतुलन बनाकर रहना सह-अस्तित्व कहलाता है। प्रकृति के सभी घटक एक-दूसरे पर निर्भर रहते हैं।</p>
+
+        <div class="note">
+            <b>उदाहरण:</b> पेड़ हमें ऑक्सीजन देते हैं, वर्षा जल और मिट्टी के संरक्षण में सहायता करते हैं। मनुष्य को भी पेड़-पौधों और प्राकृतिक संसाधनों की रक्षा करनी चाहिए।
+        </div>
+
+        <h3 class="yellow">आपदा और सह-अस्तित्व का संबंध</h3>
+        <p>जब मनुष्य प्रकृति के साथ संतुलन बनाए रखता है, तो पर्यावरण सुरक्षित रहता है। इसके विपरीत प्राकृतिक संसाधनों का अत्यधिक दोहन और पर्यावरण का विनाश आपदाओं के प्रभाव को बढ़ा सकता है।</p>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. मनुष्य और प्रकृति का संबंध</h2>
+
+        <h3 class="yellow">मनुष्य प्रकृति पर कैसे निर्भर है?</h3>
+        <p>मनुष्य अपने जीवन की अनेक आवश्यकताओं के लिए प्रकृति पर निर्भर है। भोजन, पानी, हवा, भूमि, ऊर्जा और कई प्रकार के कच्चे पदार्थ प्रकृति से प्राप्त होते हैं।</p>
+
+        <h3 class="yellow">प्रकृति से प्राप्त प्रमुख संसाधन</h3>
+        <table>
+            <tr>
+                <th>प्राकृतिक संसाधन</th>
+                <th>उपयोग</th>
+            </tr>
+            <tr>
+                <td>जल</td>
+                <td>पीने, खेती और उद्योगों में।</td>
+            </tr>
+            <tr>
+                <td>वन</td>
+                <td>लकड़ी, औषधि और पर्यावरण संरक्षण में।</td>
+            </tr>
+            <tr>
+                <td>मिट्टी</td>
+                <td>कृषि और निर्माण कार्यों में।</td>
+            </tr>
+            <tr>
+                <td>खनिज</td>
+                <td>उद्योग और ऊर्जा उत्पादन में।</td>
+            </tr>
+            <tr>
+                <td>वायु</td>
+                <td>जीवन और श्वसन के लिए।</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">प्रकृति के प्रति मनुष्य के कर्तव्य</h3>
+        <ol>
+            <li>जल का उचित उपयोग करना।</li>
+            <li>वनों और वन्य जीवों की रक्षा करना।</li>
+            <li>प्रदूषण को कम करना।</li>
+            <li>प्राकृतिक संसाधनों का संरक्षण करना।</li>
+            <li>पर्यावरण के अनुकूल जीवनशैली अपनाना।</li>
+        </ol>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. आपदा के प्राकृतिक एवं मानवीय कारण</h2>
+
+        <h3 class="yellow">प्राकृतिक कारण</h3>
+        <p>प्रकृति में होने वाली कुछ घटनाएँ प्राकृतिक आपदाओं का कारण बनती हैं।</p>
+
+        <ul>
+            <li><b>भूकंप:</b> पृथ्वी की आंतरिक हलचलों के कारण भूमि में कंपन होता है।</li>
+            <li><b>बाढ़:</b> अत्यधिक वर्षा और नदियों के जलस्तर बढ़ने से बाढ़ आ सकती है।</li>
+            <li><b>सूखा:</b> लंबे समय तक पर्याप्त वर्षा न होने से सूखे की स्थिति बन सकती है।</li>
+            <li><b>चक्रवात:</b> समुद्र के ऊपर विकसित होने वाली तीव्र मौसमी प्रणाली से तेज हवाएँ और भारी वर्षा हो सकती है।</li>
+            <li><b>भूस्खलन:</b> पहाड़ी क्षेत्रों में मिट्टी और चट्टानों का नीचे खिसकना भूस्खलन कहलाता है।</li>
+        </ul>
+
+        <h3 class="yellow">मानवीय कारण</h3>
+        <p>मनुष्य की कुछ गतिविधियाँ पर्यावरण को नुकसान पहुँचाती हैं और आपदाओं के जोखिम को बढ़ा सकती हैं।</p>
+
+        <ul>
+            <li>वनों की अंधाधुंध कटाई।</li>
+            <li>नदियों और जलस्रोतों पर अतिक्रमण।</li>
+            <li>अनियोजित शहरीकरण और निर्माण।</li>
+            <li>औद्योगिक प्रदूषण।</li>
+            <li>प्राकृतिक संसाधनों का अत्यधिक दोहन।</li>
+            <li>पर्यावरणीय नियमों की अनदेखी।</li>
+        </ul>
+
+        <div class="important">
+            <b>ध्यान दें:</b> सभी आपदाएँ मनुष्य के कारण नहीं होतीं, लेकिन मानवीय गतिविधियाँ कई आपदाओं के नुकसान और जोखिम को बढ़ा सकती हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. पर्यावरण संतुलन का महत्व</h2>
+
+        <h3 class="yellow">पर्यावरण संतुलन क्या है?</h3>
+        <p>जब पर्यावरण के सभी घटक जैसे जल, वायु, मिट्टी, वनस्पति, जीव-जंतु और मनुष्य एक-दूसरे के साथ संतुलन बनाकर रहते हैं, तो इसे पर्यावरण संतुलन कहते हैं।</p>
+
+        <h3 class="yellow">पर्यावरण संतुलन क्यों आवश्यक है?</h3>
+        <ol>
+            <li>जीव-जंतुओं और वनस्पतियों का जीवन सुरक्षित रहता है।</li>
+            <li>प्राकृतिक संसाधनों का संरक्षण होता है।</li>
+            <li>जल और वायु की गुणवत्ता बेहतर रहती है।</li>
+            <li>मिट्टी का कटाव कम करने में सहायता मिलती है।</li>
+            <li>जलवायु और पारिस्थितिकी तंत्र की स्थिरता बनी रहती है।</li>
+        </ol>
+
+        <h3 class="yellow">पर्यावरण संतुलन बिगड़ने के परिणाम</h3>
+        <ul>
+            <li>वायु, जल और मिट्टी का प्रदूषण।</li>
+            <li>जैव विविधता में कमी।</li>
+            <li>मिट्टी का कटाव और भूमि क्षरण।</li>
+            <li>जलवायु परिवर्तन से जुड़े खतरे।</li>
+            <li>कुछ क्षेत्रों में बाढ़ और सूखे का जोखिम बढ़ना।</li>
+        </ul>
+
+        <div class="note">
+            <b>उदाहरण:</b> पेड़-पौधे मिट्टी को बाँधने और वर्षा जल को जमीन में पहुँचने में सहायता करते हैं। इसलिए वनों का संरक्षण पर्यावरण के लिए महत्वपूर्ण है।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. आपदा और समाज</h2>
+
+        <h3 class="yellow">आपदा का समाज पर प्रभाव</h3>
+        <p>आपदा केवल प्राकृतिक पर्यावरण को ही प्रभावित नहीं करती, बल्कि समाज, अर्थव्यवस्था, शिक्षा, स्वास्थ्य और लोगों के दैनिक जीवन पर भी असर डालती है।</p>
+
+        <h3 class="yellow">प्रमुख सामाजिक प्रभाव</h3>
+        <ol>
+            <li>लोगों के घर और संपत्ति को नुकसान पहुँच सकता है।</li>
+            <li>स्कूल और अस्पताल जैसी सेवाएँ प्रभावित हो सकती हैं।</li>
+            <li>लोगों को सुरक्षित स्थानों पर जाना पड़ सकता है।</li>
+            <li>रोजगार और आजीविका प्रभावित हो सकती है।</li>
+            <li>स्वच्छ पानी और भोजन की उपलब्धता कम हो सकती है।</li>
+            <li>समुदाय के सामान्य जीवन में बाधा आ सकती है।</li>
+        </ol>
+
+        <h3 class="yellow">समाज की भूमिका</h3>
+        <ul>
+            <li>आपदा से पहले तैयारी करना।</li>
+            <li>स्थानीय प्रशासन के निर्देशों का पालन करना।</li>
+            <li>प्रभावित लोगों की सहायता करना।</li>
+            <li>सामुदायिक जागरूकता बढ़ाना।</li>
+            <li>राहत और पुनर्वास कार्यों में सहयोग करना।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. कमजोर वर्गों की सुरक्षा</h2>
+
+        <h3 class="yellow">कमजोर वर्ग किसे कहते हैं?</h3>
+        <p>समाज के ऐसे लोग जिन्हें आपदा के समय अतिरिक्त सहायता और सुरक्षा की आवश्यकता हो सकती है, कमजोर वर्ग कहलाते हैं।</p>
+
+        <h3 class="yellow">प्रमुख कमजोर वर्ग</h3>
+        <ul>
+            <li>बच्चे।</li>
+            <li>वृद्ध व्यक्ति।</li>
+            <li>दिव्यांग व्यक्ति।</li>
+            <li>गर्भवती महिलाएँ।</li>
+            <li>बीमार और जरूरतमंद व्यक्ति।</li>
+            <li>गरीब और संसाधनों से वंचित परिवार।</li>
+        </ul>
+
+        <h3 class="yellow">इनकी सुरक्षा के उपाय</h3>
+        <ol>
+            <li>समय पर चेतावनी और सूचना देना।</li>
+            <li>सुरक्षित स्थान तक पहुँचने में सहायता करना।</li>
+            <li>भोजन, पानी और दवाइयों की उपलब्धता सुनिश्चित करना।</li>
+            <li>राहत शिविरों में उचित सुविधाएँ उपलब्ध कराना।</li>
+            <li>बच्चों और बुजुर्गों की विशेष देखभाल करना।</li>
+            <li>दिव्यांग व्यक्तियों की जरूरत के अनुसार सहायता देना।</li>
+        </ol>
+
+        <div class="important">
+            <b>महत्वपूर्ण:</b> आपदा प्रबंधन में समाज के सभी लोगों की सुरक्षा का ध्यान रखना आवश्यक है। किसी भी व्यक्ति को सहायता से वंचित नहीं रखना चाहिए।
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. सह-अस्तित्व के सिद्धांत</h2>
+
+        <h3 class="yellow">सह-अस्तित्व के प्रमुख सिद्धांत</h3>
+        <ol>
+            <li><b>प्रकृति का सम्मान:</b> प्रकृति के सभी घटकों के महत्व को समझना।</li>
+            <li><b>संसाधनों का संरक्षण:</b> जल, वन, मिट्टी और खनिजों का उचित उपयोग करना।</li>
+            <li><b>जैव विविधता की रक्षा:</b> विभिन्न प्रकार के पौधों और जीव-जंतुओं का संरक्षण करना।</li>
+            <li><b>सामाजिक सहयोग:</b> आपदा के समय एक-दूसरे की सहायता करना।</li>
+            <li><b>समानता:</b> सभी लोगों को सुरक्षा और सहायता के समान अवसर देना।</li>
+            <li><b>जिम्मेदार व्यवहार:</b> पर्यावरण को नुकसान पहुँचाने वाली गतिविधियों से बचना।</li>
+        </ol>
+
+        <h3 class="yellow">सह-अस्तित्व के लाभ</h3>
+        <ul>
+            <li>प्रकृति और मनुष्य के बीच संतुलन बना रहता है।</li>
+            <li>पर्यावरण संरक्षण को बढ़ावा मिलता है।</li>
+            <li>समाज में सहयोग और एकता बढ़ती है।</li>
+            <li>प्राकृतिक संसाधन भविष्य की पीढ़ियों के लिए सुरक्षित रहते हैं।</li>
+            <li>आपदा के जोखिम को कम करने में मदद मिलती है।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. सतत विकास एवं आपदा प्रबंधन</h2>
+
+        <h3 class="yellow">सतत विकास का अर्थ</h3>
+        <p>ऐसा विकास जिसमें वर्तमान पीढ़ी की आवश्यकताओं को पूरा करते हुए भविष्य की पीढ़ियों की आवश्यकताओं को पूरा करने की क्षमता सुरक्षित रखी जाए, सतत विकास कहलाता है।</p>
+
+        <h3 class="yellow">सतत विकास की विशेषताएँ</h3>
+        <ul>
+            <li>प्राकृतिक संसाधनों का संतुलित उपयोग।</li>
+            <li>पर्यावरण की रक्षा।</li>
+            <li>आर्थिक और सामाजिक विकास।</li>
+            <li>भविष्य की पीढ़ियों के हितों का ध्यान।</li>
+            <li>प्रदूषण और अपशिष्ट को कम करना।</li>
+        </ul>
+
+        <h3 class="yellow">आपदा प्रबंधन में सतत विकास की भूमिका</h3>
+        <ol>
+            <li>सुरक्षित और योजनाबद्ध निर्माण को बढ़ावा देना।</li>
+            <li>जल संरक्षण और वर्षा जल संचयन करना।</li>
+            <li>वनों और प्राकृतिक जलस्रोतों की रक्षा करना।</li>
+            <li>आपदा के जोखिम को ध्यान में रखकर विकास योजनाएँ बनाना।</li>
+            <li>स्थानीय लोगों को आपदा प्रबंधन के प्रति जागरूक करना।</li>
+        </ol>
+
+        <div class="note">
+            <b>उदाहरण:</b> वर्षा जल संचयन से पानी बचाया जा सकता है और सूखे के समय जल उपलब्धता में सहायता मिल सकती है।
+        </div>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. नागरिकों की भूमिका</h2>
+
+        <h3 class="yellow">आपदा प्रबंधन में नागरिकों का योगदान</h3>
+        <p>आपदा प्रबंधन केवल सरकार की जिम्मेदारी नहीं है। प्रत्येक नागरिक भी जागरूक रहकर और जिम्मेदारी से व्यवहार करके आपदा के नुकसान को कम करने में योगदान दे सकता है।</p>
+
+        <h3 class="yellow">नागरिकों के प्रमुख कर्तव्य</h3>
+        <ol>
+            <li>आपदा संबंधी चेतावनियों और निर्देशों का पालन करना।</li>
+            <li>पर्यावरण को स्वच्छ और सुरक्षित रखना।</li>
+            <li>पेड़-पौधे लगाना और उनकी देखभाल करना।</li>
+            <li>जल और ऊर्जा की बचत करना।</li>
+            <li>आपदा के समय जरूरतमंद लोगों की सहायता करना।</li>
+            <li>अफवाहों से बचना और सही सूचना साझा करना।</li>
+            <li>प्रशिक्षण और जागरूकता कार्यक्रमों में भाग लेना।</li>
+            <li>प्राकृतिक संसाधनों का दुरुपयोग नहीं करना।</li>
+        </ol>
+
+        <h3 class="yellow">विद्यार्थियों की भूमिका</h3>
+        <ul>
+            <li>आपदा से बचाव के सामान्य नियम सीखना।</li>
+            <li>विद्यालय में सुरक्षा अभ्यास में भाग लेना।</li>
+            <li>परिवार और आसपास के लोगों को जागरूक करना।</li>
+            <li>पर्यावरण संरक्षण गतिविधियों में भाग लेना।</li>
+            <li>आपदा के समय बड़ों और प्रशासन के निर्देशों का पालन करना।</li>
+        </ul>
+
+        <div class="info">
+            <b>याद रखें:</b> जागरूक नागरिक, सुरक्षित समाज और संतुलित पर्यावरण मिलकर आपदा के जोखिम को कम करने में सहायता करते हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 10 -->
+    <section class="topic" id="topic10">
+        <h2 class="module-title">10. अध्याय सारांश (Chapter Summary)</h2>
+
+        <ul>
+            <li>सह-अस्तित्व का अर्थ मनुष्य और प्रकृति का संतुलन बनाकर रहना है।</li>
+            <li>मनुष्य भोजन, पानी, हवा और अन्य आवश्यकताओं के लिए प्रकृति पर निर्भर है।</li>
+            <li>आपदाओं के प्राकृतिक और मानवीय दोनों प्रकार के कारण हो सकते हैं।</li>
+            <li>वनों की कटाई और प्रदूषण पर्यावरण को नुकसान पहुँचाते हैं।</li>
+            <li>पर्यावरण संतुलन बनाए रखना आवश्यक है।</li>
+            <li>आपदा का प्रभाव समाज, अर्थव्यवस्था और दैनिक जीवन पर पड़ता है।</li>
+            <li>बच्चों, बुजुर्गों और दिव्यांग व्यक्तियों की सुरक्षा पर विशेष ध्यान देना चाहिए।</li>
+            <li>सतत विकास भविष्य की पीढ़ियों के हितों की रक्षा करता है।</li>
+            <li>आपदा प्रबंधन में सरकार और नागरिक दोनों की भूमिका महत्वपूर्ण है।</li>
+            <li>प्रकृति का संरक्षण और सामाजिक सहयोग सुरक्षित भविष्य के लिए जरूरी है।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> मनुष्य और प्रकृति एक-दूसरे पर निर्भर हैं। इसलिए प्रकृति का संरक्षण, सामाजिक सहयोग और जिम्मेदार व्यवहार अपनाकर ही सुरक्षित एवं संतुलित समाज बनाया जा सकता है।
+        </div>
+    </section>
+
+    <!-- TOPIC 11 -->
+    <section class="topic" id="topic11">
+        <h2 class="module-title">11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. सह-अस्तित्व किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> मनुष्य, जीव-जंतु, पेड़-पौधे और प्रकृति का एक-दूसरे के साथ संतुलन बनाकर रहना सह-अस्तित्व कहलाता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. मनुष्य प्रकृति पर क्यों निर्भर है?</b></p>
+            <p><b>उत्तर:</b> मनुष्य भोजन, पानी, हवा, भूमि, ऊर्जा और अन्य आवश्यकताओं के लिए प्रकृति पर निर्भर है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. आपदा के दो प्राकृतिक कारण लिखिए।</b></p>
+            <p><b>उत्तर:</b> भूकंप और अत्यधिक वर्षा प्राकृतिक आपदाओं के दो कारण हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. आपदा के दो मानवीय कारण लिखिए।</b></p>
+            <p><b>उत्तर:</b> वनों की अंधाधुंध कटाई और अनियोजित शहरीकरण आपदा के जोखिम को बढ़ाने वाले मानवीय कारण हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. पर्यावरण संतुलन क्या है?</b></p>
+            <p><b>उत्तर:</b> पर्यावरण के सभी घटकों जैसे जल, वायु, मिट्टी, वनस्पति, जीव-जंतु और मनुष्य के बीच संतुलित संबंध को पर्यावरण संतुलन कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. पर्यावरण संतुलन बनाए रखना क्यों जरूरी है?</b></p>
+            <p><b>उत्तर:</b> इससे प्राकृतिक संसाधनों का संरक्षण होता है, जैव विविधता सुरक्षित रहती है और पर्यावरण की गुणवत्ता बनी रहती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. आपदा का समाज पर क्या प्रभाव पड़ता है?</b></p>
+            <p><b>उत्तर:</b> आपदा से घर, संपत्ति, रोजगार, शिक्षा, स्वास्थ्य सेवाओं और दैनिक जीवन पर बुरा प्रभाव पड़ सकता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. आपदा के समय किन लोगों की सुरक्षा पर विशेष ध्यान देना चाहिए?</b></p>
+            <p><b>उत्तर:</b> बच्चों, बुजुर्गों, दिव्यांग व्यक्तियों, गर्भवती महिलाओं, बीमार और जरूरतमंद लोगों की सुरक्षा पर विशेष ध्यान देना चाहिए।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. सतत विकास किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> ऐसा विकास जो वर्तमान पीढ़ी की आवश्यकताओं को पूरा करे और भविष्य की पीढ़ियों की आवश्यकताओं को पूरा करने की क्षमता भी सुरक्षित रखे, सतत विकास कहलाता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. सतत विकास के दो उपाय लिखिए।</b></p>
+            <p><b>उत्तर:</b> प्राकृतिक संसाधनों का संतुलित उपयोग और पर्यावरण संरक्षण सतत विकास के दो प्रमुख उपाय हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 11. आपदा प्रबंधन में नागरिकों की क्या भूमिका है?</b></p>
+            <p><b>उत्तर:</b> नागरिकों को चेतावनी का पालन करना, जरूरतमंदों की सहायता करना, पर्यावरण की रक्षा करना और सही जानकारी साझा करनी चाहिए।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 12. आपदा और सह-अस्तित्व का क्या संबंध है?</b></p>
+            <p><b>उत्तर:</b> प्रकृति के साथ संतुलन बनाकर रहने से पर्यावरण सुरक्षित रहता है। प्राकृतिक संसाधनों का संरक्षण और जिम्मेदार व्यवहार आपदा के जोखिम और नुकसान को कम करने में सहायता कर सकते हैं।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 12 -->
+    <section class="topic" id="topic12">
+        <h2 class="module-title">12. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>नीचे दिए गए प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करके अपना परिणाम देखें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <!-- CHAPTER COMPLETION -->
+    <section class="completion-box">
+        <h2>🎉 बधाई हो! विषय पूरा हुआ 🎉</h2>
+
+        <p>
+            आपने कक्षा 10वीं के आपदा प्रबंधन विषय के सभी 6 अध्यायों का अध्ययन पूरा कर लिया है।
+            अब आप सभी अध्यायों का दोबारा अभ्यास करें और MCQ टेस्ट हल करके अपनी तैयारी जाँचें।
+        </p>
+
+        <h3>📚 Disaster Management – Completed Successfully!</h3>
+
+        <div class="completion-buttons">
+            <a href="disaster10.html" class="back-topic">
+                ⬅ Back to Topics
+            </a>
+
+            <a href="../index.html" class="next-topic">
+                Continue to Next Topic ➜
+            </a>
+        </div>
+    </section>
+
+    <div class="navigation">
+        <a href="disaster10-chapter-05.html">⬅ Previous Chapter</a>
+        <a href="disaster10.html">All Chapters</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "सह-अस्तित्व का अर्थ क्या है?",
+        options: [
+            "प्रकृति का विनाश",
+            "मनुष्य और प्रकृति का संतुलन",
+            "केवल मनुष्य का विकास",
+            "प्रदूषण फैलाना"
+        ],
+        answer: 1
+    },
+    {
+        q: "मनुष्य अपनी आवश्यकताओं के लिए किस पर निर्भर है?",
+        options: ["केवल मशीनों पर", "प्रकृति पर", "केवल उद्योगों पर", "केवल बाजार पर"],
+        answer: 1
+    },
+    {
+        q: "इनमें से कौन प्राकृतिक आपदा है?",
+        options: ["भूकंप", "यातायात जाम", "चोरी", "सामान्य दुर्घटना"],
+        answer: 0
+    },
+    {
+        q: "वनों की अंधाधुंध कटाई किस प्रकार का कारण है?",
+        options: ["प्राकृतिक", "मानवीय", "खगोलीय", "इनमें से कोई नहीं"],
+        answer: 1
+    },
+    {
+        q: "पर्यावरण संतुलन के लिए क्या आवश्यक है?",
+        options: [
+            "प्रदूषण बढ़ाना",
+            "वनों को नष्ट करना",
+            "प्राकृतिक संसाधनों का संरक्षण",
+            "जल बर्बाद करना"
+        ],
+        answer: 2
+    },
+    {
+        q: "आपदा के समय किसकी सुरक्षा पर विशेष ध्यान देना चाहिए?",
+        options: [
+            "केवल अमीर लोगों की",
+            "बच्चों और बुजुर्गों सहित सभी जरूरतमंदों की",
+            "केवल अधिकारियों की",
+            "किसी की नहीं"
+        ],
+        answer: 1
+    },
+    {
+        q: "सतत विकास का उद्देश्य क्या है?",
+        options: [
+            "संसाधनों को समाप्त करना",
+            "केवल वर्तमान का विकास",
+            "वर्तमान और भविष्य दोनों की आवश्यकताओं का ध्यान रखना",
+            "प्रदूषण बढ़ाना"
+        ],
+        answer: 2
+    },
+    {
+        q: "प्राकृतिक संसाधनों का उदाहरण कौन-सा है?",
+        options: ["जल", "प्लास्टिक खिलौना", "कंप्यूटर", "मोबाइल फोन"],
+        answer: 0
+    },
+    {
+        q: "आपदा प्रबंधन में नागरिकों की भूमिका क्या है?",
+        options: [
+            "अफवाह फैलाना",
+            "निर्देशों की अनदेखी करना",
+            "सहयोग और जागरूकता बढ़ाना",
+            "राहत कार्य रोकना"
+        ],
+        answer: 2
+    },
+    {
+        q: "सह-अस्तित्व से किसे बढ़ावा मिलता है?",
+        options: [
+            "प्रकृति और समाज के बीच संतुलन",
+            "पर्यावरण विनाश",
+            "प्रदूषण",
+            "संसाधनों की बर्बादी"
+        ],
+        answer: 0
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

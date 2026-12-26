@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenses | NRT Study Zone</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f4f3ff;
+ color:#29334d;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#312e81,#7c3aed,#db2777);
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+}
+header h1{font-size:30px}
+header p{margin-top:8px}
+.menu-btn{
+ position:fixed;
+ top:15px;
+ left:15px;
+ z-index:1001;
+ background:#7c3aed;
+ color:white;
+ border:none;
+ padding:10px 15px;
+ font-size:24px;
+ border-radius:10px;
+ cursor:pointer;
+ box-shadow:0 3px 12px #999;
+}
+.sidebar{
+ position:fixed;
+ top:0;
+ left:-290px;
+ width:270px;
+ height:100%;
+ background:#fff;
+ z-index:1000;
+ padding:75px 15px 20px;
+ overflow-y:auto;
+ transition:.3s;
+ box-shadow:3px 0 15px #aaa;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+ color:#7c3aed;
+ text-align:center;
+ margin-bottom:15px;
+}
+.sidebar a{
+ display:block;
+ text-decoration:none;
+ color:#3730a3;
+ background:#f1edff;
+ padding:10px 13px;
+ margin:8px 0;
+ border-radius:9px;
+ font-weight:bold;
+ transition:.2s;
+}
+.sidebar a:hover{
+ background:#7c3aed;
+ color:white;
+ transform:translateX(5px);
+}
+.container{
+ max-width:1000px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ margin:20px 0;
+ border-radius:15px;
+ box-shadow:0 4px 14px #d8d3ec;
+ border-left:6px solid #8b5cf6;
+ scroll-margin-top:15px;
+}
+.card h2{
+ color:#6d28d9;
+ margin-bottom:12px;
+}
+.card p{margin:8px 0}
+.highlight{
+ background:#f3e8ff;
+ padding:12px;
+ border-radius:10px;
+ margin:12px 0;
+}
+.example{
+ background:#ecfeff;
+ border-left:4px solid #06b6d4;
+ padding:12px;
+ margin:10px 0;
+ border-radius:8px;
+}
+.type{
+ background:#fff1f2;
+ border-left:5px solid #f43f5e;
+ padding:15px;
+ margin:15px 0;
+ border-radius:10px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:12px 0;
+ background:white;
+}
+th,td{
+ border:1px solid #ddd;
+ padding:10px;
+ text-align:left;
+}
+th{background:#ede9fe;color:#4c1d95}
+.quiz{
+ background:#fdf4ff;
+ padding:15px;
+ border-radius:10px;
+ margin:12px 0;
+}
+.quiz label{
+ display:block;
+ padding:5px;
+ cursor:pointer;
+}
+button.action{
+ background:#7c3aed;
+ color:white;
+ border:0;
+ padding:11px 20px;
+ border-radius:8px;
+ cursor:pointer;
+ margin-top:12px;
+}
+.result{
+ font-weight:bold;
+ margin-top:12px;
+ color:#6d28d9;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#312e81;
+ color:white;
+ margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:10px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#meaning">2. Meaning of Tense</a>
+<a href="#types">3. Types of Tenses</a>
+<a href="#present">4. Present Tense</a>
+<a href="#past">5. Past Tense</a>
+<a href="#future">6. Future Tense</a>
+<a href="#rules">7. Important Rules</a>
+<a href="#examples">8. Examples</a>
+<a href="#practice">9. Practice Questions</a>
+<a href="#mcq">10. MCQ Test</a>
+<a href="english10.html">⬅ Back to English</a>
+</nav>
+
+<header>
+<h1>📘 Chapter 01: TENSES</h1>
+<p>Learn Today, Lead Tomorrow</p>
+<p>English Grammar | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English Grammar में Tense एक बहुत महत्वपूर्ण Topic है। इसकी सहायता से हमें पता चलता है कि कोई काम कब होता है, कब हुआ या कब होगा।</p>
+<div class="highlight">
+<strong>आज हम सीखेंगे:</strong>
+<ul>
+<li>Present Tense – वर्तमान काल</li>
+<li>Past Tense – भूतकाल</li>
+<li>Future Tense – भविष्य काल</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Tense</h2>
+<p><b>Definition:</b> Tense is the form of a verb that shows the time of an action.</p>
+<p><b>हिंदी अर्थ:</b> क्रिया के जिस रूप से किसी कार्य के होने के समय का पता चलता है, उसे Tense कहते हैं।</p>
+<div class="example">
+I play cricket. – मैं क्रिकेट खेलता हूँ।<br>
+I played cricket. – मैंने क्रिकेट खेला।<br>
+I will play cricket. – मैं क्रिकेट खेलूँगा।
+</div>
+</section>
+
+<section class="card" id="types">
+<h2>🎯 3. Types of Tenses</h2>
+<p>Tense मुख्य रूप से तीन प्रकार के होते हैं। प्रत्येक के चार उपप्रकार होते हैं।</p>
+<div class="type">
+<h3>1. Present Tense (वर्तमान काल)</h3>
+वर्तमान समय में होने वाले कार्य।
+</div>
+<div class="type">
+<h3>2. Past Tense (भूतकाल)</h3>
+बीते हुए समय में हुए कार्य।
+</div>
+<div class="type">
+<h3>3. Future Tense (भविष्य काल)</h3>
+आने वाले समय में होने वाले कार्य।
+</div>
+</section>
+
+<section class="card" id="present">
+<h2>🟢 4. Present Tense</h2>
+<p>जिस कार्य से वर्तमान समय का पता चलता है, उसे Present Tense कहते हैं।</p>
+
+<div class="type">
+<h3>1. Present Indefinite (Simple Present)</h3>
+<p><b>पहचान:</b> ता है, ती है, ते हैं।</p>
+<p><b>Formula:</b> Subject + V1(s/es) + Object</p>
+<div class="example">
+He plays cricket. – वह क्रिकेट खेलता है।<br>
+I read a book. – मैं किताब पढ़ता हूँ।
+</div>
+</div>
+
+<div class="type">
+<h3>2. Present Continuous</h3>
+<p><b>पहचान:</b> रहा है, रही है, रहे हैं।</p>
+<p><b>Formula:</b> Subject + is/am/are + V1-ing + Object</p>
+<div class="example">
+She is singing. – वह गाना गा रही है।<br>
+They are playing. – वे खेल रहे हैं।
+</div>
+</div>
+
+<div class="type">
+<h3>3. Present Perfect</h3>
+<p><b>पहचान:</b> चुका है, चुकी है, चुके हैं / लिया है।</p>
+<p><b>Formula:</b> Subject + has/have + V3 + Object</p>
+<div class="example">
+He has eaten food. – वह खाना खा चुका है।<br>
+I have finished my work. – मैंने अपना काम पूरा कर लिया है।
+</div>
+</div>
+
+<div class="type">
+<h3>4. Present Perfect Continuous</h3>
+<p><b>पहचान:</b> समय से कोई काम करता आ रहा है।</p>
+<p><b>Formula:</b> Subject + has/have been + V1-ing + since/for + time</p>
+<div class="example">
+I have been studying for two hours.<br>
+मैं दो घंटे से पढ़ाई कर रहा हूँ।
+</div>
+</div>
+</section>
+
+<section class="card" id="past">
+<h2>🟠 5. Past Tense</h2>
+<p>जिस कार्य से बीते हुए समय का पता चलता है, उसे Past Tense कहते हैं।</p>
+
+<div class="type">
+<h3>1. Past Indefinite</h3>
+<p><b>पहचान:</b> गया, आया, खाया, पढ़ा आदि।</p>
+<p><b>Formula:</b> Subject + V2 + Object</p>
+<div class="example">
+He went to school. – वह स्कूल गया।<br>
+I played football. – मैंने फुटबॉल खेला।
+</div>
+</div>
+
+<div class="type">
+<h3>2. Past Continuous</h3>
+<p><b>पहचान:</b> रहा था, रही थी, रहे थे।</p>
+<p><b>Formula:</b> Subject + was/were + V1-ing</p>
+<div class="example">
+She was cooking. – वह खाना बना रही थी।
+</div>
+</div>
+
+<div class="type">
+<h3>3. Past Perfect</h3>
+<p><b>पहचान:</b> चुका था, चुकी थी, चुके थे।</p>
+<p><b>Formula:</b> Subject + had + V3</p>
+<div class="example">
+He had gone home. – वह घर जा चुका था।
+</div>
+</div>
+
+<div class="type">
+<h3>4. Past Perfect Continuous</h3>
+<p><b>पहचान:</b> समय से कोई काम करता आ रहा था।</p>
+<p><b>Formula:</b> Subject + had been + V1-ing + since/for + time</p>
+<div class="example">
+She had been studying for two hours.<br>
+वह दो घंटे से पढ़ाई कर रही थी।
+</div>
+</div>
+</section>
+
+<section class="card" id="future">
+<h2>🔵 6. Future Tense</h2>
+<p>जिस कार्य से आने वाले समय का पता चलता है, उसे Future Tense कहते हैं।</p>
+
+<div class="type">
+<h3>1. Future Indefinite</h3>
+<p><b>पहचान:</b> गा, गी, गे।</p>
+<p><b>Formula:</b> Subject + will + V1</p>
+<div class="example">
+I will go to school. – मैं स्कूल जाऊँगा।
+</div>
+</div>
+
+<div class="type">
+<h3>2. Future Continuous</h3>
+<p><b>पहचान:</b> रहा होगा, रही होगी, रहे होंगे।</p>
+<p><b>Formula:</b> Subject + will be + V1-ing</p>
+<div class="example">
+He will be playing. – वह खेल रहा होगा।
+</div>
+</div>
+
+<div class="type">
+<h3>3. Future Perfect</h3>
+<p><b>पहचान:</b> चुका होगा, चुकी होगी, चुके होंगे।</p>
+<p><b>Formula:</b> Subject + will have + V3</p>
+<div class="example">
+I will have completed my work.<br>
+मैं अपना काम पूरा कर चुका होऊँगा।
+</div>
+</div>
+
+<div class="type">
+<h3>4. Future Perfect Continuous</h3>
+<p><b>पहचान:</b> समय से काम करता आ रहा होगा।</p>
+<p><b>Formula:</b> Subject + will have been + V1-ing + since/for + time</p>
+<div class="example">
+By evening, he will have been working for five hours.<br>
+शाम तक वह पाँच घंटे से काम कर रहा होगा।
+</div>
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📌 7. Important Rules</h2>
+<table>
+<tr><th>Subject</th><th>Helping Verb</th></tr>
+<tr><td>I</td><td>am, was, have</td></tr>
+<tr><td>He / She / It</td><td>is, was, has</td></tr>
+<tr><td>You / We / They</td><td>are, were, have</td></tr>
+</table>
+<div class="highlight">
+<strong>याद रखें:</strong>
+<ul>
+<li>V1 = Go, Eat, Play</li>
+<li>V2 = Went, Ate, Played</li>
+<li>V3 = Gone, Eaten, Played</li>
+<li>V-ing = Going, Eating, Playing</li>
+<li>Since का प्रयोग निश्चित समय के लिए होता है।</li>
+<li>For का प्रयोग समय की अवधि के लिए होता है।</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 8. Examples</h2>
+<div class="example">राम रोज स्कूल जाता है। – Ram goes to school every day.</div>
+<div class="example">सीता खाना बना रही है। – Sita is cooking food.</div>
+<div class="example">मैंने अपना काम पूरा कर लिया है। – I have completed my work.</div>
+<div class="example">वह कल बाजार गया था। – He went to the market yesterday.</div>
+<div class="example">वे कल आएँगे। – They will come tomorrow.</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 9. Practice Questions</h2>
+<p>इन वाक्यों का English में अनुवाद कीजिए:</p>
+<ol>
+<li>मैं स्कूल जाता हूँ।</li>
+<li>वह खाना खा रही है।</li>
+<li>राम कल बाजार गया।</li>
+<li>वे क्रिकेट खेलेंगे।</li>
+<li>मैं दो घंटे से पढ़ रहा हूँ।</li>
+</ol>
+<p><b>निर्देश:</b> पहले स्वयं हल करें, फिर अपनी किताब या शिक्षक से उत्तर जाँचें।</p>
+</section>
+
+<section class="card" id="mcq">
+<h2>🎯 10. MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz">
+<p><b>1. He ____ to school every day.</b></p>
+<label><input type="radio" name="q1" value="a"> go</label>
+<label><input type="radio" name="q1" value="b"> goes</label>
+<label><input type="radio" name="q1" value="c"> going</label>
+</div>
+
+<div class="quiz">
+<p><b>2. She ____ cooking now.</b></p>
+<label><input type="radio" name="q2" value="a"> is</label>
+<label><input type="radio" name="q2" value="b"> are</label>
+<label><input type="radio" name="q2" value="c"> am</label>
+</div>
+
+<div class="quiz">
+<p><b>3. I ____ him yesterday.</b></p>
+<label><input type="radio" name="q3" value="a"> meet</label>
+<label><input type="radio" name="q3" value="b"> meets</label>
+<label><input type="radio" name="q3" value="c"> met</label>
+</div>
+
+<div class="quiz">
+<p><b>4. They ____ play tomorrow.</b></p>
+<label><input type="radio" name="q4" value="a"> will</label>
+<label><input type="radio" name="q4" value="b"> was</label>
+<label><input type="radio" name="q4" value="c"> has</label>
+</div>
+
+<div class="quiz">
+<p><b>5. I have ____ my work.</b></p>
+<label><input type="radio" name="q5" value="a"> do</label>
+<label><input type="radio" name="q5" value="b"> did</label>
+<label><input type="radio" name="q5" value="c"> done</label>
+</div>
+
+<div class="quiz">
+<p><b>6. Past Indefinite में कौन-सी Verb आती है?</b></p>
+<label><input type="radio" name="q6" value="a"> V1</label>
+<label><input type="radio" name="q6" value="b"> V2</label>
+<label><input type="radio" name="q6" value="c"> V3</label>
+</div>
+
+<div class="quiz">
+<p><b>7. She ____ been reading for two hours.</b></p>
+<label><input type="radio" name="q7" value="a"> has</label>
+<label><input type="radio" name="q7" value="b"> have</label>
+<label><input type="radio" name="q7" value="c"> had</label>
+</div>
+
+<div class="quiz">
+<p><b>8. Future Indefinite में किसका प्रयोग होता है?</b></p>
+<label><input type="radio" name="q8" value="a"> was</label>
+<label><input type="radio" name="q8" value="b"> has</label>
+<label><input type="radio" name="q8" value="c"> will</label>
+</div>
+
+<div class="quiz">
+<p><b>9. "They were playing." कौन-सा Tense है?</b></p>
+<label><input type="radio" name="q9" value="a"> Past Continuous</label>
+<label><input type="radio" name="q9" value="b"> Present Continuous</label>
+<label><input type="radio" name="q9" value="c"> Future Continuous</label>
+</div>
+
+<div class="quiz">
+<p><b>10. "I am eating." कौन-सा Tense है?</b></p>
+<label><input type="radio" name="q10" value="a"> Past Indefinite</label>
+<label><input type="radio" name="q10" value="b"> Present Continuous</label>
+<label><input type="radio" name="q10" value="c"> Future Perfect</label>
+</div>
+
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="action" onclick="resetQuiz()">Reset</button>
+<p class="result" id="result"></p>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+ q1:"b",q2:"a",q3:"c",q4:"a",q5:"c",
+ q6:"b",q7:"a",q8:"c",q9:"a",q10:"b"
+ };
+ let score=0;
+ let total=Object.keys(answers).length;
+
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected && selected.value===answers[q]){
+   score++;
+  }
+ }
+ document.getElementById("result").innerHTML=
+ "आपका Score: "+score+" / "+total+
+ (score>=8?" 🌟 बहुत अच्छा!":score>=5?" 👍 अच्छा प्रयास!":" 📚 फिर से अभ्यास करें!");
+}
+
+function resetQuiz(){
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

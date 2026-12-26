@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martha | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#fdf2f8,#f5f3ff,#fff7ed);
+ color:#26334d;line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#831843,#9333ea,#c2410c);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:30px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#9333ea;color:white;border:none;
+ border-radius:10px;padding:9px 15px;
+ font-size:25px;cursor:pointer;
+ box-shadow:0 4px 12px #777;
+}
+.sidebar{
+ position:fixed;top:0;left:-280px;width:260px;height:100%;
+ background:linear-gradient(180deg,#831843,#6b21a8);
+ padding:75px 18px 25px;overflow-y:auto;
+ z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#fde68a;margin-bottom:15px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:10px 12px;margin:7px 0;
+ border-radius:9px;background:#ffffff20;
+}
+.sidebar a:hover{background:#fbcfe8;color:#831843}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:16px;box-shadow:0 5px 18px #00000012;
+ border-left:6px solid #c026d3;
+}
+.card h2{color:#9d174d;margin-bottom:12px}
+.card h3{color:#7e22ce;margin:12px 0 5px}
+.highlight{
+ background:#fce7f3;padding:14px;
+ border-radius:10px;margin:12px 0;
+}
+.blue{background:#dbeafe}
+.yellow{background:#fef3c7}
+.green{background:#dcfce7}
+.purple{background:#ede9fe}
+.word{
+ display:inline-block;background:#fdf2f8;
+ padding:5px 10px;border-radius:7px;
+ margin:4px;color:#9d174d;font-weight:bold;
+}
+.qa{
+ background:#fff7ed;padding:13px;
+ border-radius:10px;margin:12px 0;
+}
+.qa b{color:#9a3412}
+button{
+ background:linear-gradient(90deg,#9333ea,#db2777);
+ color:white;border:none;padding:11px 20px;
+ border-radius:9px;cursor:pointer;font-size:15px;
+ margin:5px 3px;
+}
+.option{
+ display:block;background:#f3f4f6;
+ padding:10px;margin:7px 0;
+ border-radius:8px;cursor:pointer;
+}
+.option input{margin-right:8px}
+.correct{background:#bbf7d0!important;color:#166534}
+.wrong{background:#fecaca!important;color:#991b1b}
+#result{
+ font-size:18px;font-weight:bold;
+ margin-top:15px;padding:12px;border-radius:10px;
+}
+footer{
+ background:#831843;color:white;
+ text-align:center;padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .container{padding:10px}
+ .card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>🌸 Poetry 08 Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#poet">2. About the Poet</a>
+<a href="#theme">3. Central Theme</a>
+<a href="#summary">4. English Summary</a>
+<a href="#hindi">5. Hindi Explanation</a>
+<a href="#martha">6. Martha's Personality</a>
+<a href="#words">7. Word Meanings</a>
+<a href="#devices">8. Poetic Devices</a>
+<a href="#points">9. Important Points</a>
+<a href="#short">10. Short Questions</a>
+<a href="#long">11. Long Questions</a>
+<a href="#revision">12. Quick Revision</a>
+<a href="#quiz">13. MCQ Test</a>
+</nav>
+
+<header>
+<h1>🌸 Poetry 08 : Martha</h1>
+<p>Poet: Walter de la Mare</p>
+<p>NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+
+<p><b>Martha</b> is a beautiful poem written by Walter de la Mare. The poem describes a woman named Martha who used to tell wonderful stories to children in a hazel glen.</p>
+
+<p>The poet remembers his childhood days when he and other children listened to her stories. Her beautiful grey eyes, gentle voice and lovely appearance made the stories more interesting.</p>
+
+<p>Her stories created a magical and dream-like atmosphere. The children felt as if fairies and gnomes were coming out of the trees.</p>
+
+<div class="highlight">
+<b>Main Idea:</b> The poem describes childhood memories, the magic of storytelling and the beautiful world of imagination.
+</div>
+</section>
+
+<section class="card" id="poet">
+<h2>👨‍🏫 2. About the Poet</h2>
+
+<h3>Walter de la Mare (1873–1956)</h3>
+
+<p>Walter de la Mare was a famous modern English poet and writer. He was born in 1873 and died in 1956.</p>
+
+<p>His poems are known for creating mystery, imagination and dream-like experiences. He often wrote about childhood, fantasy and the world of imagination.</p>
+
+<div class="highlight blue">
+<b>Important Facts:</b>
+<ul>
+<li>Poet: Walter de la Mare</li>
+<li>Born: 1873</li>
+<li>Died: 1956</li>
+<li>Nationality: English</li>
+<li>He was a modern poet.</li>
+<li>His poems often create an atmosphere of mystery and dreams.</li>
+<li>Famous poems include The Listeners, The Scarecrow and Arabia.</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="theme">
+<h2>💡 3. Central Theme</h2>
+
+<p>The central theme of the poem is <b>childhood memories and the power of imagination.</b></p>
+
+<p>Martha's stories were so beautiful that the children forgot their surroundings. They entered an imaginary world filled with fairies, gnomes and magical events.</p>
+
+<p>The poet remembers those childhood moments with deep affection. As Martha continued speaking, the real world seemed to disappear and the children became lost in the past.</p>
+
+<div class="highlight yellow">
+<b>Message of the Poem:</b>
+Stories have the power to take us into an imaginary world. Childhood memories are precious and can remain in our hearts forever.
+</div>
+</section>
+
+<section class="card" id="summary">
+<h2>📖 4. Easy English Summary</h2>
+
+<p>The poem is about Martha, a wonderful storyteller. She used to tell stories again and again in a hazel glen.</p>
+
+<p>She had beautiful clear grey eyes. When the children looked into her eyes, it seemed that her eyes themselves were telling the stories. Her eyes were as peaceful as dreams.</p>
+
+<p>Martha sat with her two slim hands clasped around her bent knees. The children sat comfortably on their elbows and listened to her stories.</p>
+
+<p>Her voice, narrow chin and lovely serious face were also important parts of her storytelling. They seemed to express half the meaning of her words.</p>
+
+<p>Whenever she began with the words "Once upon a time", the children entered a dream-like world. They imagined fairies and gnomes coming out in the green light among the leaves.</p>
+
+<p>As her voice continued, Martha's beauty seemed to fade away. The hazel trees, summer sunshine and everything around them disappeared from their attention.</p>
+
+<p>Finally, the children's hearts became still and silent. They felt as if they had travelled into an age long gone by.</p>
+
+<div class="highlight yellow">
+<b>Conclusion:</b> Martha's stories created a magical world in the minds of children. The poet remembers those beautiful childhood days with love and nostalgia.
+</div>
+</section>
+
+<section class="card" id="hindi">
+<h2>🇮🇳 5. हिंदी में व्याख्या</h2>
+
+<h3>पहला भाग – Martha की कहानियाँ</h3>
+
+<p>Martha एक अच्छी कहानी सुनाने वाली महिला थी। वह पहाड़ों की एक हरी-भूरी संकरी घाटी में बच्चों को बार-बार कहानियाँ सुनाया करती थी। उस जगह को Hazel Glen कहा गया है।</p>
+
+<h3>दूसरा भाग – Martha की आँखें</h3>
+
+<p>Martha की आँखें साफ और हल्के भूरे रंग की थीं। जब बच्चे उसकी आँखों को देखते थे, तो उन्हें ऐसा लगता था कि उसकी सुंदर आँखें ही कहानी सुना रही हैं। उसकी आँखों में सपनों जैसी शांति थी।</p>
+
+<h3>तीसरा भाग – बैठने का तरीका</h3>
+
+<p>Martha अपने दोनों पतले हाथों को अपने मुड़े हुए घुटनों के चारों ओर बाँधकर बैठती थी। बच्चे अपनी कोहनियों के सहारे आराम से बैठकर उसकी कहानियाँ सुनते थे।</p>
+
+<h3>चौथा भाग – उसकी आवाज और चेहरा</h3>
+
+<p>Martha की आवाज, उसकी पतली ठोड़ी और उसका सुंदर गंभीर चेहरा उसकी कहानियों का महत्वपूर्ण हिस्सा थे। उसके चेहरे के भाव भी उसके शब्दों का अर्थ समझाने में सहायता करते थे।</p>
+
+<h3>पाँचवाँ भाग – सपनों की दुनिया</h3>
+
+<p>जब Martha अपनी कहानी "Once upon a time" से शुरू करती थी, तो बच्चे एक सपनों की दुनिया में पहुँच जाते थे। उन्हें ऐसा लगता था कि परियाँ और बौने हरे पत्तों के बीच से बाहर आ रहे हैं।</p>
+
+<h3>छठा भाग – पुरानी यादें</h3>
+
+<p>जैसे-जैसे Martha की आवाज चलती रहती थी, बच्चे अपने आसपास की दुनिया को भूल जाते थे। उन्हें Hazel Glen, गर्मियों की धूप और बाकी सब चीजें दिखाई देना बंद हो जाती थीं।</p>
+
+<p>उनके दिल शांत हो जाते थे और उन्हें ऐसा लगता था जैसे वे बहुत पुराने समय में पहुँच गए हों।</p>
+
+<div class="highlight green">
+<b>कविता से सीख:</b>
+कहानियाँ हमारी कल्पना को बढ़ाती हैं। बचपन की अच्छी यादें जीवनभर हमारे मन में बनी रहती हैं।
+</div>
+</section>
+
+<section class="card" id="martha">
+<h2>🎭 6. Martha's Personality</h2>
+
+<div class="highlight blue">
+<h3>1. Beautiful Eyes</h3>
+<p>Martha had clear grey eyes. Her eyes seemed to tell the stories themselves.</p>
+</div>
+
+<div class="highlight purple">
+<h3>2. Beautiful Appearance</h3>
+<p>She had a narrow chin and a grave, small and lovely head.</p>
+</div>
+
+<div class="highlight yellow">
+<h3>3. Sitting Posture</h3>
+<p>She sat with her two slim hands clasped around her bent knees.</p>
+</div>
+
+<div class="highlight green">
+<h3>4. Wonderful Storyteller</h3>
+<p>Her voice and expressions made her stories more interesting and magical.</p>
+</div>
+
+<div class="highlight">
+<h3>5. Effect on Children</h3>
+<p>Her stories took the children into a dream-like world of fairies and gnomes.</p>
+</div>
+</section>
+
+<section class="card" id="words">
+<h2>📚 7. Word Meanings</h2>
+
+<p><span class="word">Over and over again</span> बार-बार</p>
+<p><span class="word">Hazel</span> हरा-भूरा रंग</p>
+<p><span class="word">Glen</span> पहाड़ों की संकरी घाटी</p>
+<p><span class="word">Grey</span> धूसर / स्लेटी</p>
+<p><span class="word">Tranquil</span> शांत</p>
+<p><span class="word">Dreams</span> सपने</p>
+<p><span class="word">Slim</span> पतला</p>
+<p><span class="word">Clasped</span> कसकर पकड़े हुए</p>
+<p><span class="word">Bended</span> मुड़ा हुआ</p>
+<p><span class="word">Elbows</span> कोहनियाँ</p>
+<p><span class="word">Lolled</span> आराम से टिककर बैठना</p>
+<p><span class="word">Stared</span> एकटक देखना</p>
+<p><span class="word">Grave</span> गंभीर</p>
+<p><span class="word">Narrow</span> संकरा / पतला</p>
+<p><span class="word">Fairies</span> परियाँ</p>
+<p><span class="word">Gnomes</span> बौने काल्पनिक जीव</p>
+<p><span class="word">Stole out</span> चुपके से बाहर आना</p>
+<p><span class="word">Leaf-green</span> पत्तों जैसा हरा</p>
+<p><span class="word">Fade</span> धीरे-धीरे गायब होना</p>
+<p><span class="word">Height</span> ऊँचाई</p>
+<p><span class="word">Hush</span> शांति / सन्नाटा</p>
+<p><span class="word">Age gone by</span> बीता हुआ समय</p>
+<p><span class="word">Forgone</span> बीत चुका / समाप्त</p>
+</section>
+
+<section class="card" id="devices">
+<h2>🎨 8. Poetic Devices</h2>
+
+<h3>1. Simile (उपमा)</h3>
+<p>The poet compares Martha's peaceful eyes and stories with dreams. The expression "Tranquil as dreams" is an example of simile.</p>
+
+<h3>2. Imagery (चित्रात्मकता)</h3>
+<p>The poet creates beautiful pictures of the hazel glen, Martha's grey eyes, green leaves and summer sunshine.</p>
+
+<h3>3. Personification (मानवीकरण)</h3>
+<p>The poet presents fairies and gnomes as if they are real creatures coming out into the green light.</p>
+
+<h3>4. Repetition (पुनरावृत्ति)</h3>
+<p>The repeated opening expression "Once...Once upon a time" creates the feeling of a traditional fairy tale.</p>
+
+<h3>5. Rhyme (तुकबंदी)</h3>
+<p>The poem uses rhyming words to create a musical effect.</p>
+
+<div class="highlight yellow">
+<b>Examples of Rhyming Words:</b>
+<p>Again – Glen</p>
+<p>Eyes – Seems</p>
+<p>Knees – Ease</p>
+<p>Sky – By</p>
+</div>
+</section>
+
+<section class="card" id="points">
+<h2>⭐ 9. Important Points for Exam</h2>
+
+<ul>
+<li>The poem is titled <b>Martha</b>.</li>
+<li>The poet is Walter de la Mare.</li>
+<li>Martha told stories in the hazel glen.</li>
+<li>Martha had clear grey eyes.</li>
+<li>Her eyes were tranquil as dreams.</li>
+<li>She sat with her two slim hands clasped around her bent knees.</li>
+<li>The children sat on their elbows and stared at ease.</li>
+<li>Her voice and narrow chin were important parts of her storytelling.</li>
+<li>Her stories were about fairies and gnomes.</li>
+<li>The stories created a dream-like atmosphere.</li>
+<li>The children's hearts stood still in the hush of an age gone by.</li>
+<li>The poem expresses childhood memories and imagination.</li>
+</ul>
+</section>
+
+<section class="card" id="short">
+<h2>✍️ 10. Short Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Who is the poet of 'Martha'?</b>
+<p>Ans. Walter de la Mare is the poet of 'Martha'.</p>
+</div>
+
+<div class="qa">
+<b>Q2. What does Martha do in the hazel glen?</b>
+<p>Ans. Martha tells stories to children in the hazel glen.</p>
+</div>
+
+<div class="qa">
+<b>Q3. What is the colour of Martha's eyes?</b>
+<p>Ans. Martha's eyes are clear grey.</p>
+</div>
+
+<div class="qa">
+<b>Q4. How does Martha sit while telling stories?</b>
+<p>Ans. She sits with her two slim hands clasped around her bent knees.</p>
+</div>
+
+<div class="qa">
+<b>Q5. Who are staring at ease?</b>
+<p>Ans. The children are staring at Martha with ease.</p>
+</div>
+
+<div class="qa">
+<b>Q6. How were half of the stories said?</b>
+<p>Ans. Half of the meaning of the stories was expressed through Martha's voice, narrow chin and lovely serious head.</p>
+</div>
+
+<div class="qa">
+<b>Q7. What did Martha's stories seem like?</b>
+<p>Ans. Martha's stories seemed like dreams that one sees at night.</p>
+</div>
+
+<div class="qa">
+<b>Q8. Who stole out in the leaf-green light?</b>
+<p>Ans. Fairies and gnomes stole out in the leaf-green light.</p>
+</div>
+
+<div class="qa">
+<b>Q9. What happened to the beauty of Martha as her voice ran on?</b>
+<p>Ans. Her beauty seemed to fade away as her voice continued.</p>
+</div>
+
+<div class="qa">
+<b>Q10. What does 'hush' mean?</b>
+<p>Ans. 'Hush' means silence or complete quietness.</p>
+</div>
+
+<div class="qa">
+<b>Q11. What does the expression 'an age gone by' mean?</b>
+<p>Ans. It means a time that has passed long ago.</p>
+</div>
+</section>
+
+<section class="card" id="long">
+<h2>📝 11. Long Answer Questions</h2>
+
+<div class="qa">
+<b>Q1. Describe Martha's physical features.</b>
+<p>Ans. Martha was a beautiful and graceful woman. She had clear grey eyes that looked peaceful like dreams. She had two slim hands and a narrow chin. Her head was small, serious and lovely. Her voice and facial expressions made her stories more attractive. Her appearance played an important role in her storytelling.</p>
+</div>
+
+<div class="qa">
+<b>Q2. Is the poem 'Martha' like a dream? How can you say that?</b>
+<p>Ans. Yes, the poem is like a dream. Martha's stories create a magical atmosphere. When she begins with "Once upon a time", the children imagine fairies and gnomes coming out in the green light. They forget their surroundings and feel as if they have entered another world. This dream-like experience makes the poem magical.</p>
+</div>
+
+<div class="qa">
+<b>Q3. How does the poem end?</b>
+<p>Ans. The poem ends with a feeling of silence and nostalgia. As Martha continues her story, her beauty and the surroundings seem to disappear. The children forget the hazel glen and summer sunshine. Their hearts become still in the silence of a past age. The ending shows how deeply Martha's stories affect the children.</p>
+</div>
+
+<div class="qa">
+<b>Q4. Describe the effect of Martha's stories on the children.</b>
+<p>Ans. Martha's stories had a magical effect on the children. They listened to her with great interest and comfort. Her beautiful eyes, voice and expressions made the stories more attractive. They imagined fairies and gnomes coming out of the leaves. The children forgot the real world and entered a dream-like world of imagination.</p>
+</div>
+
+<div class="qa">
+<b>Q5. Why does the poet remember Martha?</b>
+<p>Ans. The poet remembers Martha because she was a wonderful storyteller from his childhood. Her beautiful eyes, voice and expressions made her stories unforgettable. The children enjoyed listening to her in the hazel glen. Her stories took them into a magical world. These sweet memories remained in the poet's heart even after many years.</p>
+</div>
+
+<div class="qa">
+<b>Q6. Explain the line 'Our hearts stood still in the hush of an age gone by'.</b>
+<p>Ans. This expression describes the deep effect of Martha's stories on the children. They become completely absorbed in her stories and forget the present world. It feels as if they have travelled back to a distant past. Their hearts become still in the peaceful silence of that imaginary age.</p>
+</div>
+
+<div class="qa">
+<b>Q7. Why is Martha's voice important in the poem?</b>
+<p>Ans. Martha's voice is an important part of her storytelling. It creates a magical atmosphere and makes the children imagine the events of her stories. As her voice continues, the real surroundings seem to disappear. Her voice helps the children enter the dream-like world of imagination.</p>
+</div>
+</section>
+
+<section class="card" id="revision">
+<h2>⚡ 12. Quick Revision</h2>
+
+<div class="highlight yellow">
+<h3>Remember These Facts</h3>
+<p><b>Poem:</b> Martha</p>
+<p><b>Poet:</b> Walter de la Mare</p>
+<p><b>Poet's Period:</b> Modern Age</p>
+<p><b>Martha's Eyes:</b> Clear grey</p>
+<p><b>Storytelling Place:</b> Hazel Glen</p>
+<p><b>Her Hands:</b> Two slim hands</p>
+<p><b>Her Chin:</b> Narrow</p>
+<p><b>Listeners:</b> Children</p>
+<p><b>Imaginary Creatures:</b> Fairies and gnomes</p>
+<p><b>Atmosphere:</b> Dream-like and magical</p>
+<p><b>Main Theme:</b> Childhood memories and imagination</p>
+</div>
+
+<div class="highlight green">
+<b>One-line Lesson:</b>
+Good stories create beautiful memories and take us into the world of imagination.
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 13. MCQ Test</h2>
+<p>Choose the correct answer and click Submit Test.</p>
+
+<form id="quizForm">
+
+<div class="qa">
+<b>1. Who is the poet of 'Martha'?</b>
+<label class="option"><input type="radio" name="q1" value="a"> Puran Singh</label>
+<label class="option"><input type="radio" name="q1" value="b"> Walter de la Mare</label>
+<label class="option"><input type="radio" name="q1" value="c"> Alexander Pope</label>
+<label class="option"><input type="radio" name="q1" value="d"> William Cowper</label>
+</div>
+
+<div class="qa">
+<b>2. Where did Martha tell her stories?</b>
+<label class="option"><input type="radio" name="q2" value="a"> In a city</label>
+<label class="option"><input type="radio" name="q2" value="b"> In a school</label>
+<label class="option"><input type="radio" name="q2" value="c"> In the hazel glen</label>
+<label class="option"><input type="radio" name="q2" value="d"> In a garden</label>
+</div>
+
+<div class="qa">
+<b>3. What was the colour of Martha's eyes?</b>
+<label class="option"><input type="radio" name="q3" value="a"> Blue</label>
+<label class="option"><input type="radio" name="q3" value="b"> Black</label>
+<label class="option"><input type="radio" name="q3" value="c"> Green</label>
+<label class="option"><input type="radio" name="q3" value="d"> Clear grey</label>
+</div>
+
+<div class="qa">
+<b>4. Martha's eyes were tranquil as ______.</b>
+<label class="option"><input type="radio" name="q4" value="a"> Flowers</label>
+<label class="option"><input type="radio" name="q4" value="b"> Dreams</label>
+<label class="option"><input type="radio" name="q4" value="c"> Stars</label>
+<label class="option"><input type="radio" name="q4" value="d"> Clouds</label>
+</div>
+
+<div class="qa">
+<b>5. How did Martha sit while telling stories?</b>
+<label class="option"><input type="radio" name="q5" value="a"> With folded legs</label>
+<label class="option"><input type="radio" name="q5" value="b"> With her hands clasped around her bent knees</label>
+<label class="option"><input type="radio" name="q5" value="c"> Standing</label>
+<label class="option"><input type="radio" name="q5" value="d"> Lying down</label>
+</div>
+
+<div class="qa">
+<b>6. Who listened to Martha's stories?</b>
+<label class="option"><input type="radio" name="q6" value="a"> Soldiers</label>
+<label class="option"><input type="radio" name="q6" value="b"> Teachers</label>
+<label class="option"><input type="radio" name="q6" value="c"> Children</label>
+<label class="option"><input type="radio" name="q6" value="d"> Farmers</label>
+</div>
+
+<div class="qa">
+<b>7. Martha's stories were like a dream seen in the ______.</b>
+<label class="option"><input type="radio" name="q7" value="a"> Morning</label>
+<label class="option"><input type="radio" name="q7" value="b"> Afternoon</label>
+<label class="option"><input type="radio" name="q7" value="c"> Evening</label>
+<label class="option"><input type="radio" name="q7" value="d"> Night</label>
+</div>
+
+<div class="qa">
+<b>8. Who stole out in the leaf-green light?</b>
+<label class="option"><input type="radio" name="q8" value="a"> Birds and animals</label>
+<label class="option"><input type="radio" name="q8" value="b"> Fairies and gnomes</label>
+<label class="option"><input type="radio" name="q8" value="c"> Kings and queens</label>
+<label class="option"><input type="radio" name="q8" value="d"> Men and women</label>
+</div>
+
+<div class="qa">
+<b>9. What does 'tranquil' mean?</b>
+<label class="option"><input type="radio" name="q9" value="a"> Noisy</label>
+<label class="option"><input type="radio" name="q9" value="b"> Angry</label>
+<label class="option"><input type="radio" name="q9" value="c"> Calm and peaceful</label>
+<label class="option"><input type="radio" name="q9" value="d"> Difficult</label>
+</div>
+
+<div class="qa">
+<b>10. What is the main theme of the poem?</b>
+<label class="option"><input type="radio" name="q10" value="a"> War and peace</label>
+<label class="option"><input type="radio" name="q10" value="b"> Childhood memories and imagination</label>
+<label class="option"><input type="radio" name="q10" value="c"> Money and wealth</label>
+<label class="option"><input type="radio" name="q10" value="d"> Science and technology</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" onclick="resetQuiz()">Try Again</button>
+
+<div id="result"></div>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>🌸 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Keep Learning • Keep Growing</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+const answers={
+ q1:"b",q2:"c",q3:"d",q4:"b",q5:"b",
+ q6:"c",q7:"d",q8:"b",q9:"c",q10:"b"
+};
+
+function checkQuiz(){
+ let score=0;
+
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  let correctInput=document.querySelector('input[name="'+q+'"][value="'+answers[q]+'"]');
+
+  if(selected){
+   if(selected.value===answers[q]){
+    score++;
+   }else{
+    selected.parentElement.classList.add("wrong");
+   }
+  }
+  correctInput.parentElement.classList.add("correct");
+ }
+
+ let result=document.getElementById("result");
+ result.innerHTML="Your Score: "+score+" / 10";
+
+ if(score>=8){
+  result.style.background="#bbf7d0";
+  result.style.color="#166534";
+ }else if(score>=5){
+  result.style.background="#fef3c7";
+  result.style.color="#92400e";
+ }else{
+  result.style.background="#fecaca";
+  result.style.color="#991b1b";
+ }
+}
+
+function resetQuiz(){
+ document.querySelectorAll(".option").forEach(label=>{
+  label.classList.remove("correct","wrong");
+ });
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

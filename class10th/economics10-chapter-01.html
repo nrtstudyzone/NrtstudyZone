@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अर्थव्यवस्था एवं इसके विकास का इतिहास | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f1f5f9;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    text-align:center;
+    padding:32px 15px;
+    background:linear-gradient(135deg,#4338ca,#7c3aed,#db2777);
+    color:white;
+    border-bottom:6px solid #facc15;
+}
+header h1{margin:0;font-size:29px;color:white}
+header p{margin:7px 0 0;color:white}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    background:#4338ca;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:7px;
+    font-size:21px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    overflow-y:auto;
+    background:#172554;
+    color:white;
+    padding:65px 15px 20px;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;text-align:center}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:7px 0;
+    background:#263b75;
+    border-radius:7px;
+}
+.sidebar a:hover{background:#7c3aed}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:22px 0;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+}
+.module-title{
+    font-size:23px;
+    color:white;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    padding:13px 15px;
+    border-left:7px solid #facc15;
+    border-radius:7px;
+    margin:0 0 18px;
+}
+.yellow{
+    background:linear-gradient(90deg,#facc15,#fde68a);
+    color:#633c00;
+    padding:10px 14px;
+    font-size:19px;
+    font-weight:bold;
+    border-left:6px solid #e68a00;
+    border-radius:5px;
+    margin:15px 0 10px;
+}
+.green{
+    background:linear-gradient(90deg,#65c957,#b5ec8b);
+    color:#17451a;
+    padding:9px 13px;
+    font-size:17px;
+    font-weight:bold;
+    border-left:5px solid #238b35;
+    border-radius:5px;
+    margin:15px 0 9px;
+}
+.note{
+    background:#fff;
+    padding:10px 12px;
+    border-radius:7px;
+}
+.info{
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+}
+.important{
+    background:#fff7ed;
+    border-left:5px solid #f97316;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    background:white;
+}
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+th{background:#dbeafe}
+.question{
+    background:#f8fafc;
+    padding:12px;
+    margin:12px 0;
+    border-radius:7px;
+    border-left:4px solid #7c3aed;
+}
+.quiz-question{
+    background:#f8fafc;
+    padding:15px;
+    margin:15px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:8px;
+    margin:6px 0;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:6px;
+    cursor:pointer;
+}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.submit-btn,.reset-btn{
+    border:0;
+    padding:12px 20px;
+    border-radius:7px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin:8px 5px 8px 0;
+}
+.submit-btn{background:#16a34a}
+.reset-btn{background:#64748b}
+.result{
+    font-size:19px;
+    font-weight:bold;
+    margin-top:15px;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:145px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{
+    text-align:center;
+    padding:18px;
+    background:#172554;
+    color:white;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:23px}
+    .module-title{font-size:20px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+    table{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. अर्थव्यवस्था का अर्थ</a>
+<a href="#topic2">2. अर्थव्यवस्था के प्रकार</a>
+<a href="#topic3">3. अर्थव्यवस्था के प्रमुख क्षेत्र</a>
+<a href="#topic4">4. भारतीय अर्थव्यवस्था का इतिहास</a>
+<a href="#topic5">5. स्वतंत्रता के बाद भारतीय अर्थव्यवस्था</a>
+<a href="#topic6">6. आर्थिक विकास का अर्थ</a>
+<a href="#topic7">7. आर्थिक विकास के प्रमुख सूचक</a>
+<a href="#topic8">8. आर्थिक विकास की चुनौतियाँ</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#quiz">10. MCQ टेस्ट</a>
+</aside>
+
+<header>
+<h1>अर्थव्यवस्था एवं इसके विकास का इतिहास</h1>
+<p>Chapter 01 | Economy and History of Its Development</p>
+<p><b>NRT Study Zone – Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<section class="topic" id="topic1">
+<h2 class="module-title">📘 1. अर्थव्यवस्था का अर्थ</h2>
+
+<h3 class="yellow">अर्थव्यवस्था क्या है?</h3>
+<div class="note">
+<p>अर्थव्यवस्था वह व्यवस्था है जिसके अंतर्गत किसी देश या क्षेत्र में वस्तुओं और सेवाओं का उत्पादन, वितरण, विनिमय तथा उपभोग किया जाता है। इसमें कृषि, उद्योग, व्यापार, बैंकिंग और अन्य आर्थिक गतिविधियाँ शामिल होती हैं।</p>
+
+<div class="info">
+<b>सरल भाषा में:</b> किसी देश में लोग अपनी जरूरतों को पूरा करने के लिए जो आर्थिक कार्य करते हैं, उन सभी कार्यों की व्यवस्था को अर्थव्यवस्था कहते हैं।
+</div>
+</div>
+
+<h3 class="yellow">अर्थव्यवस्था की प्रमुख गतिविधियाँ</h3>
+<div class="note">
+<ul>
+<li><b>उत्पादन:</b> वस्तुओं और सेवाओं को तैयार करना।</li>
+<li><b>वितरण:</b> उत्पादित वस्तुओं और सेवाओं को लोगों तक पहुँचाना।</li>
+<li><b>विनिमय:</b> वस्तुओं और सेवाओं का लेन-देन करना।</li>
+<li><b>उपभोग:</b> अपनी आवश्यकताओं को पूरा करने के लिए वस्तुओं और सेवाओं का उपयोग करना।</li>
+</ul>
+</div>
+
+<h3 class="green">अर्थव्यवस्था का उदाहरण</h3>
+<div class="note">
+<p>किसान गेहूँ उगाता है, व्यापारी उसे बाजार तक पहुँचाता है, आटा मिल में उससे आटा बनाया जाता है और ग्राहक उसे खरीदकर उपयोग करता है। ये सभी कार्य अर्थव्यवस्था का हिस्सा हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="topic2">
+<h2 class="module-title">📘 2. अर्थव्यवस्था के प्रकार</h2>
+
+<h3 class="yellow">अर्थव्यवस्था के प्रमुख प्रकार</h3>
+<div class="note">
+<p>संसाधनों के स्वामित्व और आर्थिक निर्णय लेने के आधार पर अर्थव्यवस्था को मुख्य रूप से तीन प्रकारों में बाँटा जाता है।</p>
+
+<h3 class="green">1. पूँजीवादी अर्थव्यवस्था</h3>
+<p>इस व्यवस्था में उत्पादन के साधनों पर मुख्य रूप से निजी व्यक्तियों और संस्थाओं का अधिकार होता है। वस्तुओं का उत्पादन और कीमतें बाजार की माँग तथा आपूर्ति से प्रभावित होती हैं।</p>
+<div class="info"><b>उदाहरण:</b> निजी कंपनियों द्वारा कारखाने चलाना और बाजार में वस्तुएँ बेचना।</div>
+
+<h3 class="green">2. समाजवादी अर्थव्यवस्था</h3>
+<p>इस व्यवस्था में उत्पादन के प्रमुख साधनों पर सरकार या समाज का नियंत्रण होता है। इसका उद्देश्य संसाधनों का अधिक न्यायपूर्ण वितरण और सामाजिक कल्याण करना होता है।</p>
+
+<h3 class="green">3. मिश्रित अर्थव्यवस्था</h3>
+<p>जिस अर्थव्यवस्था में निजी क्षेत्र और सार्वजनिक क्षेत्र दोनों मिलकर आर्थिक गतिविधियाँ करते हैं, उसे मिश्रित अर्थव्यवस्था कहते हैं।</p>
+<div class="info"><b>उदाहरण:</b> भारत में सरकारी और निजी दोनों प्रकार के उद्योग तथा संस्थाएँ कार्य करती हैं।</div>
+</div>
+
+<h3 class="yellow">तीनों अर्थव्यवस्थाओं में अंतर</h3>
+<table>
+<tr>
+<th>आधार</th>
+<th>पूँजीवादी</th>
+<th>समाजवादी</th>
+<th>मिश्रित</th>
+</tr>
+<tr>
+<td>स्वामित्व</td>
+<td>निजी क्षेत्र</td>
+<td>सरकार या समाज</td>
+<td>सरकारी और निजी दोनों</td>
+</tr>
+<tr>
+<td>मुख्य उद्देश्य</td>
+<td>लाभ कमाना</td>
+<td>सामाजिक कल्याण</td>
+<td>लाभ और कल्याण दोनों</td>
+</tr>
+<tr>
+<td>उदाहरण</td>
+<td>निजी उद्योग</td>
+<td>सरकारी नियंत्रण वाले उद्योग</td>
+<td>भारत</td>
+</tr>
+</table>
+
+<div class="important">
+<b>महत्वपूर्ण:</b> भारत एक मिश्रित अर्थव्यवस्था है, जहाँ सार्वजनिक और निजी दोनों क्षेत्र आर्थिक विकास में योगदान देते हैं।
+</div>
+</section>
+
+<section class="topic" id="topic3">
+<h2 class="module-title">📘 3. अर्थव्यवस्था के प्रमुख क्षेत्र</h2>
+
+<h3 class="yellow">आर्थिक गतिविधियों के तीन क्षेत्र</h3>
+<div class="note">
+<p>किसी देश की अर्थव्यवस्था में होने वाली गतिविधियों को सामान्य रूप से तीन प्रमुख क्षेत्रों में बाँटा जाता है।</p>
+
+<h3 class="green">1. प्राथमिक क्षेत्र</h3>
+<p>जिस क्षेत्र में प्राकृतिक संसाधनों से सीधे वस्तुएँ प्राप्त की जाती हैं, उसे प्राथमिक क्षेत्र कहते हैं।</p>
+<ul>
+<li>कृषि</li>
+<li>पशुपालन</li>
+<li>मछली पालन</li>
+<li>वन और वानिकी</li>
+<li>खनन</li>
+</ul>
+
+<h3 class="green">2. द्वितीयक क्षेत्र</h3>
+<p>जिस क्षेत्र में कच्चे माल को तैयार वस्तुओं में बदला जाता है, उसे द्वितीयक क्षेत्र कहते हैं।</p>
+<ul>
+<li>कपड़ा उद्योग</li>
+<li>चीनी उद्योग</li>
+<li>लोहा और इस्पात उद्योग</li>
+<li>निर्माण कार्य</li>
+<li>खाद्य प्रसंस्करण</li>
+</ul>
+
+<h3 class="green">3. तृतीयक क्षेत्र</h3>
+<p>इस क्षेत्र में वस्तुओं का उत्पादन करने के बजाय सेवाएँ प्रदान की जाती हैं। इसे सेवा क्षेत्र भी कहा जाता है।</p>
+<ul>
+<li>बैंकिंग</li>
+<li>शिक्षा</li>
+<li>स्वास्थ्य सेवाएँ</li>
+<li>परिवहन</li>
+<li>संचार और व्यापार</li>
+</ul>
+</div>
+
+<h3 class="yellow">तीनों क्षेत्रों में अंतर</h3>
+<table>
+<tr>
+<th>क्षेत्र</th>
+<th>मुख्य कार्य</th>
+<th>उदाहरण</th>
+</tr>
+<tr>
+<td>प्राथमिक</td>
+<td>प्राकृतिक संसाधनों से उत्पादन</td>
+<td>कृषि, खनन</td>
+</tr>
+<tr>
+<td>द्वितीयक</td>
+<td>कच्चे माल से तैयार वस्तुएँ बनाना</td>
+<td>कारखाने, उद्योग</td>
+</tr>
+<tr>
+<td>तृतीयक</td>
+<td>सेवाएँ प्रदान करना</td>
+<td>बैंक, स्कूल, अस्पताल</td>
+</tr>
+</table>
+
+<div class="important">
+<b>याद रखें:</b> कृषि प्राथमिक क्षेत्र, उद्योग द्वितीयक क्षेत्र और बैंकिंग तृतीयक क्षेत्र का उदाहरण है।
+</div>
+</section>
+
+<section class="topic" id="topic4">
+<h2 class="module-title">📘 4. भारतीय अर्थव्यवस्था का इतिहास</h2>
+
+<h3 class="yellow">प्राचीन भारतीय अर्थव्यवस्था</h3>
+<div class="note">
+<p>प्राचीन भारत की अर्थव्यवस्था मुख्य रूप से कृषि और ग्रामीण जीवन पर आधारित थी। खेती, पशुपालन, हस्तशिल्प और व्यापार लोगों की आजीविका के प्रमुख साधन थे। भारत में कपड़ा, मसाले और हस्तनिर्मित वस्तुओं का व्यापार भी होता था।</p>
+</div>
+
+<h3 class="green">प्राचीन अर्थव्यवस्था की विशेषताएँ</h3>
+<div class="note">
+<ul>
+<li>कृषि प्रमुख व्यवसाय था।</li>
+<li>गाँव आर्थिक गतिविधियों के महत्वपूर्ण केंद्र थे।</li>
+<li>हस्तशिल्प और कुटीर उद्योग विकसित थे।</li>
+<li>देश के अंदर और बाहर व्यापार होता था।</li>
+<li>लोग वस्तुओं के बदले वस्तुओं का विनिमय भी करते थे।</li>
+</ul>
+</div>
+
+<h3 class="yellow">ब्रिटिश शासन में भारतीय अर्थव्यवस्था</h3>
+<div class="note">
+<p>ब्रिटिश शासन के दौरान भारत की अर्थव्यवस्था में बड़े बदलाव हुए। अंग्रेजों की आर्थिक नीतियों का मुख्य उद्देश्य ब्रिटिश हितों को बढ़ावा देना था। इसके कारण भारतीय पारंपरिक उद्योगों और कारीगरों को कठिनाइयों का सामना करना पड़ा।</p>
+</div>
+
+<h3 class="green">ब्रिटिश शासन के आर्थिक प्रभाव</h3>
+<div class="note">
+<ol>
+<li>भारतीय हस्तशिल्प और कुटीर उद्योगों को नुकसान पहुँचा।</li>
+<li>कृषि पर जनसंख्या का दबाव बढ़ा।</li>
+<li>कई किसानों को नकदी फसलों की खेती के लिए मजबूर होना पड़ा।</li>
+<li>भारत से कच्चे माल का निर्यात बढ़ा।</li>
+<li>रेलवे और परिवहन का विकास हुआ, लेकिन इसका उपयोग औपनिवेशिक हितों के लिए भी किया गया।</li>
+<li>देश में गरीबी और आर्थिक पिछड़ापन बढ़ा।</li>
+</ol>
+</div>
+
+<h3 class="yellow">औपनिवेशिक अर्थव्यवस्था का अर्थ</h3>
+<div class="note">
+<p>जब किसी देश की अर्थव्यवस्था पर विदेशी शासक नियंत्रण रखते हैं और अपने लाभ के लिए उसका उपयोग करते हैं, तो ऐसी व्यवस्था को औपनिवेशिक अर्थव्यवस्था कहते हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="topic5">
+<h2 class="module-title">📘 5. स्वतंत्रता के बाद भारतीय अर्थव्यवस्था</h2>
+
+<h3 class="yellow">स्वतंत्रता के समय भारतीय अर्थव्यवस्था की स्थिति</h3>
+<div class="note">
+<p>1947 में स्वतंत्रता प्राप्ति के समय भारतीय अर्थव्यवस्था कई समस्याओं से घिरी हुई थी। कृषि पिछड़ी हुई थी, उद्योगों का विकास सीमित था और गरीबी तथा बेरोजगारी जैसी समस्याएँ मौजूद थीं।</p>
+</div>
+
+<h3 class="green">स्वतंत्रता के समय प्रमुख समस्याएँ</h3>
+<div class="note">
+<ul>
+<li>कृषि उत्पादन कम था।</li>
+<li>औद्योगिक विकास सीमित था।</li>
+<li>शिक्षा और स्वास्थ्य सुविधाओं की कमी थी।</li>
+<li>गरीबी और बेरोजगारी अधिक थी।</li>
+<li>परिवहन और आधारभूत सुविधाएँ पर्याप्त नहीं थीं।</li>
+</ul>
+</div>
+
+<h3 class="yellow">आर्थिक विकास के लिए योजना</h3>
+<div class="note">
+<p>स्वतंत्रता के बाद देश के आर्थिक विकास के लिए योजनाबद्ध विकास का रास्ता अपनाया गया। वर्ष 1951 में पहली पंचवर्षीय योजना शुरू हुई। इसका मुख्य जोर कृषि और सिंचाई के विकास पर था।</p>
+</div>
+
+<h3 class="green">पंचवर्षीय योजना क्या है?</h3>
+<div class="note">
+<p>देश के आर्थिक और सामाजिक विकास के लिए पाँच वर्षों की अवधि में निर्धारित लक्ष्यों और कार्यक्रमों के आधार पर बनाई गई योजना पंचवर्षीय योजना कहलाती है।</p>
+</div>
+
+<h3 class="yellow">नई आर्थिक नीति, 1991</h3>
+<div class="note">
+<p>वर्ष 1991 में भारत ने नई आर्थिक नीति अपनाई। इसका उद्देश्य अर्थव्यवस्था को अधिक खुला, प्रतिस्पर्धी और आधुनिक बनाना था। इस नीति के तीन प्रमुख आधार थे।</p>
+<h3 class="green">1. उदारीकरण</h3>
+<p>सरकारी नियंत्रण और अनावश्यक प्रतिबंधों को कम करके आर्थिक गतिविधियों को आसान बनाना उदारीकरण कहलाता है।</p>
+<h3 class="green">2. निजीकरण</h3>
+<p>सरकारी क्षेत्र की कुछ आर्थिक गतिविधियों में निजी क्षेत्र की भागीदारी बढ़ाना निजीकरण कहलाता है।</p>
+<h3 class="green">3. वैश्वीकरण</h3>
+<p>देश की अर्थव्यवस्था को विश्व की अर्थव्यवस्था से जोड़ना और अंतरराष्ट्रीय व्यापार तथा निवेश को बढ़ावा देना वैश्वीकरण कहलाता है।</p>
+</div>
+</section>
+
+<section class="topic" id="topic6">
+<h2 class="module-title">📘 6. आर्थिक विकास का अर्थ</h2>
+
+<h3 class="yellow">आर्थिक विकास क्या है?</h3>
+<div class="note">
+<p>आर्थिक विकास एक ऐसी प्रक्रिया है जिसमें देश की आय, उत्पादन, रोजगार, शिक्षा, स्वास्थ्य और लोगों के जीवन स्तर में लंबे समय तक सुधार होता है।</p>
+<div class="info"><b>सरल भाषा में:</b> जब देश के लोगों की आर्थिक स्थिति और जीवन जीने की सुविधाओं में सुधार होता है, तो उसे आर्थिक विकास कहते हैं।</div>
+</div>
+
+<h3 class="green">आर्थिक विकास की प्रमुख विशेषताएँ</h3>
+<div class="note">
+<ul>
+<li>राष्ट्रीय आय में वृद्धि।</li>
+<li>रोजगार के अवसरों में बढ़ोतरी।</li>
+<li>गरीबी में कमी।</li>
+<li>शिक्षा और स्वास्थ्य सुविधाओं में सुधार।</li>
+<li>उत्पादन और तकनीक का विकास।</li>
+<li>लोगों के जीवन स्तर में सुधार।</li>
+</ul>
+</div>
+
+<h3 class="yellow">आर्थिक वृद्धि और आर्थिक विकास में अंतर</h3>
+<table>
+<tr>
+<th>आधार</th>
+<th>आर्थिक वृद्धि</th>
+<th>आर्थिक विकास</th>
+</tr>
+<tr>
+<td>अर्थ</td>
+<td>उत्पादन और आय में वृद्धि</td>
+<td>आय के साथ जीवन स्तर में सुधार</td>
+</tr>
+<tr>
+<td>क्षेत्र</td>
+<td>मुख्यतः मात्रात्मक</td>
+<td>मात्रात्मक और गुणात्मक</td>
+</tr>
+<tr>
+<td>उदाहरण</td>
+<td>राष्ट्रीय आय बढ़ना</td>
+<td>आय, शिक्षा और स्वास्थ्य में सुधार</td>
+</tr>
+</table>
+
+<div class="important">
+<b>महत्वपूर्ण:</b> केवल राष्ट्रीय आय बढ़ने से सभी लोगों का विकास सुनिश्चित नहीं होता। विकास का लाभ समाज के सभी वर्गों तक पहुँचना चाहिए।
+</div>
+</section>
+
+<section class="topic" id="topic7">
+<h2 class="module-title">📘 7. आर्थिक विकास के प्रमुख सूचक</h2>
+
+<h3 class="yellow">आर्थिक विकास को कैसे मापा जाता है?</h3>
+<div class="note">
+<p>किसी देश का विकास जानने के लिए कई आर्थिक और सामाजिक सूचकों का उपयोग किया जाता है।</p>
+<h3 class="green">1. राष्ट्रीय आय</h3>
+<p>एक निश्चित अवधि में देश के निवासियों द्वारा अर्जित कुल आय को राष्ट्रीय आय कहा जाता है।</p>
+<h3 class="green">2. प्रति व्यक्ति आय</h3>
+<p>राष्ट्रीय आय को कुल जनसंख्या से भाग देने पर प्रति व्यक्ति आय प्राप्त होती है।</p>
+<div class="info"><b>सूत्र:</b> प्रति व्यक्ति आय = राष्ट्रीय आय ÷ कुल जनसंख्या</div>
+<h3 class="green">3. साक्षरता दर</h3>
+<p>किसी क्षेत्र की निर्धारित आयु सीमा के अनुसार पढ़ने-लिखने में सक्षम जनसंख्या का प्रतिशत साक्षरता दर कहलाता है।</p>
+<h3 class="green">4. जीवन प्रत्याशा</h3>
+<p>किसी व्यक्ति के औसतन कितने वर्ष जीवित रहने की संभावना है, इसे जीवन प्रत्याशा कहते हैं।</p>
+<h3 class="green">5. शिशु मृत्यु दर</h3>
+<p>एक वर्ष से कम आयु के बच्चों की प्रति 1000 जीवित जन्मों पर मृत्यु की संख्या को शिशु मृत्यु दर कहते हैं।</p>
+<h3 class="green">6. मानव विकास सूचकांक</h3>
+<p>मानव विकास सूचकांक यानी HDI के माध्यम से स्वास्थ्य, शिक्षा और आय के आधार पर मानव विकास का आकलन किया जाता है।</p>
+</div>
+
+<h3 class="yellow">प्रति व्यक्ति आय का उदाहरण</h3>
+<div class="note">
+<p>मान लीजिए किसी देश की राष्ट्रीय आय 10,00,000 रुपये है और उसकी जनसंख्या 1000 है।</p>
+<p>प्रति व्यक्ति आय = 10,00,000 ÷ 1000</p>
+<p><b>प्रति व्यक्ति आय = 1000 रुपये</b></p>
+</div>
+
+<div class="important">
+<b>याद रखें:</b> किसी देश के विकास का सही आकलन करने के लिए आय के साथ शिक्षा, स्वास्थ्य और जीवन स्तर को भी देखना आवश्यक है।
+</div>
+</section>
+
+<section class="topic" id="topic8">
+<h2 class="module-title">📘 8. आर्थिक विकास की चुनौतियाँ</h2>
+
+<h3 class="yellow">भारत में आर्थिक विकास की प्रमुख चुनौतियाँ</h3>
+<div class="note">
+<h3 class="green">1. गरीबी</h3>
+<p>गरीबी वह स्थिति है जिसमें व्यक्ति अपनी आवश्यक जरूरतों जैसे भोजन, कपड़ा, आवास, शिक्षा और स्वास्थ्य को पूरा करने में असमर्थ होता है।</p>
+<h3 class="green">2. बेरोजगारी</h3>
+<p>जब काम करने की इच्छा और योग्यता रखने वाले व्यक्ति को उचित रोजगार नहीं मिलता, तो उसे बेरोजगारी कहते हैं।</p>
+<h3 class="green">3. आर्थिक असमानता</h3>
+<p>जब समाज में धन और संसाधनों का वितरण असमान होता है, तो इसे आर्थिक असमानता कहते हैं।</p>
+<h3 class="green">4. अशिक्षा</h3>
+<p>शिक्षा की कमी के कारण लोगों को रोजगार और विकास के अवसर प्राप्त करने में कठिनाई होती है।</p>
+<h3 class="green">5. जनसंख्या का दबाव</h3>
+<p>तेजी से बढ़ती जनसंख्या के कारण भोजन, आवास, शिक्षा, स्वास्थ्य और रोजगार जैसी सुविधाओं पर दबाव बढ़ता है।</p>
+<h3 class="green">6. आधारभूत सुविधाओं की कमी</h3>
+<p>सड़क, बिजली, पानी, परिवहन, अस्पताल और विद्यालय जैसी सुविधाओं की कमी आर्थिक विकास को प्रभावित करती है।</p>
+</div>
+
+<h3 class="yellow">आर्थिक विकास को बढ़ाने के उपाय</h3>
+<div class="note">
+<ul>
+<li>कृषि और उद्योगों का विकास करना।</li>
+<li>शिक्षा और कौशल प्रशिक्षण को बढ़ावा देना।</li>
+<li>रोजगार के नए अवसर पैदा करना।</li>
+<li>स्वास्थ्य और आधारभूत सुविधाओं में सुधार करना।</li>
+<li>गरीबी और असमानता कम करने के प्रयास करना।</li>
+<li>विज्ञान और तकनीक का उपयोग बढ़ाना।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>निष्कर्ष:</b> आर्थिक विकास का वास्तविक उद्देश्य केवल धन बढ़ाना नहीं, बल्कि सभी नागरिकों के जीवन को बेहतर बनाना है।
+</div>
+</section>
+
+<section class="topic" id="topic9">
+<h2 class="module-title">📝 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. अर्थव्यवस्था किसे कहते हैं?</b>
+<p>उत्तर: किसी देश में वस्तुओं और सेवाओं के उत्पादन, वितरण, विनिमय तथा उपभोग से संबंधित सभी आर्थिक गतिविधियों की व्यवस्था को अर्थव्यवस्था कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. अर्थव्यवस्था के तीन प्रमुख प्रकार कौन-से हैं?</b>
+<p>उत्तर: पूँजीवादी अर्थव्यवस्था, समाजवादी अर्थव्यवस्था और मिश्रित अर्थव्यवस्था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. भारत किस प्रकार की अर्थव्यवस्था है?</b>
+<p>उत्तर: भारत मिश्रित अर्थव्यवस्था है, क्योंकि यहाँ सार्वजनिक और निजी दोनों क्षेत्र कार्य करते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. अर्थव्यवस्था के तीन प्रमुख क्षेत्र कौन-से हैं?</b>
+<p>उत्तर: प्राथमिक क्षेत्र, द्वितीयक क्षेत्र और तृतीयक क्षेत्र।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. प्राथमिक क्षेत्र किसे कहते हैं?</b>
+<p>उत्तर: जिस क्षेत्र में प्राकृतिक संसाधनों से सीधे वस्तुएँ प्राप्त की जाती हैं, उसे प्राथमिक क्षेत्र कहते हैं। कृषि, पशुपालन और खनन इसके उदाहरण हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. तृतीयक क्षेत्र को सेवा क्षेत्र क्यों कहते हैं?</b>
+<p>उत्तर: क्योंकि इस क्षेत्र में वस्तुओं का उत्पादन करने के बजाय लोगों को विभिन्न सेवाएँ प्रदान की जाती हैं, जैसे बैंकिंग, शिक्षा, स्वास्थ्य और परिवहन।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. औपनिवेशिक अर्थव्यवस्था क्या है?</b>
+<p>उत्तर: जब किसी देश की अर्थव्यवस्था पर विदेशी शासकों का नियंत्रण होता है और वे उसका उपयोग अपने हितों के लिए करते हैं, तो उसे औपनिवेशिक अर्थव्यवस्था कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. भारत की पहली पंचवर्षीय योजना कब शुरू हुई?</b>
+<p>उत्तर: भारत की पहली पंचवर्षीय योजना वर्ष 1951 में शुरू हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. नई आर्थिक नीति भारत में कब लागू हुई?</b>
+<p>उत्तर: भारत में नई आर्थिक नीति वर्ष 1991 में अपनाई गई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. उदारीकरण का अर्थ क्या है?</b>
+<p>उत्तर: आर्थिक गतिविधियों पर अनावश्यक सरकारी नियंत्रण और प्रतिबंधों को कम करके उन्हें आसान बनाना उदारीकरण कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. आर्थिक विकास किसे कहते हैं?</b>
+<p>उत्तर: देश की आय, उत्पादन, रोजगार, शिक्षा, स्वास्थ्य और लोगों के जीवन स्तर में लंबे समय तक सुधार होने की प्रक्रिया को आर्थिक विकास कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. प्रति व्यक्ति आय कैसे निकाली जाती है?</b>
+<p>उत्तर: राष्ट्रीय आय को कुल जनसंख्या से भाग देने पर प्रति व्यक्ति आय प्राप्त होती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. मानव विकास सूचकांक क्या है?</b>
+<p>उत्तर: मानव विकास सूचकांक यानी HDI एक माप है, जिसके द्वारा स्वास्थ्य, शिक्षा और आय के आधार पर मानव विकास का आकलन किया जाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. आर्थिक विकास की चार प्रमुख चुनौतियाँ लिखिए।</b>
+<p>उत्तर: गरीबी, बेरोजगारी, आर्थिक असमानता और अशिक्षा आर्थिक विकास की प्रमुख चुनौतियाँ हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="quiz">
+<h2 class="module-title">🎯 10. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p><b>निर्देश:</b> प्रत्येक प्रश्न का एक सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<div id="quiz-container"></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a href="economics10.html" class="preview-btn">⬅ Previous Chapter</a>
+<a href="economics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="economics10-chapter-02.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions=[
+{
+q:"अर्थव्यवस्था का संबंध किससे है?",
+o:["केवल राजनीति से","उत्पादन, वितरण और उपभोग से","केवल खेल से","केवल शिक्षा से"],
+a:1
+},
+{
+q:"भारत किस प्रकार की अर्थव्यवस्था है?",
+o:["पूँजीवादी","समाजवादी","मिश्रित","पूर्ण निजी"],
+a:2
+},
+{
+q:"कृषि किस क्षेत्र का उदाहरण है?",
+o:["प्राथमिक क्षेत्र","द्वितीयक क्षेत्र","तृतीयक क्षेत्र","सेवा क्षेत्र"],
+a:0
+},
+{
+q:"उद्योग किस क्षेत्र में आता है?",
+o:["प्राथमिक","द्वितीयक","तृतीयक","इनमें से कोई नहीं"],
+a:1
+},
+{
+q:"बैंकिंग किस क्षेत्र का उदाहरण है?",
+o:["प्राथमिक","द्वितीयक","तृतीयक","कृषि"],
+a:2
+},
+{
+q:"भारत की पहली पंचवर्षीय योजना कब शुरू हुई?",
+o:["1947","1951","1961","1991"],
+a:1
+},
+{
+q:"भारत में नई आर्थिक नीति कब अपनाई गई?",
+o:["1951","1975","1991","2005"],
+a:2
+},
+{
+q:"आर्थिक विकास का संबंध किससे है?",
+o:["केवल धन से","आय और जीवन स्तर में सुधार से","केवल चुनाव से","केवल व्यापार से"],
+a:1
+},
+{
+q:"प्रति व्यक्ति आय कैसे निकाली जाती है?",
+o:["जनसंख्या ÷ राष्ट्रीय आय","राष्ट्रीय आय ÷ जनसंख्या","आय × जनसंख्या","आय + जनसंख्या"],
+a:1
+},
+{
+q:"HDI का संबंध किससे है?",
+o:["केवल व्यापार से","मानव विकास से","केवल कृषि से","केवल उद्योग से"],
+a:1
+}
+];
+
+function loadQuiz(){
+    const box=document.getElementById("quiz-container");
+    box.innerHTML="";
+
+    questions.forEach((item,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+        <b>प्रश्न ${i+1}. ${item.q}</b>`;
+
+        item.o.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+            <input type="radio" name="q${i}" value="${j}">
+            ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+
+        html+="</div>";
+        box.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+
+    questions.forEach((item,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+
+        item.o.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+
+            if(j===item.a){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(Number(selected.value)===item.a){
+                score++;
+            }else{
+                document.getElementById(`label${i}_${selected.value}`).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerText=
+    `आपका स्कोर: ${score} / ${questions.length}`;
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerText="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

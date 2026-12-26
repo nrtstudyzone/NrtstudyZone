@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 08 - Print Culture and Nationalism | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f5f3ff;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#ea580c,#7c3aed);
+    color:white;text-align:center;padding:28px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:10;
+    background:#7c3aed;color:white;border:0;
+    padding:10px 14px;border-radius:8px;cursor:pointer;
+}
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    overflow-y:auto;background:#241044;color:white;
+    padding:65px 15px 20px;transition:.3s;z-index:9;
+}
+.sidebar.active{left:0}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:10px;margin:5px 0;border-radius:7px;
+    background:#ffffff18;
+}
+.sidebar a:hover{background:#7c3aed}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{
+    background:white;padding:20px;margin:18px 0;
+    border-radius:14px;border-left:6px solid #8b5cf6;
+    box-shadow:0 4px 14px #00000010;
+}
+.card h2{color:#7c3aed;margin-top:0}
+.highlight{
+    background:#fff7ed;padding:13px;border-radius:9px;
+    border-left:4px solid #f97316;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ede9fe;color:#5b21b6}
+ul,ol{padding-left:24px}
+.question{background:#f8fafc;padding:13px;margin:12px 0;border-radius:9px}
+.question label{display:block;padding:6px;margin:4px 0;cursor:pointer}
+.correct{background:#dcfce7!important;color:#166534}
+.wrong{background:#fee2e2!important;color:#991b1b}
+.submit-btn,.reset-btn{
+    padding:11px 20px;border:0;border-radius:8px;
+    color:white;background:#7c3aed;cursor:pointer;font-weight:bold;
+    margin:8px 5px 8px 0;
+}
+.reset-btn{background:#ea580c}
+.result{font-weight:bold;padding:12px;border-radius:8px;margin-top:12px}
+.chapter-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.chapter-navigation a{
+    flex:1;min-width:150px;text-align:center;
+    color:white;text-decoration:none;padding:12px;
+    border-radius:9px;font-weight:bold;
+}
+.preview{background:#0891b2}
+.home{background:#059669}
+.complete{
+    background:linear-gradient(120deg,#7c3aed,#ea580c);
+    color:white;text-align:center;padding:25px;border-radius:15px;
+    margin:25px 0;
+}
+.complete a{
+    display:inline-block;background:white;color:#6d28d9;
+    text-decoration:none;padding:11px 18px;border-radius:8px;
+    font-weight:bold;margin:8px;
+}
+footer{text-align:center;background:#241044;color:white;padding:18px}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .card{padding:15px}
+    table{font-size:14px}
+    .chapter-navigation{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Topics</button>
+
+<nav class="sidebar" id="sidebar">
+    <h2>📚 Chapter Topics</h2>
+    <a href="#intro">1. परिचय</a>
+    <a href="#early">2. प्रारंभिक मुद्रण</a>
+    <a href="#gutenberg">3. गुटेनबर्ग</a>
+    <a href="#revolution">4. मुद्रण क्रांति</a>
+    <a href="#india">5. भारत में मुद्रण</a>
+    <a href="#reform">6. सामाजिक एवं धार्मिक सुधार</a>
+    <a href="#women">7. महिलाएँ और मुद्रण</a>
+    <a href="#nationalism">8. मुद्रण और राष्ट्रवाद</a>
+    <a href="#censorship">9. प्रेस पर नियंत्रण</a>
+    <a href="#dates">10. महत्वपूर्ण तिथियाँ</a>
+    <a href="#questions">11. महत्वपूर्ण प्रश्न</a>
+    <a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 08 : Print Culture and Nationalism</h1>
+    <p>प्रेस-संस्कृति एवं राष्ट्रवाद</p>
+    <p>📖 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. मुद्रण संस्कृति का परिचय</h2>
+<p><b>मुद्रण संस्कृति (Print Culture)</b> का अर्थ है छापाखाने की सहायता से पुस्तकों, समाचार-पत्रों, पत्रिकाओं और अन्य लिखित सामग्री को बड़ी संख्या में छापना और लोगों तक पहुँचाना।</p>
+<div class="highlight">
+<b>सरल भाषा में:</b> पहले किताबें हाथ से लिखी जाती थीं। छापाखाने के आने से एक ही पुस्तक की हजारों प्रतियाँ कम समय में तैयार होने लगीं।
+</div>
+<h3>पांडुलिपि क्या है?</h3>
+<p>हाथ से लिखी गई पुस्तक या दस्तावेज को <b>पांडुलिपि (Manuscript)</b> कहते हैं।</p>
+<h3>मुद्रण के लाभ</h3>
+<ul>
+<li>ज्ञान और शिक्षा का तेजी से प्रसार हुआ।</li>
+<li>पुस्तकें अधिक लोगों तक पहुँचीं।</li>
+<li>समाचार और विचार फैलाना आसान हुआ।</li>
+<li>सामाजिक और धार्मिक सुधार आंदोलनों को सहायता मिली।</li>
+<li>राष्ट्रीय चेतना के विकास में मदद मिली।</li>
+</ul>
+</section>
+
+<section class="card" id="early">
+<h2>2. प्रारंभिक मुद्रण का विकास</h2>
+<p>मुद्रण तकनीक का प्रारंभिक विकास पूर्वी एशिया में हुआ। चीन में लकड़ी के ब्लॉक से छपाई की जाती थी। बाद में यह तकनीक जापान और कोरिया में भी विकसित हुई।</p>
+<h3>वुडब्लॉक प्रिंटिंग (Woodblock Printing)</h3>
+<p>इस विधि में लकड़ी के ब्लॉक पर अक्षर या चित्र उकेरे जाते थे। फिर उन पर स्याही लगाकर कागज पर छाप बनाई जाती थी।</p>
+<ul>
+<li>चीन में लकड़ी के ब्लॉक से छपाई का पुराना इतिहास मिलता है।</li>
+<li>जापान में भी बौद्ध धार्मिक ग्रंथों और चित्रों की छपाई हुई।</li>
+<li>धीरे-धीरे मुद्रण तकनीक यूरोप तक पहुँची।</li>
+</ul>
+</section>
+
+<section class="card" id="gutenberg">
+<h2>3. योहानेस गुटेनबर्ग और मुद्रण मशीन</h2>
+<p><b>योहानेस गुटेनबर्ग (Johannes Gutenberg)</b> जर्मनी के एक आविष्कारक थे। उन्होंने यूरोप में चल अक्षरों वाली धातु की छपाई तकनीक को विकसित करने में महत्वपूर्ण भूमिका निभाई।</p>
+<ul>
+<li>गुटेनबर्ग का जन्म लगभग 1400 ई. में जर्मनी में हुआ था।</li>
+<li>उन्होंने धातु के अलग-अलग अक्षरों का उपयोग करके छपाई की व्यवस्था विकसित की।</li>
+<li>उनकी प्रसिद्ध मुद्रित पुस्तक बाइबिल थी, जिसे गुटेनबर्ग बाइबिल कहा जाता है।</li>
+<li>इस तकनीक से पुस्तकें तेजी से और अधिक संख्या में छपने लगीं।</li>
+</ul>
+<div class="highlight">
+<b>याद रखें:</b> गुटेनबर्ग ने छपाई का आविष्कार शून्य से नहीं किया था। उन्होंने यूरोप में धातु के चल अक्षरों वाली मुद्रण तकनीक के विकास में महत्वपूर्ण योगदान दिया।
+</div>
+</section>
+
+<section class="card" id="revolution">
+<h2>4. मुद्रण क्रांति (Print Revolution)</h2>
+<p>मुद्रण तकनीक के फैलने से समाज में बड़ा परिवर्तन आया। इसे <b>मुद्रण क्रांति</b> कहा जाता है।</p>
+<h3>मुद्रण क्रांति के प्रभाव</h3>
+<ol>
+<li><b>ज्ञान का प्रसार:</b> पुस्तकें अधिक लोगों तक पहुँचीं।</li>
+<li><b>शिक्षा का विकास:</b> पढ़ने-लिखने की रुचि बढ़ी।</li>
+<li><b>विचारों का आदान-प्रदान:</b> नए विचार तेजी से फैलने लगे।</li>
+<li><b>धार्मिक बहस:</b> धार्मिक मान्यताओं पर चर्चा होने लगी।</li>
+<li><b>सार्वजनिक बहस:</b> समाज और शासन से जुड़े मुद्दों पर लोग विचार व्यक्त करने लगे।</li>
+</ol>
+<p>मुद्रण के कारण ज्ञान पर केवल कुछ विशेष वर्गों का नियंत्रण धीरे-धीरे कम होने लगा।</p>
+</section>
+
+<section class="card" id="india">
+<h2>5. भारत में मुद्रण का विकास</h2>
+<p>भारत में छापाखाने का आगमन यूरोपीय मिशनरियों के माध्यम से हुआ।</p>
+<ul>
+<li><b>1556 ई.:</b> पुर्तगाली मिशनरियों ने गोवा में पहला छापाखाना स्थापित किया।</li>
+<li>शुरुआत में धार्मिक पुस्तकों और सामग्री का मुद्रण हुआ।</li>
+<li>बाद में भारतीय भाषाओं में पुस्तकें और समाचार-पत्र छपने लगे।</li>
+</ul>
+<h3>भारत का प्रारंभिक समाचार-पत्र</h3>
+<div class="highlight">
+<b>बंगाल गजट (Bengal Gazette)</b> को 1780 में जेम्स ऑगस्टस हिकी ने प्रकाशित किया था। इसे भारत का पहला मुद्रित अंग्रेजी समाचार-पत्र माना जाता है।
+</div>
+<h3>भारतीय भाषाओं में प्रेस</h3>
+<p>हिंदी, बंगाली, उर्दू, मराठी और अन्य भारतीय भाषाओं में समाचार-पत्रों तथा पुस्तकों का प्रकाशन बढ़ा। इससे स्थानीय भाषाओं में शिक्षा और विचारों का प्रसार हुआ।</p>
+</section>
+
+<section class="card" id="reform">
+<h2>6. सामाजिक एवं धार्मिक सुधार आंदोलनों में मुद्रण</h2>
+<p>मुद्रण ने समाज में फैली कुरीतियों और गलत परंपराओं पर चर्चा को बढ़ावा दिया। समाज सुधारकों ने पुस्तकों, पत्रिकाओं और समाचार-पत्रों के माध्यम से अपने विचार लोगों तक पहुँचाए।</p>
+<h3>प्रमुख प्रभाव</h3>
+<ul>
+<li>शिक्षा के महत्व का प्रचार हुआ।</li>
+<li>जातिगत भेदभाव और सामाजिक कुरीतियों पर बहस हुई।</li>
+<li>महिला शिक्षा और अधिकारों पर चर्चा बढ़ी।</li>
+<li>धार्मिक मान्यताओं और सुधारों पर विचार-विमर्श हुआ।</li>
+<li>लोगों में सामाजिक जागरूकता बढ़ी।</li>
+</ul>
+<p>राजा राममोहन राय जैसे सुधारकों ने मुद्रित माध्यमों का उपयोग सामाजिक और धार्मिक विचारों के प्रसार के लिए किया।</p>
+</section>
+
+<section class="card" id="women">
+<h2>7. महिलाएँ और मुद्रण संस्कृति</h2>
+<p>मुद्रण संस्कृति ने महिलाओं की शिक्षा और सामाजिक भागीदारी को बढ़ाने में मदद की। महिलाओं से जुड़ी समस्याओं और अधिकारों पर लेख तथा पुस्तकें प्रकाशित होने लगीं।</p>
+<ul>
+<li>महिला शिक्षा के पक्ष में विचार फैलने लगे।</li>
+<li>महिलाओं ने पढ़ना-लिखना और लेखन शुरू किया।</li>
+<li>महिलाओं के जीवन और अनुभवों पर पुस्तकें लिखी गईं।</li>
+<li>बाल विवाह और महिला अधिकारों जैसे विषयों पर चर्चा हुई।</li>
+</ul>
+<div class="highlight">
+<b>मुख्य बात:</b> मुद्रण ने महिलाओं को अपने विचार व्यक्त करने और सामाजिक चर्चाओं में भाग लेने का अवसर बढ़ाया।
+</div>
+</section>
+
+<section class="card" id="nationalism">
+<h2>8. मुद्रण और राष्ट्रवाद</h2>
+<p>भारत में राष्ट्रवाद के विकास में समाचार-पत्रों, पुस्तकों, पत्रिकाओं और पर्चों ने महत्वपूर्ण भूमिका निभाई। इनके माध्यम से लोगों को देश की राजनीतिक और सामाजिक परिस्थितियों की जानकारी मिली।</p>
+<h3>राष्ट्रवाद के विकास में योगदान</h3>
+<ol>
+<li>अंग्रेजी शासन की नीतियों की आलोचना प्रकाशित होने लगी।</li>
+<li>स्वतंत्रता और अधिकारों से जुड़े विचार लोगों तक पहुँचे।</li>
+<li>देश के अलग-अलग क्षेत्रों के लोगों को एक-दूसरे की घटनाओं की जानकारी मिली।</li>
+<li>राष्ट्रीय आंदोलन और जनसभाओं की खबरें फैलने लगीं।</li>
+<li>लोगों में एकता और राष्ट्रीय चेतना को बढ़ावा मिला।</li>
+</ol>
+<p>महात्मा गांधी सहित कई राष्ट्रीय नेताओं ने समाचार-पत्रों और पत्रिकाओं के माध्यम से अपने विचार जनता तक पहुँचाए।</p>
+<div class="highlight">
+<b>निष्कर्ष:</b> मुद्रण संस्कृति ने राष्ट्रवादी विचारों को फैलाने और लोगों को जागरूक बनाने में सहायता की। हालांकि राष्ट्रवाद के विकास के पीछे कई सामाजिक, आर्थिक और राजनीतिक कारण भी थे।
+</div>
+</section>
+
+<section class="card" id="censorship">
+<h2>9. प्रेस पर नियंत्रण और सेंसरशिप</h2>
+<p>ब्रिटिश सरकार को डर था कि समाचार-पत्रों के माध्यम से उसके शासन की आलोचना और स्वतंत्रता के विचार फैलेंगे। इसलिए उसने प्रेस पर नियंत्रण लगाने के लिए कानून बनाए।</p>
+<h3>वर्नाक्युलर प्रेस एक्ट, 1878</h3>
+<ul>
+<li>यह कानून लॉर्ड लिटन के शासनकाल में लागू किया गया था।</li>
+<li>इसका उद्देश्य भारतीय भाषाओं के समाचार-पत्रों पर नियंत्रण रखना था।</li>
+<li>सरकार को आपत्तिजनक मानी गई सामग्री के विरुद्ध कार्रवाई करने की शक्ति मिली।</li>
+<li>इस कानून को 1882 में लॉर्ड रिपन के समय समाप्त कर दिया गया।</li>
+</ul>
+<h3>प्रेस एक्ट, 1910</h3>
+<p>इस कानून के माध्यम से औपनिवेशिक सरकार ने समाचार-पत्रों और मुद्रित सामग्री पर नियंत्रण को और कड़ा किया।</p>
+</section>
+
+<section class="card" id="dates">
+<h2>10. महत्वपूर्ण तिथियाँ और तथ्य</h2>
+<table>
+<tr><th>वर्ष</th><th>घटना</th></tr>
+<tr><td>1556</td><td>गोवा में पहला छापाखाना स्थापित हुआ।</td></tr>
+<tr><td>लगभग 1450 के दशक</td><td>यूरोप में गुटेनबर्ग की मुद्रण तकनीक का विकास।</td></tr>
+<tr><td>1780</td><td>बंगाल गजट का प्रकाशन।</td></tr>
+<tr><td>1878</td><td>वर्नाक्युलर प्रेस एक्ट लागू।</td></tr>
+<tr><td>1882</td><td>वर्नाक्युलर प्रेस एक्ट समाप्त।</td></tr>
+<tr><td>1910</td><td>प्रेस एक्ट लागू।</td></tr>
+</table>
+</section>
+
+<section class="card" id="questions">
+<h2>11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. मुद्रण संस्कृति क्या है?</h3>
+<p><b>उत्तर:</b> छापाखाने की सहायता से पुस्तकों, समाचार-पत्रों और अन्य सामग्री को बड़ी संख्या में छापने और वितरित करने की व्यवस्था को मुद्रण संस्कृति कहते हैं।</p>
+
+<h3>प्रश्न 2. पांडुलिपि किसे कहते हैं?</h3>
+<p><b>उत्तर:</b> हाथ से लिखी गई पुस्तक या दस्तावेज को पांडुलिपि कहते हैं।</p>
+
+<h3>प्रश्न 3. गुटेनबर्ग कौन थे?</h3>
+<p><b>उत्तर:</b> योहानेस गुटेनबर्ग जर्मनी के आविष्कारक थे। उन्होंने यूरोप में धातु के चल अक्षरों वाली मुद्रण तकनीक के विकास में महत्वपूर्ण योगदान दिया।</p>
+
+<h3>प्रश्न 4. गुटेनबर्ग की प्रसिद्ध पुस्तक कौन-सी थी?</h3>
+<p><b>उत्तर:</b> गुटेनबर्ग बाइबिल उनकी प्रसिद्ध मुद्रित पुस्तक थी।</p>
+
+<h3>प्रश्न 5. भारत में पहला छापाखाना कहाँ स्थापित हुआ?</h3>
+<p><b>उत्तर:</b> 1556 ई. में गोवा में पुर्तगाली मिशनरियों द्वारा पहला छापाखाना स्थापित किया गया।</p>
+
+<h3>प्रश्न 6. बंगाल गजट का प्रकाशन किसने किया?</h3>
+<p><b>उत्तर:</b> जेम्स ऑगस्टस हिकी ने 1780 में बंगाल गजट का प्रकाशन किया।</p>
+
+<h3>प्रश्न 7. मुद्रण क्रांति से क्या लाभ हुआ?</h3>
+<p><b>उत्तर:</b> मुद्रण क्रांति से शिक्षा, ज्ञान, समाचार और नए विचारों का प्रसार तेजी से हुआ।</p>
+
+<h3>प्रश्न 8. वर्नाक्युलर प्रेस एक्ट कब लागू हुआ?</h3>
+<p><b>उत्तर:</b> वर्नाक्युलर प्रेस एक्ट 1878 में लागू हुआ था।</p>
+
+<h3>प्रश्न 9. वर्नाक्युलर प्रेस एक्ट कब समाप्त हुआ?</h3>
+<p><b>उत्तर:</b> इसे 1882 में समाप्त कर दिया गया था।</p>
+
+<h3>प्रश्न 10. राष्ट्रवाद के विकास में प्रेस की क्या भूमिका थी?</h3>
+<p><b>उत्तर:</b> प्रेस ने स्वतंत्रता, अधिकारों और राष्ट्रीय एकता से जुड़े विचारों को लोगों तक पहुँचाया। इससे लोगों में राजनीतिक जागरूकता और राष्ट्रीय चेतना बढ़ी।</p>
+
+<h3>प्रश्न 11. मुद्रण ने महिलाओं को कैसे प्रभावित किया?</h3>
+<p><b>उत्तर:</b> मुद्रण से महिला शिक्षा, अधिकारों और सामाजिक समस्याओं पर चर्चा बढ़ी तथा महिलाओं को लेखन और विचार व्यक्त करने के अवसर मिले।</p>
+
+<h3>प्रश्न 12. सेंसरशिप का क्या अर्थ है?</h3>
+<p><b>उत्तर:</b> सरकार या किसी प्राधिकरण द्वारा प्रकाशित होने वाली सामग्री पर नियंत्रण लगाने या उसे रोकने की व्यवस्था को सेंसरशिप कहते हैं।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>12. अपना ज्ञान जाँचें – MCQ Test</h2>
+<p>सभी 10 प्रश्नों के सही उत्तर चुनें और Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b">
+<p><b>1. भारत में पहला छापाखाना कहाँ स्थापित हुआ?</b></p>
+<label><input type="radio" name="q1" value="a"> दिल्ली</label>
+<label><input type="radio" name="q1" value="b"> गोवा</label>
+<label><input type="radio" name="q1" value="c"> पटना</label>
+<label><input type="radio" name="q1" value="d"> मुंबई</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>2. बंगाल गजट का प्रकाशन किसने किया?</b></p>
+<label><input type="radio" name="q2" value="a"> गुटेनबर्ग</label>
+<label><input type="radio" name="q2" value="b"> राजा राममोहन राय</label>
+<label><input type="radio" name="q2" value="c"> जेम्स ऑगस्टस हिकी</label>
+<label><input type="radio" name="q2" value="d"> महात्मा गांधी</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>3. बंगाल गजट का प्रकाशन किस वर्ष हुआ?</b></p>
+<label><input type="radio" name="q3" value="a"> 1780</label>
+<label><input type="radio" name="q3" value="b"> 1857</label>
+<label><input type="radio" name="q3" value="c"> 1878</label>
+<label><input type="radio" name="q3" value="d"> 1882</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>4. गुटेनबर्ग किस देश के आविष्कारक थे?</b></p>
+<label><input type="radio" name="q4" value="a"> भारत</label>
+<label><input type="radio" name="q4" value="b"> चीन</label>
+<label><input type="radio" name="q4" value="c"> जापान</label>
+<label><input type="radio" name="q4" value="d"> जर्मनी</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>5. गुटेनबर्ग की प्रसिद्ध पुस्तक कौन-सी थी?</b></p>
+<label><input type="radio" name="q5" value="a"> गीता</label>
+<label><input type="radio" name="q5" value="b"> बाइबिल</label>
+<label><input type="radio" name="q5" value="c"> कुरान</label>
+<label><input type="radio" name="q5" value="d"> रामायण</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>6. वर्नाक्युलर प्रेस एक्ट कब लागू हुआ?</b></p>
+<label><input type="radio" name="q6" value="a"> 1857</label>
+<label><input type="radio" name="q6" value="b"> 1870</label>
+<label><input type="radio" name="q6" value="c"> 1878</label>
+<label><input type="radio" name="q6" value="d"> 1905</label>
+</div>
+
+<div class="question" data-answer="a">
+<p><b>7. वर्नाक्युलर प्रेस एक्ट कब समाप्त हुआ?</b></p>
+<label><input type="radio" name="q7" value="a"> 1882</label>
+<label><input type="radio" name="q7" value="b"> 1878</label>
+<label><input type="radio" name="q7" value="c"> 1910</label>
+<label><input type="radio" name="q7" value="d"> 1947</label>
+</div>
+
+<div class="question" data-answer="d">
+<p><b>8. पांडुलिपि किसे कहते हैं?</b></p>
+<label><input type="radio" name="q8" value="a"> छपी हुई पुस्तक</label>
+<label><input type="radio" name="q8" value="b"> समाचार-पत्र</label>
+<label><input type="radio" name="q8" value="c"> छापाखाना</label>
+<label><input type="radio" name="q8" value="d"> हाथ से लिखी पुस्तक</label>
+</div>
+
+<div class="question" data-answer="b">
+<p><b>9. वुडब्लॉक प्रिंटिंग में किसका उपयोग होता था?</b></p>
+<label><input type="radio" name="q9" value="a"> प्लास्टिक</label>
+<label><input type="radio" name="q9" value="b"> लकड़ी के ब्लॉक</label>
+<label><input type="radio" name="q9" value="c"> काँच</label>
+<label><input type="radio" name="q9" value="d"> लोहे की चादर</label>
+</div>
+
+<div class="question" data-answer="c">
+<p><b>10. मुद्रण ने राष्ट्रवाद के विकास में किस प्रकार सहायता की?</b></p>
+<label><input type="radio" name="q10" value="a"> व्यापार रोककर</label>
+<label><input type="radio" name="q10" value="b"> शिक्षा समाप्त करके</label>
+<label><input type="radio" name="q10" value="c"> राष्ट्रीय विचारों का प्रसार करके</label>
+<label><input type="radio" name="q10" value="d"> समाचार बंद करके</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</form>
+
+<div id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+    <a class="preview" href="history10-chapter-07.html">⬅ Preview Chapter</a>
+    <a class="home" href="history10.html">🏠 All History Chapters</a>
+</div>
+
+<div class="complete">
+    <h2>🎉 बधाई हो! 🎉</h2>
+    <h3>आपने History के सभी 8 अध्याय पूरे कर लिए हैं।</h3>
+    <p>प्रेस-संस्कृति एवं राष्ट्रवाद का अध्ययन पूरा हुआ। अब अपने सभी अध्यायों का दोहराव करें और MCQ टेस्ट हल करें।</p>
+    <a href="history10.html">📚 Back to History Topics</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.remove("active");
+    });
+});
+
+function checkQuiz(){
+    let questions=document.querySelectorAll(".question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        question.querySelectorAll("label").forEach(label=>{
+            label.classList.remove("correct","wrong");
+        });
+
+        let correct=question.dataset.answer;
+        let selected=question.querySelector("input:checked");
+
+        question.querySelectorAll("label").forEach(label=>{
+            let input=label.querySelector("input");
+            if(input.value===correct){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    let result=document.getElementById("result");
+    result.className="result";
+    result.style.background=score>=7?"#dcfce7":"#fee2e2";
+    result.style.color=score>=7?"#166534":"#991b1b";
+    result.innerHTML="आपका स्कोर: "+score+"/10"+
+    "<br>प्रयास किए गए प्रश्न: "+attempted+"/10"+
+    "<br>"+(score>=7?"बहुत अच्छा! आपकी तैयारी अच्छी है।":"अच्छा प्रयास! सही उत्तरों को देखकर दोबारा अभ्यास करें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll(".question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+    let result=document.getElementById("result");
+    result.innerHTML="";
+    result.className="";
+}
+</script>
+
+</body>
+</html>

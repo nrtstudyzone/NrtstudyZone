@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate Geometry Chapter 01 | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,sans-serif;
+    background:#f0f9ff;
+    color:#26334d;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#172554,#2563eb,#0891b2);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+header h1{font-size:28px}
+header p{margin-top:8px}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    border:0;
+    border-radius:9px;
+    padding:10px 15px;
+    background:#172554;
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:275px;
+    height:100%;
+    overflow-y:auto;
+    background:#172554;
+    padding:75px 15px 25px;
+    z-index:1000;
+    transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#67e8f9;
+    margin-bottom:15px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 12px;
+    margin:6px 0;
+    border-radius:8px;
+    background:#1e3a8a;
+}
+.sidebar a:hover{background:#0891b2}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:20px;
+}
+.section{
+    background:white;
+    margin:22px 0;
+    padding:23px;
+    border-radius:15px;
+    box-shadow:0 4px 15px #00000010;
+    border-left:6px solid #2563eb;
+}
+.section h2{
+    color:#1d4ed8;
+    margin-bottom:14px;
+}
+.section h3{
+    color:#0e7490;
+    margin:15px 0 8px;
+}
+.highlight{
+    background:#dbeafe;
+    border-left:5px solid #2563eb;
+    padding:13px;
+    border-radius:9px;
+    margin:12px 0;
+}
+.example{
+    background:#ecfeff;
+    border:1px solid #67e8f9;
+    padding:15px;
+    margin:13px 0;
+    border-radius:10px;
+}
+.formula{
+    background:#ede9fe;
+    color:#5b21b6;
+    padding:13px;
+    border-radius:9px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    margin:12px 0;
+}
+.note{
+    background:#fef3c7;
+    border-left:5px solid #f59e0b;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+}
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:center;
+}
+th{background:#dbeafe;color:#1e40af}
+
+.quiz-question{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+    border:1px solid #dbeafe;
+}
+.quiz-question label{
+    display:block;
+    padding:8px;
+    margin:5px 0;
+    border-radius:7px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct-answer{
+    background:#bbf7d0!important;
+    color:#166534;
+}
+.wrong-answer{
+    background:#fecaca!important;
+    color:#991b1b;
+}
+.submit-btn{
+    background:#2563eb;
+    color:white;
+    border:0;
+    padding:12px 25px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    padding:13px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:.3s;
+}
+.preview-btn{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.home-btn{background:linear-gradient(135deg,#059669,#0d9488)}
+.next-btn{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.chapter-navigation a:hover{
+    transform:translateY(-4px);
+    box-shadow:0 5px 14px #0003;
+}
+footer{
+    text-align:center;
+    background:#172554;
+    color:white;
+    padding:20px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .container{padding:12px}
+    .section{padding:16px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📘 Chapter Topics</h3>
+    <a href="#intro">1. परिचय</a>
+    <a href="#plane">2. कार्तीय तल</a>
+    <a href="#axes">3. X और Y अक्ष</a>
+    <a href="#origin">4. मूल बिंदु</a>
+    <a href="#quadrants">5. चार चतुर्थांश</a>
+    <a href="#ordered">6. क्रमित युग्म</a>
+    <a href="#plotting">7. बिंदु अंकित करना</a>
+    <a href="#examples">8. हल किए उदाहरण</a>
+    <a href="#mistakes">9. सामान्य गलतियाँ</a>
+    <a href="#practice">10. अभ्यास प्रश्न</a>
+    <a href="#quiz">11. MCQ Test</a>
+</nav>
+
+<header>
+    <h1>📍 Chapter 01: Coordinate Geometry</h1>
+    <p>निर्देशांक ज्यामिति | Class 10 Mathematics</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="section" id="intro">
+<h2>📘 1. निर्देशांक ज्यामिति का परिचय</h2>
+
+<p>
+निर्देशांक ज्यामिति गणित की वह शाखा है जिसमें किसी बिंदु की स्थिति को संख्याओं की सहायता से बताया जाता है।
+</p>
+
+<p>
+मान लीजिए आपको किसी मित्र का स्थान बताना है। केवल यह कहना कि वह मैदान में है, पर्याप्त नहीं है। हमें यह भी बताना होगा कि वह मैदान में किस स्थान पर है। इसी प्रकार गणित में किसी बिंदु की सही स्थिति बताने के लिए निर्देशांकों का प्रयोग किया जाता है।
+</p>
+
+<div class="highlight">
+<b>सरल परिभाषा:</b> किसी बिंदु की स्थिति को दो संख्याओं (x, y) द्वारा बताने की विधि को निर्देशांक ज्यामिति कहते हैं।
+</div>
+
+<h3>निर्देशांक ज्यामिति का उपयोग</h3>
+<ul>
+<li>नक्शे में स्थान बताने में।</li>
+<li>कंप्यूटर ग्राफिक्स में।</li>
+<li>गेम और डिजाइन बनाने में।</li>
+<li>किसी बिंदु की दूरी और स्थिति ज्ञात करने में।</li>
+<li>वास्तुकला और इंजीनियरिंग में।</li>
+</ul>
+</section>
+
+<section class="section" id="plane">
+<h2>📐 2. कार्तीय तल (Cartesian Plane)</h2>
+
+<p>
+दो परस्पर लंबवत संख्या रेखाओं से बने तल को कार्तीय तल कहते हैं।
+</p>
+
+<p>इसमें दो मुख्य रेखाएँ होती हैं:</p>
+<ul>
+<li><b>X-अक्ष:</b> क्षैतिज (आड़ी) रेखा।</li>
+<li><b>Y-अक्ष:</b> ऊर्ध्वाधर (खड़ी) रेखा।</li>
+</ul>
+
+<div class="highlight">
+दोनों अक्ष एक-दूसरे को 90° के कोण पर काटते हैं।
+</div>
+
+<h3>कार्तीय तल का चित्र</h3>
+<div class="example" style="text-align:center">
+<svg viewBox="0 0 340 300" width="100%" style="max-width:430px">
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+<path d="M25 0H0V25" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="20" y="10" width="300" height="260" fill="url(#grid)"/>
+<line x1="20" y1="145" x2="320" y2="145" stroke="#1d4ed8" stroke-width="2.5"/>
+<line x1="170" y1="10" x2="170" y2="270" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M312 139 L320 145 L312 151" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M164 18 L170 10 L176 18" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<text x="300" y="135" fill="#1d4ed8" font-size="13">X</text>
+<text x="181" y="20" fill="#1d4ed8" font-size="13">Y</text>
+<text x="177" y="160" fill="#111827" font-size="12">O</text>
+<text x="250" y="160" fill="#64748b" font-size="11">+X</text>
+<text x="35" y="160" fill="#64748b" font-size="11">-X</text>
+<text x="177" y="45" fill="#64748b" font-size="11">+Y</text>
+<text x="177" y="250" fill="#64748b" font-size="11">-Y</text>
+<circle cx="220" cy="95" r="5" fill="#e11d48"/>
+<text x="228" y="90" fill="#be123c" font-size="12">P(2,2)</text>
+</svg>
+<p><b>चित्र:</b> कार्तीय तल में X-अक्ष और Y-अक्ष।</p>
+</div>
+</section>
+
+<section class="section" id="axes">
+<h2>📏 3. X-अक्ष और Y-अक्ष</h2>
+
+<h3>(A) X-अक्ष (X-Axis)</h3>
+<p>
+X-अक्ष एक क्षैतिज संख्या रेखा होती है। दाईं ओर धनात्मक (+) और बाईं ओर ऋणात्मक (-) संख्याएँ होती हैं।
+</p>
+
+<h3>(B) Y-अक्ष (Y-Axis)</h3>
+<p>
+Y-अक्ष एक ऊर्ध्वाधर संख्या रेखा होती है। ऊपर की ओर धनात्मक (+) और नीचे की ओर ऋणात्मक (-) संख्याएँ होती हैं।
+</p>
+
+<div class="example">
+<b>याद रखने का आसान तरीका:</b>
+<ul>
+<li>दाईं ओर = +X</li>
+<li>बाईं ओर = -X</li>
+<li>ऊपर की ओर = +Y</li>
+<li>नीचे की ओर = -Y</li>
+</ul>
+</div>
+</section>
+
+<section class="section" id="origin">
+<h2>🎯 4. मूल बिंदु (Origin)</h2>
+
+<p>
+जिस बिंदु पर X-अक्ष और Y-अक्ष एक-दूसरे को काटते हैं, उसे मूल बिंदु कहते हैं।
+</p>
+
+<div class="formula">मूल बिंदु के निर्देशांक = (0, 0)</div>
+
+<div class="highlight">
+मूल बिंदु को अंग्रेजी के अक्षर O से प्रदर्शित किया जाता है।
+</div>
+
+<p>
+मूल बिंदु से X-अक्ष और Y-अक्ष दोनों की दूरी शून्य होती है।
+</p>
+</section>
+
+<section class="section" id="quadrants">
+<h2>🧭 5. चार चतुर्थांश (Four Quadrants)</h2>
+
+<p>
+X-अक्ष और Y-अक्ष कार्तीय तल को चार भागों में बाँटते हैं। इन भागों को चतुर्थांश कहते हैं।
+</p>
+
+<table>
+<tr>
+<th>चतुर्थांश</th>
+<th>X का चिन्ह</th>
+<th>Y का चिन्ह</th>
+<th>उदाहरण</th>
+</tr>
+<tr><td>प्रथम (I)</td><td>+</td><td>+</td><td>(3, 4)</td></tr>
+<tr><td>द्वितीय (II)</td><td>-</td><td>+</td><td>(-3, 4)</td></tr>
+<tr><td>तृतीय (III)</td><td>-</td><td>-</td><td>(-3, -4)</td></tr>
+<tr><td>चतुर्थ (IV)</td><td>+</td><td>-</td><td>(3, -4)</td></tr>
+</table>
+
+<div class="example" style="text-align:center">
+<svg viewBox="0 0 320 285" width="100%" style="max-width:400px">
+<rect x="15" y="10" width="290" height="250" fill="#f8fafc"/>
+<line x1="15" y1="135" x2="305" y2="135" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="160" y1="10" x2="160" y2="260" stroke="#1d4ed8" stroke-width="2"/>
+<text x="225" y="65" font-size="20" fill="#15803d">I</text>
+<text x="75" y="65" font-size="20" fill="#2563eb">II</text>
+<text x="75" y="215" font-size="20" fill="#9333ea">III</text>
+<text x="225" y="215" font-size="20" fill="#db2777">IV</text>
+<text x="275" y="125" font-size="12" fill="#1d4ed8">X</text>
+<text x="168" y="20" font-size="12" fill="#1d4ed8">Y</text>
+<text x="168" y="148" font-size="12">O</text>
+<text x="185" y="85" font-size="11" fill="#15803d">(+,+)</text>
+<text x="55" y="85" font-size="11" fill="#2563eb">(-,+)</text>
+<text x="55" y="195" font-size="11" fill="#9333ea">(-,-)</text>
+<text x="185" y="195" font-size="11" fill="#db2777">(+,-)</text>
+</svg>
+<p><b>चारों चतुर्थांशों के चिन्ह याद रखें।</b></p>
+</div>
+
+<div class="note">
+<b>महत्वपूर्ण:</b> चतुर्थांशों की गिनती प्रथम चतुर्थांश से वामावर्त (Anti-clockwise) दिशा में होती है।
+</div>
+
+<h3>अक्षों पर स्थित बिंदु</h3>
+<ul>
+<li>यदि x = 0 और y ≠ 0, तो बिंदु Y-अक्ष पर होगा।</li>
+<li>यदि y = 0 और x ≠ 0, तो बिंदु X-अक्ष पर होगा।</li>
+<li>(0, 0) मूल बिंदु है।</li>
+</ul>
+</section>
+
+<section class="section" id="ordered">
+<h2>🔢 6. क्रमित युग्म (Ordered Pair)</h2>
+
+<p>
+दो संख्याओं को एक निश्चित क्रम में लिखने पर क्रमित युग्म बनता है। इसे (x, y) के रूप में लिखते हैं।
+</p>
+
+<div class="formula">(x, y) = (भुज, कोटि)</div>
+
+<ul>
+<li><b>भुज (Abscissa):</b> पहला निर्देशांक यानी x-coordinate।</li>
+<li><b>कोटि (Ordinate):</b> दूसरा निर्देशांक यानी y-coordinate।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> बिंदु P(4, 3) में:
+<ul>
+<li>x = 4</li>
+<li>y = 3</li>
+<li>भुज = 4</li>
+<li>कोटि = 3</li>
+</ul>
+</div>
+
+<div class="note">
+<b>ध्यान दें:</b> (2, 5) और (5, 2) अलग-अलग क्रमित युग्म हैं। पहले स्थान पर x और दूसरे स्थान पर y लिखा जाता है।
+</div>
+</section>
+
+<section class="section" id="plotting">
+<h2>📍 7. बिंदुओं को अंकित करना (Plotting Points)</h2>
+
+<p>
+किसी बिंदु को कार्तीय तल पर अंकित करने के लिए पहले x-coordinate और फिर y-coordinate का प्रयोग करते हैं।
+</p>
+
+<h3>उदाहरण: P(3, 2) को अंकित करना</h3>
+<ol>
+<li>मूल बिंदु O(0,0) से शुरू करें।</li>
+<li>X-अक्ष पर दाईं ओर 3 इकाई जाएँ।</li>
+<li>वहाँ से ऊपर की ओर 2 इकाई जाएँ।</li>
+<li>उस स्थान पर P बिंदु अंकित करें।</li>
+</ol>
+
+<div class="example" style="text-align:center">
+<svg viewBox="0 0 320 260" width="100%" style="max-width:400px">
+<defs>
+<pattern id="smallgrid" width="25" height="25" patternUnits="userSpaceOnUse">
+<path d="M25 0H0V25" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="25" y="10" width="270" height="225" fill="url(#smallgrid)"/>
+<line x1="25" y1="185" x2="295" y2="185" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="95" y1="10" x2="95" y2="235" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M289 179L295 185L289 191 M89 16L95 10L101 16" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="170" y1="135" x2="170" y2="185" stroke="#e11d48" stroke-dasharray="4"/>
+<line x1="95" y1="135" x2="170" y2="135" stroke="#e11d48" stroke-dasharray="4"/>
+<circle cx="170" cy="135" r="5" fill="#e11d48"/>
+<text x="178" y="128" font-size="13" fill="#be123c">P(3,2)</text>
+<text x="100" y="198" font-size="12">O</text>
+<text x="285" y="175" font-size="12">X</text>
+<text x="104" y="20" font-size="12">Y</text>
+</svg>
+<p><b>बिंदु P(3, 2) प्रथम चतुर्थांश में है।</b></p>
+</div>
+
+<h3>कुछ और उदाहरण</h3>
+<table>
+<tr><th>बिंदु</th><th>स्थिति</th></tr>
+<tr><td>A(2, 5)</td><td>प्रथम चतुर्थांश</td></tr>
+<tr><td>B(-4, 3)</td><td>द्वितीय चतुर्थांश</td></tr>
+<tr><td>C(-2, -6)</td><td>तृतीय चतुर्थांश</td></tr>
+<tr><td>D(5, -3)</td><td>चतुर्थ चतुर्थांश</td></tr>
+<tr><td>E(0, 4)</td><td>Y-अक्ष</td></tr>
+<tr><td>F(6, 0)</td><td>X-अक्ष</td></tr>
+</table>
+</section>
+
+<section class="section" id="examples">
+<h2>✍️ 8. हल किए हुए उदाहरण (Solved Examples)</h2>
+
+<div class="example">
+<b>प्रश्न 1:</b> बिंदु A(-5, 3) किस चतुर्थांश में स्थित है?
+
+<p><b>हल:</b></p>
+<p>x = -5 (ऋणात्मक)</p>
+<p>y = 3 (धनात्मक)</p>
+<p>इसलिए बिंदु द्वितीय चतुर्थांश में स्थित है।</p>
+<b>उत्तर: द्वितीय चतुर्थांश।</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 2:</b> बिंदु B(4, -7) किस चतुर्थांश में है?
+
+<p><b>हल:</b></p>
+<p>x धनात्मक और y ऋणात्मक है।</p>
+<b>उत्तर: चतुर्थ चतुर्थांश।</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 3:</b> बिंदु P(0, 8) कहाँ स्थित होगा?
+
+<p><b>हल:</b></p>
+<p>इस बिंदु का x-coordinate शून्य है।</p>
+<b>उत्तर: Y-अक्ष पर।</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 4:</b> बिंदु Q(6, 0) कहाँ स्थित होगा?
+
+<p><b>हल:</b></p>
+<p>इस बिंदु का y-coordinate शून्य है।</p>
+<b>उत्तर: X-अक्ष पर।</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 5:</b> मूल बिंदु के निर्देशांक क्या होते हैं?
+
+<p><b>हल:</b> X-अक्ष और Y-अक्ष जहाँ मिलते हैं, वह मूल बिंदु है।</p>
+<b>उत्तर: (0, 0)।</b>
+</div>
+
+<div class="example">
+<b>प्रश्न 6:</b> बिंदु (-7, -2) किस चतुर्थांश में है?
+
+<p><b>हल:</b> दोनों निर्देशांक ऋणात्मक हैं।</p>
+<b>उत्तर: तृतीय चतुर्थांश।</b>
+</div>
+</section>
+
+<section class="section" id="mistakes">
+<h2>⚠️ 9. सामान्य गलतियाँ और जरूरी बातें</h2>
+<ul>
+<li>हमेशा पहले x और बाद में y लिखें।</li>
+<li>चतुर्थांशों की गिनती वामावर्त होती है।</li>
+<li>X-अक्ष पर स्थित बिंदु का y-coordinate शून्य होता है।</li>
+<li>Y-अक्ष पर स्थित बिंदु का x-coordinate शून्य होता है।</li>
+<li>मूल बिंदु के दोनों निर्देशांक शून्य होते हैं।</li>
+<li>अक्षों पर स्थित बिंदु किसी चतुर्थांश में नहीं आते।</li>
+</ul>
+<div class="highlight">
+<b>याद रखने की ट्रिक:</b><br>
+I = (+,+)<br>
+II = (-,+)<br>
+III = (-,-)<br>
+IV = (+,-)
+</div>
+</section>
+
+<section class="section" id="practice">
+<h2>📝 10. अभ्यास प्रश्न (Practice Questions)</h2>
+<p>इन प्रश्नों को स्वयं हल करने का प्रयास करें।</p>
+<ol>
+<li>निर्देशांक ज्यामिति किसे कहते हैं?</li>
+<li>कार्तीय तल में कितने अक्ष होते हैं?</li>
+<li>मूल बिंदु के निर्देशांक लिखिए।</li>
+<li>(5, 7) किस चतुर्थांश में है?</li>
+<li>(-3, 8) किस चतुर्थांश में है?</li>
+<li>(-4, -6) किस चतुर्थांश में है?</li>
+<li>(7, -2) किस चतुर्थांश में है?</li>
+<li>(0, 9) किस अक्ष पर स्थित है?</li>
+<li>(8, 0) किस अक्ष पर स्थित है?</li>
+<li>क्रमित युग्म (x, y) में पहले कौन-सा निर्देशांक आता है?</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<h2>🎯 11. MCQ Test – अपना ज्ञान जाँचें</h2>
+<p>सभी प्रश्नों के उत्तर चुनकर Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<b>1. कार्तीय तल में कितने अक्ष होते हैं?</b>
+<label><input type="radio" name="q1" value="a"> एक</label>
+<label><input type="radio" name="q1" value="b"> दो</label>
+<label><input type="radio" name="q1" value="c"> तीन</label>
+<label><input type="radio" name="q1" value="d"> चार</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>2. मूल बिंदु के निर्देशांक क्या हैं?</b>
+<label><input type="radio" name="q2" value="a"> (0, 0)</label>
+<label><input type="radio" name="q2" value="b"> (1, 1)</label>
+<label><input type="radio" name="q2" value="c"> (0, 1)</label>
+<label><input type="radio" name="q2" value="d"> (1, 0)</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>3. प्रथम चतुर्थांश में निर्देशांकों के चिन्ह कैसे होते हैं?</b>
+<label><input type="radio" name="q3" value="a"> (-, +)</label>
+<label><input type="radio" name="q3" value="b"> (-, -)</label>
+<label><input type="radio" name="q3" value="c"> (+, +)</label>
+<label><input type="radio" name="q3" value="d"> (+, -)</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<b>4. बिंदु (-2, 5) किस चतुर्थांश में है?</b>
+<label><input type="radio" name="q4" value="a"> प्रथम</label>
+<label><input type="radio" name="q4" value="b"> द्वितीय</label>
+<label><input type="radio" name="q4" value="c"> तृतीय</label>
+<label><input type="radio" name="q4" value="d"> चतुर्थ</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<b>5. बिंदु (-3, -4) किस चतुर्थांश में है?</b>
+<label><input type="radio" name="q5" value="a"> प्रथम</label>
+<label><input type="radio" name="q5" value="b"> द्वितीय</label>
+<label><input type="radio" name="q5" value="c"> चतुर्थ</label>
+<label><input type="radio" name="q5" value="d"> तृतीय</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>6. X-अक्ष पर स्थित बिंदु का y-coordinate कितना होता है?</b>
+<label><input type="radio" name="q6" value="a"> 0</label>
+<label><input type="radio" name="q6" value="b"> 1</label>
+<label><input type="radio" name="q6" value="c"> -1</label>
+<label><input type="radio" name="q6" value="d"> 2</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>7. Y-अक्ष पर स्थित बिंदु का x-coordinate कितना होता है?</b>
+<label><input type="radio" name="q7" value="a"> 1</label>
+<label><input type="radio" name="q7" value="b"> -1</label>
+<label><input type="radio" name="q7" value="c"> 0</label>
+<label><input type="radio" name="q7" value="d"> 2</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<b>8. बिंदु (4, -6) किस चतुर्थांश में है?</b>
+<label><input type="radio" name="q8" value="a"> प्रथम</label>
+<label><input type="radio" name="q8" value="b"> चतुर्थ</label>
+<label><input type="radio" name="q8" value="c"> द्वितीय</label>
+<label><input type="radio" name="q8" value="d"> तृतीय</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<b>9. क्रमित युग्म (x, y) में पहला निर्देशांक कौन-सा है?</b>
+<label><input type="radio" name="q9" value="a"> Y</label>
+<label><input type="radio" name="q9" value="b"> दोनों</label>
+<label><input type="radio" name="q9" value="c"> कोई नहीं</label>
+<label><input type="radio" name="q9" value="d"> X</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>10. बिंदु (0, 7) कहाँ स्थित है?</b>
+<label><input type="radio" name="q10" value="a"> Y-अक्ष</label>
+<label><input type="radio" name="q10" value="b"> X-अक्ष</label>
+<label><input type="radio" name="q10" value="c"> प्रथम चतुर्थांश</label>
+<label><input type="radio" name="q10" value="d"> मूल बिंदु</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" style="background:#64748b">Reset Test</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<!-- Chapter Navigation -->
+<div class="chapter-navigation">
+    <a href="mathematics10.html" class="preview-btn">
+        ⬅ Preview
+    </a>
+
+    <a href="mathematics10.html" class="home-btn">
+        🏠 All Chapters
+    </a>
+
+    <a href="math10-coordinate-chapter-02.html" class="next-btn">
+        Next Chapter ➜
+    </a>
+</div>
+
+</div>
+
+<footer>
+    <p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+    <p>Keep Learning • Keep Growing</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.closest("label").classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका स्कोर: "+score+"/10"+
+        "<br>Attempt किए गए प्रश्न: "+attempted+"/10"+
+        (score>=8 ? "<br>बहुत अच्छा! शानदार प्रदर्शन।":
+        score>=5 ? "<br>अच्छा प्रयास! दोबारा अभ्यास करें।":
+        "<br>कोई बात नहीं! Notes फिर से पढ़कर प्रयास करें।");
+}
+</script>
+
+</body>
+</html>

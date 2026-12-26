@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-finites | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f0fdfa;
+ color:#263746;
+ line-height:1.8;
+}
+header{
+ background:linear-gradient(120deg,#064e3b,#0d9488,#38bdf8);
+ color:white;text-align:center;padding:35px 15px;
+}
+header h1{font-size:30px}
+.menu-btn{
+ position:fixed;top:15px;left:15px;z-index:1001;
+ background:#0d9488;color:white;border:0;
+ padding:10px 15px;font-size:24px;
+ border-radius:10px;cursor:pointer;
+ box-shadow:0 3px 12px #999;
+}
+.sidebar{
+ position:fixed;top:0;left:-290px;width:270px;height:100%;
+ background:white;z-index:1000;padding:75px 15px 20px;
+ overflow-y:auto;transition:.3s;box-shadow:3px 0 15px #aaa;
+}
+.sidebar.active{left:0}
+.sidebar h3{text-align:center;color:#0f766e;margin-bottom:15px}
+.sidebar a{
+ display:block;text-decoration:none;color:#115e59;
+ background:#ccfbf1;padding:10px 13px;margin:8px 0;
+ border-radius:9px;font-weight:bold;transition:.2s;
+}
+.sidebar a:hover{background:#0d9488;color:white;transform:translateX(5px)}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;margin:20px 0;
+ border-radius:15px;box-shadow:0 4px 14px #cbdedb;
+ border-left:6px solid #0d9488;scroll-margin-top:15px;
+}
+.card h2{color:#0f766e;margin-bottom:12px}
+.card p{margin:8px 0}
+.highlight{
+ background:#ccfbf1;padding:13px;border-radius:10px;margin:12px 0;
+}
+.type{
+ background:#ecfeff;border-left:5px solid #06b6d4;
+ padding:16px;margin:15px 0;border-radius:10px;
+}
+.example{
+ background:#f0fdf4;border-left:4px solid #22c55e;
+ padding:12px;margin:10px 0;border-radius:8px;
+}
+.note{
+ background:#fff7ed;border-left:5px solid #f97316;
+ padding:13px;border-radius:9px;margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ccfbf1;color:#115e59}
+.quiz{background:#f0fdfa;padding:15px;border-radius:10px;margin:12px 0}
+.quiz label{display:block;padding:5px;cursor:pointer}
+button.action{
+ background:#0d9488;color:white;border:0;padding:11px 20px;
+ border-radius:8px;cursor:pointer;margin-top:12px;
+}
+.result{font-weight:bold;margin-top:12px;color:#0f766e}
+footer{text-align:center;padding:25px;background:#064e3b;color:white;margin-top:30px}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ .container{padding:10px}
+ .card{padding:16px}
+ table{font-size:13px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. Introduction</a>
+<a href="#meaning">2. Meaning of Non-finites</a>
+<a href="#finite">3. Finite and Non-finite</a>
+<a href="#infinitive">4. Infinitive</a>
+<a href="#gerund">5. Gerund</a>
+<a href="#participle">6. Participle</a>
+<a href="#difference">7. Difference</a>
+<a href="#rules">8. Important Rules</a>
+<a href="#examples">9. Examples</a>
+<a href="#practice">10. Practice Questions</a>
+<a href="#mcq">11. MCQ Test</a>
+<a href="english10.html">⬅ Back to English</a>
+</nav>
+
+<header>
+<h1>📗 Chapter 02: NON-FINITES</h1>
+<p>English Grammar | NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. Introduction</h2>
+<p>English Grammar में Verb (क्रिया) बहुत महत्वपूर्ण होती है। Verb के कुछ रूप ऐसे होते हैं जो Subject के अनुसार नहीं बदलते और अपने आप Tense नहीं बताते। इन्हें Non-finites कहते हैं।</p>
+<div class="highlight">
+<strong>Non-finites के तीन मुख्य प्रकार हैं:</strong>
+<ol>
+<li>Infinitive</li>
+<li>Gerund</li>
+<li>Participle</li>
+</ol>
+</div>
+</section>
+
+<section class="card" id="meaning">
+<h2>📖 2. Meaning of Non-finites</h2>
+<p><b>Definition:</b> Non-finite verbs are verbs that do not change according to the subject and do not show tense by themselves.</p>
+<p><b>हिंदी अर्थ:</b> क्रिया के ऐसे रूप जो Subject के अनुसार नहीं बदलते और स्वयं Tense नहीं बताते, Non-finite Verbs कहलाते हैं।</p>
+<div class="example">
+I like <b>to read</b> books.<br>
+मुझे किताबें पढ़ना पसंद है।
+<br><br>
+<b>to read</b> यहाँ Non-finite Verb है।
+</div>
+</section>
+
+<section class="card" id="finite">
+<h2>🔍 3. Finite and Non-finite Verbs</h2>
+<p>Verb के दो रूप समझना जरूरी है: Finite और Non-finite।</p>
+
+<div class="type">
+<h3>Finite Verb</h3>
+<p>जो Verb Subject और Tense के अनुसार बदलती है, उसे Finite Verb कहते हैं।</p>
+<div class="example">
+He <b>plays</b> cricket.<br>
+They <b>play</b> cricket.<br>
+वह क्रिकेट खेलता है। / वे क्रिकेट खेलते हैं।
+</div>
+</div>
+
+<div class="type">
+<h3>Non-finite Verb</h3>
+<p>जो Verb Subject के अनुसार नहीं बदलती, उसे Non-finite Verb कहते हैं।</p>
+<div class="example">
+He likes <b>playing</b> cricket.<br>
+They like <b>playing</b> cricket.<br>
+उसे क्रिकेट खेलना पसंद है। / उन्हें क्रिकेट खेलना पसंद है।
+</div>
+</div>
+</section>
+
+<section class="card" id="infinitive">
+<h2>🟢 4. Infinitive</h2>
+<p><b>Definition:</b> The base form of a verb, often used with 'to', is called an Infinitive.</p>
+<p><b>हिंदी अर्थ:</b> Verb के मूल रूप के पहले सामान्यतः 'to' लगाकर Infinitive बनाया जाता है।</p>
+
+<div class="type">
+<h3>1. To-infinitive</h3>
+<p><b>Structure:</b> To + V1</p>
+<div class="example">
+I want <b>to learn</b> English.<br>
+मैं अंग्रेजी सीखना चाहता हूँ।
+<br><br>
+She likes <b>to dance</b>.<br>
+उसे नाचना पसंद है।
+<br><br>
+He came <b>to meet</b> me.<br>
+वह मुझसे मिलने आया।
+</div>
+</div>
+
+<div class="type">
+<h3>2. Bare Infinitive</h3>
+<p>जब Verb के पहले 'to' नहीं लगता, उसे Bare Infinitive कहते हैं।</p>
+<div class="example">
+You should <b>study</b> hard.<br>
+तुम्हें मेहनत से पढ़ना चाहिए।
+<br><br>
+Let him <b>go</b>.<br>
+उसे जाने दो।
+</div>
+</div>
+
+<div class="note">
+<b>याद रखें:</b> Modal verbs जैसे can, could, may, might, must, should के बाद सामान्यतः V1 बिना 'to' के आती है।
+</div>
+</section>
+
+<section class="card" id="gerund">
+<h2>🟠 5. Gerund</h2>
+<p><b>Definition:</b> A Gerund is a verb ending in -ing that works as a noun.</p>
+<p><b>हिंदी अर्थ:</b> जब Verb में -ing लगाकर उसका प्रयोग Noun की तरह किया जाता है, तो उसे Gerund कहते हैं।</p>
+
+<div class="highlight">
+<b>Structure:</b> Verb + ing
+</div>
+
+<div class="example">
+<b>Swimming</b> is good exercise.<br>
+तैरना अच्छा व्यायाम है।
+<br><br>
+I enjoy <b>reading</b>.<br>
+मुझे पढ़ना अच्छा लगता है।
+<br><br>
+<b>Walking</b> is good for health.<br>
+टहलना स्वास्थ्य के लिए अच्छा है।
+</div>
+
+<div class="note">
+यहाँ Swimming, Reading और Walking किसी काम के नाम की तरह प्रयोग हुए हैं, इसलिए ये Gerund हैं।
+</div>
+</section>
+
+<section class="card" id="participle">
+<h2>🔵 6. Participle</h2>
+<p><b>Definition:</b> A Participle is a verb form used as an adjective or in forming verb tenses.</p>
+<p><b>हिंदी अर्थ:</b> Verb का ऐसा रूप जो Adjective की तरह काम करे या Verb की रचना में सहायता करे, Participle कहलाता है।</p>
+
+<div class="type">
+<h3>1. Present Participle</h3>
+<p><b>Structure:</b> V1 + ing</p>
+<div class="example">
+The <b>crying</b> baby needs milk.<br>
+रोते हुए बच्चे को दूध चाहिए।
+<br><br>
+The <b>running</b> boy is my brother.<br>
+दौड़ता हुआ लड़का मेरा भाई है।
+</div>
+</div>
+
+<div class="type">
+<h3>2. Past Participle</h3>
+<p><b>Structure:</b> V3</p>
+<div class="example">
+A <b>broken</b> glass is on the floor.<br>
+फर्श पर एक टूटा हुआ गिलास है।
+<br><br>
+The <b>written</b> letter is on the table.<br>
+लिखा हुआ पत्र मेज पर है।
+</div>
+</div>
+
+<div class="type">
+<h3>3. Perfect Participle</h3>
+<p><b>Structure:</b> Having + V3</p>
+<div class="example">
+<b>Having finished</b> his work, he went home.<br>
+अपना काम पूरा करके वह घर चला गया।
+</div>
+</div>
+</section>
+
+<section class="card" id="difference">
+<h2>⚖️ 7. Difference Between Gerund and Participle</h2>
+<table>
+<tr><th>Gerund</th><th>Participle</th></tr>
+<tr>
+<td>यह Noun की तरह काम करता है।</td>
+<td>यह Adjective की तरह काम कर सकता है।</td>
+</tr>
+<tr>
+<td><b>Swimming</b> is fun.</td>
+<td>The <b>swimming</b> boy is happy.</td>
+</tr>
+<tr>
+<td>तैरना मजेदार है।</td>
+<td>तैरता हुआ लड़का खुश है।</td>
+</tr>
+</table>
+<div class="note">
+दोनों में -ing हो सकता है, लेकिन उनका काम अलग होता है। वाक्य में उनका प्रयोग देखकर पहचानें।
+</div>
+</section>
+
+<section class="card" id="rules">
+<h2>📌 8. Important Rules</h2>
+<div class="type">
+<h3>Rule 1: Want के बाद To-infinitive</h3>
+<p>I want <b>to sleep</b>.</p>
+</div>
+<div class="type">
+<h3>Rule 2: Modal के बाद Bare Infinitive</h3>
+<p>He can <b>swim</b>.</p>
+</div>
+<div class="type">
+<h3>Rule 3: Preposition के बाद Gerund</h3>
+<p>He is fond of <b>reading</b>.</p>
+</div>
+<div class="type">
+<h3>Rule 4: कुछ Verbs के बाद Gerund</h3>
+<p>Enjoy, avoid, finish, mind आदि के बाद अक्सर Gerund आता है।</p>
+<p>I enjoy <b>playing</b>.</p>
+</div>
+<div class="type">
+<h3>Rule 5: Participle Adjective की तरह</h3>
+<p>The <b>broken</b> chair is old.</p>
+</div>
+</section>
+
+<section class="card" id="examples">
+<h2>✍️ 9. Examples</h2>
+<div class="example">To read is useful. – पढ़ना उपयोगी है। (Infinitive)</div>
+<div class="example">I love singing. – मुझे गाना पसंद है। (Gerund)</div>
+<div class="example">The sleeping child is cute. – सोता हुआ बच्चा प्यारा है। (Participle)</div>
+<div class="example">She can dance. – वह नाच सकती है। (Bare Infinitive)</div>
+<div class="example">Having eaten food, he slept. – खाना खाकर वह सो गया। (Perfect Participle)</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 10. Practice Questions</h2>
+<p>नीचे दिए गए वाक्यों में मोटे अक्षरों वाले Verb का प्रकार पहचानिए:</p>
+<ol>
+<li><b>Swimming</b> is good exercise.</li>
+<li>I want <b>to learn</b> English.</li>
+<li>The <b>broken</b> window is dirty.</li>
+<li>He can <b>drive</b> a car.</li>
+<li><b>Having completed</b> the work, she went home.</li>
+</ol>
+<p><b>कार्य:</b> हर वाक्य में Infinitive, Gerund या Participle पहचानकर अपनी कॉपी में लिखें।</p>
+</section>
+
+<section class="card" id="mcq">
+<h2>🎯 11. MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz">
+<p><b>1. Non-finite Verb कितने मुख्य प्रकार के होते हैं?</b></p>
+<label><input type="radio" name="q1" value="a"> Two</label>
+<label><input type="radio" name="q1" value="b"> Three</label>
+<label><input type="radio" name="q1" value="c"> Four</label>
+</div>
+
+<div class="quiz">
+<p><b>2. To + V1 किसका उदाहरण है?</b></p>
+<label><input type="radio" name="q2" value="a"> Gerund</label>
+<label><input type="radio" name="q2" value="b"> Infinitive</label>
+<label><input type="radio" name="q2" value="c"> Participle</label>
+</div>
+
+<div class="quiz">
+<p><b>3. Swimming is good exercise. इसमें Swimming क्या है?</b></p>
+<label><input type="radio" name="q3" value="a"> Gerund</label>
+<label><input type="radio" name="q3" value="b"> Finite Verb</label>
+<label><input type="radio" name="q3" value="c"> Modal</label>
+</div>
+
+<div class="quiz">
+<p><b>4. Modal के बाद सामान्यतः कौन-सी Verb आती है?</b></p>
+<label><input type="radio" name="q4" value="a"> V2</label>
+<label><input type="radio" name="q4" value="b"> V3</label>
+<label><input type="radio" name="q4" value="c"> V1</label>
+</div>
+
+<div class="quiz">
+<p><b>5. The broken chair is old. Broken क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> Gerund</label>
+<label><input type="radio" name="q5" value="b"> Past Participle</label>
+<label><input type="radio" name="q5" value="c"> Infinitive</label>
+</div>
+
+<div class="quiz">
+<p><b>6. I enjoy reading. Reading क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> Gerund</label>
+<label><input type="radio" name="q6" value="b"> Infinitive</label>
+<label><input type="radio" name="q6" value="c"> Finite Verb</label>
+</div>
+
+<div class="quiz">
+<p><b>7. Bare Infinitive में क्या नहीं लगता?</b></p>
+<label><input type="radio" name="q7" value="a"> Verb</label>
+<label><input type="radio" name="q7" value="b"> Subject</label>
+<label><input type="radio" name="q7" value="c"> To</label>
+</div>
+
+<div class="quiz">
+<p><b>8. Having + V3 किसका उदाहरण है?</b></p>
+<label><input type="radio" name="q8" value="a"> Perfect Participle</label>
+<label><input type="radio" name="q8" value="b"> Gerund</label>
+<label><input type="radio" name="q8" value="c"> Finite Verb</label>
+</div>
+
+<div class="quiz">
+<p><b>9. Finite Verb किसके अनुसार बदल सकती है?</b></p>
+<label><input type="radio" name="q9" value="a"> केवल Object</label>
+<label><input type="radio" name="q9" value="b"> Subject और Tense</label>
+<label><input type="radio" name="q9" value="c"> केवल Adjective</label>
+</div>
+
+<div class="quiz">
+<p><b>10. He can swim. Swim कौन-सा रूप है?</b></p>
+<label><input type="radio" name="q10" value="a"> Bare Infinitive</label>
+<label><input type="radio" name="q10" value="b"> Gerund</label>
+<label><input type="radio" name="q10" value="c"> Past Participle</label>
+</div>
+
+<button type="button" class="action" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="action" onclick="resetQuiz()">Reset</button>
+<p class="result" id="result"></p>
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+ q1:"b",q2:"b",q3:"a",q4:"c",q5:"b",
+ q6:"a",q7:"c",q8:"a",q9:"b",q10:"a"
+ };
+ let score=0;
+ for(let q in answers){
+  let selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected && selected.value===answers[q]) score++;
+ }
+ document.getElementById("result").innerHTML=
+ "आपका Score: "+score+" / 10 "+
+ (score>=8?"🌟 बहुत अच्छा!":score>=5?"👍 अच्छा प्रयास!":"📚 फिर से अभ्यास करें!");
+}
+
+function resetQuiz(){
+ document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>
