@@ -1,0 +1,998 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8 - Gravitation | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7ff;color:#172033;line-height:1.8}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(100deg,#102a71,#1769aa,#16a6a1);color:white;padding:13px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px #0002}
+.menu-btn{border:0;background:#ffcf33;color:#172033;font-size:25px;font-weight:bold;border-radius:10px;width:43px;height:43px;cursor:pointer}
+.topbar h2{font-size:17px;line-height:1.4}
+.sidebar{position:fixed;top:69px;left:-310px;width:290px;height:calc(100vh - 69px);overflow-y:auto;background:white;z-index:999;padding:15px;box-shadow:4px 5px 18px #0002;transition:.3s}
+.sidebar.open{left:0}
+.sidebar h3{background:linear-gradient(90deg,#102a71,#16a6a1);color:white;padding:11px;border-radius:9px;margin-bottom:12px;text-align:center}
+.nav-topic{display:block;text-decoration:none;color:#14213d;padding:10px 12px;margin:8px 0;border-radius:9px;font-weight:bold;border-left:5px solid #1769aa;background:#e8f3ff;transition:.2s}
+.nav-topic:nth-of-type(2){background:#fff0d9;border-color:#ff9800}
+.nav-topic:nth-of-type(3){background:#e4ffe9;border-color:#16a34a}
+.nav-topic:nth-of-type(4){background:#f4e8ff;border-color:#9333ea}
+.nav-topic:nth-of-type(5){background:#ffe8ed;border-color:#e11d48}
+.nav-topic:nth-of-type(6){background:#e0f7fa;border-color:#0891b2}
+.nav-topic:nth-of-type(7){background:#fff7cc;border-color:#eab308}
+.nav-topic:nth-of-type(8){background:#e9e7ff;border-color:#6366f1}
+.nav-topic:nth-of-type(9){background:#ffe9d5;border-color:#ea580c}
+.nav-topic:nth-of-type(10){background:#e2f2e8;border-color:#15803d}
+.nav-topic:nth-of-type(11){background:#fce7f3;border-color:#db2777}
+.nav-topic:nth-of-type(12){background:#e0e7ff;border-color:#4f46e5}
+.nav-topic:nth-of-type(13){background:#e0f2fe;border-color:#0284c7}
+.nav-topic:nth-of-type(14){background:#fef3c7;border-color:#ca8a04}
+.nav-topic:hover{transform:translateX(5px);filter:brightness(.97)}
+.container{max-width:1050px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;padding:25px 17px;border-radius:16px;text-align:center;margin:12px 0 20px;box-shadow:0 5px 15px #1233}
+.hero h1{font-size:25px;margin-bottom:7px}
+.hero p{font-size:15px}
+.section{background:linear-gradient(90deg,#ffb300,#ffdf70);color:#252525;padding:10px 14px;border-radius:9px;margin:25px 0 13px;font-size:19px;font-weight:bold;border-left:6px solid #e07800}
+.topic{background:#d8f6df;color:#14532d;padding:8px 12px;border-radius:8px;margin:17px 0 9px;border-left:5px solid #16a34a;font-size:17px}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.note,.example,.formula,.important,.warning,.teacher{padding:13px 15px;margin:12px 0;border-radius:10px}
+.note{background:#e8f3ff;border-left:5px solid #1683d8}
+.example{background:#fff2dc;border-left:5px solid #f59e0b}
+.formula{background:#e9e5ff;border-left:5px solid #7654d6}
+.important{background:#e0f7ed;border-left:5px solid #0d9b68}
+.warning{background:#ffe8e8;border-left:5px solid #e53935}
+.teacher{background:#fff7cc;border-left:5px solid #d6a500}
+.big-formula{text-align:center;font-size:19px;font-weight:bold;color:#4525a5;padding:8px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e1;padding:9px;text-align:left}
+th{background:#dcecff}
+.quiz-question{background:white;border:1px solid #d9e1ec;border-radius:12px;padding:15px;margin:16px 0;box-shadow:0 2px 7px #0001}
+.quiz-question h4{margin-bottom:10px;color:#102a71}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:15px}
+.option:hover{background:#e8f3ff}
+.option.correct{background:#c8f7d5;border:2px solid #159447;color:#075c2b}
+.option.wrong{background:#ffd7d7;border:2px solid #d62828;color:#8a1010}
+.explanation{display:none;background:#eef6ff;padding:10px;border-radius:8px;margin-top:9px}
+.quiz-result{background:#dff8e7;padding:15px;border-radius:10px;font-weight:bold;text-align:center;display:none;margin:15px 0}
+.quiz-controls{text-align:center;margin:15px 0}
+.action-btn{border:0;border-radius:9px;padding:11px 17px;margin:5px;background:linear-gradient(90deg,#1769aa,#16a6a1);color:white;font-weight:bold;cursor:pointer}
+.chapter-navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 20px}
+.chapter-navigation a{text-decoration:none;color:white;font-weight:bold;padding:12px 17px;border-radius:10px;background:linear-gradient(100deg,#102a71,#1685ad);box-shadow:0 3px 8px #0002}
+.chapter-navigation a:nth-child(2){background:linear-gradient(100deg,#e68a00,#ffbd32)}
+.chapter-navigation a:nth-child(3){background:linear-gradient(100deg,#118548,#20b77a)}
+footer{text-align:center;background:#102a71;color:white;padding:18px;border-radius:12px;margin-top:25px}
+@media(max-width:600px){.hero h1{font-size:21px}.section{font-size:17px}.container{padding:11px}table{font-size:13px}}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+<h2>NRT Study Zone<br>Class 11 Physics – Chapter 08</h2>
+</header>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Navigation</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#law">02. सार्वत्रिक गुरुत्वाकर्षण नियम</a>
+<a class="nav-topic" href="#kepler">03. केप्लर के नियम</a>
+<a class="nav-topic" href="#force">04. गुरुत्वीय बल और अध्यारोपण</a>
+<a class="nav-topic" href="#g">05. गुरुत्वीय त्वरण (g)</a>
+<a class="nav-topic" href="#variation">06. g में परिवर्तन</a>
+<a class="nav-topic" href="#potential">07. गुरुत्वीय स्थितिज ऊर्जा</a>
+<a class="nav-topic" href="#field">08. गुरुत्वीय क्षेत्र और विभव</a>
+<a class="nav-topic" href="#escape">09. पलायन वेग</a>
+<a class="nav-topic" href="#satellite">10. उपग्रह और कक्षीय वेग</a>
+<a class="nav-topic" href="#energy">11. उपग्रह की ऊर्जा</a>
+<a class="nav-topic" href="#geo">12. भू-स्थिर उपग्रह</a>
+<a class="nav-topic" href="#weightless">13. भारहीनता</a>
+<a class="nav-topic" href="#numerical">14. हल किए हुए सवाल</a>
+<a class="nav-topic" href="#summary">15. त्वरित पुनरावृत्ति</a>
+<a class="nav-topic" href="#quiz">16. 10 MCQ अभ्यास</a>
+</nav>
+
+<main class="container">
+
+<div class="hero">
+<h1>Chapter 08: Gravitation</h1>
+<p>गुरुत्वाकर्षण</p>
+<p><b>NCERT Based Self Study Notes | Hindi + English</b></p>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="section">01. अध्याय का परिचय (Introduction)</div>
+
+<p>बच्चो! कभी आपने सोचा है कि जब हम किसी वस्तु को ऊपर फेंकते हैं तो वह वापस जमीन पर क्यों आती है? पृथ्वी सूर्य के चारों ओर क्यों घूमती है? चंद्रमा पृथ्वी से दूर अंतरिक्ष में क्यों नहीं चला जाता? इन सभी सवालों का उत्तर है—गुरुत्वाकर्षण (Gravitation)।</p>
+
+<div class="teacher">
+<b>शिक्षक की तरह समझिए:</b><br>
+ब्रह्मांड में प्रत्येक वस्तु दूसरी वस्तु को आकर्षित करती है। पृथ्वी हमें अपनी ओर खींचती है, सूर्य ग्रहों को अपनी ओर आकर्षित करता है और पृथ्वी चंद्रमा को अपनी ओर खींचती है। इसी आकर्षण बल के कारण अनेक खगोलीय पिंड अपनी कक्षाओं में बने रहते हैं।
+</div>
+
+<div class="topic">गुरुत्वाकर्षण और गुरुत्व (Gravitation and Gravity)</div>
+<p><b>गुरुत्वाकर्षण (Gravitation):</b> ब्रह्मांड में किसी भी दो द्रव्यमान वाली वस्तुओं के बीच लगने वाला पारस्परिक आकर्षण बल गुरुत्वाकर्षण कहलाता है।</p>
+<p><b>गुरुत्व (Gravity):</b> पृथ्वी या किसी अन्य खगोलीय पिंड द्वारा वस्तुओं को अपनी ओर आकर्षित करने वाला बल गुरुत्व कहलाता है।</p>
+
+<div class="topic">इस अध्याय में क्या सीखेंगे?</div>
+<ul>
+<li>न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम।</li>
+<li>केप्लर के ग्रह गति के नियम।</li>
+<li>गुरुत्वीय त्वरण और उसमें परिवर्तन।</li>
+<li>गुरुत्वीय स्थितिज ऊर्जा और विभव।</li>
+<li>पलायन वेग और उपग्रहों की गति।</li>
+<li>कक्षीय ऊर्जा तथा भारहीनता।</li>
+</ul>
+</section>
+
+<!-- LAW -->
+<section id="law">
+<div class="section">02. न्यूटन का सार्वत्रिक गुरुत्वाकर्षण नियम</div>
+
+<div class="topic">नियम की परिभाषा</div>
+<p>न्यूटन के अनुसार ब्रह्मांड की प्रत्येक वस्तु दूसरी वस्तु को एक आकर्षण बल से खींचती है। यह बल दोनों वस्तुओं के द्रव्यमानों के गुणनफल के समानुपाती तथा उनके केंद्रों के बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है।</p>
+
+<div class="teacher">
+<b>आसान भाषा में:</b><br>
+दो वस्तुओं का द्रव्यमान जितना अधिक होगा, उनके बीच आकर्षण बल उतना अधिक होगा। लेकिन उनके बीच की दूरी बढ़ाने पर आकर्षण बल कम होता जाएगा। दूरी दोगुनी करने पर बल पहले का एक-चौथाई हो जाता है।
+</div>
+
+<div class="formula">
+<div class="big-formula">F = G m₁m₂ / r²</div>
+</div>
+
+<p>जहाँ:</p>
+<ul>
+<li>F = दोनों वस्तुओं के बीच गुरुत्वाकर्षण बल।</li>
+<li>m₁ और m₂ = दोनों वस्तुओं के द्रव्यमान।</li>
+<li>r = उनके केंद्रों के बीच की दूरी।</li>
+<li>G = सार्वत्रिक गुरुत्वाकर्षण नियतांक।</li>
+</ul>
+
+<div class="topic">गुरुत्वाकर्षण नियतांक (Universal Gravitational Constant)</div>
+<p>G का मान सभी स्थानों पर समान माना जाता है। इसका मान:</p>
+<div class="formula">
+<div class="big-formula">G = 6.67 × 10⁻¹¹ N m²/kg²</div>
+</div>
+
+<p>इसकी विमा:</p>
+<div class="formula">[G] = [M⁻¹L³T⁻²]</div>
+
+<div class="topic">गुरुत्वाकर्षण बल की विशेषताएँ</div>
+<ul>
+<li>यह हमेशा आकर्षण बल होता है।</li>
+<li>यह दोनों वस्तुओं के केंद्रों को मिलाने वाली रेखा के अनुदिश लगता है।</li>
+<li>यह एक केंद्रीय बल (Central Force) है।</li>
+<li>यह एक लंबी परास वाला बल है।</li>
+<li>यह माध्यम की प्रकृति पर निर्भर नहीं करता।</li>
+<li>न्यूटन के तीसरे नियम के अनुसार दोनों वस्तुएँ एक-दूसरे पर बराबर परिमाण के विपरीत दिशा वाले बल लगाती हैं।</li>
+</ul>
+
+<div class="topic">दूरी बदलने पर बल में परिवर्तन</div>
+<p>गुरुत्वाकर्षण बल दूरी के वर्ग के व्युत्क्रमानुपाती होता है।</p>
+<table>
+<tr><th>दूरी में परिवर्तन</th><th>बल में परिवर्तन</th></tr>
+<tr><td>दूरी दोगुनी</td><td>F/4</td></tr>
+<tr><td>दूरी तीन गुनी</td><td>F/9</td></tr>
+<tr><td>दूरी आधी</td><td>4F</td></tr>
+<tr><td>दूरी चार गुनी</td><td>F/16</td></tr>
+</table>
+
+<div class="example">
+<b>उदाहरण:</b> दो वस्तुओं के बीच गुरुत्वाकर्षण बल 80 N है। यदि उनके बीच की दूरी दोगुनी कर दी जाए, तो नया बल क्या होगा?<br><br>
+नया बल = F/4<br>
+= 80/4<br>
+<b>उत्तर = 20 N</b>
+</div>
+</section>
+
+<!-- KEPLER -->
+<section id="kepler">
+<div class="section">03. केप्लर के ग्रह गति के नियम (Kepler's Laws)</div>
+
+<p>जोहान्स केप्लर ने ग्रहों की सूर्य के चारों ओर गति का अध्ययन करके तीन महत्वपूर्ण नियम दिए। इन नियमों से ग्रहों की कक्षाओं और उनकी गति को समझने में सहायता मिलती है।</p>
+
+<div class="topic">पहला नियम – कक्षाओं का नियम (Law of Orbits)</div>
+<p>प्रत्येक ग्रह सूर्य के चारों ओर दीर्घवृत्ताकार (Elliptical) कक्षा में घूमता है और सूर्य उस दीर्घवृत्त के एक फोकस पर स्थित होता है।</p>
+
+<div class="teacher">
+<b>समझिए:</b><br>
+ग्रहों की कक्षा पूरी तरह गोल होना जरूरी नहीं है। वह थोड़ी अंडाकार भी हो सकती है। दीर्घवृत्त के दो विशेष बिंदु फोकस कहलाते हैं और सूर्य उनमें से एक फोकस पर रहता है।
+</div>
+
+<div class="topic">दूसरा नियम – क्षेत्रफल का नियम (Law of Areas)</div>
+<p>ग्रह और सूर्य को मिलाने वाली रेखा समान समयांतराल में समान क्षेत्रफल तय करती है।</p>
+<div class="formula">
+<div class="big-formula">A₁/Δt₁ = A₂/Δt₂</div>
+</div>
+<p>इसका अर्थ है कि ग्रह सूर्य के पास होने पर तेज और सूर्य से दूर होने पर धीमा चलता है।</p>
+
+<div class="topic">तीसरा नियम – आवर्तकाल का नियम (Law of Periods)</div>
+<p>किसी ग्रह के परिक्रमण काल का वर्ग उसकी कक्षा के अर्ध-दीर्घ-अक्ष की लंबाई के घन के समानुपाती होता है।</p>
+<div class="formula">
+<div class="big-formula">T² ∝ a³</div>
+</div>
+<p>वृत्ताकार कक्षा के लिए a को कक्षा की त्रिज्या r माना जा सकता है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> यदि किसी ग्रह की कक्षा का आकार दूसरे ग्रह की तुलना में अधिक बड़ा है, तो सामान्यतः उसे सूर्य का एक चक्कर पूरा करने में अधिक समय लगेगा।
+</div>
+
+<div class="important">
+<b>याद रखें:</b>
+<ul>
+<li>पहला नियम – ग्रहों की कक्षा दीर्घवृत्ताकार।</li>
+<li>दूसरा नियम – समान समय में समान क्षेत्रफल।</li>
+<li>तीसरा नियम – T² ∝ a³।</li>
+</ul>
+</div>
+</section>
+
+<!-- FORCE -->
+<section id="force">
+<div class="section">04. गुरुत्वीय बल और अध्यारोपण सिद्धांत</div>
+
+<div class="topic">गुरुत्वीय बल (Gravitational Force)</div>
+<p>दो वस्तुओं के बीच लगने वाला आकर्षण बल उनके द्रव्यमान और दूरी पर निर्भर करता है। यदि एक वस्तु का द्रव्यमान बढ़े, तो बल भी उसी अनुपात में बढ़ता है।</p>
+
+<div class="topic">अध्यारोपण सिद्धांत (Principle of Superposition)</div>
+<p>यदि किसी वस्तु पर कई वस्तुओं के कारण गुरुत्वाकर्षण बल लग रहे हों, तो उस वस्तु पर कुल गुरुत्वीय बल उन सभी बलों का सदिश योग होता है।</p>
+
+<div class="formula">
+<div class="big-formula">Fnet = F₁ + F₂ + F₃ + ...</div>
+</div>
+
+<p>बल सदिश राशि है, इसलिए केवल परिमाण जोड़ना पर्याप्त नहीं होता। दिशा का ध्यान रखना आवश्यक है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> यदि किसी वस्तु पर दाईं ओर 10 N और बाईं ओर 4 N का बल लगे, तो परिणामी बल 6 N दाईं ओर होगा।
+</div>
+
+<div class="topic">गुरुत्वाकर्षण बल का माध्यम से संबंध</div>
+<p>गुरुत्वाकर्षण बल के लिए किसी भौतिक माध्यम की आवश्यकता नहीं होती। सूर्य और पृथ्वी के बीच का गुरुत्वाकर्षण बल अंतरिक्ष के निर्वात में भी कार्य करता है।</p>
+</section>
+
+<!-- G -->
+<section id="g">
+<div class="section">05. गुरुत्वीय त्वरण (Acceleration Due to Gravity)</div>
+
+<div class="topic">गुरुत्वीय त्वरण क्या है?</div>
+<p>जब कोई वस्तु पृथ्वी के गुरुत्वाकर्षण के प्रभाव में स्वतंत्र रूप से गिरती है, तो उसमें उत्पन्न त्वरण को गुरुत्वीय त्वरण कहते हैं। इसे g से दर्शाते हैं।</p>
+
+<p>पृथ्वी की सतह के पास इसका औसत मान लगभग:</p>
+<div class="formula">
+<div class="big-formula">g = 9.8 m/s²</div>
+</div>
+
+<div class="topic">g का सूत्र कैसे प्राप्त होता है?</div>
+<p>मान लीजिए पृथ्वी का द्रव्यमान M और त्रिज्या R है। पृथ्वी की सतह पर रखी m द्रव्यमान की वस्तु पर गुरुत्वाकर्षण बल:</p>
+<div class="formula">
+F = GMm/R²
+</div>
+
+<p>न्यूटन के दूसरे नियम के अनुसार:</p>
+<div class="formula">
+F = mg
+</div>
+
+<p>दोनों समीकरण बराबर रखने पर:</p>
+<div class="formula">
+GMm/R² = mg
+</div>
+<p>m दोनों तरफ से कट जाएगा। अतः:</p>
+<div class="formula">
+<div class="big-formula">g = GM/R²</div>
+</div>
+
+<div class="teacher">
+<b>इसका महत्वपूर्ण अर्थ:</b><br>
+किसी स्थान पर गुरुत्वीय त्वरण वस्तु के अपने द्रव्यमान पर निर्भर नहीं करता। आदर्श स्थिति में निर्वात में अलग-अलग द्रव्यमान वाली वस्तुएँ समान गुरुत्वीय त्वरण से गिरती हैं।
+</div>
+
+<div class="topic">G और g में अंतर</div>
+<table>
+<tr><th>G</th><th>g</th></tr>
+<tr><td>सार्वत्रिक गुरुत्वाकर्षण नियतांक</td><td>गुरुत्वीय त्वरण</td></tr>
+<tr><td>सभी स्थानों पर नियत</td><td>स्थान के अनुसार बदलता है</td></tr>
+<tr><td>इकाई N m²/kg²</td><td>इकाई m/s²</td></tr>
+<tr><td>मान 6.67 × 10⁻¹¹</td><td>पृथ्वी की सतह पर लगभग 9.8</td></tr>
+</table>
+
+<div class="topic">पृथ्वी पर वस्तु का भार (Weight)</div>
+<p>किसी वस्तु पर पृथ्वी द्वारा लगाया गया गुरुत्वाकर्षण बल उसका भार कहलाता है।</p>
+<div class="formula">
+<div class="big-formula">W = mg</div>
+</div>
+<p>यहाँ m वस्तु का द्रव्यमान और g गुरुत्वीय त्वरण है। भार की SI इकाई न्यूटन (N) है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> 5 kg द्रव्यमान की वस्तु का पृथ्वी पर भार ज्ञात करें। g = 9.8 m/s² लें।<br><br>
+W = mg<br>
+= 5 × 9.8<br>
+<b>उत्तर = 49 N</b>
+</div>
+</section>
+
+<!-- VARIATION -->
+<section id="variation">
+<div class="section">06. ऊँचाई, गहराई और अक्षांश के साथ g में परिवर्तन</div>
+
+<div class="topic">1. ऊँचाई के साथ g में परिवर्तन (Variation with Height)</div>
+<p>जैसे-जैसे हम पृथ्वी की सतह से ऊपर जाते हैं, पृथ्वी के केंद्र से हमारी दूरी बढ़ती जाती है। दूरी बढ़ने के कारण गुरुत्वीय त्वरण कम हो जाता है।</p>
+
+<p>पृथ्वी की सतह से h ऊँचाई पर:</p>
+<div class="formula">
+<div class="big-formula">gₕ = GM/(R+h)²</div>
+</div>
+
+<p>क्योंकि सतह पर g = GM/R² है, इसलिए:</p>
+<div class="formula">
+<div class="big-formula">gₕ = g [R/(R+h)]²</div>
+</div>
+
+<p>जब ऊँचाई h, पृथ्वी की त्रिज्या R की तुलना में बहुत कम हो, तब लगभग:</p>
+<div class="formula">
+<div class="big-formula">gₕ ≈ g(1 - 2h/R)</div>
+</div>
+
+<div class="example">
+<b>समझिए:</b> पहाड़ की चोटी पर g का मान समुद्र तल की तुलना में थोड़ा कम होता है, क्योंकि पृथ्वी के केंद्र से दूरी अधिक होती है।
+</div>
+
+<div class="topic">2. गहराई के साथ g में परिवर्तन (Variation with Depth)</div>
+<p>जब हम पृथ्वी के अंदर जाते हैं, तो गुरुत्वीय त्वरण घटता जाता है। एक समान घनत्व वाली पृथ्वी के आदर्श मॉडल में d गहराई पर:</p>
+<div class="formula">
+<div class="big-formula">gᵈ = g(1 - d/R)</div>
+</div>
+
+<p>यहाँ d पृथ्वी की सतह से गहराई और R पृथ्वी की त्रिज्या है।</p>
+
+<div class="important">
+<b>विशेष स्थिति:</b><br>
+पृथ्वी के केंद्र पर d = R होगा। इसलिए आदर्श मॉडल के अनुसार:
+<br><b>g = 0</b>
+<br>वास्तविक पृथ्वी का घनत्व हर जगह समान नहीं है, इसलिए यह सूत्र एक आदर्शीकृत मॉडल पर आधारित है।
+</div>
+
+<div class="topic">3. अक्षांश के साथ g में परिवर्तन</div>
+<p>पृथ्वी अपने अक्ष पर घूमती है और पूर्ण गोलाकार न होकर ध्रुवों पर कुछ चपटी है। इन कारणों से g का प्रभाव अक्षांश के साथ बदलता है। सामान्यतः ध्रुवों पर g अधिक और भूमध्य रेखा पर कम होता है।</p>
+
+<div class="note">पृथ्वी के घूर्णन के कारण भूमध्य रेखा पर अपकेंद्रीय प्रभाव अधिक होता है। साथ ही पृथ्वी की त्रिज्या भी भूमध्य रेखा पर अधिक है। दोनों कारण प्रभावी गुरुत्वीय त्वरण को कम करते हैं।</div>
+</section>
+
+<!-- POTENTIAL -->
+<section id="potential">
+<div class="section">07. गुरुत्वीय स्थितिज ऊर्जा (Gravitational Potential Energy)</div>
+
+<div class="topic">स्थितिज ऊर्जा क्या है?</div>
+<p>किसी वस्तु में उसकी स्थिति या विन्यास के कारण जो ऊर्जा होती है, उसे स्थितिज ऊर्जा (Potential Energy) कहते हैं। पृथ्वी की सतह के पास किसी वस्तु को ऊपर उठाने पर उसकी गुरुत्वीय स्थितिज ऊर्जा बढ़ती है।</p>
+
+<div class="teacher">
+<b>उदाहरण से समझिए:</b><br>
+यदि आप एक किताब को जमीन से उठाकर मेज पर रखते हैं, तो आपने गुरुत्वाकर्षण बल के विरुद्ध कार्य किया। यह कार्य किताब की गुरुत्वीय स्थितिज ऊर्जा में वृद्धि के रूप में जमा होता है।
+</div>
+
+<div class="topic">पृथ्वी की सतह के पास स्थितिज ऊर्जा</div>
+<p>यदि किसी वस्तु को पृथ्वी की सतह से h ऊँचाई तक उठाया जाए और g लगभग नियत रहे, तो:</p>
+<div class="formula">
+<div class="big-formula">U = mgh</div>
+</div>
+
+<p>यह सूत्र तब उपयोगी है जब ऊँचाई पृथ्वी की त्रिज्या की तुलना में बहुत कम हो।</p>
+
+<div class="topic">सार्वत्रिक गुरुत्वीय स्थितिज ऊर्जा</div>
+<p>जब दो द्रव्यमान m₁ और m₂ के बीच दूरी r हो, तो उनकी गुरुत्वीय स्थितिज ऊर्जा (अनंत दूरी पर शून्य मानकर):</p>
+<div class="formula">
+<div class="big-formula">U = -Gm₁m₂/r</div>
+</div>
+
+<div class="teacher">
+<b>ऊर्जा ऋणात्मक क्यों है?</b><br>
+हम अनंत दूरी पर स्थितिज ऊर्जा को शून्य मानते हैं। दो वस्तुओं को अनंत दूरी से पास लाने पर गुरुत्वाकर्षण बल स्वयं कार्य करता है और स्थितिज ऊर्जा घटती है। इसलिए सीमित दूरी पर स्थितिज ऊर्जा ऋणात्मक होती है।
+</div>
+
+<div class="topic">पृथ्वी से दूरी r पर वस्तु की स्थितिज ऊर्जा</div>
+<div class="formula">
+<div class="big-formula">U = -GMm/r</div>
+</div>
+
+<p>पृथ्वी की सतह पर r = R होगा। इसलिए:</p>
+<div class="formula">U = -GMm/R</div>
+
+<div class="topic">स्थितिज ऊर्जा में परिवर्तन</div>
+<p>किसी वस्तु को r₁ से r₂ तक ले जाने पर स्थितिज ऊर्जा में परिवर्तन:</p>
+<div class="formula">
+<div class="big-formula">ΔU = GMm(1/r₁ - 1/r₂)</div>
+</div>
+
+<p>यहाँ r₁ और r₂ पृथ्वी के केंद्र से मापी गई दूरियाँ हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> 2 kg की वस्तु को पृथ्वी की सतह के पास 5 m ऊपर उठाया जाता है। g = 10 m/s² मानें। ऊर्जा में वृद्धि:<br><br>
+ΔU = mgh<br>
+= 2 × 10 × 5<br>
+<b>उत्तर = 100 J</b>
+</div>
+</section>
+
+<!-- FIELD -->
+<section id="field">
+<div class="section">08. गुरुत्वीय क्षेत्र और गुरुत्वीय विभव</div>
+
+<div class="topic">गुरुत्वीय क्षेत्र (Gravitational Field)</div>
+<p>किसी द्रव्यमान के चारों ओर का वह क्षेत्र जहाँ दूसरा द्रव्यमान गुरुत्वाकर्षण बल अनुभव करता है, गुरुत्वीय क्षेत्र कहलाता है।</p>
+
+<div class="topic">गुरुत्वीय क्षेत्र की तीव्रता (Field Intensity)</div>
+<p>किसी बिंदु पर रखे एकांक परीक्षण द्रव्यमान पर लगने वाले गुरुत्वीय बल को उस बिंदु की गुरुत्वीय क्षेत्र तीव्रता कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">E = F/m</div>
+</div>
+
+<p>बिंदु द्रव्यमान M से r दूरी पर:</p>
+<div class="formula">
+<div class="big-formula">E = GM/r²</div>
+</div>
+<p>इसकी दिशा आकर्षण पैदा करने वाले द्रव्यमान की ओर होती है। इसकी SI इकाई N/kg है।</p>
+
+<div class="topic">गुरुत्वीय विभव (Gravitational Potential)</div>
+<p>किसी बिंदु पर गुरुत्वीय विभव वह कार्य है जो अनंत से एकांक द्रव्यमान को उस बिंदु तक धीरे-धीरे लाने में बाहरी एजेंट द्वारा किया जाता है। इसे स्थितिज ऊर्जा प्रति इकाई द्रव्यमान के रूप में भी समझ सकते हैं।</p>
+<div class="formula">
+<div class="big-formula">V = U/m</div>
+</div>
+
+<p>बिंदु द्रव्यमान M से r दूरी पर:</p>
+<div class="formula">
+<div class="big-formula">V = -GM/r</div>
+</div>
+
+<p>गुरुत्वीय विभव की SI इकाई J/kg है। यह अदिश राशि है।</p>
+
+<div class="topic">गुरुत्वीय क्षेत्र और विभव का अंतर</div>
+<table>
+<tr><th>गुरुत्वीय क्षेत्र तीव्रता</th><th>गुरुत्वीय विभव</th></tr>
+<tr><td>सदिश राशि</td><td>अदिश राशि</td></tr>
+<tr><td>E = F/m</td><td>V = U/m</td></tr>
+<tr><td>इकाई N/kg</td><td>इकाई J/kg</td></tr>
+<tr><td>दिशा होती है</td><td>दिशा नहीं होती</td></tr>
+</table>
+</section>
+
+<!-- ESCAPE -->
+<section id="escape">
+<div class="section">09. पलायन वेग (Escape Velocity)</div>
+
+<div class="topic">पलायन वेग की परिभाषा</div>
+<p>किसी ग्रह की सतह से किसी वस्तु को इतनी न्यूनतम प्रारंभिक चाल देना कि वह बिना अतिरिक्त ऊर्जा दिए उस ग्रह के गुरुत्वीय प्रभाव से बहुत दूर जा सके, पलायन वेग कहलाता है।</p>
+
+<div class="teacher">
+<b>आसान भाषा में:</b><br>
+पृथ्वी किसी वस्तु को अपनी ओर खींचती है। यदि वस्तु को पर्याप्त प्रारंभिक वेग दिया जाए, तो वह पृथ्वी के गुरुत्वीय आकर्षण से बाहर जा सकती है। इसी न्यूनतम प्रारंभिक चाल को पलायन वेग कहते हैं।
+</div>
+
+<div class="topic">पलायन वेग का सूत्र</div>
+<p>ऊर्जा संरक्षण के सिद्धांत से, पृथ्वी की सतह पर वस्तु की कुल ऊर्जा:</p>
+<div class="formula">
+E = ½mv² - GMm/R
+</div>
+
+<p>न्यूनतम पलायन की स्थिति में अनंत दूरी पर वस्तु की अंतिम चाल शून्य के निकट होती है और कुल ऊर्जा शून्य होती है। अतः:</p>
+<div class="formula">
+½mve² - GMm/R = 0
+</div>
+
+<p>इससे:</p>
+<div class="formula">
+<div class="big-formula">ve = √(2GM/R)</div>
+</div>
+
+<p>क्योंकि g = GM/R², इसलिए:</p>
+<div class="formula">
+<div class="big-formula">ve = √(2gR)</div>
+</div>
+
+<p>पृथ्वी की सतह से पलायन वेग लगभग 11.2 km/s है।</p>
+
+<div class="topic">पलायन वेग की विशेषताएँ</div>
+<ul>
+<li>यह वस्तु के द्रव्यमान पर निर्भर नहीं करता, यदि वायु प्रतिरोध को नजरअंदाज करें।</li>
+<li>यह ग्रह के द्रव्यमान और त्रिज्या पर निर्भर करता है।</li>
+<li>पृथ्वी के लिए इसका मान लगभग 11.2 km/s है।</li>
+<li>वायु प्रतिरोध होने पर वास्तविक स्थिति अधिक जटिल हो जाती है।</li>
+</ul>
+
+<div class="warning">
+<b>ध्यान दें:</b> पलायन वेग और कक्षीय वेग अलग-अलग हैं। कक्षीय वेग किसी कक्षा में बने रहने के लिए होता है, जबकि पलायन वेग गुरुत्वीय बंधन से निकलने की न्यूनतम चाल है।
+</div>
+</section>
+
+<!-- SATELLITE -->
+<section id="satellite">
+<div class="section">10. कृत्रिम उपग्रह और कक्षीय वेग (Satellites and Orbital Velocity)</div>
+
+<div class="topic">उपग्रह क्या है?</div>
+<p>जो वस्तु किसी ग्रह के चारों ओर उसकी गुरुत्वाकर्षण शक्ति के कारण परिक्रमा करती है, उसे उपग्रह कहते हैं। चंद्रमा पृथ्वी का प्राकृतिक उपग्रह है। मनुष्य द्वारा बनाए गए उपग्रह कृत्रिम उपग्रह कहलाते हैं।</p>
+
+<div class="topic">कृत्रिम उपग्रह (Artificial Satellite)</div>
+<p>वैज्ञानिकों द्वारा पृथ्वी या अन्य ग्रहों के चारों ओर स्थापित किए गए उपग्रह कृत्रिम उपग्रह कहलाते हैं। इनका उपयोग संचार, मौसम की जानकारी, नेविगेशन, पृथ्वी का अध्ययन और वैज्ञानिक अनुसंधान में किया जाता है।</p>
+
+<div class="topic">उपग्रह पृथ्वी के चारों ओर कैसे घूमता है?</div>
+<p>जब उपग्रह वृत्ताकार कक्षा में घूमता है, तो पृथ्वी का गुरुत्वाकर्षण बल आवश्यक अभिकेंद्रीय बल प्रदान करता है। यही बल उपग्रह को कक्षा में बनाए रखता है।</p>
+
+<div class="formula">
+GMm/r² = mv²/r
+</div>
+
+<p>m और r को सरल करने पर कक्षीय वेग:</p>
+<div class="formula">
+<div class="big-formula">v₀ = √(GM/r)</div>
+</div>
+
+<p>यहाँ r पृथ्वी के केंद्र से उपग्रह की दूरी है। यदि उपग्रह पृथ्वी की सतह से h ऊँचाई पर है, तो r = R + h होगा।</p>
+<div class="formula">
+<div class="big-formula">v₀ = √[GM/(R+h)]</div>
+</div>
+
+<div class="topic">पृथ्वी की सतह के पास कक्षीय वेग</div>
+<p>यदि उपग्रह पृथ्वी की सतह के बहुत पास वृत्ताकार कक्षा में हो, तो:</p>
+<div class="formula">
+<div class="big-formula">v₀ = √(gR)</div>
+</div>
+<p>पृथ्वी के पास इसका आदर्श मान लगभग 7.9 km/s है।</p>
+
+<div class="topic">उपग्रह का आवर्तकाल (Time Period)</div>
+<p>उपग्रह को एक पूरा चक्कर लगाने में जितना समय लगता है, उसे उसका आवर्तकाल कहते हैं।</p>
+<div class="formula">
+T = 2πr/v₀
+</div>
+<p>कक्षीय वेग का सूत्र रखने पर:</p>
+<div class="formula">
+<div class="big-formula">T = 2π√(r³/GM)</div>
+</div>
+
+<p>इससे:</p>
+<div class="formula">
+<div class="big-formula">T² = (4π²/GM)r³</div>
+</div>
+
+<p>यह केप्लर के तीसरे नियम के अनुरूप है।</p>
+
+<div class="topic">कक्षीय वेग और पलायन वेग का संबंध</div>
+<p>किसी ग्रह की सतह के पास आदर्श वृत्ताकार कक्षा के लिए:</p>
+<div class="formula">
+<div class="big-formula">ve = √2 v₀</div>
+</div>
+<p>अर्थात पलायन वेग, सतह के पास कक्षीय वेग का √2 गुना होता है।</p>
+</section>
+
+<!-- ENERGY -->
+<section id="energy">
+<div class="section">11. उपग्रह की ऊर्जा (Energy of a Satellite)</div>
+
+<div class="topic">उपग्रह की गतिज ऊर्जा</div>
+<p>वृत्ताकार कक्षा में उपग्रह का वेग v₀ = √(GM/r) होता है। इसलिए उसकी गतिज ऊर्जा:</p>
+<div class="formula">
+K = ½mv₀²<br>
+<div class="big-formula">K = GMm/(2r)</div>
+</div>
+
+<div class="topic">उपग्रह की स्थितिज ऊर्जा</div>
+<p>पृथ्वी के केंद्र से r दूरी पर उपग्रह की गुरुत्वीय स्थितिज ऊर्जा:</p>
+<div class="formula">
+<div class="big-formula">U = -GMm/r</div>
+</div>
+
+<div class="topic">उपग्रह की कुल यांत्रिक ऊर्जा</div>
+<p>कुल ऊर्जा = गतिज ऊर्जा + स्थितिज ऊर्जा।</p>
+<div class="formula">
+E = K + U<br>
+E = GMm/(2r) - GMm/r<br>
+<div class="big-formula">E = -GMm/(2r)</div>
+</div>
+
+<div class="teacher">
+<b>इस ऋणात्मक ऊर्जा का अर्थ:</b><br>
+उपग्रह पृथ्वी के गुरुत्वीय क्षेत्र से बँधा हुआ है। उसे अनंत दूरी तक ले जाने के लिए अतिरिक्त ऊर्जा देनी पड़ेगी। इसलिए उसकी कुल यांत्रिक ऊर्जा ऋणात्मक होती है।
+</div>
+
+<div class="topic">ऊँचाई बढ़ने पर ऊर्जा में परिवर्तन</div>
+<p>वृत्ताकार कक्षा में r बढ़ने पर उपग्रह की गतिज ऊर्जा का परिमाण घटता है। उसकी स्थितिज ऊर्जा कम ऋणात्मक होती जाती है और कुल ऊर्जा बढ़ती है यानी शून्य के निकट पहुँचती है।</p>
+
+<table>
+<tr><th>ऊर्जा</th><th>वृत्ताकार कक्षा में सूत्र</th></tr>
+<tr><td>गतिज ऊर्जा</td><td>K = GMm/2r</td></tr>
+<tr><td>स्थितिज ऊर्जा</td><td>U = -GMm/r</td></tr>
+<tr><td>कुल ऊर्जा</td><td>E = -GMm/2r</td></tr>
+</table>
+</section>
+
+<!-- GEO -->
+<section id="geo">
+<div class="section">12. भू-स्थिर उपग्रह (Geostationary Satellite)</div>
+
+<div class="topic">भू-स्थिर उपग्रह क्या है?</div>
+<p>ऐसा कृत्रिम उपग्रह जो पृथ्वी के भूमध्य रेखीय तल में पश्चिम से पूर्व दिशा में पृथ्वी के घूर्णन के समान कोणीय वेग से घूमता है और पृथ्वी पर स्थित पर्यवेक्षक को आकाश में लगभग एक ही स्थान पर स्थिर दिखाई देता है, भू-स्थिर उपग्रह कहलाता है।</p>
+
+<div class="topic">भू-स्थिर उपग्रह की विशेषताएँ</div>
+<ul>
+<li>यह पृथ्वी के भूमध्य रेखीय तल में घूमता है।</li>
+<li>यह पृथ्वी के घूर्णन की दिशा में परिक्रमा करता है।</li>
+<li>इसका आवर्तकाल एक नाक्षत्र दिन के लगभग बराबर होता है (लगभग 23 घंटे 56 मिनट)।</li>
+<li>यह पृथ्वी से देखने पर लगभग स्थिर दिखाई देता है।</li>
+<li>इसका उपयोग संचार और प्रसारण में किया जाता है।</li>
+</ul>
+
+<div class="topic">भू-स्थिर उपग्रह की ऊँचाई</div>
+<p>पृथ्वी की सतह से इसकी ऊँचाई लगभग 35,786 km होती है। यह पृथ्वी के केंद्र से लगभग 42,164 km की दूरी पर होता है।</p>
+
+<div class="topic">उपग्रहों के उपयोग</div>
+<ul>
+<li>दूरसंचार और टीवी प्रसारण।</li>
+<li>मौसम का अध्ययन और पूर्वानुमान।</li>
+<li>नेविगेशन और स्थान निर्धारण।</li>
+<li>पृथ्वी की सतह और पर्यावरण का अध्ययन।</li>
+<li>वैज्ञानिक अनुसंधान।</li>
+</ul>
+
+<div class="note">सभी कृत्रिम उपग्रह भू-स्थिर नहीं होते। अनेक उपग्रह अलग-अलग ऊँचाई और झुकाव वाली कक्षाओं में घूमते हैं।</div>
+</section>
+
+<!-- WEIGHTLESS -->
+<section id="weightless">
+<div class="section">13. भारहीनता (Weightlessness)</div>
+
+<div class="topic">भारहीनता क्या है?</div>
+<p>जब किसी वस्तु का प्रत्यक्ष या आभासी भार शून्य महसूस होता है, तो उस अवस्था को भारहीनता कहते हैं। भारहीनता का अर्थ यह नहीं है कि वस्तु पर गुरुत्वाकर्षण बल बिल्कुल नहीं लग रहा है।</p>
+
+<div class="teacher">
+<b>अंतर समझिए:</b><br>
+लिफ्ट या उपग्रह में भारहीनता महसूस होने का कारण यह हो सकता है कि वस्तु और उसके आसपास का आधार दोनों एक साथ मुक्त पतन कर रहे हों। इसलिए आधार वस्तु पर सामान्य प्रतिक्रिया बल नहीं लगाता या उसका मान शून्य हो जाता है।
+</div>
+
+<div class="topic">उपग्रह में भारहीनता क्यों होती है?</div>
+<p>पृथ्वी के चारों ओर घूमता उपग्रह और उसके अंदर मौजूद वस्तुएँ दोनों लगातार पृथ्वी की ओर मुक्त पतन की अवस्था में होते हैं। उपग्रह की आगे की गति के कारण वह पृथ्वी से टकराने के बजाय उसकी परिक्रमा करता रहता है।</p>
+
+<p>उपग्रह के अंदर वस्तुओं पर गुरुत्वाकर्षण बल लगता रहता है, लेकिन वे आधार पर सामान्य प्रतिक्रिया बल नहीं डालतीं। इसलिए उन्हें भारहीनता महसूस होती है।</p>
+
+<div class="topic">आभासी भार (Apparent Weight)</div>
+<p>किसी आधार द्वारा वस्तु पर लगाए गए अभिलंब प्रतिक्रिया बल (Normal Reaction) को कई स्थितियों में आभासी भार माना जाता है। मुक्त पतन में यह शून्य हो सकता है।</p>
+
+<div class="important">
+<b>परीक्षा के लिए याद रखें:</b><br>
+भारहीनता का अर्थ गुरुत्वाकर्षण का समाप्त हो जाना नहीं है। इसका संबंध आभासी भार या सामान्य प्रतिक्रिया बल के शून्य होने से है।
+</div>
+</section>
+
+<!-- NUMERICAL -->
+<section id="numerical">
+<div class="section">14. हल किए हुए संख्यात्मक प्रश्न (Solved Numericals)</div>
+
+<div class="topic">प्रश्न 1: गुरुत्वाकर्षण बल</div>
+<p>दो वस्तुओं के द्रव्यमान 2 kg और 3 kg हैं। उनके केंद्रों के बीच दूरी 2 m है। G = 6.67 × 10⁻¹¹ N m²/kg² लें। बल ज्ञात करें।</p>
+<div class="example">
+F = Gm₁m₂/r²<br>
+= (6.67 × 10⁻¹¹ × 2 × 3)/2²<br>
+= (6.67 × 10⁻¹¹ × 6)/4<br>
+<b>उत्तर = 1.0005 × 10⁻¹⁰ N</b>
+</div>
+
+<div class="topic">प्रश्न 2: पृथ्वी की सतह पर भार</div>
+<p>10 kg द्रव्यमान की वस्तु का भार ज्ञात करें। g = 9.8 m/s²।</p>
+<div class="example">
+W = mg<br>
+= 10 × 9.8<br>
+<b>उत्तर = 98 N</b>
+</div>
+
+<div class="topic">प्रश्न 3: ऊँचाई पर g</div>
+<p>किसी ग्रह की त्रिज्या R है। उसकी सतह से R ऊँचाई पर गुरुत्वीय त्वरण ज्ञात करें।</p>
+<div class="example">
+gₕ = g[R/(R+h)]²<br>
+h = R रखने पर:<br>
+gₕ = g[R/(2R)]²<br>
+= g/4<br>
+<b>उत्तर = g/4</b>
+</div>
+
+<div class="topic">प्रश्न 4: पृथ्वी की सतह के पास स्थितिज ऊर्जा में वृद्धि</div>
+<p>2 kg वस्तु को 10 m ऊँचाई तक उठाया गया। g = 10 m/s² लें।</p>
+<div class="example">
+ΔU = mgh<br>
+= 2 × 10 × 10<br>
+<b>उत्तर = 200 J</b>
+</div>
+
+<div class="topic">प्रश्न 5: पलायन वेग और कक्षीय वेग</div>
+<p>किसी ग्रह की सतह के पास कक्षीय वेग 5 km/s है। पलायन वेग ज्ञात करें।</p>
+<div class="example">
+ve = √2 v₀<br>
+= 1.414 × 5<br>
+<b>उत्तर ≈ 7.07 km/s</b>
+</div>
+
+<div class="topic">प्रश्न 6: उपग्रह की गतिज ऊर्जा</div>
+<p>एक उपग्रह का द्रव्यमान m और कक्षा की त्रिज्या r है। उसकी गतिज ऊर्जा का सूत्र लिखें।</p>
+<div class="example">
+v₀² = GM/r<br>
+K = ½mv₀²<br>
+<b>उत्तर: K = GMm/(2r)</b>
+</div>
+
+<div class="topic">प्रश्न 7: गुरुत्वीय विभव</div>
+<p>किसी ग्रह का द्रव्यमान M है। उसके केंद्र से r दूरी पर गुरुत्वीय विभव ज्ञात करें।</p>
+<div class="example">
+V = U/m<br>
+<b>उत्तर: V = -GM/r</b>
+</div>
+
+<div class="topic">प्रश्न 8: गहराई पर g</div>
+<p>एक समान घनत्व वाली पृथ्वी के आदर्श मॉडल में पृथ्वी की सतह से R/2 गहराई पर g कितना होगा?</p>
+<div class="example">
+gᵈ = g(1 - d/R)<br>
+d = R/2 रखने पर:<br>
+gᵈ = g(1 - 1/2)<br>
+<b>उत्तर = g/2</b>
+</div>
+
+<div class="topic">प्रश्न 9: ग्रह का आवर्तकाल</div>
+<p>किसी वृत्ताकार कक्षा में उपग्रह की त्रिज्या r है। उसका आवर्तकाल किस सूत्र से मिलेगा?</p>
+<div class="example">
+कक्षीय आवर्तकाल:<br>
+<b>T = 2π√(r³/GM)</b>
+</div>
+
+<div class="topic">प्रश्न 10: उपग्रह की कुल ऊर्जा</div>
+<p>वृत्ताकार कक्षा में उपग्रह की गतिज ऊर्जा K है। उसकी कुल यांत्रिक ऊर्जा ज्ञात करें।</p>
+<div class="example">
+K = GMm/(2r)<br>
+E = -GMm/(2r)<br>
+इसलिए:<br>
+<b>उत्तर = E = -K</b>
+</div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+<div class="section">15. त्वरित पुनरावृत्ति (Quick Revision)</div>
+
+<table>
+<tr><th>विषय</th><th>महत्वपूर्ण सूत्र / तथ्य</th></tr>
+<tr><td>न्यूटन का गुरुत्वाकर्षण नियम</td><td>F = Gm₁m₂/r²</td></tr>
+<tr><td>G का मान</td><td>6.67 × 10⁻¹¹ N m²/kg²</td></tr>
+<tr><td>केप्लर का तीसरा नियम</td><td>T² ∝ a³</td></tr>
+<tr><td>गुरुत्वीय त्वरण</td><td>g = GM/R²</td></tr>
+<tr><td>वस्तु का भार</td><td>W = mg</td></tr>
+<tr><td>ऊँचाई पर g</td><td>gₕ = g[R/(R+h)]²</td></tr>
+<tr><td>कम ऊँचाई पर लगभग</td><td>gₕ ≈ g(1 - 2h/R)</td></tr>
+<tr><td>गहराई पर g</td><td>gᵈ = g(1 - d/R)</td></tr>
+<tr><td>पृथ्वी के पास स्थितिज ऊर्जा</td><td>U = mgh</td></tr>
+<tr><td>सार्वत्रिक स्थितिज ऊर्जा</td><td>U = -GMm/r</td></tr>
+<tr><td>गुरुत्वीय क्षेत्र तीव्रता</td><td>E = GM/r²</td></tr>
+<tr><td>गुरुत्वीय विभव</td><td>V = -GM/r</td></tr>
+<tr><td>पलायन वेग</td><td>ve = √(2GM/R) = √(2gR)</td></tr>
+<tr><td>कक्षीय वेग</td><td>v₀ = √(GM/r)</td></tr>
+<tr><td>कक्षीय आवर्तकाल</td><td>T = 2π√(r³/GM)</td></tr>
+<tr><td>कुल कक्षीय ऊर्जा</td><td>E = -GMm/(2r)</td></tr>
+</table>
+
+<div class="important">
+<b>अध्याय के सबसे महत्वपूर्ण तथ्य:</b>
+<ul>
+<li>प्रत्येक द्रव्यमान दूसरी वस्तु को आकर्षित करता है।</li>
+<li>G सार्वत्रिक नियतांक है, जबकि g स्थान के अनुसार बदलता है।</li>
+<li>पृथ्वी की सतह के पास g लगभग 9.8 m/s² है।</li>
+<li>पृथ्वी के केंद्र पर आदर्श मॉडल में g शून्य होता है।</li>
+<li>पृथ्वी का पलायन वेग लगभग 11.2 km/s है।</li>
+<li>पृथ्वी की सतह के पास कक्षीय वेग लगभग 7.9 km/s है।</li>
+<li>उपग्रह में भारहीनता का अर्थ गुरुत्वाकर्षण का शून्य होना नहीं है।</li>
+</ul>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="section">16. अभ्यास प्रश्न – 10 MCQ Quiz</div>
+<p>अब अपने ज्ञान की जाँच कीजिए। प्रत्येक प्रश्न में एक सही विकल्प चुनें। सही उत्तर हरा और गलत उत्तर लाल दिखाई देगा। उत्तर के साथ उसका स्पष्टीकरण भी मिलेगा।</p>
+
+<div id="quizArea">
+
+<div class="quiz-question" data-answer="1">
+<h4>Q1. न्यूटन के सार्वत्रिक गुरुत्वाकर्षण नियम का सही सूत्र कौन-सा है?</h4>
+<button class="option" onclick="answer(this,0)">A. F = Gm₁m₂/r</button>
+<button class="option" onclick="answer(this,1)">B. F = Gm₁m₂/r²</button>
+<button class="option" onclick="answer(this,2)">C. F = ma²</button>
+<button class="option" onclick="answer(this,3)">D. F = mv</button>
+<div class="explanation">सही उत्तर B है। गुरुत्वाकर्षण बल दोनों द्रव्यमानों के गुणनफल के समानुपाती और दूरी के वर्ग के व्युत्क्रमानुपाती होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q2. सार्वत्रिक गुरुत्वाकर्षण नियतांक G का SI मात्रक क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. N/kg</button>
+<button class="option" onclick="answer(this,1)">B. kg m/s</button>
+<button class="option" onclick="answer(this,2)">C. N m²/kg²</button>
+<button class="option" onclick="answer(this,3)">D. m/s²</button>
+<div class="explanation">सही उत्तर C है। G का SI मात्रक N m²/kg² है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q3. केप्लर के तीसरे नियम के अनुसार कौन-सा संबंध सही है?</h4>
+<button class="option" onclick="answer(this,0)">A. T² ∝ a³</button>
+<button class="option" onclick="answer(this,1)">B. T ∝ a²</button>
+<button class="option" onclick="answer(this,2)">C. T² ∝ a</button>
+<button class="option" onclick="answer(this,3)">D. T³ ∝ a²</button>
+<div class="explanation">सही उत्तर A है। ग्रह के परिक्रमण काल का वर्ग उसकी कक्षा के अर्ध-दीर्घ-अक्ष के घन के समानुपाती होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q4. पृथ्वी की सतह पर गुरुत्वीय त्वरण का लगभग मान कितना है?</h4>
+<button class="option" onclick="answer(this,0)">A. 2.8 m/s²</button>
+<button class="option" onclick="answer(this,1)">B. 5.6 m/s²</button>
+<button class="option" onclick="answer(this,2)">C. 15.8 m/s²</button>
+<button class="option" onclick="answer(this,3)">D. 9.8 m/s²</button>
+<div class="explanation">सही उत्तर D है। पृथ्वी की सतह के पास g का औसत मान लगभग 9.8 m/s² है।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q5. पृथ्वी की सतह से ऊँचाई बढ़ाने पर g का मान सामान्यतः क्या होता है?</h4>
+<button class="option" onclick="answer(this,0)">A. बढ़ता है</button>
+<button class="option" onclick="answer(this,1)">B. घटता है</button>
+<button class="option" onclick="answer(this,2)">C. हमेशा समान रहता है</button>
+<button class="option" onclick="answer(this,3)">D. अनंत हो जाता है</button>
+<div class="explanation">सही उत्तर B है। ऊँचाई बढ़ने पर पृथ्वी के केंद्र से दूरी बढ़ती है और गुरुत्वीय त्वरण घटता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q6. पृथ्वी के केंद्र पर गुरुत्वीय त्वरण का आदर्श मान कितना होता है?</h4>
+<button class="option" onclick="answer(this,0)">A. 9.8 m/s²</button>
+<button class="option" onclick="answer(this,1)">B. 4.9 m/s²</button>
+<button class="option" onclick="answer(this,2)">C. शून्य</button>
+<button class="option" onclick="answer(this,3)">D. अनंत</button>
+<div class="explanation">सही उत्तर C है। आदर्श गोलाकार सममित पृथ्वी के केंद्र पर सभी दिशाओं से गुरुत्वीय प्रभाव संतुलित हो जाता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q7. पृथ्वी की सतह के पास पलायन वेग लगभग कितना है?</h4>
+<button class="option" onclick="answer(this,0)">A. 11.2 km/s</button>
+<button class="option" onclick="answer(this,1)">B. 7.9 km/s</button>
+<button class="option" onclick="answer(this,2)">C. 3.2 km/s</button>
+<button class="option" onclick="answer(this,3)">D. 9.8 km/s</button>
+<div class="explanation">सही उत्तर A है। पृथ्वी की सतह से पलायन वेग लगभग 11.2 km/s है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q8. वृत्ताकार कक्षा में उपग्रह का कक्षीय वेग किसके बराबर है?</h4>
+<button class="option" onclick="answer(this,0)">A. √(2GM/r)</button>
+<button class="option" onclick="answer(this,1)">B. GM/r</button>
+<button class="option" onclick="answer(this,2)">C. GM/r²</button>
+<button class="option" onclick="answer(this,3)">D. √(GM/r)</button>
+<div class="explanation">सही उत्तर D है। वृत्ताकार कक्षा में कक्षीय वेग v₀ = √(GM/r) होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q9. वृत्ताकार कक्षा में उपग्रह की कुल यांत्रिक ऊर्जा कैसी होती है?</h4>
+<button class="option" onclick="answer(this,0)">A. हमेशा धनात्मक</button>
+<button class="option" onclick="answer(this,1)">B. ऋणात्मक</button>
+<button class="option" onclick="answer(this,2)">C. हमेशा शून्य</button>
+<button class="option" onclick="answer(this,3)">D. अनंत</button>
+<div class="explanation">सही उत्तर B है। वृत्ताकार कक्षा में कुल ऊर्जा E = -GMm/(2r) होती है, इसलिए यह ऋणात्मक होती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q10. उपग्रह में भारहीनता का मुख्य कारण क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. वहाँ गुरुत्वाकर्षण बिल्कुल नहीं होता</button>
+<button class="option" onclick="answer(this,1)">B. उपग्रह का द्रव्यमान शून्य होता है</button>
+<button class="option" onclick="answer(this,2)">C. उपग्रह और उसके अंदर की वस्तुएँ मुक्त पतन में होते हैं</button>
+<button class="option" onclick="answer(this,3)">D. वहाँ समय रुक जाता है</button>
+<div class="explanation">सही उत्तर C है। उपग्रह और उसके अंदर की वस्तुएँ एक साथ मुक्त पतन में होती हैं, इसलिए वस्तुओं का आभासी भार शून्य महसूस होता है।</div>
+</div>
+
+</div>
+
+<div class="quiz-result" id="quizResult"></div>
+<div class="quiz-controls">
+<button class="action-btn" onclick="showResult()">अपना परिणाम देखें</button>
+<button class="action-btn" onclick="restartQuiz()">दोबारा टेस्ट दें</button>
+</div>
+</section>
+
+<div class="chapter-navigation">
+<a href="physics11chapter7.html">⬅ Previous Chapter</a>
+<a href="physics11.html">🏠 Home</a>
+<a href="physics11chapter9.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+<h3>NRT Study Zone</h3>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Class 11 Physics | Chapter 08</p>
+<p>पढ़ो, समझो और सफलता की ओर बढ़ो।</p>
+</footer>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-topic").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+let score=0;
+let attempted=0;
+
+function answer(button,selected){
+ const question=button.closest(".quiz-question");
+ if(question.dataset.done==="yes") return;
+
+ question.dataset.done="yes";
+ attempted++;
+
+ const correct=Number(question.dataset.answer);
+ const options=question.querySelectorAll(".option");
+
+ options.forEach(function(option,index){
+  option.disabled=true;
+  if(index===correct){
+   option.classList.add("correct");
+  }
+ });
+
+ if(selected===correct){
+  score++;
+ }else{
+  button.classList.add("wrong");
+ }
+
+ question.querySelector(".explanation").style.display="block";
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+ result.innerHTML="प्रयास किए गए प्रश्न: "+attempted+" / 10 | सही उत्तर: "+score;
+}
+
+function showResult(){
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+
+ let message="आपने "+attempted+" प्रश्न हल किए हैं।";
+
+ if(attempted===10){
+  message="टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+  if(score>=8) message+=" — बहुत शानदार!";
+  else if(score>=5) message+=" — अच्छा प्रयास, दोबारा अभ्यास करें।";
+  else message+=" — नोट्स फिर से पढ़कर प्रयास करें।";
+ }
+
+ result.innerHTML=message;
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(function(question){
+  question.dataset.done="no";
+
+  question.querySelectorAll(".option").forEach(function(option){
+   option.disabled=false;
+   option.classList.remove("correct","wrong");
+  });
+
+  question.querySelector(".explanation").style.display="none";
+ });
+
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.innerHTML="";
+}
+</script>
+
+</body>
+</html>

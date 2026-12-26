@@ -1,0 +1,1098 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 Motion in a Straight Line | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#263238;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+    color:white;
+    padding:28px 15px;
+    text-align:center;
+}
+
+header h1{font-size:25px}
+header p{margin-top:7px;font-size:14px}
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#102a71;
+    padding:10px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    gap:10px;
+}
+
+.menu-btn{
+    border:0;
+    background:#ffca28;
+    color:#102a71;
+    font-size:25px;
+    border-radius:8px;
+    padding:2px 13px;
+    cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-300px;
+    width:280px;
+    height:100%;
+    background:white;
+    z-index:200;
+    padding:20px;
+    overflow-y:auto;
+    box-shadow:3px 0 15px #0003;
+    transition:.3s;
+}
+
+.sidebar.show{left:0}
+
+.sidebar h2{
+    color:#123b75;
+    margin:35px 0 15px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:#173b69;
+    padding:11px;
+    border-bottom:1px solid #e5e7eb;
+    border-radius:6px;
+}
+
+.sidebar a:hover{
+    background:#e0f2fe;
+    color:#075985;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:18px;
+}
+
+.module-title{
+    background:linear-gradient(100deg,#ff9800,#ffca28);
+    color:#402500;
+    padding:17px;
+    text-align:center;
+    border-radius:10px;
+    margin:18px 0;
+    font-size:22px;
+}
+
+.section-title{
+    background:#ffb74d;
+    color:#4e2b00;
+    padding:11px 14px;
+    border-radius:7px;
+    margin:25px 0 13px;
+    font-size:19px;
+}
+
+.topic-title{
+    background:#b9e9c5;
+    color:#14532d;
+    padding:9px 13px;
+    border-left:5px solid #16a34a;
+    border-radius:5px;
+    margin:18px 0 9px;
+    font-size:17px;
+}
+
+.note,.example,.formula,.important,.warning{
+    padding:14px;
+    margin:12px 0;
+    border-radius:8px;
+}
+
+.note{
+    background:#e3f2fd;
+    border-left:5px solid #2196f3;
+}
+
+.example{
+    background:#fff3e0;
+    border-left:5px solid #ff9800;
+}
+
+.formula{
+    background:#e8f5e9;
+    border-left:5px solid #2e9d50;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.important{
+    background:#f3e5f5;
+    border-left:5px solid #9c27b0;
+}
+
+.warning{
+    background:#ffebee;
+    border-left:5px solid #e53935;
+}
+
+p{margin:8px 0}
+ul,ol{padding-left:25px;margin:10px 0}
+li{margin:6px 0}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    background:white;
+}
+
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#dbeafe;
+    color:#123b75;
+}
+
+.graph-box{
+    background:white;
+    border:1px solid #cbd5e1;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+    overflow-x:auto;
+}
+
+.graph-box svg{
+    width:100%;
+    min-width:280px;
+    height:auto;
+    display:block;
+}
+
+.graph-caption{
+    text-align:center;
+    color:#475569;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:32px 0;
+}
+
+.chapter-navigation a{
+    text-decoration:none;
+    color:white;
+    padding:12px 17px;
+    border-radius:9px;
+    font-weight:bold;
+    text-align:center;
+    flex:1;
+    min-width:130px;
+    box-shadow:0 3px 8px #0002;
+    transition:.2s;
+}
+
+.chapter-navigation a:hover{
+    transform:translateY(-3px);
+    filter:brightness(.93);
+}
+
+.btn-back{background:linear-gradient(120deg,#64748b,#475569)}
+.btn-home{background:linear-gradient(120deg,#7c3aed,#a855f7)}
+.btn-next{background:linear-gradient(120deg,#059669,#16a34a)}
+
+footer{
+    background:#102a71;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:20px}
+    .container{padding:12px}
+    .module-title{font-size:19px}
+    .section-title{font-size:17px}
+    table{font-size:13px}
+    .topbar b{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Class 11 Physics – Complete Self Study Notes</h1>
+    <p>कक्षा 11 भौतिक विज्ञान | Hindi + English</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="topbar">
+    <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    <b>Chapter 02 – Motion in a Straight Line</b>
+    <a href="physics11.html" style="color:white;text-decoration:none">Home</a>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <h2>☰ Chapter Navigation</h2>
+    <a href="#intro" onclick="toggleMenu()">Introduction</a>
+    <a href="#reference" onclick="toggleMenu()">Reference Frame</a>
+    <a href="#position" onclick="toggleMenu()">Position and Displacement</a>
+    <a href="#distance" onclick="toggleMenu()">Distance and Displacement</a>
+    <a href="#speed" onclick="toggleMenu()">Speed and Velocity</a>
+    <a href="#acceleration" onclick="toggleMenu()">Acceleration</a>
+    <a href="#graphs" onclick="toggleMenu()">Motion Graphs</a>
+    <a href="#equations" onclick="toggleMenu()">Equations of Motion</a>
+    <a href="#relative" onclick="toggleMenu()">Relative Velocity</a>
+    <a href="#freefall" onclick="toggleMenu()">Free Fall</a>
+    <a href="#numericals" onclick="toggleMenu()">Solved Numericals</a>
+    <a href="#summary" onclick="toggleMenu()">Chapter Summary</a>
+</nav>
+
+<div class="container">
+
+<div class="module-title" id="intro">
+    Chapter 2: Motion in a Straight Line<br>
+    <small>सरल रेखा में गति</small>
+</div>
+
+<div class="note">
+    <b>इस अध्याय में हम क्या सीखेंगे?</b>
+    <p>इस अध्याय में हम जानेंगे कि कोई वस्तु कब गति में होती है, उसकी स्थिति और विस्थापन कैसे ज्ञात करते हैं, चाल और वेग में क्या अंतर है, त्वरण क्या होता है तथा गति के ग्राफ और समीकरणों का उपयोग कैसे किया जाता है।</p>
+    <p>इस अध्याय को समझने के लिए सबसे पहले दिशा, दूरी, समय और गति की बुनियादी समझ आवश्यक है।</p>
+</div>
+
+<h2 class="section-title">1. Motion – गति का परिचय</h2>
+
+<p><b>Motion (गति):</b> जब कोई वस्तु समय के साथ किसी संदर्भ वस्तु या संदर्भ बिंदु के सापेक्ष अपनी स्थिति बदलती है, तो कहा जाता है कि वह वस्तु गति में है।</p>
+
+<p>सरल शब्दों में, यदि कोई वस्तु अपनी जगह बदलती है, तो वह गति कर रही है। लेकिन किसी वस्तु की गति का निर्णय हमेशा किसी संदर्भ बिंदु के आधार पर किया जाता है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <ul>
+        <li>सड़क पर चलती कार गति में है।</li>
+        <li>चलती ट्रेन में बैठा यात्री ट्रेन के सापेक्ष विराम में है।</li>
+        <li>वही यात्री प्लेटफॉर्म पर खड़े व्यक्ति के सापेक्ष गति में है।</li>
+    </ul>
+</div>
+
+<h3 class="topic-title">1.1 Rest – विराम</h3>
+
+<p>जब कोई वस्तु किसी संदर्भ बिंदु के सापेक्ष समय के साथ अपनी स्थिति नहीं बदलती, तो वह विराम में कहलाती है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b> मेज पर रखी पुस्तक मेज के सापेक्ष विराम में है। लेकिन पृथ्वी के सूर्य के चारों ओर घूमने के कारण वह सूर्य के सापेक्ष स्थिर नहीं है।
+</div>
+
+<div class="important">
+    <b>महत्वपूर्ण बात:</b>
+    <p>विराम और गति सापेक्ष (Relative) होते हैं। एक वस्तु एक संदर्भ में विराम में और दूसरे संदर्भ में गति में हो सकती है।</p>
+</div>
+
+<h2 class="section-title" id="reference">2. Frame of Reference – निर्देश तंत्र</h2>
+
+<p>किसी वस्तु की स्थिति और गति का वर्णन करने के लिए जिस संदर्भ बिंदु, निर्देशांक प्रणाली और समय मापन का उपयोग किया जाता है, उसे Frame of Reference कहते हैं।</p>
+
+<p>गति का अध्ययन करने के लिए हमें यह बताना जरूरी होता है कि वस्तु कहाँ है और किस समय वहाँ है।</p>
+
+<h3 class="topic-title">2.1 Coordinate System – निर्देशांक प्रणाली</h3>
+
+<p>सरल रेखा में गति का अध्ययन करने के लिए सामान्यतः एक सीधी रेखा पर मूल बिंदु (Origin) चुना जाता है। इस रेखा पर एक दिशा को धनात्मक (+) और विपरीत दिशा को ऋणात्मक (−) माना जाता है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>यदि किसी सड़क पर पूर्व दिशा को धनात्मक माना जाए, तो पूर्व की ओर 5 m स्थिति को +5 m और पश्चिम की ओर 5 m स्थिति को −5 m लिखेंगे।</p>
+</div>
+
+<h3 class="topic-title">2.2 One Dimensional Motion – एक विमीय गति</h3>
+
+<p>जब कोई वस्तु केवल एक सीधी रेखा पर गति करती है, तो उसे एक विमीय गति कहते हैं।</p>
+
+<div class="example">
+    <b>Examples:</b>
+    <ul>
+        <li>सीधी सड़क पर चलती कार।</li>
+        <li>ऊपर या नीचे गिरती गेंद।</li>
+        <li>सीधी रेल पटरी पर चलती ट्रेन।</li>
+    </ul>
+</div>
+
+<h2 class="section-title" id="position">3. Position – स्थिति</h2>
+
+<p>किसी निश्चित समय पर संदर्भ बिंदु के सापेक्ष वस्तु जहाँ स्थित होती है, उसे उस वस्तु की Position कहते हैं।</p>
+
+<p>स्थिति बताने के लिए हमें मूल बिंदु और दिशा की जानकारी होनी चाहिए।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>यदि किसी व्यक्ति की स्थिति मूल बिंदु से 8 metre दाईं ओर है, तो उसकी स्थिति x = +8 m होगी। यदि वह 3 metre बाईं ओर है, तो x = −3 m होगी।</p>
+</div>
+
+<h3 class="topic-title">3.1 Change in Position – स्थिति में परिवर्तन</h3>
+
+<p>जब कोई वस्तु अपनी प्रारंभिक स्थिति से अंतिम स्थिति तक पहुँचती है, तो उसकी स्थिति में परिवर्तन होता है। इसी परिवर्तन को विस्थापन कहा जाता है।</p>
+
+<div class="formula">
+    विस्थापन = अंतिम स्थिति − प्रारंभिक स्थिति<br>
+    Displacement = x₂ − x₁
+</div>
+
+<p>यहाँ x₁ प्रारंभिक स्थिति और x₂ अंतिम स्थिति है।</p>
+
+<h2 class="section-title" id="distance">4. Distance and Displacement – दूरी और विस्थापन</h2>
+
+<h3 class="topic-title">4.1 Distance – दूरी</h3>
+
+<p>किसी वस्तु द्वारा अपनी गति के दौरान तय किए गए वास्तविक पथ की कुल लंबाई को दूरी कहते हैं।</p>
+
+<ul>
+    <li>दूरी एक अदिश राशि (Scalar Quantity) है।</li>
+    <li>इसमें केवल परिमाण होता है, दिशा नहीं।</li>
+    <li>दूरी हमेशा शून्य या धनात्मक होती है।</li>
+    <li>इसका SI मात्रक metre (m) है।</li>
+</ul>
+
+<h3 class="topic-title">4.2 Displacement – विस्थापन</h3>
+
+<p>किसी वस्तु की अंतिम और प्रारंभिक स्थिति के बीच का निर्देशित अंतर विस्थापन कहलाता है।</p>
+
+<ul>
+    <li>विस्थापन एक सदिश राशि (Vector Quantity) है।</li>
+    <li>इसमें परिमाण और दिशा दोनों होते हैं।</li>
+    <li>यह धनात्मक, ऋणात्मक या शून्य हो सकता है।</li>
+    <li>इसका SI मात्रक metre (m) है।</li>
+</ul>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>एक व्यक्ति 10 m पूर्व की ओर चलता है और फिर 4 m पश्चिम की ओर लौटता है।</p>
+    <p>कुल दूरी = 10 + 4 = 14 m</p>
+    <p>विस्थापन = 10 − 4 = 6 m पूर्व की ओर</p>
+</div>
+
+<table>
+    <tr><th>Distance – दूरी</th><th>Displacement – विस्थापन</th></tr>
+    <tr><td>अदिश राशि</td><td>सदिश राशि</td></tr>
+    <tr><td>वास्तविक पथ की कुल लंबाई</td><td>प्रारंभिक और अंतिम स्थिति का अंतर</td></tr>
+    <tr><td>हमेशा शून्य या धनात्मक</td><td>धनात्मक, ऋणात्मक या शून्य</td></tr>
+    <tr><td>पथ पर निर्भर करती है</td><td>केवल प्रारंभिक और अंतिम स्थिति पर निर्भर करता है</td></tr>
+</table>
+
+<div class="important">
+    <b>याद रखें:</b>
+    <p>किसी वस्तु द्वारा तय की गई दूरी हमेशा विस्थापन के परिमाण के बराबर या उससे अधिक होती है।</p>
+    <p>Distance ≥ |Displacement|</p>
+    <p>यदि वस्तु वापस अपनी प्रारंभिक स्थिति पर आ जाए, तो उसका विस्थापन शून्य होगा, लेकिन दूरी शून्य नहीं भी हो सकती है।</p>
+</div>
+
+<h2 class="section-title" id="speed">5. Speed and Velocity – चाल और वेग</h2>
+
+<h3 class="topic-title">5.1 Speed – चाल</h3>
+
+<p>किसी वस्तु द्वारा इकाई समय में तय की गई दूरी को चाल कहते हैं। चाल से पता चलता है कि वस्तु कितनी तेजी से दूरी तय कर रही है।</p>
+
+<div class="formula">
+    Average Speed = Total Distance / Total Time
+</div>
+
+<p>SI मात्रक = metre per second (m/s)</p>
+
+<p>चाल एक अदिश राशि है। इसमें केवल परिमाण होता है, दिशा नहीं।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>यदि कोई कार 100 metre दूरी 20 second में तय करती है, तो:</p>
+    <div class="formula">
+        Average Speed = 100 / 20 = 5 m/s
+    </div>
+</div>
+
+<h3 class="topic-title">5.2 Average Velocity – औसत वेग</h3>
+
+<p>किसी वस्तु के कुल विस्थापन और कुल समय के अनुपात को औसत वेग कहते हैं।</p>
+
+<div class="formula">
+    Average Velocity = Total Displacement / Total Time
+    <br><br>
+    v(avg) = (x₂ − x₁) / (t₂ − t₁)
+</div>
+
+<p>औसत वेग एक सदिश राशि है। इसका चिह्न चुनी गई धनात्मक दिशा के अनुसार होता है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>एक व्यक्ति 10 m पूर्व की ओर 5 second में चलता है।</p>
+    <div class="formula">
+        Average Velocity = 10 / 5 = 2 m/s पूर्व
+    </div>
+</div>
+
+<h3 class="topic-title">5.3 Difference Between Speed and Velocity</h3>
+
+<table>
+    <tr><th>Speed – चाल</th><th>Velocity – वेग</th></tr>
+    <tr><td>अदिश राशि</td><td>सदिश राशि</td></tr>
+    <tr><td>दूरी पर आधारित</td><td>विस्थापन पर आधारित</td></tr>
+    <tr><td>दिशा आवश्यक नहीं</td><td>दिशा आवश्यक है</td></tr>
+    <tr><td>ऋणात्मक नहीं होती</td><td>एक विमा में ऋणात्मक हो सकता है</td></tr>
+</table>
+
+<h3 class="topic-title">5.4 Instantaneous Speed – तात्क्षणिक चाल</h3>
+
+<p>किसी विशेष क्षण पर वस्तु की चाल को तात्क्षणिक चाल कहते हैं। जैसे वाहन के Speedometer पर किसी क्षण दिखाई देने वाली चाल।</p>
+
+<h3 class="topic-title">5.5 Instantaneous Velocity – तात्क्षणिक वेग</h3>
+
+<p>किसी विशेष क्षण पर वस्तु के वेग को तात्क्षणिक वेग कहते हैं। बहुत छोटे समय अंतराल में विस्थापन और समय के अनुपात की सीमा तात्क्षणिक वेग देती है।</p>
+
+<div class="formula">
+    v = lim (Δt → 0) (Δx / Δt)
+    <br>
+    v = dx / dt
+</div>
+
+<p>यहाँ dx स्थिति में अत्यंत छोटा परिवर्तन और dt समय में अत्यंत छोटा परिवर्तन है।</p>
+
+<h2 class="section-title" id="acceleration">6. Acceleration – त्वरण</h2>
+
+<p>समय के साथ वेग में परिवर्तन की दर को त्वरण कहते हैं। जब किसी वस्तु का वेग बदलता है, तो उसमें त्वरण होता है।</p>
+
+<div class="formula">
+    Average Acceleration = Change in Velocity / Time
+    <br><br>
+    a = (v − u) / t
+</div>
+
+<p>जहाँ:</p>
+<ul>
+    <li>u = प्रारंभिक वेग (Initial Velocity)</li>
+    <li>v = अंतिम वेग (Final Velocity)</li>
+    <li>t = समय (Time)</li>
+    <li>a = त्वरण (Acceleration)</li>
+</ul>
+
+<p>SI मात्रक = m/s²</p>
+
+<h3 class="topic-title">6.1 Positive Acceleration – धनात्मक त्वरण</h3>
+
+<p>जब त्वरण का चिह्न चुनी गई धनात्मक दिशा के समान होता है, तो उसे धनात्मक त्वरण कहते हैं।</p>
+
+<div class="example">
+    <b>उदाहरण:</b> यदि कोई कार पूर्व दिशा में चल रही है और उसका वेग पूर्व दिशा में बढ़ रहा है, तो पूर्व को धनात्मक मानने पर उसका त्वरण धनात्मक होगा।
+</div>
+
+<h3 class="topic-title">6.2 Negative Acceleration – ऋणात्मक त्वरण</h3>
+
+<p>जब त्वरण का चिह्न चुनी गई धनात्मक दिशा के विपरीत होता है, तो उसे ऋणात्मक त्वरण कहते हैं।</p>
+
+<div class="example">
+    <b>उदाहरण:</b> पूर्व दिशा को धनात्मक मानें। यदि कार पूर्व की ओर चल रही है लेकिन उसका वेग कम हो रहा है, तो उसका त्वरण ऋणात्मक हो सकता है।
+</div>
+
+<h3 class="topic-title">6.3 Retardation – मंदन</h3>
+
+<p>जब त्वरण और वेग विपरीत दिशाओं में हों, तो वस्तु की चाल घटती है। इस स्थिति को मंदन या Deceleration कहा जाता है।</p>
+
+<div class="warning">
+    <b>ध्यान दें:</b>
+    <p>ऋणात्मक त्वरण का अर्थ हमेशा मंदन नहीं होता। यदि वस्तु का वेग और त्वरण दोनों ऋणात्मक हों, तो वस्तु की चाल बढ़ सकती है। मंदन की पहचान वेग और त्वरण की विपरीत दिशाओं से होती है।</p>
+</div>
+
+<h3 class="topic-title">6.4 Instantaneous Acceleration – तात्क्षणिक त्वरण</h3>
+
+<p>किसी विशेष क्षण पर वेग के परिवर्तन की दर को तात्क्षणिक त्वरण कहते हैं।</p>
+
+<div class="formula">
+    a = lim (Δt → 0) (Δv / Δt)
+    <br>
+    a = dv / dt
+</div>
+
+<h2 class="section-title" id="graphs">7. Graphical Representation of Motion – गति के ग्राफ</h2>
+
+<p>ग्राफ की सहायता से हम किसी वस्तु की स्थिति, वेग और त्वरण में समय के साथ होने वाले परिवर्तन को समझ सकते हैं।</p>
+
+<h3 class="topic-title">7.1 Position-Time Graph – स्थिति-समय ग्राफ</h3>
+
+<p>इस ग्राफ में X-अक्ष पर समय और Y-अक्ष पर स्थिति दिखाई जाती है। ग्राफ की ढाल (Slope) वस्तु का वेग बताती है।</p>
+
+<div class="graph-box">
+<svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="arrow1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="#334155"/>
+        </marker>
+    </defs>
+    <line x1="40" y1="190" x2="315" y2="190" stroke="#334155" stroke-width="2" marker-end="url(#arrow1)"/>
+    <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2" marker-end="url(#arrow1)"/>
+    <line x1="40" y1="190" x2="260" y2="55" stroke="#2563eb" stroke-width="3"/>
+    <text x="290" y="210" font-size="12" fill="#334155">Time</text>
+    <text x="8" y="20" font-size="12" fill="#334155">Position</text>
+    <text x="45" y="207" font-size="11" fill="#64748b">O</text>
+    <text x="160" y="115" font-size="12" fill="#2563eb">Constant slope</text>
+</svg>
+<div class="graph-caption">सीधी रेखा का स्थिति-समय ग्राफ – स्थिर वेग</div>
+</div>
+
+<ul>
+    <li>सीधी रेखा की स्थिर ढाल = स्थिर वेग।</li>
+    <li>अधिक ढाल = अधिक वेग का परिमाण।</li>
+    <li>शून्य ढाल = वस्तु विराम में है।</li>
+    <li>ऋणात्मक ढाल = चुनी गई धनात्मक दिशा के विपरीत वेग।</li>
+</ul>
+
+<div class="formula">
+    Slope of Position-Time Graph = Velocity
+    <br>
+    v = Δx / Δt
+</div>
+
+<h3 class="topic-title">7.2 Velocity-Time Graph – वेग-समय ग्राफ</h3>
+
+<p>इस ग्राफ में X-अक्ष पर समय और Y-अक्ष पर वेग दिखाया जाता है। इसकी ढाल त्वरण बताती है और ग्राफ के नीचे का signed area विस्थापन देता है।</p>
+
+<div class="graph-box">
+<svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+    <line x1="40" y1="185" x2="315" y2="185" stroke="#334155" stroke-width="2"/>
+    <line x1="40" y1="205" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+    <line x1="40" y1="150" x2="265" y2="45" stroke="#16a34a" stroke-width="3"/>
+    <line x1="40" y1="150" x2="265" y2="150" stroke="#94a3b8" stroke-dasharray="4 4"/>
+    <text x="290" y="205" font-size="12" fill="#334155">Time</text>
+    <text x="7" y="20" font-size="12" fill="#334155">Velocity</text>
+    <text x="45" y="200" font-size="11" fill="#64748b">O</text>
+    <text x="150" y="80" font-size="12" fill="#16a34a">Increasing velocity</text>
+</svg>
+<div class="graph-caption">वेग-समय ग्राफ – धनात्मक स्थिर त्वरण</div>
+</div>
+
+<div class="formula">
+    Slope of Velocity-Time Graph = Acceleration
+    <br>
+    Area under Velocity-Time Graph = Displacement
+</div>
+
+<h3 class="topic-title">7.3 Acceleration-Time Graph – त्वरण-समय ग्राफ</h3>
+
+<p>इस ग्राफ में X-अक्ष पर समय और Y-अक्ष पर त्वरण दिखाया जाता है। ग्राफ के नीचे का signed area वेग में परिवर्तन देता है।</p>
+
+<div class="formula">
+    Area under Acceleration-Time Graph = Change in Velocity
+    <br>
+    Δv = a × t (केवल स्थिर त्वरण के लिए)
+</div>
+
+<h3 class="topic-title">7.4 Uniform Motion – एकसमान गति</h3>
+
+<p>जब कोई वस्तु समान समय अंतरालों में समान दूरी तय करती है और उसकी दिशा भी नहीं बदलती, तो सरल रेखा में उसकी गति एकसमान होती है। इसमें वेग स्थिर रहता है और त्वरण शून्य होता है।</p>
+
+<h3 class="topic-title">7.5 Non-Uniform Motion – असमान गति</h3>
+
+<p>जब कोई वस्तु समान समय अंतरालों में असमान दूरी तय करती है या उसका वेग बदलता है, तो गति असमान कहलाती है।</p>
+
+<h2 class="section-title" id="equations">8. Equations of Motion – गति के समीकरण</h2>
+
+<p>जब कोई वस्तु सरल रेखा में स्थिर त्वरण के साथ चलती है, तो उसकी गति का वर्णन तीन मुख्य समीकरणों से किया जाता है। इन्हें Equations of Uniformly Accelerated Motion कहते हैं।</p>
+
+<div class="important">
+    <b>इन समीकरणों की शर्त:</b>
+    <p>ये समीकरण तभी सीधे लागू होते हैं जब त्वरण स्थिर हो और गति एक सीधी रेखा में हो।</p>
+</div>
+
+<h3 class="topic-title">8.1 First Equation of Motion</h3>
+
+<p>हम जानते हैं:</p>
+
+<div class="formula">
+    Acceleration = (Final Velocity − Initial Velocity) / Time
+    <br><br>
+    a = (v − u) / t
+</div>
+
+<p>दोनों तरफ t से गुणा करने पर:</p>
+
+<div class="formula">
+    at = v − u
+    <br>
+    v = u + at
+</div>
+
+<p><b>पहला समीकरण:</b></p>
+
+<div class="formula">
+    v = u + at
+</div>
+
+<p>इसका अर्थ है कि स्थिर त्वरण से चलती वस्तु का अंतिम वेग, प्रारंभिक वेग में त्वरण और समय के गुणनफल को जोड़ने से मिलता है।</p>
+
+<h3 class="topic-title">8.2 Second Equation of Motion</h3>
+
+<p>स्थिर त्वरण के लिए औसत वेग:</p>
+
+<div class="formula">
+    Average Velocity = (u + v) / 2
+</div>
+
+<p>विस्थापन = औसत वेग × समय</p>
+
+<div class="formula">
+    s = [(u + v) / 2] × t
+</div>
+
+<p>पहले समीकरण से v = u + at रखने पर:</p>
+
+<div class="formula">
+    s = [(u + u + at) / 2] × t
+    <br>
+    s = [(2u + at) / 2] × t
+    <br>
+    s = ut + ½at²
+</div>
+
+<p><b>दूसरा समीकरण:</b></p>
+
+<div class="formula">
+    s = ut + ½at²
+</div>
+
+<p>यह समीकरण बताता है कि स्थिर त्वरण में वस्तु का विस्थापन, प्रारंभिक वेग से तय विस्थापन और त्वरण के कारण अतिरिक्त विस्थापन के योग के बराबर होता है।</p>
+
+<h3 class="topic-title">8.3 Third Equation of Motion</h3>
+
+<p>हम जानते हैं:</p>
+
+<div class="formula">
+    v = u + at
+</div>
+
+<p>दूसरा समीकरण:</p>
+
+<div class="formula">
+    s = [(u + v) / 2] × t
+</div>
+
+<p>पहले समीकरण से:</p>
+
+<div class="formula">
+    t = (v − u) / a
+</div>
+
+<p>इसे विस्थापन के समीकरण में रखने पर:</p>
+
+<div class="formula">
+    s = [(u + v) / 2] × [(v − u) / a]
+    <br>
+    2as = (u + v)(v − u)
+    <br>
+    2as = v² − u²
+</div>
+
+<p><b>तीसरा समीकरण:</b></p>
+
+<div class="formula">
+    v² = u² + 2as
+</div>
+
+<p>यह समीकरण तब उपयोगी है जब समय (t) नहीं दिया गया हो।</p>
+
+<h3 class="topic-title">8.4 Meaning of Symbols – संकेतों का अर्थ</h3>
+
+<table>
+    <tr><th>Symbol</th><th>Meaning</th><th>SI Unit</th></tr>
+    <tr><td>u</td><td>Initial Velocity – प्रारंभिक वेग</td><td>m/s</td></tr>
+    <tr><td>v</td><td>Final Velocity – अंतिम वेग</td><td>m/s</td></tr>
+    <tr><td>a</td><td>Acceleration – त्वरण</td><td>m/s²</td></tr>
+    <tr><td>t</td><td>Time – समय</td><td>s</td></tr>
+    <tr><td>s</td><td>Displacement – विस्थापन</td><td>m</td></tr>
+</table>
+
+<h3 class="topic-title">8.5 Motion from Rest – विराम से गति</h3>
+
+<p>यदि वस्तु प्रारंभ में विराम में है, तो उसका प्रारंभिक वेग u = 0 होगा।</p>
+
+<div class="formula">
+    v = at
+    <br>
+    s = ½at²
+    <br>
+    v² = 2as
+</div>
+
+<h3 class="topic-title">8.6 Uniform Retardation – समान मंदन</h3>
+
+<p>यदि वस्तु का त्वरण वेग की दिशा के विपरीत है, तो वस्तु की चाल घट सकती है। इस स्थिति में उचित दिशा-चिह्न के साथ त्वरण ऋणात्मक लिया जाता है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>एक कार का प्रारंभिक वेग 20 m/s है। ब्रेक लगाने पर उसका त्वरण −2 m/s² हो जाता है।</p>
+    <p>5 सेकंड बाद वेग:</p>
+    <div class="formula">
+        v = u + at
+        <br>
+        = 20 + (−2 × 5)
+        <br>
+        = 10 m/s
+    </div>
+    <b>उत्तर: 10 m/s</b>
+</div>
+
+<h2 class="section-title" id="relative">9. Relative Velocity – सापेक्ष वेग</h2>
+
+<p>किसी एक वस्तु का वेग दूसरी वस्तु के सापेक्ष कितना है, उसे Relative Velocity कहते हैं।</p>
+
+<p>मान लो दो वस्तुओं A और B के वेग क्रमशः vA और vB हैं। तब A का B के सापेक्ष वेग:</p>
+
+<div class="formula">
+    vAB = vA − vB
+</div>
+
+<p>इसी प्रकार B का A के सापेक्ष वेग:</p>
+
+<div class="formula">
+    vBA = vB − vA
+</div>
+
+<div class="important">
+    <b>महत्वपूर्ण संबंध:</b>
+    <div class="formula">
+        vAB = −vBA
+    </div>
+    <p>अर्थात एक वस्तु का दूसरी के सापेक्ष वेग, दूसरी वस्तु के पहली के सापेक्ष वेग का विपरीत होता है।</p>
+</div>
+
+<h3 class="topic-title">9.1 Objects Moving in Same Direction</h3>
+
+<p>जब दो वस्तुएँ एक ही दिशा में चलती हैं, तो एक-दूसरे के सापेक्ष उनकी गति उनके वेगों के अंतर पर निर्भर करती है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>कार A का वेग 20 m/s और कार B का वेग 12 m/s है। दोनों एक ही दिशा में चल रही हैं।</p>
+    <div class="formula">
+        vAB = 20 − 12 = 8 m/s
+    </div>
+    <b>उत्तर: A की B के सापेक्ष चाल 8 m/s है।</b>
+</div>
+
+<h3 class="topic-title">9.2 Objects Moving in Opposite Directions</h3>
+
+<p>जब दो वस्तुएँ विपरीत दिशाओं में चलती हैं, तो उनके वेगों के चिह्न विपरीत होते हैं। यदि वे एक-दूसरे की ओर बढ़ रही हों, तो उनके बीच की दूरी घटने की दर उनके चालों के योग के बराबर होती है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>दो कारें विपरीत दिशाओं में क्रमशः 15 m/s और 10 m/s की चाल से चलती हैं।</p>
+    <div class="formula">
+        Relative Speed = 15 + 10
+        <br>
+        = 25 m/s
+    </div>
+    <b>उत्तर: 25 m/s</b>
+</div>
+
+<h2 class="section-title" id="freefall">10. Free Fall – मुक्त पतन</h2>
+
+<p>जब कोई वस्तु केवल गुरुत्वाकर्षण बल के प्रभाव में गिरती है और वायु प्रतिरोध को नगण्य माना जाता है, तो उसकी गति को Free Fall कहते हैं।</p>
+
+<p>पृथ्वी के निकट मुक्त पतन में वस्तु का त्वरण लगभग स्थिर होता है। इसे गुरुत्वीय त्वरण (Acceleration due to Gravity) कहते हैं।</p>
+
+<div class="formula">
+    g ≈ 9.8 m/s²
+</div>
+
+<p>गुरुत्वीय त्वरण की दिशा पृथ्वी के केंद्र की ओर होती है।</p>
+
+<h3 class="topic-title">10.1 Object Falling Downward – नीचे गिरती वस्तु</h3>
+
+<p>यदि नीचे की दिशा को धनात्मक मानें, तो मुक्त रूप से गिरती वस्तु के लिए a = +g होगा।</p>
+
+<div class="formula">
+    v = u + gt
+    <br>
+    s = ut + ½gt²
+    <br>
+    v² = u² + 2gs
+</div>
+
+<p>यदि वस्तु को विराम से छोड़ा जाए, तो u = 0 होगा।</p>
+
+<div class="formula">
+    v = gt
+    <br>
+    s = ½gt²
+    <br>
+    v² = 2gs
+</div>
+
+<h3 class="topic-title">10.2 Object Thrown Vertically Upward – ऊपर फेंकी गई वस्तु</h3>
+
+<p>यदि ऊपर की दिशा को धनात्मक मानें, तो गुरुत्वीय त्वरण नीचे की ओर होने के कारण a = −g होगा।</p>
+
+<div class="formula">
+    v = u − gt
+    <br>
+    s = ut − ½gt²
+    <br>
+    v² = u² − 2gs
+</div>
+
+<p>सबसे ऊँचे बिंदु पर क्षण भर के लिए वस्तु का तात्क्षणिक वेग शून्य होता है। लेकिन उस बिंदु पर भी उसका त्वरण नीचे की ओर g रहता है।</p>
+
+<h3 class="topic-title">10.3 Maximum Height – अधिकतम ऊँचाई</h3>
+
+<p>सबसे ऊँचे बिंदु पर v = 0 होता है। तीसरे गति समीकरण से:</p>
+
+<div class="formula">
+    v² = u² − 2gH
+    <br>
+    0 = u² − 2gH
+    <br>
+    H = u² / 2g
+</div>
+
+<p>अतः अधिकतम ऊँचाई:</p>
+
+<div class="formula">
+    H = u² / 2g
+</div>
+
+<h3 class="topic-title">10.4 Time to Reach Maximum Height</h3>
+
+<p>सबसे ऊँचे बिंदु पर v = 0 होता है।</p>
+
+<div class="formula">
+    v = u − gt
+    <br>
+    0 = u − gt
+    <br>
+    t = u / g
+</div>
+
+<p>इसलिए ऊपर जाने में लगा समय:</p>
+
+<div class="formula">
+    t = u / g
+</div>
+
+<div class="warning">
+    <b>दिशा का विशेष ध्यान रखें:</b>
+    <p>मुक्त पतन के प्रश्नों में पहले धनात्मक दिशा चुनें। उसके बाद वेग, विस्थापन और त्वरण के चिह्न तय करें। यदि नीचे धनात्मक है तो g धनात्मक होगा; यदि ऊपर धनात्मक है तो g का चिह्न ऋणात्मक होगा।</p>
+</div>
+
+<h2 class="section-title" id="numericals">11. Solved Numericals – हल सहित उदाहरण</h2>
+
+<div class="example">
+    <b>Numerical 1: Average Speed</b>
+    <p>एक कार 120 metre दूरी 10 second में तय करती है। औसत चाल ज्ञात करें।</p>
+    <p><b>दिया गया:</b> दूरी = 120 m, समय = 10 s</p>
+    <div class="formula">
+        Average Speed = Distance / Time
+        <br>
+        = 120 / 10
+        <br>
+        = 12 m/s
+    </div>
+    <b>उत्तर: 12 m/s</b>
+</div>
+
+<div class="example">
+    <b>Numerical 2: Displacement</b>
+    <p>एक व्यक्ति 15 m पूर्व और फिर 6 m पश्चिम चलता है। कुल दूरी और विस्थापन ज्ञात करें।</p>
+    <div class="formula">
+        Distance = 15 + 6 = 21 m
+        <br>
+        Displacement = 15 − 6 = 9 m पूर्व
+    </div>
+    <b>उत्तर: दूरी = 21 m, विस्थापन = 9 m पूर्व</b>
+</div>
+
+<div class="example">
+    <b>Numerical 3: Acceleration</b>
+    <p>एक कार का वेग 5 m/s से बढ़कर 25 m/s हो जाता है। यदि समय 4 second है, तो त्वरण ज्ञात करें।</p>
+    <p>u = 5 m/s, v = 25 m/s, t = 4 s</p>
+    <div class="formula">
+        a = (v − u) / t
+        <br>
+        = (25 − 5) / 4
+        <br>
+        = 20 / 4
+        <br>
+        = 5 m/s²
+    </div>
+    <b>उत्तर: 5 m/s²</b>
+</div>
+
+<div class="example">
+    <b>Numerical 4: First Equation of Motion</b>
+    <p>एक वस्तु 4 m/s के प्रारंभिक वेग से चलती है। उसका त्वरण 3 m/s² है। 5 second बाद अंतिम वेग ज्ञात करें।</p>
+    <p>u = 4 m/s, a = 3 m/s², t = 5 s</p>
+    <div class="formula">
+        v = u + at
+        <br>
+        = 4 + (3 × 5)
+        <br>
+        = 19 m/s
+    </div>
+    <b>उत्तर: 19 m/s</b>
+</div>
+
+<div class="example">
+    <b>Numerical 5: Second Equation of Motion</b>
+    <p>एक वस्तु विराम से चलना शुरू करती है और उसका त्वरण 2 m/s² है। 6 second में विस्थापन ज्ञात करें।</p>
+    <p>u = 0, a = 2 m/s², t = 6 s</p>
+    <div class="formula">
+        s = ut + ½at²
+        <br>
+        = 0 + ½ × 2 × 6²
+        <br>
+        = 36 m
+    </div>
+    <b>उत्तर: 36 m</b>
+</div>
+
+<div class="example">
+    <b>Numerical 6: Third Equation of Motion</b>
+    <p>एक कार का प्रारंभिक वेग 10 m/s है। वह 2 m/s² के स्थिर त्वरण से 30 m चलती है। अंतिम वेग ज्ञात करें।</p>
+    <p>u = 10 m/s, a = 2 m/s², s = 30 m</p>
+    <div class="formula">
+        v² = u² + 2as
+        <br>
+        = 10² + 2 × 2 × 30
+        <br>
+        = 100 + 120
+        <br>
+        = 220
+        <br>
+        v = √220 ≈ 14.83 m/s
+    </div>
+    <b>उत्तर: लगभग 14.83 m/s</b>
+</div>
+
+<div class="example">
+    <b>Numerical 7: Relative Velocity</b>
+    <p>दो कारें एक ही दिशा में 25 m/s और 15 m/s से चल रही हैं। पहली कार का दूसरी के सापेक्ष वेग ज्ञात करें।</p>
+    <div class="formula">
+        vAB = vA − vB
+        <br>
+        = 25 − 15
+        <br>
+        = 10 m/s
+    </div>
+    <b>उत्तर: 10 m/s</b>
+</div>
+
+<div class="example">
+    <b>Numerical 8: Free Fall</b>
+    <p>एक वस्तु को विराम से गिराया जाता है। 2 second बाद उसका वेग कितना होगा? g = 9.8 m/s² लें।</p>
+    <p>u = 0, t = 2 s, g = 9.8 m/s²</p>
+    <div class="formula">
+        v = gt
+        <br>
+        = 9.8 × 2
+        <br>
+        = 19.6 m/s
+    </div>
+    <b>उत्तर: 19.6 m/s नीचे की ओर</b>
+</div>
+
+<div class="example">
+    <b>Numerical 9: Maximum Height</b>
+    <p>एक गेंद को 19.6 m/s के वेग से सीधे ऊपर फेंका जाता है। g = 9.8 m/s² है। अधिकतम ऊँचाई ज्ञात करें।</p>
+    <div class="formula">
+        H = u² / 2g
+        <br>
+        = (19.6)² / (2 × 9.8)
+        <br>
+        = 384.16 / 19.6
+        <br>
+        = 19.6 m
+    </div>
+    <b>उत्तर: 19.6 m</b>
+</div>
+
+<h2 class="section-title" id="summary">12. Chapter Summary – अध्याय सारांश</h2>
+
+<ul>
+    <li>समय के साथ स्थिति में परिवर्तन को गति कहते हैं।</li>
+    <li>गति और विराम संदर्भ तंत्र पर निर्भर करते हैं।</li>
+    <li>दूरी वास्तविक पथ की कुल लंबाई है।</li>
+    <li>विस्थापन प्रारंभिक और अंतिम स्थिति का निर्देशित अंतर है।</li>
+    <li>चाल दूरी के परिवर्तन की दर है।</li>
+    <li>वेग विस्थापन के परिवर्तन की दर है।</li>
+    <li>त्वरण वेग के परिवर्तन की दर है।</li>
+    <li>स्थिति-समय ग्राफ की ढाल वेग देती है।</li>
+    <li>वेग-समय ग्राफ की ढाल त्वरण देती है।</li>
+    <li>वेग-समय ग्राफ के नीचे का signed area विस्थापन देता है।</li>
+    <li>त्वरण-समय ग्राफ के नीचे का signed area वेग में परिवर्तन देता है।</li>
+    <li>तीनों गति समीकरण स्थिर त्वरण के लिए उपयोग किए जाते हैं।</li>
+    <li>मुक्त पतन में वस्तु पर केवल गुरुत्वाकर्षण का प्रभाव माना जाता है।</li>
+</ul>
+
+<div class="important">
+    <b>Important Formula Sheet – महत्वपूर्ण सूत्र</b>
+
+    <p>1. Average Speed = Total Distance / Total Time</p>
+    <p>2. Average Velocity = Total Displacement / Total Time</p>
+    <p>3. a = (v − u) / t</p>
+    <p>4. v = u + at</p>
+    <p>5. s = ut + ½at²</p>
+    <p>6. v² = u² + 2as</p>
+    <p>7. vAB = vA − vB</p>
+    <p>8. Free Fall: v = u + gt (नीचे धनात्मक होने पर)</p>
+    <p>9. Maximum Height: H = u² / 2g (ऊपर फेंकने पर)</p>
+    <p>10. Time to Maximum Height: t = u / g</p>
+</div>
+
+<div class="warning">
+    <b>परीक्षा के लिए विशेष सलाह:</b>
+    <p>दूरी और विस्थापन, चाल और वेग, औसत तथा तात्क्षणिक वेग, त्वरण, तीनों गति समीकरण और ग्राफ की ढाल एवं क्षेत्रफल को अच्छी तरह समझें। संख्यात्मक प्रश्न हल करते समय पहले दिए गए मान लिखें, फिर सही सूत्र चुनें और अंत में SI मात्रक जरूर लिखें।</p>
+</div>
+
+<div class="chapter-navigation">
+    <a class="btn-back" href="physics11chapter1.html">← Previous Chapter</a>
+    <a class="btn-home" href="physics11.html">⌂ All Chapters</a>
+    <a class="btn-next" href="physics11chapter3.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 11 Physics – Chapter 2 Complete Notes</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
+```

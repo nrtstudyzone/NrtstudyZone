@@ -1,0 +1,824 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 Units and Measurements | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#263238;
+    line-height:1.75;
+}
+
+header{
+    background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+    color:white;
+    padding:28px 15px;
+    text-align:center;
+}
+
+header h1{font-size:25px}
+header p{margin-top:7px;font-size:14px}
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#102a71;
+    padding:10px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+}
+
+.menu-btn{
+    border:0;
+    background:#fff;
+    color:#102a71;
+    font-size:25px;
+    border-radius:7px;
+    padding:2px 13px;
+    cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-300px;
+    width:280px;
+    height:100%;
+    background:#fff;
+    z-index:200;
+    padding:20px;
+    overflow-y:auto;
+    box-shadow:3px 0 15px #0003;
+    transition:.3s;
+}
+
+.sidebar.show{left:0}
+
+.sidebar h2{
+    color:#123b75;
+    margin:35px 0 15px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:#173b69;
+    padding:11px;
+    border-bottom:1px solid #e5e7eb;
+    border-radius:6px;
+}
+
+.sidebar a:hover{
+    background:#e0f2fe;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:18px;
+}
+
+.module-title{
+    background:linear-gradient(100deg,#ff9800,#ffca28);
+    color:#402500;
+    padding:17px;
+    text-align:center;
+    border-radius:10px;
+    margin:18px 0;
+    font-size:22px;
+}
+
+.section-title{
+    background:#ffb74d;
+    color:#4e2b00;
+    padding:11px 14px;
+    border-radius:7px;
+    margin:25px 0 13px;
+    font-size:19px;
+}
+
+.topic-title{
+    background:#b9e9c5;
+    color:#14532d;
+    padding:9px 13px;
+    border-left:5px solid #16a34a;
+    border-radius:5px;
+    margin:18px 0 9px;
+    font-size:17px;
+}
+
+.note,.example,.formula,.important,.warning{
+    padding:14px;
+    margin:12px 0;
+    border-radius:8px;
+}
+
+.note{
+    background:#e3f2fd;
+    border-left:5px solid #2196f3;
+}
+
+.example{
+    background:#fff3e0;
+    border-left:5px solid #ff9800;
+}
+
+.formula{
+    background:#e8f5e9;
+    border-left:5px solid #2e9d50;
+    font-weight:bold;
+}
+
+.important{
+    background:#f3e5f5;
+    border-left:5px solid #9c27b0;
+}
+
+.warning{
+    background:#ffebee;
+    border-left:5px solid #e53935;
+}
+
+p{margin:8px 0}
+ul,ol{padding-left:25px;margin:10px 0}
+li{margin:6px 0}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    background:white;
+}
+
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#dbeafe;
+    color:#123b75;
+}
+
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:30px 0;
+}
+
+.chapter-navigation a{
+    text-decoration:none;
+    background:#1769aa;
+    color:white;
+    padding:11px 18px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.chapter-navigation a:hover{
+    background:#102a71;
+}
+
+footer{
+    background:#102a71;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:20px}
+    .container{padding:12px}
+    .module-title{font-size:19px}
+    .section-title{font-size:17px}
+    table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Class 11 Physics – Complete Self Study Notes</h1>
+    <p>कक्षा 11 भौतिक विज्ञान | Hindi + English</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="topbar">
+    <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    <b>Chapter 01 – Units and Measurements</b>
+    <a href="physics11.html" style="color:white;text-decoration:none">Home</a>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <h2>☰ Chapter Navigation</h2>
+    <a href="#intro" onclick="toggleMenu()">Introduction</a>
+    <a href="#physical" onclick="toggleMenu()">Physical Quantities</a>
+    <a href="#units" onclick="toggleMenu()">Units and Systems</a>
+    <a href="#si" onclick="toggleMenu()">SI Base Units</a>
+    <a href="#measurement" onclick="toggleMenu()">Measurement</a>
+    <a href="#errors" onclick="toggleMenu()">Errors in Measurement</a>
+    <a href="#significant" onclick="toggleMenu()">Significant Figures</a>
+    <a href="#dimensions" onclick="toggleMenu()">Dimensions</a>
+    <a href="#analysis" onclick="toggleMenu()">Dimensional Analysis</a>
+    <a href="#instruments" onclick="toggleMenu()">Measuring Instruments</a>
+    <a href="#numericals" onclick="toggleMenu()">Solved Numericals</a>
+    <a href="#summary" onclick="toggleMenu()">Chapter Summary</a>
+</nav>
+
+<div class="container">
+
+<div class="module-title" id="intro">
+    Chapter 1: Units and Measurements<br>
+    <small>मात्रक एवं मापन</small>
+</div>
+
+<div class="note">
+    <b>इस अध्याय को कैसे पढ़ें?</b>
+    <p>इस अध्याय में हम सीखेंगे कि भौतिक राशियों को कैसे मापा जाता है, मापन के लिए मात्रकों की आवश्यकता क्यों होती है, मापन में त्रुटियाँ कैसे आती हैं और भौतिक समीकरणों की जाँच विमीय विश्लेषण से कैसे की जाती है।</p>
+</div>
+
+<h2 class="section-title">1. Introduction – परिचय</h2>
+
+<p>Physics में हम प्रकृति की घटनाओं का अध्ययन करते हैं। किसी वस्तु की लंबाई, द्रव्यमान, समय, तापमान और गति जैसी चीजों को समझने के लिए उनका मापन करना पड़ता है।</p>
+
+<p><b>Measurement (मापन):</b> किसी भौतिक राशि की तुलना उसी प्रकार की एक मानक राशि से करना मापन कहलाता है।</p>
+
+<div class="example">
+<b>Example:</b>
+<p>यदि किसी मेज की लंबाई 2 metre है, तो इसका अर्थ है कि मेज की लंबाई मानक 1 metre की दो गुनी है।</p>
+</div>
+
+<h2 class="section-title" id="physical">2. Physical Quantities – भौतिक राशियाँ</h2>
+
+<p><b>Definition:</b> वे राशियाँ जिन्हें मापा जा सकता है और जिन्हें संख्या तथा मात्रक के रूप में व्यक्त किया जा सकता है, भौतिक राशियाँ कहलाती हैं।</p>
+
+<div class="example">
+<b>Examples:</b>
+<ul>
+<li>Length – लंबाई = 5 metre</li>
+<li>Mass – द्रव्यमान = 10 kg</li>
+<li>Time – समय = 20 second</li>
+<li>Temperature – तापमान = 300 kelvin</li>
+<li>Speed – चाल = 15 m/s</li>
+</ul>
+</div>
+
+<h3 class="topic-title">2.1 Fundamental Quantities – मूल राशियाँ</h3>
+
+<p>वे भौतिक राशियाँ जो अन्य राशियों पर निर्भर नहीं करतीं और स्वतंत्र होती हैं, मूल राशियाँ कहलाती हैं।</p>
+
+<h3 class="topic-title">2.2 Derived Quantities – व्युत्पन्न राशियाँ</h3>
+
+<p>वे राशियाँ जो मूल राशियों के गणितीय संयोजन से प्राप्त होती हैं, व्युत्पन्न राशियाँ कहलाती हैं।</p>
+
+<div class="example">
+<b>Examples:</b>
+<ul>
+<li>Area = Length × Breadth</li>
+<li>Speed = Distance / Time</li>
+<li>Density = Mass / Volume</li>
+<li>Force = Mass × Acceleration</li>
+</ul>
+</div>
+
+<h2 class="section-title" id="units">3. Units – मात्रक</h2>
+
+<p>किसी भौतिक राशि को मापने के लिए चुनी गई निश्चित मानक राशि को उसका मात्रक कहते हैं।</p>
+
+<div class="example">
+<p>लंबाई का मात्रक metre, द्रव्यमान का kilogram तथा समय का second है।</p>
+</div>
+
+<h3 class="topic-title">3.1 Characteristics of a Good Unit – अच्छे मात्रक के गुण</h3>
+
+<ul>
+<li>मात्रक स्पष्ट रूप से परिभाषित होना चाहिए।</li>
+<li>समय के साथ उसका मान नहीं बदलना चाहिए।</li>
+<li>उसे आसानी से दोहराया और समझा जा सके।</li>
+<li>वह स्थान और परिस्थितियों से स्वतंत्र होना चाहिए।</li>
+</ul>
+
+<h3 class="topic-title">3.2 Systems of Units – मात्रकों की पद्धतियाँ</h3>
+
+<table>
+<tr><th>System</th><th>Length</th><th>Mass</th><th>Time</th></tr>
+<tr><td>CGS</td><td>Centimetre</td><td>Gram</td><td>Second</td></tr>
+<tr><td>FPS</td><td>Foot</td><td>Pound</td><td>Second</td></tr>
+<tr><td>MKS</td><td>Metre</td><td>Kilogram</td><td>Second</td></tr>
+<tr><td>SI</td><td>Metre</td><td>Kilogram</td><td>Second</td></tr>
+</table>
+
+<p>SI का पूरा नाम International System of Units है। यह अंतरराष्ट्रीय स्तर पर मान्य मात्रक पद्धति है।</p>
+
+<h2 class="section-title" id="si">4. Seven SI Base Units – सात मूल SI मात्रक</h2>
+
+<p>SI पद्धति में सात मूल भौतिक राशियाँ और उनके सात मूल मात्रक हैं।</p>
+
+<table>
+<tr><th>Physical Quantity</th><th>SI Unit</th><th>Symbol</th></tr>
+<tr><td>Length – लंबाई</td><td>Metre</td><td>m</td></tr>
+<tr><td>Mass – द्रव्यमान</td><td>Kilogram</td><td>kg</td></tr>
+<tr><td>Time – समय</td><td>Second</td><td>s</td></tr>
+<tr><td>Electric Current – विद्युत धारा</td><td>Ampere</td><td>A</td></tr>
+<tr><td>Temperature – तापमान</td><td>Kelvin</td><td>K</td></tr>
+<tr><td>Amount of Substance – पदार्थ की मात्रा</td><td>Mole</td><td>mol</td></tr>
+<tr><td>Luminous Intensity – ज्योति तीव्रता</td><td>Candela</td><td>cd</td></tr>
+</table>
+
+<h3 class="topic-title">4.1 Some Derived SI Units</h3>
+
+<table>
+<tr><th>Quantity</th><th>SI Unit</th><th>Symbol</th></tr>
+<tr><td>Area</td><td>Square metre</td><td>m²</td></tr>
+<tr><td>Volume</td><td>Cubic metre</td><td>m³</td></tr>
+<tr><td>Velocity</td><td>Metre per second</td><td>m/s</td></tr>
+<tr><td>Acceleration</td><td>Metre per second square</td><td>m/s²</td></tr>
+<tr><td>Force</td><td>Newton</td><td>N</td></tr>
+<tr><td>Work</td><td>Joule</td><td>J</td></tr>
+<tr><td>Power</td><td>Watt</td><td>W</td></tr>
+<tr><td>Pressure</td><td>Pascal</td><td>Pa</td></tr>
+<tr><td>Frequency</td><td>Hertz</td><td>Hz</td></tr>
+</table>
+
+<h3 class="topic-title">4.2 SI Prefixes – उपसर्ग</h3>
+
+<p>बहुत बड़ी या बहुत छोटी राशियों को सरल रूप में लिखने के लिए Prefix का उपयोग किया जाता है।</p>
+
+<table>
+<tr><th>Prefix</th><th>Symbol</th><th>Power</th></tr>
+<tr><td>Kilo</td><td>k</td><td>10³</td></tr>
+<tr><td>Mega</td><td>M</td><td>10⁶</td></tr>
+<tr><td>Giga</td><td>G</td><td>10⁹</td></tr>
+<tr><td>Deci</td><td>d</td><td>10⁻¹</td></tr>
+<tr><td>Centi</td><td>c</td><td>10⁻²</td></tr>
+<tr><td>Milli</td><td>m</td><td>10⁻³</td></tr>
+<tr><td>Micro</td><td>μ</td><td>10⁻⁶</td></tr>
+<tr><td>Nano</td><td>n</td><td>10⁻⁹</td></tr>
+<tr><td>Pico</td><td>p</td><td>10⁻¹²</td></tr>
+</table>
+
+<div class="example">
+<b>Example:</b>
+<p>1 kilometre = 1000 metre = 10³ metre.</p>
+<p>1 centimetre = 0.01 metre = 10⁻² metre.</p>
+</div>
+
+<h2 class="section-title" id="measurement">5. Measurement of Length, Mass and Time</h2>
+
+<h3 class="topic-title">5.1 Measurement of Length – लंबाई का मापन</h3>
+
+<p>लंबाई मापने के लिए metre scale, measuring tape तथा अन्य वैज्ञानिक उपकरणों का उपयोग किया जाता है।</p>
+
+<p>बहुत छोटी और बहुत बड़ी दूरियों के लिए अलग-अलग इकाइयों का उपयोग किया जाता है।</p>
+
+<table>
+<tr><th>Unit</th><th>Meaning</th></tr>
+<tr><td>1 Å (Angstrom)</td><td>10⁻¹⁰ metre</td></tr>
+<tr><td>1 fermi</td><td>10⁻¹⁵ metre</td></tr>
+<tr><td>1 AU</td><td>लगभग 1.496 × 10¹¹ metre</td></tr>
+<tr><td>1 Light Year</td><td>लगभग 9.46 × 10¹⁵ metre</td></tr>
+<tr><td>1 Parsec</td><td>लगभग 3.26 light year</td></tr>
+</table>
+
+<h3 class="topic-title">5.2 Light Year – प्रकाश वर्ष</h3>
+
+<p>निर्वात में प्रकाश एक वर्ष में जितनी दूरी तय करता है, उसे एक प्रकाश वर्ष कहते हैं। यह दूरी की इकाई है, समय की नहीं।</p>
+
+<div class="formula">
+Distance = Speed of Light × Time<br>
+1 Light Year ≈ 9.46 × 10¹⁵ m
+</div>
+
+<h3 class="topic-title">5.3 Astronomical Unit – खगोलीय इकाई</h3>
+
+<p>एक Astronomical Unit पृथ्वी और सूर्य के बीच की औसत दूरी के लगभग बराबर होती है। इसका उपयोग सौरमंडल की दूरियों को व्यक्त करने में किया जाता है।</p>
+
+<h3 class="topic-title">5.4 Parsec – पारसेक</h3>
+
+<p>Parsec खगोलीय दूरी की एक बड़ी इकाई है। वह दूरी जहाँ एक Astronomical Unit की लंबाई एक arcsecond का कोण बनाती है, एक parsec कहलाती है।</p>
+
+<div class="formula">
+1 parsec ≈ 3.26 light year
+</div>
+
+<h3 class="topic-title">5.5 Measurement of Mass – द्रव्यमान का मापन</h3>
+
+<p>द्रव्यमान किसी वस्तु में उपस्थित पदार्थ की मात्रा का माप है। इसे kilogram में व्यक्त किया जाता है। द्रव्यमान मापने के लिए beam balance तथा electronic balance जैसे उपकरणों का उपयोग किया जाता है।</p>
+
+<h3 class="topic-title">5.6 Measurement of Time – समय का मापन</h3>
+
+<p>समय मापने के लिए घड़ी, stopwatch तथा atomic clock का उपयोग किया जाता है। SI पद्धति में समय का मूल मात्रक second है।</p>
+
+<h2 class="section-title" id="errors">6. Accuracy, Precision and Errors</h2>
+
+<h3 class="topic-title">6.1 Accuracy – यथार्थता</h3>
+
+<p>किसी माप का स्वीकृत या वास्तविक मान के कितना निकट होना Accuracy कहलाता है।</p>
+
+<h3 class="topic-title">6.2 Precision – परिशुद्धता</h3>
+
+<p>बार-बार किए गए मापों का आपस में कितना निकट होना Precision कहलाता है।</p>
+
+<div class="example">
+<b>Example:</b>
+<p>यदि किसी लंबाई के माप 5.1 cm, 5.1 cm और 5.2 cm आते हैं, तो मापों में आपसी समानता अधिक है। यह Precision को दर्शाता है। Accuracy जानने के लिए स्वीकृत मान से तुलना करनी होगी।</p>
+</div>
+
+<h3 class="topic-title">6.3 Error in Measurement – मापन में त्रुटि</h3>
+
+<p>किसी मापे गए मान और स्वीकृत या संदर्भ मान के बीच का अंतर त्रुटि कहलाता है। प्रयोगों में त्रुटि पूरी तरह समाप्त करना सामान्यतः संभव नहीं होता, लेकिन इसे कम किया जा सकता है।</p>
+
+<h3 class="topic-title">6.4 Types of Errors – त्रुटियों के प्रकार</h3>
+
+<p><b>1. Systematic Error:</b> ऐसी त्रुटि जो किसी निश्चित कारण से बार-बार एक ही दिशा में प्रभाव डालती है। उदाहरण: गलत Calibration वाला उपकरण।</p>
+
+<p><b>2. Random Error:</b> ऐसी त्रुटि जिसका मान और दिशा अनियमित रूप से बदल सकते हैं। उदाहरण: मापन के समय छोटे-छोटे अनियमित बदलाव।</p>
+
+<p><b>3. Gross Error:</b> प्रयोग करने वाले व्यक्ति की गलती से उत्पन्न त्रुटि। उदाहरण: Reading गलत लिख देना।</p>
+
+<p><b>4. Least Count Error:</b> उपकरण की सीमित सूक्ष्मता के कारण मापन में आने वाली अनिश्चितता।</p>
+
+<h3 class="topic-title">6.5 Mean Value – माध्य मान</h3>
+
+<p>एक ही राशि का कई बार मापन करने पर प्राप्त मानों का औसत Mean Value कहलाता है।</p>
+
+<div class="formula">
+Mean Value = (x₁ + x₂ + x₃ + ... + xₙ) / n
+</div>
+
+<p>यहाँ x₁, x₂ आदि अलग-अलग माप हैं और n मापों की कुल संख्या है।</p>
+
+<h3 class="topic-title">6.6 Absolute Error – निरपेक्ष त्रुटि</h3>
+
+<p>प्रत्येक माप और माध्य मान के अंतर के परिमाण को उस माप की निरपेक्ष त्रुटि कहते हैं।</p>
+
+<div class="formula">
+Δa₁ = |a₁ − a(mean)|<br>
+Δa₂ = |a₂ − a(mean)|
+</div>
+
+<p>इसी प्रकार सभी मापों की निरपेक्ष त्रुटियाँ निकाली जाती हैं।</p>
+
+<div class="formula">
+Mean Absolute Error = (Δa₁ + Δa₂ + ... + Δaₙ) / n
+</div>
+
+<h3 class="topic-title">6.7 Relative Error – सापेक्ष त्रुटि</h3>
+
+<div class="formula">
+Relative Error = Mean Absolute Error / Mean Value
+</div>
+
+<p>सापेक्ष त्रुटि एक अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।</p>
+
+<h3 class="topic-title">6.8 Percentage Error – प्रतिशत त्रुटि</h3>
+
+<div class="formula">
+Percentage Error = Relative Error × 100
+</div>
+
+<div class="example">
+<b>Example:</b>
+<p>यदि किसी लंबाई का माध्य मान 20 cm और औसत निरपेक्ष त्रुटि 0.2 cm है, तो:</p>
+<p>Relative Error = 0.2 / 20 = 0.01</p>
+<p>Percentage Error = 0.01 × 100 = 1%</p>
+</div>
+
+<h3 class="topic-title">6.9 Combination of Errors – त्रुटियों का संयोजन</h3>
+
+<p>जब दो या अधिक मापी गई राशियों से कोई नई राशि प्राप्त की जाती है, तो उनकी त्रुटियाँ भी नई राशि को प्रभावित करती हैं।</p>
+
+<p><b>Addition and Subtraction:</b> यदि Z = A + B या Z = A − B है, तो अधिकतम निरपेक्ष त्रुटि:</p>
+
+<div class="formula">
+ΔZ = ΔA + ΔB
+</div>
+
+<p><b>Multiplication and Division:</b> यदि Z = A × B या Z = A / B है, तो अधिकतम सापेक्ष त्रुटि:</p>
+
+<div class="formula">
+ΔZ / Z = ΔA / A + ΔB / B
+</div>
+
+<p><b>Power:</b> यदि Z = Aⁿ है, तो:</p>
+
+<div class="formula">
+ΔZ / Z = |n| × (ΔA / A)
+</div>
+
+<div class="important">
+<b>ध्यान रखें:</b>
+<p>ये संबंध अधिकतम त्रुटियों के संयोजन के लिए हैं। जोड़ और घटाव में निरपेक्ष त्रुटियाँ जुड़ती हैं, जबकि गुणा, भाग और घात में सापेक्ष त्रुटियों का उपयोग किया जाता है।</p>
+</div>
+
+<h2 class="section-title" id="significant">7. Significant Figures – सार्थक अंक</h2>
+
+<p>किसी माप में वे सभी अंक जो निश्चित रूप से ज्ञात हों और अंतिम अनुमानित अंक सहित लिखे जाएँ, Significant Figures कहलाते हैं।</p>
+
+<h3 class="topic-title">7.1 Rules of Significant Figures</h3>
+
+<ol>
+<li>सभी non-zero अंक सार्थक होते हैं। उदाहरण: 245 में 3 सार्थक अंक हैं।</li>
+<li>दो non-zero अंकों के बीच के शून्य सार्थक होते हैं। उदाहरण: 2005 में 4 सार्थक अंक हैं।</li>
+<li>शुरुआत के शून्य सार्थक नहीं होते। उदाहरण: 0.0045 में 2 सार्थक अंक हैं।</li>
+<li>दशमलव के बाद अंतिम शून्य सार्थक हो सकता है। उदाहरण: 2.500 में 4 सार्थक अंक हैं।</li>
+<li>वैज्ञानिक संकेतन में गुणांक के अंक सार्थकता बताते हैं।</li>
+</ol>
+
+<h3 class="topic-title">7.2 Rounding Off – पूर्णांकन</h3>
+
+<p>जब किसी संख्या को निश्चित सार्थक अंकों तक लिखना हो, तो अनावश्यक अंकों को हटाने के लिए Rounding Off किया जाता है।</p>
+
+<ul>
+<li>हटाया जाने वाला पहला अंक 5 से छोटा हो तो पहले अंक को नहीं बदलते।</li>
+<li>5 से बड़ा हो तो अंतिम रखे गए अंक में 1 जोड़ते हैं।</li>
+<li>यदि पहला हटाया जाने वाला अंक 5 हो और उसके बाद कोई non-zero अंक हो, तो अंतिम रखे गए अंक में 1 जोड़ते हैं।</li>
+<li>यदि 5 के बाद केवल शून्य हों या कोई अंक न हो, तो अंतिम रखे गए अंक को सम बनाने के लिए नियम अपनाया जाता है।</li>
+</ul>
+
+<div class="example">
+<b>Examples:</b>
+<p>2.43 को 2 सार्थक अंकों में लिखें = 2.4</p>
+<p>2.47 को 2 सार्थक अंकों में लिखें = 2.5</p>
+<p>2.45 को 2 सार्थक अंकों में लिखें = 2.4 (सम अंक का नियम)</p>
+<p>2.55 को 2 सार्थक अंकों में लिखें = 2.6 (सम अंक का नियम)</p>
+</div>
+
+<h3 class="topic-title">7.3 Arithmetic Operations and Significant Figures</h3>
+
+<p><b>Addition/Subtraction:</b> उत्तर में दशमलव स्थानों की संख्या उतनी ही रखें जितनी सबसे कम दशमलव स्थान वाली संख्या में है।</p>
+
+<p><b>Multiplication/Division:</b> उत्तर में सार्थक अंकों की संख्या उतनी ही रखें जितनी सबसे कम सार्थक अंकों वाली संख्या में है।</p>
+
+<h2 class="section-title" id="dimensions">8. Dimensions – विमाएँ</h2>
+
+<p>किसी भौतिक राशि को मूल राशियों के घातों के रूप में व्यक्त करने पर प्राप्त घातों को उस राशि की विमाएँ कहते हैं।</p>
+
+<p>यांत्रिकी में सामान्यतः द्रव्यमान (M), लंबाई (L) और समय (T) का उपयोग किया जाता है।</p>
+
+<h3 class="topic-title">8.1 Dimensional Formula – विमीय सूत्र</h3>
+
+<p>किसी भौतिक राशि को M, L और T की घातों के रूप में लिखना उसका विमीय सूत्र कहलाता है।</p>
+
+<table>
+<tr><th>Physical Quantity</th><th>Dimensional Formula</th></tr>
+<tr><td>Length</td><td>[L]</td></tr>
+<tr><td>Area</td><td>[L²]</td></tr>
+<tr><td>Volume</td><td>[L³]</td></tr>
+<tr><td>Velocity</td><td>[LT⁻¹]</td></tr>
+<tr><td>Acceleration</td><td>[LT⁻²]</td></tr>
+<tr><td>Mass</td><td>[M]</td></tr>
+<tr><td>Momentum</td><td>[MLT⁻¹]</td></tr>
+<tr><td>Force</td><td>[MLT⁻²]</td></tr>
+<tr><td>Work / Energy</td><td>[ML²T⁻²]</td></tr>
+<tr><td>Power</td><td>[ML²T⁻³]</td></tr>
+<tr><td>Pressure</td><td>[ML⁻¹T⁻²]</td></tr>
+<tr><td>Density</td><td>[ML⁻³]</td></tr>
+<tr><td>Frequency</td><td>[T⁻¹]</td></tr>
+<tr><td>Angular Velocity</td><td>[T⁻¹]</td></tr>
+</table>
+
+<h3 class="topic-title">8.2 Derivation of Dimensional Formula of Force</h3>
+
+<p>Newton के दूसरे नियम के अनुसार:</p>
+
+<div class="formula">
+Force = Mass × Acceleration
+</div>
+
+<p>Mass की विमा = [M]</p>
+<p>Acceleration की विमा = [LT⁻²]</p>
+
+<div class="formula">
+Force = [M] × [LT⁻²]<br>
+= [MLT⁻²]
+</div>
+
+<h3 class="topic-title">8.3 Dimensional Formula of Work</h3>
+
+<div class="formula">
+Work = Force × Displacement
+</div>
+
+<p>Force की विमा = [MLT⁻²]</p>
+<p>Displacement की विमा = [L]</p>
+
+<div class="formula">
+Work = [MLT⁻²] × [L]<br>
+= [ML²T⁻²]
+</div>
+
+<h2 class="section-title" id="analysis">9. Dimensional Analysis – विमीय विश्लेषण</h2>
+
+<p>किसी भौतिक समीकरण या संबंध का अध्ययन उसकी विमाओं की सहायता से करना विमीय विश्लेषण कहलाता है।</p>
+
+<h3 class="topic-title">9.1 Principle of Homogeneity</h3>
+
+<p>किसी सही भौतिक समीकरण के दोनों पक्षों की विमाएँ समान होनी चाहिए। जोड़ या घटाव में उपस्थित सभी पदों की विमाएँ भी समान होनी चाहिए।</p>
+
+<div class="example">
+<b>Example:</b>
+<p>s = ut + ½at²</p>
+<p>बाईं ओर displacement की विमा [L] है।</p>
+<p>दाईं ओर:</p>
+<p>ut = [LT⁻¹] × [T] = [L]</p>
+<p>at² = [LT⁻²] × [T²] = [L]</p>
+<p>अतः दोनों पक्षों की विमाएँ समान हैं।</p>
+</div>
+
+<h3 class="topic-title">9.2 Uses of Dimensional Analysis</h3>
+
+<ol>
+<li>भौतिक समीकरण की विमीय शुद्धता जाँचना।</li>
+<li>एक मात्रक पद्धति से दूसरी में मात्रक बदलना।</li>
+<li>विभिन्न राशियों के बीच संभावित संबंध प्राप्त करना।</li>
+</ol>
+
+<h3 class="topic-title">9.3 Limitations of Dimensional Analysis</h3>
+
+<ul>
+<li>यह संख्यात्मक नियतांक जैसे 2, ½ या π का मान नहीं बता सकता।</li>
+<li>यह sin, cos, log और exponential जैसे फलनों का रूप नहीं बता सकता।</li>
+<li>यह ऐसे संबंधों को पूरी तरह निर्धारित नहीं कर सकता जिनमें बहुत से स्वतंत्र पद हों।</li>
+<li>विमीय रूप से सही समीकरण आवश्यक नहीं कि भौतिक रूप से भी सही हो।</li>
+</ul>
+
+<h3 class="topic-title">9.4 Dimensionless Quantities – विमाहीन राशियाँ</h3>
+
+<p>जिन भौतिक राशियों की कोई विमा नहीं होती, उन्हें विमाहीन राशियाँ कहते हैं।</p>
+
+<div class="example">
+<b>Examples:</b>
+<ul>
+<li>Strain – विकृति</li>
+<li>Refractive Index – अपवर्तनांक</li>
+<li>Coefficient of Friction – घर्षण गुणांक</li>
+<li>Relative Density – आपेक्षिक घनत्व</li>
+</ul>
+</div>
+
+<h2 class="section-title" id="instruments">10. Measuring Instruments – मापन उपकरण</h2>
+
+<h3 class="topic-title">10.1 Metre Scale – मीटर स्केल</h3>
+
+<p>मीटर स्केल से सामान्य लंबाइयाँ मापी जाती हैं। इसकी सामान्य न्यूनतम माप 1 mm होती है। मापन करते समय आँख को स्केल के निशान के ठीक सामने रखना चाहिए, ताकि Parallax Error कम हो।</p>
+
+<h3 class="topic-title">10.2 Vernier Calipers – वर्नियर कैलिपर्स</h3>
+
+<p>Vernier Calipers का उपयोग छोटी लंबाइयों, किसी वस्तु के बाहरी और आंतरिक व्यास तथा गहराई को मापने के लिए किया जाता है।</p>
+
+<div class="formula">
+Least Count = 1 Main Scale Division − 1 Vernier Scale Division
+</div>
+
+<div class="formula">
+Reading = Main Scale Reading + (Coinciding Vernier Division × Least Count)
+</div>
+
+<p>यदि उपकरण में Zero Error हो, तो सही माप के लिए Zero Correction भी लगाना पड़ता है।</p>
+
+<h3 class="topic-title">10.3 Screw Gauge – स्क्रू गेज</h3>
+
+<p>स्क्रू गेज का उपयोग बहुत छोटी मोटाई या व्यास मापने के लिए किया जाता है। जैसे पतले तार का व्यास मापना।</p>
+
+<div class="formula">
+Pitch = एक पूरे चक्कर में Screw द्वारा तय दूरी
+</div>
+
+<div class="formula">
+Least Count = Pitch / Circular Scale Divisions
+</div>
+
+<div class="formula">
+Reading = Pitch Scale Reading + (Circular Scale Reading × Least Count)
+</div>
+
+<h3 class="topic-title">10.4 Zero Error and Zero Correction</h3>
+
+<p>जब किसी उपकरण का शून्य चिह्न वास्तविक शून्य से मेल नहीं खाता, तो Zero Error होता है।</p>
+
+<div class="formula">
+Correct Reading = Observed Reading + Zero Correction
+</div>
+
+<p>Zero Correction का मान Zero Error के बराबर लेकिन विपरीत चिह्न वाला होता है।</p>
+
+<h2 class="section-title" id="numericals">11. Solved Numericals – हल सहित प्रश्न</h2>
+
+<div class="example">
+<b>Numerical 1: Speed का मात्रक</b>
+<p>एक वस्तु 100 metre दूरी 20 second में तय करती है। उसकी औसत चाल ज्ञात करें।</p>
+<p><b>Solution:</b></p>
+<p>Distance = 100 m</p>
+<p>Time = 20 s</p>
+<div class="formula">
+Speed = Distance / Time<br>
+= 100 / 20<br>
+= 5 m/s
+</div>
+<b>Answer: 5 m/s</b>
+</div>
+
+<div class="example">
+<b>Numerical 2: Force की विमा</b>
+<p>द्रव्यमान 5 kg और त्वरण 2 m/s² है। बल ज्ञात करें।</p>
+<div class="formula">
+F = ma<br>
+= 5 × 2<br>
+= 10 N
+</div>
+<b>Answer: 10 Newton</b>
+</div>
+
+<div class="example">
+<b>Numerical 3: Percentage Error</b>
+<p>किसी माप का माध्य मान 50 cm और औसत निरपेक्ष त्रुटि 0.5 cm है। प्रतिशत त्रुटि ज्ञात करें।</p>
+<div class="formula">
+Relative Error = 0.5 / 50 = 0.01<br>
+Percentage Error = 0.01 × 100 = 1%
+</div>
+<b>Answer: 1%</b>
+</div>
+
+<div class="example">
+<b>Numerical 4: Light Year</b>
+<p>प्रकाश की चाल 3 × 10⁸ m/s है। एक वर्ष में लगभग 3.156 × 10⁷ सेकंड होते हैं। एक प्रकाश वर्ष की दूरी ज्ञात करें।</p>
+<div class="formula">
+Distance = Speed × Time<br>
+= 3 × 10⁸ × 3.156 × 10⁷<br>
+= 9.468 × 10¹⁵ m
+</div>
+<b>Answer: लगभग 9.46 × 10¹⁵ metre</b>
+</div>
+
+<div class="example">
+<b>Numerical 5: Dimensional Formula</b>
+<p>Power की विमा ज्ञात करें।</p>
+<p>Power = Work / Time</p>
+<div class="formula">
+Power = [ML²T⁻²] / [T]<br>
+= [ML²T⁻³]
+</div>
+<b>Answer: [ML²T⁻³]</b>
+</div>
+
+<h2 class="section-title" id="summary">12. Chapter Summary – अध्याय सारांश</h2>
+
+<ul>
+<li>भौतिक राशि को मापने के लिए संख्या और मात्रक दोनों आवश्यक हैं।</li>
+<li>SI पद्धति में सात मूल मात्रक होते हैं।</li>
+<li>मापन में त्रुटियाँ systematic, random और अन्य कारणों से हो सकती हैं।</li>
+<li>Accuracy और Precision अलग-अलग अवधारणाएँ हैं।</li>
+<li>सार्थक अंक किसी माप की सूक्ष्मता की जानकारी देते हैं।</li>
+<li>विमीय सूत्र मूल राशियों के घातों में लिखा जाता है।</li>
+<li>विमीय विश्लेषण से समीकरणों की जाँच और मात्रक परिवर्तन किया जा सकता है।</li>
+</ul>
+
+<div class="important">
+<b>Important Formulas – महत्वपूर्ण सूत्र</b>
+<p>Mean Value = Sum of Observations / Number of Observations</p>
+<p>Relative Error = Mean Absolute Error / Mean Value</p>
+<p>Percentage Error = Relative Error × 100</p>
+<p>Speed = Distance / Time</p>
+<p>Force = Mass × Acceleration</p>
+<p>Power = Work / Time</p>
+<p>Least Count (Screw Gauge) = Pitch / Circular Scale Divisions</p>
+</div>
+
+<div class="chapter-navigation">
+    <a href="physics11.html">← Back to Chapters</a>
+    <a href="physics11chapter2.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 11 Physics – Chapter 1 Complete Notes</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
+```

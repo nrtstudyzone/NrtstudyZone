@@ -1,0 +1,600 @@
+ 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 12: Thermodynamics | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f2f6ff;color:#202b3c;line-height:1.75}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);color:white;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px #0003}
+.menu-btn{border:2px solid #fff;background:#ffbd35;color:#172554;font-size:25px;font-weight:bold;border-radius:10px;width:45px;height:43px;cursor:pointer}
+.brand{font-size:19px;font-weight:bold}
+.brand small{display:block;font-size:12px;font-weight:normal;color:#e0f7ff}
+.sidebar{position:fixed;top:70px;left:-310px;width:290px;height:calc(100vh - 70px);overflow-y:auto;background:#102a71;padding:15px;z-index:999;transition:.3s;box-shadow:4px 0 15px #0003}
+.sidebar.open{left:0}
+.sidebar h3{color:#ffe082;text-align:center;margin:5px 0 14px}
+.nav-topic{display:block;text-decoration:none;color:white;padding:10px 12px;margin:7px 0;border-radius:9px;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#1769aa,#16a6a1);border-left:5px solid #ffd166}
+.nav-topic:nth-of-type(3n){background:linear-gradient(100deg,#6a3eb5,#a14d9c);border-left-color:#ffb4a2}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#087f5b,#20a879);border-left-color:#ffe082}
+.nav-topic:hover{transform:translateX(4px);filter:brightness(1.15)}
+.overlay{display:none;position:fixed;inset:70px 0 0;background:#0007;z-index:998}
+.overlay.show{display:block}
+.container{max-width:1050px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;padding:27px 18px;border-radius:18px;text-align:center;box-shadow:0 6px 18px #163b6d33}
+.hero h1{font-size:clamp(23px,4vw,34px);margin-bottom:8px}
+.hero p{font-size:15px}
+.tag{display:inline-block;background:#ffdf80;color:#263238;padding:5px 13px;border-radius:20px;margin-top:12px;font-size:13px;font-weight:bold}
+.section{background:linear-gradient(90deg,#ffb52e,#ffdf75);color:#342500;padding:10px 14px;border-radius:9px;margin:27px 0 13px;font-size:20px;font-weight:bold;border-left:7px solid #e67e00}
+.topic{background:linear-gradient(90deg,#087f5b,#29b879);color:white;padding:8px 12px;border-radius:8px;margin:18px 0 9px;font-size:17px}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.card{background:white;padding:17px;margin:12px 0;border-radius:12px;box-shadow:0 3px 12px #17365d12;border:1px solid #e4ebf5}
+.note{background:#e8f4ff;border-left:5px solid #1684d8;padding:13px;margin:12px 0;border-radius:8px}
+.important{background:#fff4d6;border-left:5px solid #f0a000;padding:13px;margin:12px 0;border-radius:8px}
+.example{background:#e8fff1;border-left:5px solid #15965c;padding:13px;margin:12px 0;border-radius:8px}
+.warning{background:#fff0ed;border-left:5px solid #e45a45;padding:13px;margin:12px 0;border-radius:8px}
+.formula{background:#f0eaff;border:1px solid #c9b6ff;padding:13px;margin:12px 0;border-radius:9px;text-align:center;font-size:18px;font-weight:bold;color:#4d2a91;overflow-wrap:anywhere}
+.sub{font-weight:bold;color:#116b50}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #d5dfec;padding:9px;text-align:left}
+th{background:#dcecff;color:#163b6d}
+.navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
+.navbtn{display:inline-block;text-decoration:none;color:white;font-weight:bold;padding:12px 19px;border-radius:10px;box-shadow:0 3px 8px #0002}
+.prev{background:linear-gradient(90deg,#e67e22,#f5b041)}
+.home{background:linear-gradient(90deg,#1769aa,#16a6a1)}
+.next{background:linear-gradient(90deg,#087f5b,#28b879)}
+.quiz-question{background:white;border:1px solid #dce5f1;border-radius:12px;padding:15px;margin:14px 0}
+.quiz-question h4{margin-bottom:10px;color:#173c70}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;background:#f7faff;border-radius:8px;cursor:pointer;font-size:15px;color:#263445}
+.option:hover{background:#e7f2ff}
+.option.correct{background:#c9f7d9;border-color:#159447;color:#075b2a;font-weight:bold}
+.option.wrong{background:#ffd8d8;border-color:#d22;color:#9a1010;font-weight:bold}
+.explanation{display:none;background:#eaf7ff;padding:10px;border-radius:8px;margin-top:8px}
+.result{background:#e8f4ff;border-radius:10px;padding:15px;text-align:center;font-size:18px;font-weight:bold;margin:15px 0}
+.restart{background:#6a3eb5;color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:bold;cursor:pointer}
+footer{text-align:center;background:#102a71;color:white;padding:18px;margin-top:35px}
+@media(max-width:600px){.container{padding:0 10px}.hero{padding:22px 12px}.section{font-size:18px}.brand{font-size:16px}.card{padding:13px}th,td{font-size:13px;padding:6px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open topics menu">⋮</button>
+<div class="brand">NRT STUDY ZONE
+<small>Learn Today, Lead Tomorrow</small></div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 12 Topics</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#system">02. ऊष्मागतिक निकाय</a>
+<a class="nav-topic" href="#state">03. अवस्था चर</a>
+<a class="nav-topic" href="#equilibrium">04. ऊष्मीय संतुलन</a>
+<a class="nav-topic" href="#heatwork">05. ऊष्मा और कार्य</a>
+<a class="nav-topic" href="#internal">06. आंतरिक ऊर्जा</a>
+<a class="nav-topic" href="#firstlaw">07. ऊष्मागतिकी का प्रथम नियम</a>
+<a class="nav-topic" href="#process">08. ऊष्मागतिक प्रक्रम</a>
+<a class="nav-topic" href="#isothermal">09. समतापी प्रक्रम</a>
+<a class="nav-topic" href="#adiabatic">10. रुद्धोष्म प्रक्रम</a>
+<a class="nav-topic" href="#isobaric">11. समदाबी प्रक्रम</a>
+<a class="nav-topic" href="#isochoric">12. समआयतनिक प्रक्रम</a>
+<a class="nav-topic" href="#cyclic">13. चक्रीय प्रक्रम</a>
+<a class="nav-topic" href="#heatcapacity">14. विशिष्ट ऊष्मा धारिता</a>
+<a class="nav-topic" href="#secondlaw">15. द्वितीय नियम</a>
+<a class="nav-topic" href="#engine">16. ऊष्मा इंजन</a>
+<a class="nav-topic" href="#carnot">17. कार्नो इंजन</a>
+<a class="nav-topic" href="#refrigerator">18. रेफ्रिजरेटर</a>
+<a class="nav-topic" href="#numericals">19. हल किए गए प्रश्न</a>
+<a class="nav-topic" href="#revision">20. त्वरित पुनरावृत्ति</a>
+<a class="nav-topic" href="#quiz">21. 10 MCQ टेस्ट</a>
+</nav>
+
+<main class="container">
+<div class="hero">
+<h1>Chapter 12: Thermodynamics</h1>
+<p>अध्याय 12 – ऊष्मागतिकी | Class 11 Physics</p>
+<p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+<span class="tag">Basic to Advanced Learning</span>
+</div>
+
+<section id="intro">
+<div class="section">01. ऊष्मागतिकी का परिचय (Introduction)</div>
+<div class="card">
+<p><b>ऊष्मागतिकी (Thermodynamics)</b> भौतिक विज्ञान की वह शाखा है जिसमें ऊष्मा (Heat), तापमान (Temperature), कार्य (Work) तथा ऊर्जा (Energy) के बीच संबंधों का अध्ययन किया जाता है।</p>
+<p>जब किसी गैस को गर्म किया जाता है, तो उसका तापमान, दाब या आयतन बदल सकता है। ऊष्मागतिकी हमें बताती है कि ऊर्जा का आदान-प्रदान कैसे होता है और किसी प्रक्रम में कितनी ऊर्जा ऊष्मा या कार्य के रूप में बदलती है।</p>
+<div class="example"><b>उदाहरण:</b> प्रेशर कुकर में गैस जलने से ऊष्मा मिलती है। अंदर की भाप का तापमान और दाब बढ़ता है। यह ऊष्मा और तापमान के संबंध का व्यावहारिक उदाहरण है।</div>
+<div class="note"><b>याद रखें:</b> ऊष्मागतिकी मुख्य रूप से निकाय की प्रारंभिक और अंतिम अवस्था तथा उनके बीच ऊर्जा के आदान-प्रदान का अध्ययन करती है।</div>
+</div>
+</section>
+
+<section id="system">
+<div class="section">02. ऊष्मागतिक निकाय (Thermodynamic System)</div>
+<div class="card">
+<p>जिस वस्तु या पदार्थ के किसी निश्चित भाग का हम अध्ययन करते हैं, उसे <b>ऊष्मागतिक निकाय (System)</b> कहते हैं। निकाय के बाहर की हर वस्तु उसका परिवेश (Surroundings) कहलाती है।</p>
+<p>निकाय और परिवेश के बीच की वास्तविक या काल्पनिक सीमा को सीमा (Boundary) कहते हैं।</p>
+<div class="topic">निकाय के प्रकार (Types of System)</div>
+<ol>
+<li><b>खुला निकाय (Open System):</b> इसमें पदार्थ और ऊर्जा दोनों का आदान-प्रदान हो सकता है। उदाहरण: खुला बर्तन जिसमें पानी गर्म हो रहा हो।</li>
+<li><b>बंद निकाय (Closed System):</b> इसमें पदार्थ का आदान-प्रदान नहीं होता, लेकिन ऊर्जा का आदान-प्रदान हो सकता है। उदाहरण: बंद सिलेंडर में पिस्टन के नीचे बंद गैस।</li>
+<li><b>पृथक निकाय (Isolated System):</b> इसमें न पदार्थ और न ही ऊर्जा का आदान-प्रदान होता है। आदर्श रूप में पूरी तरह बंद और ऊष्मारोधी पात्र इसका उदाहरण है।</li>
+</ol>
+<div class="important"><b>महत्त्वपूर्ण अंतर:</b> बंद निकाय में ऊर्जा अंदर-बाहर जा सकती है, जबकि पृथक निकाय में ऊर्जा का आदान-प्रदान भी नहीं होता।</div>
+</div>
+</section>
+
+<section id="state">
+<div class="section">03. अवस्था और अवस्था चर (State and State Variables)</div>
+<div class="card">
+<p>किसी निकाय की वर्तमान स्थिति को उसकी <b>अवस्था (State)</b> कहते हैं। गैस की अवस्था बताने के लिए सामान्यतः दाब (P), आयतन (V) और तापमान (T) का प्रयोग किया जाता है।</p>
+<ul>
+<li><b>दाब (Pressure):</b> प्रति इकाई क्षेत्रफल पर लगने वाला लंबवत बल। SI मात्रक पास्कल (Pa) है।</li>
+<li><b>आयतन (Volume):</b> निकाय द्वारा घेरा गया स्थान। SI मात्रक m³ है।</li>
+<li><b>तापमान (Temperature):</b> पदार्थ की ऊष्मीय अवस्था का माप। SI मात्रक Kelvin (K) है।</li>
+</ul>
+<div class="formula">PV = nRT</div>
+<p>यह आदर्श गैस का समीकरण है। यहाँ P = दाब, V = आयतन, n = मोलों की संख्या, R = सार्वत्रिक गैस नियतांक और T = परम ताप है।</p>
+<div class="note"><b>R का मान:</b> R = 8.314 J mol⁻¹ K⁻¹</div>
+<p>अवस्था चर दो प्रकार के माने जाते हैं:</p>
+<ul>
+<li><b>Extensive Variables:</b> जो पदार्थ की मात्रा पर निर्भर करते हैं, जैसे आयतन, आंतरिक ऊर्जा।</li>
+<li><b>Intensive Variables:</b> जो पदार्थ की मात्रा पर सीधे निर्भर नहीं करते, जैसे तापमान और दाब।</li>
+</ul>
+</div>
+</section>
+
+<section id="equilibrium">
+<div class="section">04. ऊष्मीय संतुलन (Thermal Equilibrium)</div>
+<div class="card">
+<p>जब दो वस्तुओं को एक-दूसरे के संपर्क में रखने पर उनके बीच ऊष्मा का शुद्ध प्रवाह बंद हो जाता है, तब वे <b>ऊष्मीय संतुलन (Thermal Equilibrium)</b> में होती हैं। संतुलन में दोनों का तापमान समान होता है।</p>
+<div class="example"><b>उदाहरण:</b> गर्म चाय में रखा ठंडा चम्मच धीरे-धीरे गर्म होता है। कुछ समय बाद चम्मच और चाय के बीच ऊष्मा का शुद्ध प्रवाह रुक जाता है।</div>
+<div class="topic">ऊष्मागतिकी का शून्यवाँ नियम (Zeroth Law)</div>
+<p>यदि निकाय A, निकाय C के साथ ऊष्मीय संतुलन में है और निकाय B भी C के साथ ऊष्मीय संतुलन में है, तो A और B भी एक-दूसरे के साथ ऊष्मीय संतुलन में होंगे।</p>
+<div class="formula">A = C और B = C ⇒ A = B (तापीय संतुलन)</div>
+<p><b>उपयोग:</b> इसी नियम के आधार पर थर्मामीटर से तापमान मापा जाता है।</p>
+</div>
+</section>
+
+<section id="heatwork">
+<div class="section">05. ऊष्मा और कार्य (Heat and Work)</div>
+<div class="card">
+<div class="topic">ऊष्मा (Heat)</div>
+<p>तापमान के अंतर के कारण एक निकाय से दूसरे निकाय में स्थानांतरित होने वाली ऊर्जा को ऊष्मा कहते हैं। ऊष्मा अपने आप उच्च तापमान से निम्न तापमान की ओर प्रवाहित होती है।</p>
+<p>ऊष्मा का SI मात्रक जूल (J) है। पुराना मात्रक कैलोरी (cal) है।</p>
+<div class="formula">1 calorie ≈ 4.186 joule</div>
+<div class="topic">कार्य (Work)</div>
+<p>जब निकाय का आयतन बदलता है, तो वह अपने परिवेश पर कार्य कर सकता है या परिवेश उस पर कार्य कर सकता है। गैस के लिए पिस्टन का खिसकना इसका उदाहरण है।</p>
+<div class="formula">W = ∫ P dV</div>
+<p>यहाँ W = गैस द्वारा किया गया कार्य और P = दाब है। स्थिर दाब पर:</p>
+<div class="formula">W = P (V₂ − V₁) = PΔV</div>
+<ul>
+<li>गैस फैलती है तो ΔV धनात्मक और गैस द्वारा किया गया कार्य धनात्मक होता है।</li>
+<li>गैस संकुचित होती है तो ΔV ऋणात्मक और गैस द्वारा किया गया कार्य ऋणात्मक होता है।</li>
+<li>आयतन स्थिर हो तो कार्य शून्य होता है।</li>
+</ul>
+<div class="important"><b>इस अध्याय में संकेत परंपरा:</b> W को गैस द्वारा किया गया कार्य माना गया है। इसलिए प्रथम नियम ΔQ = ΔU + W लिखा जाएगा।</div>
+</div>
+</section>
+
+<section id="internal">
+<div class="section">06. आंतरिक ऊर्जा (Internal Energy)</div>
+<div class="card">
+<p>किसी निकाय के अणुओं की कुल सूक्ष्म गतिज ऊर्जा और पारस्परिक स्थितिज ऊर्जा के योग को उसकी <b>आंतरिक ऊर्जा (Internal Energy)</b> कहते हैं।</p>
+<p>आदर्श गैस के अणुओं के बीच पारस्परिक बलों की स्थितिज ऊर्जा को नगण्य माना जाता है। इसलिए आदर्श गैस की आंतरिक ऊर्जा केवल तापमान पर निर्भर करती है।</p>
+<div class="formula">ΔU = nCᵥΔT</div>
+<p>जहाँ n = मोलों की संख्या, Cᵥ = स्थिर आयतन पर मोलर विशिष्ट ऊष्मा और ΔT = तापमान में परिवर्तन है।</p>
+<div class="note"><b>महत्त्वपूर्ण:</b> आंतरिक ऊर्जा एक अवस्था फलन (State Function) है। इसका परिवर्तन केवल प्रारंभिक और अंतिम अवस्थाओं पर निर्भर करता है, रास्ते पर नहीं।</div>
+</div>
+</section>
+
+<section id="firstlaw">
+<div class="section">07. ऊष्मागतिकी का प्रथम नियम (First Law of Thermodynamics)</div>
+<div class="card">
+<p>ऊष्मागतिकी का प्रथम नियम ऊर्जा संरक्षण के सिद्धांत का ही रूप है। इसके अनुसार किसी निकाय को दी गई ऊष्मा का एक भाग उसकी आंतरिक ऊर्जा बढ़ाने में और शेष भाग निकाय द्वारा कार्य करने में उपयोग हो सकता है।</p>
+<div class="formula">Q = ΔU + W</div>
+<p>या</p>
+<div class="formula">ΔU = Q − W</div>
+<ul>
+<li>Q = निकाय को दी गई शुद्ध ऊष्मा।</li>
+<li>ΔU = आंतरिक ऊर्जा में परिवर्तन।</li>
+<li>W = निकाय द्वारा किया गया कार्य।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> किसी गैस को 500 J ऊष्मा दी गई और गैस ने 200 J कार्य किया। तब आंतरिक ऊर्जा में वृद्धि:</div>
+<div class="formula">ΔU = Q − W = 500 − 200 = 300 J</div>
+<div class="important"><b>ध्यान दें:</b> यदि गैस पर परिवेश कार्य करता है, तो गैस द्वारा किया गया W ऋणात्मक होगा। संकेतों को ध्यान से लगाएँ।</div>
+<div class="topic">प्रथम नियम के विशेष परिणाम</div>
+<ol>
+<li>यदि Q = 0, तो ΔU = −W।</li>
+<li>यदि W = 0, तो Q = ΔU।</li>
+<li>यदि ΔU = 0, तो Q = W।</li>
+</ol>
+</div>
+</section>
+
+<section id="process">
+<div class="section">08. ऊष्मागतिक प्रक्रम (Thermodynamic Processes)</div>
+<div class="card">
+<p>जब कोई निकाय एक अवस्था से दूसरी अवस्था में जाता है, तो इस परिवर्तन को ऊष्मागतिक प्रक्रम कहते हैं। इस अध्याय में चार मुख्य प्रक्रम पढ़े जाते हैं।</p>
+<table>
+<tr><th>प्रक्रम</th><th>स्थिर रहने वाली राशि</th></tr>
+<tr><td>समतापी (Isothermal)</td><td>तापमान T</td></tr>
+<tr><td>रुद्धोष्म (Adiabatic)</td><td>ऊष्मा का आदान-प्रदान Q = 0</td></tr>
+<tr><td>समदाबी (Isobaric)</td><td>दाब P</td></tr>
+<tr><td>समआयतनिक (Isochoric)</td><td>आयतन V</td></tr>
+</table>
+<p><b>संतुलित या अर्ध-स्थैतिक प्रक्रम (Quasi-static Process):</b> ऐसा प्रक्रम जो बहुत धीरे-धीरे होता है और जिसमें निकाय लगभग हर समय संतुलन अवस्था के निकट रहता है। P-V ग्राफ पर ऐसे प्रक्रम का पथ दिखाया जा सकता है।</p>
+</div>
+</section>
+
+<section id="isothermal">
+<div class="section">09. समतापी प्रक्रम (Isothermal Process)</div>
+<div class="card">
+<p>जिस ऊष्मागतिक प्रक्रम में निकाय का तापमान स्थिर रहता है, उसे समतापी प्रक्रम कहते हैं।</p>
+<div class="formula">ΔT = 0</div>
+<p>आदर्श गैस के लिए तापमान स्थिर होने पर:</p>
+<div class="formula">PV = Constant</div>
+<p>इसे बॉयल का नियम भी कहते हैं। आदर्श गैस की आंतरिक ऊर्जा केवल तापमान पर निर्भर करती है, इसलिए:</p>
+<div class="formula">ΔU = 0</div>
+<p>प्रथम नियम से:</p>
+<div class="formula">Q = W</div>
+<p>अर्थात गैस को दी गई ऊष्मा गैस द्वारा किए गए कार्य के बराबर होती है।</p>
+<div class="topic">समतापी प्रक्रम में कार्य</div>
+<div class="formula">W = nRT ln(V₂/V₁)</div>
+<p>जहाँ V₁ प्रारंभिक आयतन और V₂ अंतिम आयतन है। यह सूत्र आदर्श गैस के समतापी और अर्ध-स्थैतिक प्रक्रम के लिए है।</p>
+<div class="example"><b>उदाहरण:</b> गैस का आयतन बढ़ता है तो V₂/V₁ का मान 1 से अधिक होगा और W धनात्मक होगा। गैस फैलते समय परिवेश पर कार्य करती है।</div>
+<div class="note">समतापी प्रक्रम को बनाए रखने के लिए सामान्यतः निकाय को ऊष्मा के आदान-प्रदान की अनुमति देने वाले वातावरण के संपर्क में धीरे-धीरे बदला जाता है।</div>
+</div>
+</section>
+
+<section id="adiabatic">
+<div class="section">10. रुद्धोष्म प्रक्रम (Adiabatic Process)</div>
+<div class="card">
+<p>जिस प्रक्रम में निकाय और परिवेश के बीच ऊष्मा का कोई आदान-प्रदान नहीं होता, उसे रुद्धोष्म प्रक्रम कहते हैं।</p>
+<div class="formula">Q = 0</div>
+<p>प्रथम नियम के अनुसार:</p>
+<div class="formula">ΔU = −W</div>
+<p>इसका अर्थ है कि गैस फैलकर कार्य करती है तो उसकी आंतरिक ऊर्जा और तापमान कम हो सकते हैं। गैस को संपीड़ित करने पर उसका तापमान बढ़ सकता है।</p>
+<div class="topic">आदर्श गैस के लिए रुद्धोष्म समीकरण</div>
+<div class="formula">PVᵞ = Constant</div>
+<div class="formula">TVᵞ⁻¹ = Constant</div>
+<div class="formula">TᵞP¹⁻ᵞ = Constant</div>
+<p>यहाँ γ (गामा) = Cₚ/Cᵥ है।</p>
+<div class="topic">रुद्धोष्म प्रक्रम में कार्य</div>
+<div class="formula">W = (P₁V₁ − P₂V₂)/(γ − 1)</div>
+<p>यह सूत्र आदर्श गैस के अर्ध-स्थैतिक रुद्धोष्म प्रक्रम के लिए है।</p>
+<div class="example"><b>उदाहरण:</b> साइकिल पंप में हवा को तेजी से दबाने पर पंप गर्म महसूस हो सकता है। यह संपीड़न के दौरान गैस के तापमान में वृद्धि से संबंधित है।</div>
+<div class="important"><b>याद रखें:</b> रुद्धोष्म का अर्थ है Q = 0, इसका अर्थ तापमान स्थिर होना नहीं है। तापमान बदल सकता है।</div>
+</div>
+</section>
+
+<section id="isobaric">
+<div class="section">11. समदाबी प्रक्रम (Isobaric Process)</div>
+<div class="card">
+<p>जिस प्रक्रम में निकाय का दाब स्थिर रहता है, उसे समदाबी प्रक्रम कहते हैं।</p>
+<div class="formula">P = Constant</div>
+<p>स्थिर दाब पर गैस द्वारा किया गया कार्य:</p>
+<div class="formula">W = P(V₂ − V₁) = PΔV</div>
+<p>आदर्श गैस के लिए:</p>
+<div class="formula">W = nRΔT</div>
+<p>प्रथम नियम के अनुसार:</p>
+<div class="formula">Q = ΔU + W = nCₚΔT</div>
+<p>यहाँ Cₚ स्थिर दाब पर मोलर विशिष्ट ऊष्मा है।</p>
+<div class="example"><b>उदाहरण:</b> यदि किसी गैस को ऐसे पात्र में गर्म किया जाए जिसमें चलायमान पिस्टन पर बाहरी दाब लगभग स्थिर हो, तो गैस फैल सकती है और पिस्टन को ऊपर धकेल सकती है।</div>
+</div>
+</section>
+
+<section id="isochoric">
+<div class="section">12. समआयतनिक प्रक्रम (Isochoric Process)</div>
+<div class="card">
+<p>जिस प्रक्रम में निकाय का आयतन स्थिर रहता है, उसे समआयतनिक या सममितीय प्रक्रम कहते हैं।</p>
+<div class="formula">V = Constant</div>
+<p>आयतन में परिवर्तन शून्य है, इसलिए:</p>
+<div class="formula">W = PΔV = 0</div>
+<p>प्रथम नियम से:</p>
+<div class="formula">Q = ΔU = nCᵥΔT</div>
+<p>अर्थात स्थिर आयतन पर दी गई ऊष्मा आंतरिक ऊर्जा को बदलती है।</p>
+<div class="example"><b>उदाहरण:</b> एक मजबूत बंद पात्र में बंद गैस को गर्म करने पर उसका आयतन लगभग स्थिर रह सकता है, जबकि उसका तापमान और दाब बढ़ते हैं।</div>
+<div class="note">समआयतनिक प्रक्रम के P-V ग्राफ में रेखा ऊर्ध्वाधर होती है क्योंकि आयतन नहीं बदलता।</div>
+</div>
+</section>
+
+<section id="cyclic">
+<div class="section">13. चक्रीय प्रक्रम (Cyclic Process)</div>
+<div class="card">
+<p>जब कोई निकाय कई प्रक्रमों से गुजरकर अंत में अपनी प्रारंभिक अवस्था में लौट आता है, तो उसे चक्रीय प्रक्रम कहते हैं।</p>
+<p>क्योंकि प्रारंभिक और अंतिम अवस्था समान होती है, इसलिए आंतरिक ऊर्जा में कुल परिवर्तन शून्य होता है।</p>
+<div class="formula">ΔU = 0</div>
+<p>प्रथम नियम से:</p>
+<div class="formula">Q = W</div>
+<p>पूरे चक्र में निकाय द्वारा किया गया कुल कार्य P-V ग्राफ में बंद आकृति के अंदर के क्षेत्रफल के बराबर होता है।</p>
+<div class="example"><b>उदाहरण:</b> ऊष्मा इंजन में कार्यकारी पदार्थ बार-बार चक्र पूरा करके अपनी प्रारंभिक अवस्था में लौटता है।</div>
+</div>
+</section>
+
+<section id="heatcapacity">
+<div class="section">14. विशिष्ट ऊष्मा धारिता और मोलर ऊष्मा धारिता</div>
+<div class="card">
+<p><b>विशिष्ट ऊष्मा धारिता (Specific Heat Capacity):</b> किसी पदार्थ के एक इकाई द्रव्यमान का तापमान 1 K बढ़ाने के लिए आवश्यक ऊष्मा।</p>
+<div class="formula">Q = mcΔT</div>
+<p>यहाँ m = द्रव्यमान, c = विशिष्ट ऊष्मा धारिता और ΔT = तापमान परिवर्तन। SI मात्रक J kg⁻¹ K⁻¹ है।</p>
+<p><b>मोलर विशिष्ट ऊष्मा (Molar Heat Capacity):</b> एक मोल पदार्थ का तापमान 1 K बढ़ाने के लिए आवश्यक ऊष्मा।</p>
+<div class="formula">Q = nCΔT</div>
+<p>गैसों के लिए दो महत्त्वपूर्ण मोलर ऊष्मा धारिताएँ हैं:</p>
+<ul>
+<li><b>Cᵥ:</b> स्थिर आयतन पर मोलर ऊष्मा धारिता।</li>
+<li><b>Cₚ:</b> स्थिर दाब पर मोलर ऊष्मा धारिता।</li>
+</ul>
+<div class="topic">मेयर का संबंध (Mayer's Relation)</div>
+<p>आदर्श गैस के लिए स्थिर दाब और स्थिर आयतन पर मोलर ऊष्मा धारिताओं में संबंध:</p>
+<div class="formula">Cₚ − Cᵥ = R</div>
+<p>साथ ही:</p>
+<div class="formula">γ = Cₚ/Cᵥ</div>
+<p>एकपरमाणुक आदर्श गैस के लिए:</p>
+<div class="formula">Cᵥ = 3R/2, &nbsp; Cₚ = 5R/2, &nbsp; γ = 5/3</div>
+<p>द्विपरमाणुक आदर्श गैस के लिए सामान्य तापमान पर कंपन की स्वतंत्रता को अनदेखा करने पर:</p>
+<div class="formula">Cᵥ = 5R/2, &nbsp; Cₚ = 7R/2, &nbsp; γ = 7/5</div>
+<div class="note">ये मान आदर्श गैस के लिए सामान्य मॉडल पर आधारित हैं। वास्तविक गैसों में तापमान के साथ ऊष्मा धारिता बदल सकती है।</div>
+</div>
+</section>
+
+<section id="secondlaw">
+<div class="section">15. ऊष्मागतिकी का द्वितीय नियम (Second Law)</div>
+<div class="card">
+<p>प्रथम नियम ऊर्जा संरक्षण बताता है, लेकिन यह नहीं बताता कि कोई प्रक्रिया किस दिशा में अपने आप होगी। इस दिशा को समझाने के लिए द्वितीय नियम आवश्यक है।</p>
+<div class="topic">क्लॉसियस कथन (Clausius Statement)</div>
+<p>ऐसी कोई प्रक्रिया संभव नहीं है जिसका एकमात्र परिणाम ठंडे निकाय से गर्म निकाय की ओर ऊष्मा का स्थानांतरण हो। इसके लिए बाहरी कार्य की आवश्यकता होती है।</p>
+<div class="topic">केल्विन-प्लांक कथन (Kelvin-Planck Statement)</div>
+<p>ऐसा चक्रीय ऊष्मा इंजन बनाना संभव नहीं है जो किसी एक ही ऊष्मा स्रोत से ऊष्मा लेकर उसे पूरी तरह कार्य में बदल दे और कोई अन्य प्रभाव न छोड़े।</p>
+<div class="important"><b>निष्कर्ष:</b> कोई भी वास्तविक ऊष्मा इंजन 100% दक्ष नहीं हो सकता। कुछ ऊष्मा ठंडे स्रोत या परिवेश को देनी पड़ती है।</div>
+<div class="topic">प्रतिवर्ती और अप्रतिवर्ती प्रक्रम</div>
+<ul>
+<li><b>प्रतिवर्ती प्रक्रम (Reversible Process):</b> आदर्श प्रक्रम जिसे बहुत छोटे परिवर्तन से उलटी दिशा में चलाकर निकाय और परिवेश दोनों को उनकी मूल अवस्था में लौटाया जा सके।</li>
+<li><b>अप्रतिवर्ती प्रक्रम (Irreversible Process):</b> वास्तविक प्रक्रम जिन्हें उसी तरह पूरी तरह उलटा नहीं जा सकता। घर्षण और सीमित तापांतर के कारण ऊष्मा प्रवाह इसके उदाहरण हैं।</li>
+</ul>
+<div class="note">प्रकृति में अधिकांश वास्तविक प्रक्रियाएँ अप्रतिवर्ती होती हैं। प्रतिवर्ती प्रक्रम एक आदर्श अवधारणा है।</div>
+</div>
+</section>
+
+<section id="engine">
+<div class="section">16. ऊष्मा इंजन (Heat Engine)</div>
+<div class="card">
+<p>ऊष्मा इंजन एक ऐसा उपकरण है जो किसी गर्म स्रोत से ऊष्मा ग्रहण करता है, उसका कुछ भाग उपयोगी कार्य में बदलता है और शेष ऊष्मा ठंडे स्रोत को दे देता है।</p>
+<p>इसके मुख्य भाग:</p>
+<ol>
+<li><b>गर्म स्रोत (Hot Reservoir):</b> उच्च तापमान पर ऊष्मा प्रदान करता है।</li>
+<li><b>कार्यकारी पदार्थ (Working Substance):</b> ऊष्मा लेकर फैलता है और कार्य करता है।</li>
+<li><b>ठंडा स्रोत (Cold Reservoir):</b> बची हुई ऊष्मा ग्रहण करता है।</li>
+</ol>
+<p>मान लें इंजन गर्म स्रोत से Qₕ ऊष्मा लेता है और ठंडे स्रोत को Q꜀ ऊष्मा देता है। तब किया गया कार्य:</p>
+<div class="formula">W = Qₕ − Q꜀</div>
+<div class="topic">ऊष्मा इंजन की दक्षता (Efficiency)</div>
+<p>दक्षता उपयोगी कार्य और प्राप्त ऊष्मा का अनुपात है।</p>
+<div class="formula">η = W/Qₕ</div>
+<div class="formula">η = (Qₕ − Q꜀)/Qₕ = 1 − Q꜀/Qₕ</div>
+<p>दक्षता का कोई मात्रक नहीं होता। प्रतिशत में व्यक्त करने के लिए 100 से गुणा करते हैं।</p>
+<div class="example"><b>उदाहरण:</b> यदि इंजन 1000 J ऊष्मा लेता है और 300 J ऊष्मा बाहर छोड़ता है, तो कार्य 700 J होगा और दक्षता 70% होगी।</div>
+</div>
+</section>
+
+<section id="carnot">
+<div class="section">17. कार्नो इंजन (Carnot Engine)</div>
+<div class="card">
+<p>कार्नो इंजन एक आदर्श प्रतिवर्ती ऊष्मा इंजन है। यह दो तापीय स्रोतों के बीच कार्य करता है और अधिकतम संभव दक्षता की सीमा बताता है।</p>
+<p>आदर्श कार्नो चक्र में चार प्रक्रम होते हैं:</p>
+<ol>
+<li>उच्च तापमान पर समतापी प्रसार (Isothermal Expansion)।</li>
+<li>रुद्धोष्म प्रसार (Adiabatic Expansion)।</li>
+<li>निम्न तापमान पर समतापी संपीड़न (Isothermal Compression)।</li>
+<li>रुद्धोष्म संपीड़न (Adiabatic Compression)।</li>
+</ol>
+<div class="formula">η = 1 − T꜀/Tₕ</div>
+<p>यहाँ Tₕ = गर्म स्रोत का परम तापमान और T꜀ = ठंडे स्रोत का परम तापमान है। तापमान Kelvin में लेना आवश्यक है।</p>
+<div class="important"><b>कार्नो प्रमेय:</b> समान दो तापीय स्रोतों के बीच कार्य करने वाला कोई वास्तविक इंजन कार्नो इंजन से अधिक दक्ष नहीं हो सकता। समान स्रोतों के बीच सभी प्रतिवर्ती इंजन की दक्षता समान होती है।</div>
+<div class="example"><b>उदाहरण:</b> यदि Tₕ = 500 K और T꜀ = 300 K हो, तो:
+<div class="formula">η = 1 − 300/500 = 0.4 = 40%</div>
+</div>
+</div>
+</section>
+
+<section id="refrigerator">
+<div class="section">18. रेफ्रिजरेटर और ऊष्मा पंप (Refrigerator and Heat Pump)</div>
+<div class="card">
+<p>रेफ्रिजरेटर ऐसा उपकरण है जो बाहरी कार्य की सहायता से ठंडे स्थान से ऊष्मा निकालकर गर्म परिवेश में छोड़ता है। यह प्राकृतिक ऊष्मा प्रवाह की विपरीत दिशा में ऊष्मा स्थानांतरित करता है।</p>
+<ul>
+<li>ठंडे स्थान से ली गई ऊष्मा = Q꜀</li>
+<li>बाहर छोड़ी गई ऊष्मा = Qₕ</li>
+<li>रेफ्रिजरेटर को दिया गया कार्य = W</li>
+</ul>
+<div class="formula">Qₕ = Q꜀ + W</div>
+<div class="topic">प्रदर्शन गुणांक (Coefficient of Performance – COP)</div>
+<p>रेफ्रिजरेटर की क्षमता को COP से मापा जाता है।</p>
+<div class="formula">COP = Q꜀/W</div>
+<div class="formula">COP = Q꜀/(Qₕ − Q꜀)</div>
+<p>कार्नो रेफ्रिजरेटर के लिए:</p>
+<div class="formula">COP = T꜀/(Tₕ − T꜀)</div>
+<p><b>ऊष्मा पंप (Heat Pump):</b> इसका उद्देश्य गर्म स्थान को ऊष्मा देना होता है। इसका प्रदर्शन गुणांक:</p>
+<div class="formula">COP(Heat Pump) = Qₕ/W</div>
+<div class="example"><b>उदाहरण:</b> फ्रिज के अंदर रखी वस्तुओं से ऊष्मा निकालकर पीछे की ओर गर्म हवा के रूप में छोड़ना रेफ्रिजरेटर के कार्य का उदाहरण है।</div>
+</div>
+</section>
+
+<section id="numericals">
+<div class="section">19. हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</div>
+<div class="card">
+<div class="topic">प्रश्न 1: प्रथम नियम</div>
+<p>एक गैस को 600 J ऊष्मा दी जाती है। गैस 250 J कार्य करती है। आंतरिक ऊर्जा में परिवर्तन ज्ञात कीजिए।</p>
+<p><b>हल:</b> Q = 600 J, W = 250 J</p>
+<div class="formula">ΔU = Q − W = 600 − 250 = 350 J</div>
+<p><b>उत्तर:</b> आंतरिक ऊर्जा में 350 J की वृद्धि होगी।</p>
+
+<div class="topic">प्रश्न 2: स्थिर दाब पर कार्य</div>
+<p>एक गैस 2 × 10⁵ Pa स्थिर दाब पर 0.02 m³ से 0.05 m³ तक फैलती है। कार्य ज्ञात करें।</p>
+<p><b>हल:</b> P = 2 × 10⁵ Pa, ΔV = 0.05 − 0.02 = 0.03 m³</p>
+<div class="formula">W = PΔV = 2 × 10⁵ × 0.03 = 6000 J</div>
+<p><b>उत्तर:</b> 6000 J</p>
+
+<div class="topic">प्रश्न 3: ऊष्मा और आंतरिक ऊर्जा</div>
+<p>किसी गैस को 900 J ऊष्मा दी गई और उसकी आंतरिक ऊर्जा 500 J बढ़ी। गैस द्वारा किया गया कार्य ज्ञात करें।</p>
+<div class="formula">W = Q − ΔU = 900 − 500 = 400 J</div>
+<p><b>उत्तर:</b> 400 J</p>
+
+<div class="topic">प्रश्न 4: इंजन की दक्षता</div>
+<p>एक इंजन 2000 J ऊष्मा लेता है और 800 J ऊष्मा छोड़ता है। दक्षता ज्ञात करें।</p>
+<div class="formula">W = 2000 − 800 = 1200 J</div>
+<div class="formula">η = 1200/2000 = 0.6 = 60%</div>
+<p><b>उत्तर:</b> 60%</p>
+
+<div class="topic">प्रश्न 5: कार्नो इंजन</div>
+<p>एक कार्नो इंजन 600 K और 300 K के बीच कार्य करता है। उसकी दक्षता ज्ञात करें।</p>
+<div class="formula">η = 1 − T꜀/Tₕ</div>
+<div class="formula">η = 1 − 300/600 = 0.5 = 50%</div>
+<p><b>उत्तर:</b> 50%</p>
+
+<div class="topic">प्रश्न 6: विशिष्ट ऊष्मा</div>
+<p>2 kg पदार्थ का तापमान 5 K बढ़ाने के लिए 4000 J ऊष्मा चाहिए। विशिष्ट ऊष्मा धारिता ज्ञात करें।</p>
+<div class="formula">Q = mcΔT</div>
+<div class="formula">c = Q/(mΔT) = 4000/(2 × 5) = 400 J kg⁻¹ K⁻¹</div>
+<p><b>उत्तर:</b> 400 J kg⁻¹ K⁻¹</p>
+
+<div class="topic">प्रश्न 7: समआयतनिक प्रक्रम</div>
+<p>स्थिर आयतन पर किसी गैस को 350 J ऊष्मा दी जाती है। गैस द्वारा किया गया कार्य कितना होगा?</p>
+<div class="formula">ΔV = 0 ⇒ W = 0</div>
+<p><b>उत्तर:</b> शून्य। दी गई ऊष्मा आंतरिक ऊर्जा में परिवर्तन करेगी।</p>
+
+<div class="topic">प्रश्न 8: रेफ्रिजरेटर का COP</div>
+<p>एक रेफ्रिजरेटर 500 J ऊष्मा ठंडे स्थान से निकालता है और 100 J कार्य लेता है। COP ज्ञात करें।</p>
+<div class="formula">COP = Q꜀/W = 500/100 = 5</div>
+<p><b>उत्तर:</b> 5</p>
+</div>
+</section>
+
+<section id="revision">
+<div class="section">20. त्वरित पुनरावृत्ति (Quick Revision)</div>
+<div class="card">
+<table>
+<tr><th>विषय</th><th>मुख्य सूत्र / तथ्य</th></tr>
+<tr><td>आदर्श गैस समीकरण</td><td>PV = nRT</td></tr>
+<tr><td>प्रथम नियम</td><td>Q = ΔU + W</td></tr>
+<tr><td>गैस द्वारा कार्य</td><td>W = ∫P dV</td></tr>
+<tr><td>स्थिर दाब पर कार्य</td><td>W = PΔV</td></tr>
+<tr><td>समतापी प्रक्रम</td><td>ΔT = 0, PV = constant</td></tr>
+<tr><td>समतापी कार्य</td><td>W = nRT ln(V₂/V₁)</td></tr>
+<tr><td>रुद्धोष्म प्रक्रम</td><td>Q = 0, PVᵞ = constant</td></tr>
+<tr><td>समदाबी प्रक्रम</td><td>P = constant</td></tr>
+<tr><td>समआयतनिक प्रक्रम</td><td>V = constant, W = 0</td></tr>
+<tr><td>आंतरिक ऊर्जा परिवर्तन</td><td>ΔU = nCᵥΔT</td></tr>
+<tr><td>मेयर संबंध</td><td>Cₚ − Cᵥ = R</td></tr>
+<tr><td>ऊष्मा इंजन दक्षता</td><td>η = 1 − Q꜀/Qₕ</td></tr>
+<tr><td>कार्नो दक्षता</td><td>η = 1 − T꜀/Tₕ</td></tr>
+<tr><td>रेफ्रिजरेटर COP</td><td>Q꜀/W</td></tr>
+</table>
+<div class="important"><b>परीक्षा के लिए विशेष ध्यान:</b> प्रथम नियम में W का संकेत, चारों प्रक्रमों की शर्तें, Cₚ − Cᵥ = R, कार्नो इंजन की दक्षता और रेफ्रिजरेटर का COP अच्छी तरह समझें।</div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="section">21. Chapter 12 – 10 MCQ Test</div>
+<div class="card">
+<p>हर प्रश्न का एक सही उत्तर चुनें। उत्तर चुनने के बाद सही विकल्प हरा और गलत विकल्प लाल दिखाई देगा।</p>
+<div id="quizContainer"></div>
+<div class="result" id="result">आपका स्कोर: 0 / 10</div>
+<button class="restart" onclick="restartQuiz()">🔄 टेस्ट दोबारा शुरू करें</button>
+</div>
+</section>
+
+<div class="navigation">
+<a class="navbtn prev" href="physics11chapter11.html">⬅ Previous Chapter</a>
+<a class="navbtn home" href="physics11.html">⌂ Physics Home</a>
+<a class="navbtn next" href="physics11chapter13.html">Next Chapter ➜</a>
+</div>
+</main>
+
+<footer>
+<b>NRT Study Zone</b><br>
+Learn Today, Lead Tomorrow<br>
+Class 11 Physics – Thermodynamics
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+ });
+});
+
+const questions=[
+{q:"ऊष्मागतिकी का प्रथम नियम किस सिद्धांत पर आधारित है?",o:["द्रव्यमान संरक्षण","ऊर्जा संरक्षण","आवेग संरक्षण","न्यूटन का नियम"],a:1,e:"प्रथम नियम ऊर्जा संरक्षण के सिद्धांत का ऊष्मागतिक रूप है।"},
+{q:"समतापी प्रक्रम में कौन-सी राशि स्थिर रहती है?",o:["दाब","आयतन","तापमान","ऊष्मा"],a:2,e:"समतापी प्रक्रम में तापमान स्थिर रहता है, अर्थात ΔT = 0।"},
+{q:"रुद्धोष्म प्रक्रम में ऊष्मा का आदान-प्रदान कितना होता है?",o:["अधिकतम","शून्य","अनंत","हमेशा ऋणात्मक"],a:1,e:"रुद्धोष्म प्रक्रम में निकाय और परिवेश के बीच ऊष्मा का आदान-प्रदान नहीं होता, इसलिए Q = 0।"},
+{q:"स्थिर आयतन पर गैस द्वारा किया गया कार्य कितना होता है?",o:["शून्य","अधिकतम","ऋणात्मक","अनंत"],a:0,e:"स्थिर आयतन पर ΔV = 0 होता है, इसलिए W = PΔV = 0।"},
+{q:"आदर्श गैस के लिए मेयर का संबंध क्या है?",o:["Cp + Cv = R","Cp − Cv = R","Cp/Cv = R","Cp × Cv = R"],a:1,e:"आदर्श गैस के लिए स्थिर दाब और स्थिर आयतन की मोलर ऊष्मा धारिताओं का अंतर R होता है।"},
+{q:"ऊष्मा इंजन की दक्षता का सूत्र कौन-सा है?",o:["Qh/W","W/Qh","Qc/W","W/Qc"],a:1,e:"दक्षता = उपयोगी कार्य / गर्म स्रोत से प्राप्त ऊष्मा = W/Qh।"},
+{q:"कार्नो इंजन की दक्षता किस पर निर्भर करती है?",o:["इंजन के आकार पर","कार्यकारी पदार्थ के रंग पर","दोनों स्रोतों के परम तापमान पर","इंजन के भार पर"],a:2,e:"आदर्श कार्नो इंजन की दक्षता केवल गर्म और ठंडे स्रोतों के Kelvin तापमान पर निर्भर करती है।"},
+{q:"चक्रीय प्रक्रम में आंतरिक ऊर्जा का कुल परिवर्तन कितना होता है?",o:["शून्य","धनात्मक","ऋणात्मक","अनंत"],a:0,e:"चक्रीय प्रक्रम में निकाय अपनी प्रारंभिक अवस्था में लौटता है। इसलिए ΔU = 0।"},
+{q:"आदर्श गैस के समतापी प्रक्रम में आंतरिक ऊर्जा का परिवर्तन कितना होता है?",o:["शून्य","हमेशा धनात्मक","हमेशा ऋणात्मक","दोगुना"],a:0,e:"आदर्श गैस की आंतरिक ऊर्जा केवल तापमान पर निर्भर करती है। समतापी प्रक्रम में तापमान स्थिर है, इसलिए ΔU = 0।"},
+{q:"रेफ्रिजरेटर का COP किसके बराबर होता है?",o:["W/Qc","Qh/W","Qc/W","W/Qh"],a:2,e:"रेफ्रिजरेटर का COP = ठंडे स्थान से निकाली गई ऊष्मा / दिया गया कार्य = Qc/W।"}
+];
+
+let score=0,answered=0,locked=[];
+function renderQuiz(){
+ const box=document.getElementById("quizContainer");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=(i+1)+". "+q.q;
+  div.appendChild(heading);
+  q.o.forEach((option,j)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+j)+". "+option;
+   btn.onclick=()=>checkAnswer(i,j,div);
+   div.appendChild(btn);
+  });
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.textContent="व्याख्या: "+q.e;
+  div.appendChild(exp);
+  box.appendChild(div);
+ });
+ updateResult();
+}
+function checkAnswer(index,choice,div){
+ if(locked[index])return;
+ locked[index]=true;
+ answered++;
+ const q=questions[index];
+ const buttons=div.querySelectorAll(".option");
+ buttons[q.a].classList.add("correct");
+ if(choice===q.a){score++;}
+ else{buttons[choice].classList.add("wrong");}
+ div.querySelector(".explanation").style.display="block";
+ buttons.forEach(btn=>btn.disabled=true);
+ updateResult();
+}
+function updateResult(){
+ document.getElementById("result").textContent=
+ "आपका स्कोर: "+score+" / 10  |  Attempted: "+answered+" / 10";
+ if(answered===10){
+  document.getElementById("result").textContent=
+  "टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+ }
+}
+function restartQuiz(){
+ score=0;answered=0;locked=[];
+ renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>

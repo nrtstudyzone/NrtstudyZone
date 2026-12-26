@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 - Mechanical Properties of Fluids | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7ff;color:#263238;line-height:1.75}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);color:white;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 3px 12px #0003}
+.menu-btn{border:0;background:#ffca28;color:#172554;font-size:25px;font-weight:bold;width:43px;height:43px;border-radius:12px;cursor:pointer}
+.brand{font-size:17px;font-weight:bold}.brand small{display:block;font-size:11px;font-weight:normal}
+.sidebar{position:fixed;top:69px;left:-310px;width:290px;height:calc(100vh - 69px);overflow-y:auto;background:#fff;padding:16px;z-index:999;box-shadow:4px 5px 18px #0003;transition:.3s}
+.sidebar.open{left:0}
+.sidebar h3{color:#123c80;margin:5px 0 13px;border-bottom:3px solid #ffb300;padding-bottom:8px}
+.nav-topic{display:block;text-decoration:none;color:#fff;padding:10px 12px;margin:8px 0;border-radius:9px;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#1769aa,#16a6a1)}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#f57c00,#ffb300)}
+.nav-topic:nth-of-type(3n+2){background:linear-gradient(100deg,#388e3c,#8bc34a)}
+.nav-topic:hover{transform:translateX(4px)}
+.container{max-width:1050px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;text-align:center;padding:28px 15px;border-radius:17px;margin-bottom:20px;box-shadow:0 5px 15px #0002}
+.hero h1{font-size:25px}.hero p{margin-top:8px}
+.module-title{background:linear-gradient(90deg,#ff9800,#ffc107);color:#332000;padding:11px 14px;border-radius:9px;margin:25px 0 13px;font-size:19px;font-weight:bold}
+.topic-title{background:linear-gradient(90deg,#2e7d32,#8bc34a);color:white;padding:8px 12px;border-radius:7px;margin:18px 0 9px;font-size:17px}
+p{margin:9px 0}ul,ol{padding-left:25px;margin:8px 0}li{margin:5px 0}
+.note,.example,.formula,.important,.warning{padding:13px 15px;margin:12px 0;border-radius:10px;border-left:5px solid}
+.note{background:#e3f2fd;border-color:#1976d2}.example{background:#fff8e1;border-color:#ff9800}.formula{background:#e8f5e9;border-color:#2e7d32}.important{background:#f3e5f5;border-color:#8e24aa}.warning{background:#ffebee;border-color:#e53935}
+.math{background:#f0f4ff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;margin:10px 0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}th{background:#dcecff;color:#173b70}
+.quiz-question{background:white;border:1px solid #d5deea;border-radius:12px;padding:15px;margin:15px 0;box-shadow:0 2px 7px #0001}
+.quiz-question h4{margin-bottom:9px;color:#173b70}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #b8c7d9;background:#f6f9ff;border-radius:8px;cursor:pointer;color:#263238;font-size:15px}
+.option:hover{background:#e4efff}.option.correct{background:#c8e6c9!important;border-color:#2e7d32;color:#155724}.option.wrong{background:#ffcdd2!important;border-color:#c62828;color:#8e0000}
+.explanation{display:none;background:#eef7ee;padding:9px;border-radius:7px;margin-top:8px}
+.scorebox{background:#e3f2fd;padding:15px;border-radius:10px;text-align:center;margin:15px 0;font-weight:bold}
+.nav-buttons{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:28px 0}
+.nav-buttons a{flex:1;min-width:120px;text-align:center;text-decoration:none;color:white;font-weight:bold;padding:12px;border-radius:10px;background:linear-gradient(100deg,#1565c0,#00a6a6);box-shadow:0 3px 8px #0002}
+.nav-buttons a:first-child{background:linear-gradient(100deg,#ef6c00,#ffb300)}
+.nav-buttons a:last-child{background:linear-gradient(100deg,#2e7d32,#8bc34a)}
+footer{text-align:center;background:#102a71;color:white;padding:17px;border-radius:12px}
+button:disabled{cursor:not-allowed}
+@media(max-width:600px){.container{padding:11px}.hero h1{font-size:21px}.module-title{font-size:17px}.topic-title{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+ <div class="brand">NRT STUDY ZONE<small>Learn Today, Lead Tomorrow</small></div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+ <h3>📚 Chapter 10 Topics</h3>
+ <a class="nav-topic" href="#intro">01. परिचय</a>
+ <a class="nav-topic" href="#pressure">02. दाब (Pressure)</a>
+ <a class="nav-topic" href="#depth">03. द्रव में दाब और गहराई</a>
+ <a class="nav-topic" href="#pascal">04. पास्कल का नियम</a>
+ <a class="nav-topic" href="#buoyancy">05. उत्प्लावन बल</a>
+ <a class="nav-topic" href="#archimedes">06. आर्किमिडीज सिद्धांत</a>
+ <a class="nav-topic" href="#flow">07. द्रव प्रवाह</a>
+ <a class="nav-topic" href="#continuity">08. सातत्य समीकरण</a>
+ <a class="nav-topic" href="#bernoulli">09. बर्नौली प्रमेय</a>
+ <a class="nav-topic" href="#viscosity">10. श्यानता</a>
+ <a class="nav-topic" href="#stokes">11. स्टोक्स नियम और अंतिम वेग</a>
+ <a class="nav-topic" href="#surface">12. पृष्ठ तनाव</a>
+ <a class="nav-topic" href="#capillary">13. केशिकत्व</a>
+ <a class="nav-topic" href="#excess">14. अतिरिक्त दाब</a>
+ <a class="nav-topic" href="#numericals">15. हल किए Numerical</a>
+ <a class="nav-topic" href="#revision">16. Quick Revision</a>
+ <a class="nav-topic" href="#quiz">17. 10 MCQ Quiz</a>
+</nav>
+
+<main class="container">
+<section class="hero">
+ <h1>Chapter 10: Mechanical Properties of Fluids</h1>
+ <p>द्रवों के यांत्रिक गुण | Class 11 Physics</p>
+ <p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+</section>
+
+<section id="intro">
+<div class="module-title">1. Introduction – परिचय</div>
+<p>बच्चों! पानी को गिलास में डालने पर वह गिलास का आकार ले लेता है। हवा भी जिस पात्र में रखी जाती है, उस पात्र में फैल जाती है। ऐसे पदार्थ जो बह सकते हैं और जिनका अपना निश्चित आकार नहीं होता, उन्हें <b>Fluids (तरल पदार्थ या प्रवाही)</b> कहते हैं। द्रव और गैस दोनों Fluid हैं।</p>
+<div class="example"><b>उदाहरण:</b> पानी, दूध, तेल, हवा और ऑक्सीजन।</div>
+<div class="topic-title">ठोस और Fluid में अंतर</div>
+<table>
+<tr><th>ठोस (Solid)</th><th>Fluid</th></tr>
+<tr><td>अपना निश्चित आकार बनाए रखता है।</td><td>पात्र का आकार ग्रहण करता है।</td></tr>
+<tr><td>स्थिर अवस्था में अपरूपण प्रतिबल सह सकता है।</td><td>स्थिर अवस्था में अपरूपण प्रतिबल बनाए नहीं रख सकता।</td></tr>
+<tr><td>उदाहरण – पत्थर, लकड़ी।</td><td>उदाहरण – पानी, हवा।</td></tr>
+</table>
+<p>इस अध्याय में हम समझेंगे कि द्रवों पर बल लगाने से दाब कैसे बनता है, द्रव कैसे बहते हैं और उनकी सतह पर कौन-कौन से प्रभाव दिखाई देते हैं।</p>
+</section>
+
+<section id="pressure">
+<div class="module-title">2. Pressure – दाब</div>
+<p>जब कोई बल किसी सतह पर लंबवत लगाया जाता है, तो प्रति इकाई क्षेत्रफल पर लगने वाले लंबवत बल को <b>Pressure (दाब)</b> कहते हैं।</p>
+<div class="math">Pressure = Normal Force / Area</div>
+<div class="formula"><b>सूत्र:</b><div class="math">P = F/A</div>जहाँ P = दाब, F = सतह पर लंबवत बल और A = क्षेत्रफल।</div>
+<div class="topic-title">दाब की SI इकाई</div>
+<p>बल की इकाई Newton और क्षेत्रफल की इकाई m² है। इसलिए दाब की SI इकाई N/m² है। इसे Pascal कहते हैं।</p>
+<div class="math">1 Pa = 1 N/m²</div>
+<div class="example"><b>उदाहरण:</b> नुकीली कील को लकड़ी में आसानी से ठोका जा सकता है क्योंकि उसकी नोक का क्षेत्रफल कम होता है। समान बल पर क्षेत्रफल कम होने से दाब अधिक होता है।</div>
+<div class="topic-title">दाब किन बातों पर निर्भर करता है?</div>
+<ul><li>लगाए गए लंबवत बल पर – बल बढ़ने पर दाब बढ़ता है।</li><li>संपर्क क्षेत्रफल पर – क्षेत्रफल बढ़ने पर दाब घटता है।</li></ul>
+<div class="important">दाब एक अदिश राशि (Scalar Quantity) है। दाब का प्रभाव सतह पर लंबवत होता है।</div>
+</section>
+
+<section id="depth">
+<div class="module-title">3. Pressure in a Fluid – द्रव में दाब और गहराई</div>
+<p>जब हम पानी के अंदर नीचे जाते हैं, तो कानों पर अधिक दबाव महसूस होता है। इसका कारण है कि द्रव का दाब गहराई के साथ बढ़ता है।</p>
+<p>किसी स्थिर द्रव में गहराई h पर दाब का संबंध है:</p>
+<div class="math">P = P₀ + ρgh</div>
+<div class="formula">
+<b>जहाँ:</b>
+<ul><li>P = गहराई h पर कुल दाब।</li><li>P₀ = द्रव की खुली सतह पर बाहरी दाब।</li><li>ρ (rho) = द्रव का घनत्व।</li><li>g = गुरुत्वीय त्वरण।</li><li>h = सतह से गहराई।</li></ul>
+</div>
+<p>यदि केवल द्रव के कारण उत्पन्न दाब पूछा जाए, तो उसे Gauge Pressure कहते हैं:</p>
+<div class="math">Pᵍ = ρgh</div>
+<div class="topic-title">इस सूत्र से क्या समझ आता है?</div>
+<ol><li>गहराई बढ़ने पर दाब बढ़ता है।</li><li>अधिक घनत्व वाले द्रव में समान गहराई पर अधिक दाब होता है।</li><li>एक ही स्थिर द्रव में समान गहराई पर दाब समान होता है।</li></ol>
+<div class="example"><b>उदाहरण:</b> बाँध की दीवार नीचे की ओर अधिक मोटी बनाई जाती है, क्योंकि पानी का दाब गहराई के साथ बढ़ता है।</div>
+<div class="note"><b>महत्वपूर्ण:</b> समान गहराई पर स्थिर द्रव का दाब सभी दिशाओं में समान होता है। दाब पात्र के आकार पर निर्भर नहीं करता, बल्कि गहराई, घनत्व और g पर निर्भर करता है।</div>
+</section>
+
+<section id="pascal">
+<div class="module-title">4. Pascal's Law – पास्कल का नियम</div>
+<p>पास्कल के नियम के अनुसार, किसी बंद द्रव पर बाहरी दबाव लगाया जाता है, तो वह दबाव बिना घटे द्रव के प्रत्येक भाग और पात्र की दीवारों तक संचारित होता है।</p>
+<div class="topic-title">Hydraulic Lift – द्रवचालित उत्थापक</div>
+<p>Hydraulic Lift पास्कल के नियम पर आधारित उपकरण है। इसमें दो पिस्टन अलग-अलग क्षेत्रफल वाली नलियों में लगे होते हैं और उनके बीच बंद द्रव भरा होता है। छोटे पिस्टन पर कम बल लगाने से बड़े पिस्टन पर अधिक बल प्राप्त किया जा सकता है।</p>
+<div class="math">P₁ = P₂</div>
+<div class="math">F₁/A₁ = F₂/A₂</div>
+<div class="formula"><b>Hydraulic Lift का बल संबंध:</b><div class="math">F₂ = F₁ × (A₂/A₁)</div>जहाँ A₁ और A₂ दोनों पिस्टनों के क्षेत्रफल हैं।</div>
+<div class="example"><b>उदाहरण:</b> यदि बड़े पिस्टन का क्षेत्रफल छोटे पिस्टन से 10 गुना है, तो आदर्श स्थिति में बड़े पिस्टन पर बल छोटे पिस्टन के बल का 10 गुना हो सकता है।</div>
+<div class="topic-title">Hydraulic Lift के उपयोग</div>
+<ul><li>वाहनों को ऊपर उठाने वाली मशीन।</li><li>Hydraulic Brakes।</li><li>भारी मशीनों और प्रेस में।</li></ul>
+<div class="important">ऊर्जा संरक्षण के कारण आदर्श Hydraulic Machine में बल बढ़ने के साथ बड़े पिस्टन का विस्थापन कम होता है। यह ऊर्जा पैदा नहीं करती।</div>
+</section>
+
+<section id="buoyancy">
+<div class="module-title">5. Buoyancy – उत्प्लावन बल</div>
+<p>जब किसी वस्तु को पानी में डुबोया जाता है, तो वह वस्तु हल्की महसूस हो सकती है। ऐसा इसलिए होता है क्योंकि द्रव वस्तु पर ऊपर की ओर एक बल लगाता है। इस बल को <b>Buoyant Force (उत्प्लावन बल)</b> कहते हैं।</p>
+<p>द्रव में डूबी वस्तु की निचली सतह पर दाब ऊपरी सतह की तुलना में अधिक होता है। इस दाब के अंतर के कारण वस्तु पर कुल ऊपर की ओर बल लगता है।</p>
+<div class="math">Fᵦ = ρVg</div>
+<div class="formula">
+जहाँ ρ = द्रव का घनत्व, V = वस्तु द्वारा हटाए गए द्रव का आयतन और g = गुरुत्वीय त्वरण।
+</div>
+<div class="topic-title">वस्तु तैरेगी या डूबेगी?</div>
+<ul>
+<li>यदि वस्तु का औसत घनत्व द्रव के घनत्व से कम है, तो वह तैर सकती है।</li>
+<li>यदि वस्तु का औसत घनत्व द्रव से अधिक है, तो वह सामान्यतः डूबेगी।</li>
+<li>यदि दोनों घनत्व बराबर हों, तो वस्तु द्रव में संतुलित रह सकती है।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> लकड़ी पानी पर तैरती है क्योंकि उसका औसत घनत्व पानी से कम होता है। लोहे का ठोस टुकड़ा सामान्यतः पानी में डूबता है।</div>
+</section>
+
+<section id="archimedes">
+<div class="module-title">6. Archimedes' Principle – आर्किमिडीज का सिद्धांत</div>
+<p>आर्किमिडीज के सिद्धांत के अनुसार, जब कोई वस्तु किसी द्रव में पूर्ण या आंशिक रूप से डुबोई जाती है, तो उस पर ऊपर की ओर लगने वाला उत्प्लावन बल, वस्तु द्वारा हटाए गए द्रव के भार के बराबर होता है।</p>
+<div class="math">Buoyant Force = Weight of Displaced Fluid</div>
+<div class="math">Fᵦ = ρVg</div>
+<div class="topic-title">Apparent Weight – आभासी भार</div>
+<p>द्रव में डुबोने पर वस्तु का दिखाई देने वाला भार उसके वास्तविक भार से कम हो सकता है। इसे आभासी भार कहते हैं।</p>
+<div class="math">Apparent Weight = Actual Weight - Buoyant Force</div>
+<div class="topic-title">आर्किमिडीज सिद्धांत के उपयोग</div>
+<ol>
+<li>जहाजों का तैरना।</li>
+<li>पनडुब्बियों की गहराई नियंत्रित करना।</li>
+<li>हाइड्रोमीटर से द्रव का घनत्व मापना।</li>
+<li>लैक्टोमीटर से दूध के घनत्व का अनुमान लगाना।</li>
+</ol>
+<div class="note"><b>जहाज पानी पर क्यों तैरता है?</b> जहाज का आकार ऐसा बनाया जाता है कि वह बहुत अधिक पानी हटाए। इससे पर्याप्त उत्प्लावन बल मिलता है। जहाज और उसके अंदर की हवा सहित औसत घनत्व पानी से कम रखा जाता है।</div>
+</section>
+
+<section id="flow">
+<div class="module-title">7. Flow of Fluids – द्रव प्रवाह</div>
+<p>द्रव का एक स्थान से दूसरे स्थान की ओर बहना Fluid Flow कहलाता है। द्रव का प्रवाह अलग-अलग प्रकार का हो सकता है।</p>
+<div class="topic-title">1. Streamline Flow – धारारेखीय प्रवाह</div>
+<p>जब द्रव के कण नियमित मार्गों पर चलते हैं और किसी निश्चित स्थान पर वेग समय के साथ स्थिर रहता है, तो इस प्रकार के प्रवाह को Streamline या Steady Flow कहते हैं।</p>
+<div class="topic-title">2. Turbulent Flow – विक्षुब्ध प्रवाह</div>
+<p>जब द्रव के कण अनियमित मार्गों पर चलते हैं और प्रवाह में भँवर तथा अनियमित परिवर्तन दिखाई देते हैं, तो उसे Turbulent Flow कहते हैं।</p>
+<div class="example"><b>उदाहरण:</b> नल से बहुत धीरे बहता पानी लगभग धारारेखीय हो सकता है, जबकि तेज और अव्यवस्थित बहाव में विक्षुब्ध प्रवाह दिखाई दे सकता है।</div>
+<div class="topic-title">Ideal Fluid – आदर्श द्रव</div>
+<p>भौतिकी में कई सिद्धांतों को सरल बनाने के लिए आदर्श द्रव माना जाता है। आदर्श द्रव की विशेषताएँ:</p>
+<ul><li>असंपीड्य (Incompressible) – घनत्व स्थिर माना जाता है।</li><li>अश्यान (Non-viscous) – आंतरिक घर्षण नहीं माना जाता।</li><li>प्रवाह स्थिर (Steady Flow) माना जाता है।</li></ul>
+</section>
+
+<section id="continuity">
+<div class="module-title">8. Equation of Continuity – सातत्य समीकरण</div>
+<p>द्रव के स्थिर प्रवाह में द्रव्यमान संरक्षण का नियम लागू होता है। किसी पाइप के एक भाग से प्रति सेकंड जितना द्रव्यमान प्रवेश करता है, उतना ही द्रव्यमान दूसरे भाग से बाहर निकलता है। इसे सातत्य समीकरण कहते हैं।</p>
+<div class="math">ρ₁A₁v₁ = ρ₂A₂v₂</div>
+<p>जहाँ ρ = घनत्व, A = अनुप्रस्थ क्षेत्रफल और v = द्रव का वेग।</p>
+<p>असंपीड्य द्रव के लिए घनत्व स्थिर रहता है, इसलिए:</p>
+<div class="formula"><b>Continuity Equation:</b><div class="math">A₁v₁ = A₂v₂</div></div>
+<div class="topic-title">इसका अर्थ</div>
+<p>यदि पाइप का क्षेत्रफल कम होता है, तो असंपीड्य द्रव का वेग बढ़ जाता है। यदि क्षेत्रफल अधिक होता है, तो वेग कम हो जाता है।</p>
+<div class="example"><b>उदाहरण:</b> पानी की पाइप के निकास को उँगली से थोड़ा बंद करने पर पानी तेज गति से बाहर निकलता है, क्योंकि निकास का क्षेत्रफल कम हो जाता है।</div>
+<div class="important">Continuity Equation द्रव्यमान संरक्षण के नियम पर आधारित है।</div>
+</section>
+
+<section id="bernoulli">
+<div class="module-title">9. Bernoulli's Principle – बर्नौली प्रमेय</div>
+<p>बर्नौली प्रमेय द्रव के स्थिर धारारेखीय प्रवाह में ऊर्जा संरक्षण के सिद्धांत पर आधारित है। इसके अनुसार, किसी आदर्श द्रव के प्रवाह में एक ही धारारेखा पर प्रति इकाई आयतन कुल ऊर्जा स्थिर रहती है।</p>
+<div class="math">P + ½ρv² + ρgh = Constant</div>
+<div class="formula">
+<b>तीनों पदों का अर्थ:</b>
+<ul>
+<li>P = प्रति इकाई आयतन दाब ऊर्जा।</li>
+<li>½ρv² = प्रति इकाई आयतन गतिज ऊर्जा।</li>
+<li>ρgh = प्रति इकाई आयतन स्थितिज ऊर्जा।</li>
+</ul>
+</div>
+<div class="topic-title">बर्नौली प्रमेय की शर्तें</div>
+<ol>
+<li>द्रव का प्रवाह स्थिर (Steady) हो।</li>
+<li>द्रव असंपीड्य हो।</li>
+<li>द्रव अश्यान माना जाए।</li>
+<li>समीकरण एक ही धारारेखा पर लागू किया जाए।</li>
+</ol>
+<div class="topic-title">वेग और दाब का संबंध</div>
+<p>यदि ऊँचाई में परिवर्तन नगण्य हो, तो जहाँ द्रव का वेग अधिक होता है वहाँ दाब कम हो सकता है। यह बर्नौली सिद्धांत का एक महत्वपूर्ण परिणाम है।</p>
+<div class="example"><b>उदाहरण:</b> किसी संकरे पाइप में द्रव का वेग बढ़ता है। समान ऊँचाई पर आदर्श प्रवाह में वहाँ स्थैतिक दाब कम हो सकता है।</div>
+<div class="topic-title">बर्नौली सिद्धांत के उपयोग</div>
+<ul>
+<li>Venturimeter – पाइप में द्रव का प्रवाह मापने में।</li>
+<li>Atomizer और Spray – द्रव की महीन फुहार बनाने में।</li>
+<li>उड़ते हुए विमान के पंखों के आसपास वायु प्रवाह का अध्ययन।</li>
+<li>कुछ प्रकार के Carburetor में।</li>
+</ul>
+<div class="warning">बर्नौली समीकरण आदर्श प्रवाह की शर्तों के अंतर्गत लागू होता है। वास्तविक द्रव में श्यानता और ऊर्जा हानि के प्रभाव हो सकते हैं।</div>
+</section>
+
+<section id="viscosity">
+<div class="module-title">10. Viscosity – श्यानता</div>
+<p>बच्चों! पानी आसानी से बहता है, लेकिन शहद या गाढ़ा तेल धीरे बहता है। द्रव के बहने में आंतरिक विरोध करने वाले गुण को <b>Viscosity (श्यानता)</b> कहते हैं।</p>
+<p>द्रव की अलग-अलग परतें अलग-अलग वेग से बहती हैं। उनके बीच एक आंतरिक घर्षण बल उत्पन्न होता है, जो सापेक्ष गति का विरोध करता है।</p>
+<div class="topic-title">Coefficient of Viscosity – श्यानता गुणांक</div>
+<p>न्यूटन के श्यानता नियम के अनुसार, उपयुक्त परिस्थितियों में परतों के बीच प्रति इकाई क्षेत्रफल पर लगने वाला श्यान बल, वेग प्रवणता के समानुपाती होता है।</p>
+<div class="math">F = ηA (dv/dx)</div>
+<div class="formula">
+जहाँ:
+<ul><li>F = श्यान बल।</li><li>η (Eta) = श्यानता गुणांक।</li><li>A = परत का क्षेत्रफल।</li><li>dv/dx = वेग प्रवणता (Velocity Gradient)।</li></ul>
+</div>
+<div class="topic-title">श्यानता की SI Unit</div>
+<div class="math">Pa·s या N·s/m²</div>
+<p>श्यानता गुणांक की विमा [ML⁻¹T⁻¹] होती है।</p>
+<div class="example"><b>उदाहरण:</b> शहद की श्यानता पानी से अधिक होती है, इसलिए समान परिस्थितियों में शहद अधिक धीरे बहता है।</div>
+<div class="topic-title">तापमान का प्रभाव</div>
+<ul><li>अधिकांश द्रवों में तापमान बढ़ने पर श्यानता घटती है।</li><li>गैसों में सामान्यतः तापमान बढ़ने पर श्यानता बढ़ती है।</li></ul>
+</section>
+
+<section id="stokes">
+<div class="module-title">11. Stokes' Law और Terminal Velocity</div>
+<div class="topic-title">Stokes' Law – स्टोक्स का नियम</div>
+<p>जब कोई छोटी गोलाकार वस्तु किसी श्यान द्रव में धीमी गति से चलती है, तो उस पर श्यान बल लगता है। स्टोक्स के नियम के अनुसार, उपयुक्त परिस्थितियों में यह बल वस्तु की त्रिज्या, वेग और द्रव की श्यानता के समानुपाती होता है।</p>
+<div class="math">F = 6πηrv</div>
+<p>जहाँ η = श्यानता गुणांक, r = गोलाकार वस्तु की त्रिज्या और v = वस्तु का वेग।</p>
+<div class="note">यह नियम छोटी गोलाकार वस्तु के धीमे, लैमिनार प्रवाह वाले व्यवहार में लागू होता है।</div>
+<div class="topic-title">Terminal Velocity – अंतिम वेग</div>
+<p>जब कोई छोटी गोलाकार वस्तु श्यान द्रव में गिरती है, तो उस पर नीचे की ओर भार और ऊपर की ओर उत्प्लावन बल तथा श्यान बल लगता है। शुरुआत में वस्तु की गति बढ़ती है। गति बढ़ने पर श्यान बल भी बढ़ता है। अंत में बलों का संतुलन हो जाता है और वस्तु नियत वेग से गिरने लगती है। इस नियत वेग को Terminal Velocity कहते हैं।</p>
+<div class="math">Weight = Buoyant Force + Viscous Force</div>
+<p>गोलाकार वस्तु के लिए अंतिम वेग:</p>
+<div class="math">vₜ = [2r²(ρₛ - ρ𝒻)g] / 9η</div>
+<div class="formula">
+ρₛ = गोले का घनत्व, ρ𝒻 = द्रव का घनत्व, r = गोले की त्रिज्या, η = द्रव का श्यानता गुणांक।
+</div>
+<div class="example"><b>उदाहरण:</b> शहद में गिरती छोटी गोल वस्तु कुछ समय बाद लगभग नियत वेग से गिर सकती है।</div>
+</section>
+
+<section id="surface">
+<div class="module-title">12. Surface Tension – पृष्ठ तनाव</div>
+<p>बच्चों! आपने देखा होगा कि पानी की कुछ छोटी बूँदें लगभग गोल आकार की होती हैं। इसका कारण द्रव की सतह का ऐसा व्यवहार है, जिसमें सतह अपना क्षेत्रफल कम से कम रखने का प्रयास करती है। इस गुण को Surface Tension कहते हैं।</p>
+<p>द्रव की मुक्त सतह पर खींची गई किसी काल्पनिक रेखा की प्रति इकाई लंबाई पर, रेखा के लंबवत लगने वाले बल को पृष्ठ तनाव कहते हैं।</p>
+<div class="math">T = F/l</div>
+<div class="formula">T = पृष्ठ तनाव, F = बल और l = लंबाई।<br><b>SI Unit:</b> N/m।</div>
+<div class="topic-title">पृष्ठ तनाव का आणविक कारण</div>
+<p>द्रव के अंदर स्थित अणु चारों ओर के अणुओं द्वारा लगभग सभी दिशाओं में आकर्षित होते हैं। सतह के अणुओं पर आकर्षण का संतुलन अलग होता है। इस कारण सतह के अणुओं की ऊर्जा अधिक होती है और सतह का क्षेत्रफल कम करने की प्रवृत्ति दिखाई देती है।</p>
+<div class="topic-title">पृष्ठ तनाव के उदाहरण</div>
+<ul>
+<li>पानी की छोटी बूँदों का लगभग गोल होना।</li>
+<li>कुछ हल्के कीटों का पानी की सतह पर चल पाना।</li>
+<li>सुई को सावधानी से रखने पर पानी की सतह पर टिके रहना।</li>
+<li>साबुन पृष्ठ तनाव को कम करता है, जिससे सफाई में सहायता मिलती है।</li>
+</ul>
+<div class="important">पृष्ठ तनाव की SI Unit N/m है। इसकी विमा [MT⁻²] होती है।</div>
+</section>
+
+<section id="capillary">
+<div class="module-title">13. Capillarity – केशिकत्व</div>
+<p>जब किसी पतली नली को द्रव में रखा जाता है, तो नली के अंदर द्रव का स्तर बाहर के स्तर से ऊपर या नीचे हो सकता है। इस घटना को Capillarity (केशिकत्व) कहते हैं।</p>
+<div class="topic-title">केशिकत्व के प्रकार</div>
+<ol>
+<li><b>केशिकीय उत्थान (Capillary Rise):</b> जब द्रव नली में बाहर के स्तर से ऊपर चढ़ता है। उदाहरण – काँच की पतली नली में पानी का ऊपर उठना।</li>
+<li><b>केशिकीय अवनमन (Capillary Depression):</b> जब द्रव नली में बाहर के स्तर से नीचे चला जाता है। उदाहरण – काँच की नली में पारा।</li>
+</ol>
+<div class="topic-title">केशिका में ऊँचाई का सूत्र</div>
+<div class="math">h = (2T cosθ)/(ρgr)</div>
+<div class="formula">
+जहाँ:
+<ul>
+<li>h = द्रव के स्तर में ऊँचाई का परिवर्तन।</li>
+<li>T = पृष्ठ तनाव।</li>
+<li>θ = संपर्क कोण।</li>
+<li>ρ = द्रव का घनत्व।</li>
+<li>r = केशिका की त्रिज्या।</li>
+<li>g = गुरुत्वीय त्वरण।</li>
+</ul>
+</div>
+<div class="topic-title">केशिकत्व के उपयोग</div>
+<ul>
+<li>पौधों में मिट्टी से पानी के ऊपर जाने की प्रक्रिया में सहायता।</li>
+<li>कपड़े या तौलिये द्वारा पानी सोखना।</li>
+<li>दीपक की बाती में तेल का ऊपर चढ़ना।</li>
+<li>ब्लॉटिंग पेपर द्वारा स्याही सोखना।</li>
+</ul>
+<div class="note">पतली केशिका में सामान्यतः द्रव के स्तर में परिवर्तन अधिक होता है। सूत्र में h, त्रिज्या r के व्युत्क्रमानुपाती है।</div>
+</section>
+
+<section id="excess">
+<div class="module-title">14. Excess Pressure – अतिरिक्त दाब</div>
+<p>द्रव की बूँद या बुलबुले की सतह वक्र होती है। वक्र सतह के दोनों ओर दाब का अंतर हो सकता है। अंदर और बाहर के दाब के अंतर को Excess Pressure (अतिरिक्त दाब) कहते हैं।</p>
+<div class="topic-title">द्रव की गोलाकार बूँद</div>
+<div class="math">ΔP = 2T/r</div>
+<p>जहाँ T = पृष्ठ तनाव और r = बूँद की त्रिज्या।</p>
+<div class="topic-title">साबुन का बुलबुला</div>
+<p>साबुन के बुलबुले में अंदर और बाहर दोनों सतहें होती हैं। इसलिए:</p>
+<div class="math">ΔP = 4T/r</div>
+<div class="important">एक सतह वाली द्रव बूँद और दो सतहों वाले साबुन के बुलबुले के सूत्र अलग-अलग याद रखें।</div>
+<div class="example"><b>उदाहरण:</b> समान पृष्ठ तनाव पर छोटी बूँद या बुलबुले में अतिरिक्त दाब बड़े बूँद या बुलबुले की तुलना में अधिक होता है।</div>
+</section>
+
+<section id="numericals">
+<div class="module-title">15. Solved Numericals – हल किए हुए प्रश्न</div>
+
+<div class="topic-title">Numerical 1: दाब ज्ञात कीजिए</div>
+<p>किसी सतह पर 200 N बल लंबवत लगाया जाता है। सतह का क्षेत्रफल 0.5 m² है। दाब ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> F = 200 N, A = 0.5 m²<br>
+<b>सूत्र:</b> P = F/A<br>
+P = 200/0.5 = 400 Pa<br>
+<b>उत्तर:</b> 400 Pascal
+</div>
+
+<div class="topic-title">Numerical 2: पानी में गहराई पर दाब</div>
+<p>पानी में 5 m गहराई पर Gauge Pressure ज्ञात करें। पानी का घनत्व 1000 kg/m³ और g = 10 m/s² लें।</p>
+<div class="example">
+<b>दिया है:</b> ρ = 1000 kg/m³, h = 5 m, g = 10 m/s²<br>
+<b>सूत्र:</b> P = ρgh<br>
+P = 1000 × 10 × 5<br>
+P = 50,000 Pa<br>
+<b>उत्तर:</b> 5 × 10⁴ Pa
+</div>
+
+<div class="topic-title">Numerical 3: Hydraulic Lift</div>
+<p>एक Hydraulic Lift के छोटे पिस्टन का क्षेत्रफल 0.01 m² और बड़े पिस्टन का क्षेत्रफल 0.5 m² है। छोटे पिस्टन पर 100 N बल लगाया गया है। आदर्श स्थिति में बड़े पिस्टन पर बल ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> A₁ = 0.01 m², A₂ = 0.5 m², F₁ = 100 N<br>
+<b>सूत्र:</b> F₂/A₂ = F₁/A₁<br>
+F₂ = F₁ × A₂/A₁<br>
+F₂ = 100 × 0.5/0.01<br>
+F₂ = 5000 N<br>
+<b>उत्तर:</b> 5000 N
+</div>
+
+<div class="topic-title">Numerical 4: उत्प्लावन बल</div>
+<p>एक वस्तु पानी में 0.002 m³ पानी विस्थापित करती है। पानी का घनत्व 1000 kg/m³ और g = 10 m/s² है। उत्प्लावन बल ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> ρ = 1000 kg/m³, V = 0.002 m³, g = 10 m/s²<br>
+<b>सूत्र:</b> Fᵦ = ρVg<br>
+Fᵦ = 1000 × 0.002 × 10<br>
+Fᵦ = 20 N<br>
+<b>उत्तर:</b> 20 N
+</div>
+
+<div class="topic-title">Numerical 5: सातत्य समीकरण</div>
+<p>एक पाइप के पहले भाग का क्षेत्रफल 4 cm² और वेग 2 m/s है। दूसरे भाग का क्षेत्रफल 2 cm² है। दूसरे भाग में वेग ज्ञात करें। द्रव असंपीड्य है।</p>
+<div class="example">
+<b>दिया है:</b> A₁ = 4 cm², v₁ = 2 m/s, A₂ = 2 cm²<br>
+<b>सूत्र:</b> A₁v₁ = A₂v₂<br>
+v₂ = A₁v₁/A₂<br>
+v₂ = (4 × 2)/2 = 4 m/s<br>
+<b>उत्तर:</b> 4 m/s
+</div>
+
+<div class="topic-title">Numerical 6: पृष्ठ तनाव</div>
+<p>किसी द्रव की सतह पर 0.2 m लंबी रेखा के साथ लंबवत बल 0.04 N है। पृष्ठ तनाव ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> F = 0.04 N, l = 0.2 m<br>
+<b>सूत्र:</b> T = F/l<br>
+T = 0.04/0.2 = 0.2 N/m<br>
+<b>उत्तर:</b> 0.2 N/m
+</div>
+</section>
+
+<section id="revision">
+<div class="module-title">16. Quick Revision – महत्वपूर्ण सूत्र</div>
+<table>
+<tr><th>विषय</th><th>सूत्र</th></tr>
+<tr><td>दाब</td><td>P = F/A</td></tr>
+<tr><td>गहराई पर कुल दाब</td><td>P = P₀ + ρgh</td></tr>
+<tr><td>Gauge Pressure</td><td>P = ρgh</td></tr>
+<tr><td>पास्कल नियम</td><td>F₁/A₁ = F₂/A₂</td></tr>
+<tr><td>उत्प्लावन बल</td><td>Fᵦ = ρVg</td></tr>
+<tr><td>सातत्य समीकरण</td><td>ρAv = Constant</td></tr>
+<tr><td>असंपीड्य द्रव</td><td>A₁v₁ = A₂v₂</td></tr>
+<tr><td>बर्नौली समीकरण</td><td>P + ½ρv² + ρgh = Constant</td></tr>
+<tr><td>श्यान बल</td><td>F = ηA(dv/dx)</td></tr>
+<tr><td>स्टोक्स नियम</td><td>F = 6πηrv</td></tr>
+<tr><td>अंतिम वेग</td><td>vₜ = 2r²(ρₛ-ρ𝒻)g/(9η)</td></tr>
+<tr><td>पृष्ठ तनाव</td><td>T = F/l</td></tr>
+<tr><td>केशिका ऊँचाई</td><td>h = 2T cosθ/(ρgr)</td></tr>
+<tr><td>द्रव बूँद का अतिरिक्त दाब</td><td>ΔP = 2T/r</td></tr>
+<tr><td>साबुन बुलबुले का अतिरिक्त दाब</td><td>ΔP = 4T/r</td></tr>
+</table>
+<div class="important">
+<b>परीक्षा के लिए विशेष बातें:</b>
+<ul>
+<li>दाब की SI इकाई Pascal है।</li>
+<li>द्रव में गहराई बढ़ने पर दाब बढ़ता है।</li>
+<li>पास्कल का नियम Hydraulic Lift में उपयोग होता है।</li>
+<li>उत्प्लावन बल हटाए गए द्रव के भार के बराबर होता है।</li>
+<li>सातत्य समीकरण द्रव्यमान संरक्षण पर आधारित है।</li>
+<li>बर्नौली प्रमेय ऊर्जा संरक्षण पर आधारित है।</li>
+<li>श्यानता द्रव के प्रवाह का विरोध करती है।</li>
+<li>पृष्ठ तनाव द्रव की सतह का क्षेत्रफल कम रखने की प्रवृत्ति से जुड़ा है।</li>
+<li>केशिका में ऊँचाई त्रिज्या के व्युत्क्रमानुपाती होती है।</li>
+</ul>
+</div>
+</section>
+
+<section id="quiz">
+<div class="module-title">17. Chapter 10 – Practice MCQ Quiz</div>
+<p>सभी 10 प्रश्न हल करें। सही उत्तर हरा और गलत उत्तर लाल दिखाई देगा। उत्तर चुनने के बाद उसका Explanation भी पढ़ें।</p>
+<div id="quizArea"></div>
+<div class="scorebox" id="score">अभी तक कोई प्रश्न हल नहीं किया गया है।</div>
+<button onclick="restartQuiz()" style="padding:12px 20px;background:#1769aa;color:white;border:0;border-radius:8px;cursor:pointer;font-weight:bold">↻ Restart Quiz</button>
+</section>
+
+<div class="nav-buttons">
+<a href="physics11chapter9.html">⬅ Previous Chapter</a>
+<a href="physics11.html">⌂ Home</a>
+<a href="physics11chapter11.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+<b>NRT STUDY ZONE</b><br>
+Learn Today, Lead Tomorrow<br>
+Class 11 Physics – Chapter 10
+</footer>
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+const questions=[
+{q:"1. दाब की SI इकाई क्या है?",o:["Newton","Pascal","Joule","Watt"],a:1,e:"दाब = बल/क्षेत्रफल। इसकी SI इकाई N/m² अर्थात Pascal है।"},
+{q:"2. स्थिर द्रव में गहराई बढ़ने पर दाब क्या होता है?",o:["घटता है","बढ़ता है","शून्य हो जाता है","समान रहता है"],a:1,e:"द्रव का Gauge Pressure P = ρgh है। इसलिए गहराई बढ़ने पर दाब बढ़ता है।"},
+{q:"3. पास्कल का नियम किस उपकरण का आधार है?",o:["Hydraulic Lift","Thermometer","Pendulum","Barometer"],a:0,e:"Hydraulic Lift पास्कल के नियम पर कार्य करता है।"},
+{q:"4. उत्प्लावन बल किसके बराबर होता है?",o:["वस्तु के आयतन","हटाए गए द्रव के भार","वस्तु के ताप","वस्तु के क्षेत्रफल"],a:1,e:"आर्किमिडीज के सिद्धांत के अनुसार उत्प्लावन बल हटाए गए द्रव के भार के बराबर होता है।"},
+{q:"5. सातत्य समीकरण किस संरक्षण नियम पर आधारित है?",o:["ऊर्जा संरक्षण","आवेश संरक्षण","द्रव्यमान संरक्षण","संवेग संरक्षण"],a:2,e:"Continuity Equation द्रव्यमान संरक्षण के नियम पर आधारित है।"},
+{q:"6. असंपीड्य द्रव के लिए सही समीकरण कौन-सा है?",o:["A₁v₁=A₂v₂","A₁/v₁=A₂/v₂","A₁+A₂=0","v₁v₂=0"],a:0,e:"असंपीड्य द्रव के लिए क्षेत्रफल और वेग का गुणनफल स्थिर रहता है।"},
+{q:"7. बर्नौली प्रमेय किस सिद्धांत पर आधारित है?",o:["ऊर्जा संरक्षण","द्रव्यमान संरक्षण","आवेश संरक्षण","केवल गुरुत्व"],a:0,e:"बर्नौली प्रमेय आदर्श द्रव के प्रवाह में ऊर्जा संरक्षण पर आधारित है।"},
+{q:"8. श्यानता किसका विरोध करती है?",o:["द्रव के प्रवाह का","प्रकाश का","ध्वनि का","विद्युत धारा का"],a:0,e:"श्यानता द्रव की परतों के बीच सापेक्ष गति का विरोध करती है।"},
+{q:"9. पृष्ठ तनाव की SI इकाई क्या है?",o:["N/m","N/m²","Joule","kg/m³"],a:0,e:"पृष्ठ तनाव = बल/लंबाई, इसलिए इसकी SI इकाई N/m है।"},
+{q:"10. साबुन के बुलबुले के अतिरिक्त दाब का सूत्र क्या है?",o:["T/r","2T/r","4T/r","8T/r"],a:2,e:"साबुन के बुलबुले की दो सतहें होती हैं, इसलिए अतिरिक्त दाब ΔP = 4T/r होता है।"}
+];
+
+let score=0,attempted=0,locked=[];
+
+function loadQuiz(){
+ const area=document.getElementById("quizArea");
+ area.innerHTML="";
+ questions.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=item.q;
+  card.appendChild(heading);
+  item.o.forEach((option,i)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+i)+". "+option;
+   btn.onclick=()=>checkAnswer(index,i,btn);
+   card.appendChild(btn);
+  });
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.id="exp"+index;
+  exp.textContent="Explanation: "+item.e;
+  card.appendChild(exp);
+  area.appendChild(card);
+ });
+ updateScore();
+}
+
+function checkAnswer(qIndex,selected,button){
+ if(locked[qIndex])return;
+ locked[qIndex]=true;
+ attempted++;
+ const card=button.parentElement;
+ const buttons=card.querySelectorAll(".option");
+ const correct=questions[qIndex].a;
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+ });
+ if(selected===correct){score++;}
+ else{button.classList.add("wrong");}
+ document.getElementById("exp"+qIndex).style.display="block";
+ updateScore();
+}
+function updateScore(){
+ const box=document.getElementById("score");
+ box.textContent="Attempted: "+attempted+"/10 | Correct: "+score+" | Score: "+score*10+"/100";
+ if(attempted===10)box.textContent+=" | Quiz Complete!";
+}
+function restartQuiz(){
+ score=0;attempted=0;locked=[];loadQuiz();
+}
+loadQuiz();
+</script>
+</body>
+</html>

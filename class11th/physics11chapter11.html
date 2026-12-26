@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 - Thermal Properties of Matter | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7ff;color:#263238;line-height:1.75}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);color:white;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 3px 12px #0003}
+.menu-btn{border:0;background:#ffca28;color:#172554;font-size:25px;font-weight:bold;width:43px;height:43px;border-radius:12px;cursor:pointer}
+.brand{font-size:17px;font-weight:bold}.brand small{display:block;font-size:11px;font-weight:normal}
+.sidebar{position:fixed;top:69px;left:-310px;width:290px;height:calc(100vh - 69px);overflow-y:auto;background:#fff;padding:16px;z-index:999;box-shadow:4px 5px 18px #0003;transition:.3s}
+.sidebar.open{left:0}
+.sidebar h3{color:#123c80;margin:5px 0 13px;border-bottom:3px solid #ffb300;padding-bottom:8px}
+.nav-topic{display:block;text-decoration:none;color:#fff;padding:10px 12px;margin:8px 0;border-radius:9px;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#1769aa,#16a6a1)}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#f57c00,#ffb300)}
+.nav-topic:nth-of-type(3n+2){background:linear-gradient(100deg,#388e3c,#8bc34a)}
+.nav-topic:hover{transform:translateX(4px)}
+.container{max-width:1050px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;text-align:center;padding:28px 15px;border-radius:17px;margin-bottom:20px;box-shadow:0 5px 15px #0002}
+.hero h1{font-size:25px}.hero p{margin-top:8px}
+.module-title{background:linear-gradient(90deg,#ff9800,#ffc107);color:#332000;padding:11px 14px;border-radius:9px;margin:25px 0 13px;font-size:19px;font-weight:bold}
+.topic-title{background:linear-gradient(90deg,#2e7d32,#8bc34a);color:white;padding:8px 12px;border-radius:7px;margin:18px 0 9px;font-size:17px}
+p{margin:9px 0}ul,ol{padding-left:25px;margin:8px 0}li{margin:5px 0}
+.note,.example,.formula,.important,.warning{padding:13px 15px;margin:12px 0;border-radius:10px;border-left:5px solid}
+.note{background:#e3f2fd;border-color:#1976d2}.example{background:#fff8e1;border-color:#ff9800}.formula{background:#e8f5e9;border-color:#2e7d32}.important{background:#f3e5f5;border-color:#8e24aa}.warning{background:#ffebee;border-color:#e53935}
+.math{background:#f0f4ff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;margin:10px 0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}th{background:#dcecff;color:#173b70}
+.quiz-question{background:white;border:1px solid #d5deea;border-radius:12px;padding:15px;margin:15px 0;box-shadow:0 2px 7px #0001}
+.quiz-question h4{margin-bottom:9px;color:#173b70}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #b8c7d9;background:#f6f9ff;border-radius:8px;cursor:pointer;color:#263238;font-size:15px}
+.option:hover{background:#e4efff}.option.correct{background:#c8e6c9!important;border-color:#2e7d32;color:#155724}.option.wrong{background:#ffcdd2!important;border-color:#c62828;color:#8e0000}
+.explanation{display:none;background:#eef7ee;padding:9px;border-radius:7px;margin-top:8px}
+.scorebox{background:#e3f2fd;padding:15px;border-radius:10px;text-align:center;margin:15px 0;font-weight:bold}
+.nav-buttons{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:28px 0}
+.nav-buttons a{flex:1;min-width:120px;text-align:center;text-decoration:none;color:white;font-weight:bold;padding:12px;border-radius:10px;background:linear-gradient(100deg,#1565c0,#00a6a6);box-shadow:0 3px 8px #0002}
+.nav-buttons a:first-child{background:linear-gradient(100deg,#ef6c00,#ffb300)}
+.nav-buttons a:last-child{background:linear-gradient(100deg,#2e7d32,#8bc34a)}
+footer{text-align:center;background:#102a71;color:white;padding:17px;border-radius:12px}
+button:disabled{cursor:not-allowed}
+@media(max-width:600px){.container{padding:11px}.hero h1{font-size:21px}.module-title{font-size:17px}.topic-title{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+ <div class="brand">NRT STUDY ZONE<small>Learn Today, Lead Tomorrow</small></div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+ <h3>📚 Chapter 11 Topics</h3>
+ <a class="nav-topic" href="#intro">01. परिचय</a>
+ <a class="nav-topic" href="#temperature">02. तापमान और ऊष्मा</a>
+ <a class="nav-topic" href="#scales">03. तापमान मापन के पैमाने</a>
+ <a class="nav-topic" href="#expansion">04. तापीय प्रसार</a>
+ <a class="nav-topic" href="#anomalous">05. जल का असामान्य प्रसार</a>
+ <a class="nav-topic" href="#specific">06. विशिष्ट ऊष्मा धारिता</a>
+ <a class="nav-topic" href="#calorimetry">07. कैलोरीमिति</a>
+ <a class="nav-topic" href="#latent">08. गुप्त ऊष्मा</a>
+ <a class="nav-topic" href="#transfer">09. ऊष्मा संचरण</a>
+ <a class="nav-topic" href="#conduction">10. चालन</a>
+ <a class="nav-topic" href="#convection">11. संवहन</a>
+ <a class="nav-topic" href="#radiation">12. विकिरण</a>
+ <a class="nav-topic" href="#newton">13. न्यूटन का शीतलन नियम</a>
+ <a class="nav-topic" href="#numericals">14. हल किए Numerical</a>
+ <a class="nav-topic" href="#revision">15. Quick Revision</a>
+ <a class="nav-topic" href="#quiz">16. 10 MCQ Quiz</a>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+ <h1>Chapter 11: Thermal Properties of Matter</h1>
+ <p>पदार्थों के ऊष्मीय गुण | Class 11 Physics</p>
+ <p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+</section>
+
+<section id="intro">
+<div class="module-title">1. Introduction – परिचय</div>
+<p>बच्चों! गर्म चाय को कुछ समय छोड़ देने पर वह ठंडी हो जाती है। बर्फ को कमरे में रखने पर वह पिघलने लगती है। लोहे की छड़ को गर्म करने पर उसकी लंबाई बढ़ सकती है। ये सभी घटनाएँ पदार्थों के ऊष्मीय गुणों से संबंधित हैं।</p>
+<p>भौतिक विज्ञान की वह शाखा जिसमें तापमान, ऊष्मा, तापीय प्रसार तथा ऊष्मा के संचरण का अध्ययन किया जाता है, उसे <b>Thermal Physics</b> कहते हैं।</p>
+<div class="note"><b>इस अध्याय का मुख्य विचार:</b> तापमान बताता है कि वस्तु कितनी गर्म या ठंडी है, जबकि ऊष्मा ऊर्जा का वह स्थानांतरण है जो तापमान के अंतर के कारण होता है।</div>
+</section>
+
+<section id="temperature">
+<div class="module-title">2. Temperature and Heat – तापमान और ऊष्मा</div>
+<div class="topic-title">Temperature – तापमान</div>
+<p>तापमान किसी वस्तु की ऊष्मीय अवस्था का माप है। इससे पता चलता है कि कोई वस्तु दूसरी वस्तु की तुलना में कितनी गर्म या ठंडी है।</p>
+<div class="example"><b>उदाहरण:</b> यदि पानी का तापमान 80°C और दूसरे पानी का तापमान 30°C है, तो पहला पानी अधिक गर्म है।</div>
+<div class="topic-title">Heat – ऊष्मा</div>
+<p>ऊष्मा ऊर्जा का वह स्थानांतरण है जो केवल तापमान के अंतर के कारण एक वस्तु से दूसरी वस्तु में होता है। सामान्यतः ऊष्मा अधिक तापमान वाली वस्तु से कम तापमान वाली वस्तु की ओर जाती है।</p>
+<div class="example"><b>उदाहरण:</b> गर्म चाय में ठंडा चम्मच डालने पर चम्मच गर्म होने लगता है। ऊर्जा चाय से चम्मच की ओर स्थानांतरित होती है।</div>
+<table>
+<tr><th>तापमान</th><th>ऊष्मा</th></tr>
+<tr><td>ऊष्मीय अवस्था का माप है।</td><td>तापांतर के कारण स्थानांतरित ऊर्जा है।</td></tr>
+<tr><td>SI Unit Kelvin (K)।</td><td>SI Unit Joule (J)।</td></tr>
+<tr><td>यह अवस्था बताता है।</td><td>यह ऊर्जा के स्थानांतरण को दर्शाती है।</td></tr>
+</table>
+<div class="topic-title">Thermal Equilibrium – ऊष्मीय साम्य</div>
+<p>जब दो वस्तुएँ तापीय संपर्क में रहने के बाद समान तापमान पर पहुँच जाती हैं और उनके बीच शुद्ध ऊष्मा का स्थानांतरण बंद हो जाता है, तो वे Thermal Equilibrium में होती हैं।</p>
+<div class="important"><b>Zeroth Law of Thermodynamics:</b> यदि दो वस्तुएँ अलग-अलग किसी तीसरी वस्तु के साथ ऊष्मीय साम्य में हैं, तो वे आपस में भी ऊष्मीय साम्य में होंगी। इसी सिद्धांत का उपयोग तापमापी में किया जाता है।</div>
+</section>
+
+<section id="scales">
+<div class="module-title">3. Temperature Scales – तापमान मापन के पैमाने</div>
+<p>तापमान मापने के लिए मुख्य रूप से Celsius, Fahrenheit और Kelvin पैमानों का उपयोग किया जाता है।</p>
+<table>
+<tr><th>पैमाना</th><th>बर्फ का गलनांक</th><th>पानी का क्वथनांक (1 atm पर)</th></tr>
+<tr><td>Celsius</td><td>0°C</td><td>100°C</td></tr>
+<tr><td>Fahrenheit</td><td>32°F</td><td>212°F</td></tr>
+<tr><td>Kelvin</td><td>273.15 K</td><td>373.15 K</td></tr>
+</table>
+<div class="topic-title">Celsius और Kelvin में संबंध</div>
+<div class="math">T(K) = t(°C) + 273.15</div>
+<p>स्कूल स्तर के कई सवालों में 273 का लगभग मान लिया जाता है।</p>
+<div class="topic-title">Celsius और Fahrenheit में संबंध</div>
+<div class="math">C/5 = (F - 32)/9</div>
+<div class="topic-title">तीनों पैमानों का संयुक्त संबंध</div>
+<div class="math">C/5 = (F - 32)/9 = (K - 273.15)/5</div>
+<div class="example"><b>उदाहरण:</b> 27°C को Kelvin में बदलें।<br>K = 27 + 273.15 = 300.15 K।</div>
+<div class="note"><b>याद रखें:</b> Kelvin पैमाने पर डिग्री (°) का चिह्न नहीं लगाया जाता। सही लेखन 300 K है, 300°K नहीं।</div>
+</section>
+
+<section id="expansion">
+<div class="module-title">4. Thermal Expansion – तापीय प्रसार</div>
+<p>जब किसी पदार्थ का तापमान बढ़ाया जाता है, तो उसके अणुओं की औसत दूरी सामान्यतः बढ़ सकती है। इसके कारण पदार्थ की लंबाई, क्षेत्रफल या आयतन में वृद्धि होती है। इसे Thermal Expansion कहते हैं।</p>
+<div class="topic-title">1. Linear Expansion – रैखिक प्रसार</div>
+<p>तापमान बढ़ने पर किसी ठोस की लंबाई में होने वाली वृद्धि को रैखिक प्रसार कहते हैं।</p>
+<div class="math">ΔL = αL₀ΔT</div>
+<div class="formula">जहाँ ΔL = लंबाई में वृद्धि, L₀ = प्रारंभिक लंबाई, ΔT = तापमान में परिवर्तन और α = रैखिक प्रसार गुणांक।</div>
+<p>रैखिक प्रसार गुणांक की परिभाषा: तापमान में 1 K वृद्धि होने पर प्रारंभिक लंबाई के प्रति इकाई में होने वाला लंबाई का परिवर्तन।</p>
+<div class="math">α = ΔL/(L₀ΔT)</div>
+<div class="topic-title">2. Areal Expansion – क्षेत्रीय प्रसार</div>
+<p>तापमान बढ़ने पर ठोस की सतह के क्षेत्रफल में होने वाली वृद्धि को क्षेत्रीय प्रसार कहते हैं।</p>
+<div class="math">ΔA = βA₀ΔT</div>
+<p>β = क्षेत्रीय प्रसार गुणांक। समदैशिक ठोस के लिए छोटे तापांतर पर लगभग β = 2α।</p>
+<div class="topic-title">3. Volume Expansion – आयतन प्रसार</div>
+<p>तापमान बढ़ने पर पदार्थ के आयतन में होने वाली वृद्धि को आयतन प्रसार कहते हैं।</p>
+<div class="math">ΔV = γV₀ΔT</div>
+<p>γ = आयतन प्रसार गुणांक। समदैशिक ठोस के लिए लगभग γ = 3α।</p>
+<div class="important"><b>महत्वपूर्ण संबंध:</b> समदैशिक ठोस और छोटे तापांतर के लिए β ≈ 2α तथा γ ≈ 3α। ये संबंध सभी पदार्थों पर बिना शर्त लागू नहीं होते।</div>
+<div class="topic-title">तापीय प्रसार के दैनिक जीवन में उदाहरण</div>
+<ul>
+<li>रेल की पटरियों के बीच उचित विस्तार स्थान छोड़ा जाता है।</li>
+<li>पुलों में Expansion Joints बनाए जाते हैं।</li>
+<li>गर्म करने पर धातु की छड़ की लंबाई बढ़ती है।</li>
+<li>बिजली के तार गर्मियों में अधिक ढीले दिखाई दे सकते हैं।</li>
+</ul>
+</section>
+
+<section id="anomalous">
+<div class="module-title">5. Anomalous Expansion of Water – जल का असामान्य प्रसार</div>
+<p>सामान्यतः पदार्थ गर्म करने पर फैलते हैं और ठंडा करने पर सिकुड़ते हैं। लेकिन 0°C से 4°C के बीच पानी का व्यवहार अलग होता है। इसे जल का असामान्य प्रसार कहते हैं।</p>
+<div class="topic-title">पानी का विशेष व्यवहार</div>
+<ul>
+<li>0°C से 4°C तक पानी गर्म करने पर सिकुड़ता है।</li>
+<li>4°C से अधिक तापमान पर गर्म करने पर पानी सामान्यतः फैलता है।</li>
+<li>4°C पर पानी का घनत्व अधिकतम और आयतन न्यूनतम होता है।</li>
+</ul>
+<div class="math">Maximum Density of Water ≈ 1000 kg/m³ at 4°C</div>
+<div class="topic-title">इसका प्रकृति में महत्व</div>
+<p>सर्दियों में झीलों और तालाबों की ऊपरी सतह का पानी पहले ठंडा होकर जम सकता है। बर्फ का घनत्व तरल पानी से कम होता है, इसलिए बर्फ ऊपर तैरती है। नीचे का पानी लगभग 4°C के आसपास रह सकता है, जिससे जलीय जीवों के जीवित रहने में सहायता मिलती है।</p>
+<div class="example"><b>उदाहरण:</b> ठंडे क्षेत्रों में तालाब ऊपर से जम जाते हैं, लेकिन नीचे पानी तरल रह सकता है।</div>
+</section>
+
+<section id="specific">
+<div class="module-title">6. Specific Heat Capacity – विशिष्ट ऊष्मा धारिता</div>
+<p>किसी पदार्थ के एक इकाई द्रव्यमान का तापमान 1 K बढ़ाने के लिए जितनी ऊष्मा की आवश्यकता होती है, उसे उस पदार्थ की Specific Heat Capacity कहते हैं।</p>
+<div class="math">Q = mcΔT</div>
+<div class="formula">
+<b>जहाँ:</b>
+<ul>
+<li>Q = प्राप्त या छोड़ी गई ऊष्मा।</li>
+<li>m = पदार्थ का द्रव्यमान।</li>
+<li>c = विशिष्ट ऊष्मा धारिता।</li>
+<li>ΔT = तापमान में परिवर्तन।</li>
+</ul>
+</div>
+<p>इससे विशिष्ट ऊष्मा धारिता:</p>
+<div class="math">c = Q/(mΔT)</div>
+<div class="topic-title">SI Unit</div>
+<div class="math">J kg⁻¹ K⁻¹</div>
+<p>पानी की विशिष्ट ऊष्मा धारिता लगभग 4200 J kg⁻¹ K⁻¹ होती है। इसलिए पानी का तापमान बदलने के लिए अपेक्षाकृत अधिक ऊष्मा की आवश्यकता होती है।</p>
+<div class="example"><b>उदाहरण:</b> समुद्र के आसपास के क्षेत्रों में तापमान का उतार-चढ़ाव कई बार कम होता है, क्योंकि पानी की विशिष्ट ऊष्मा धारिता अधिक होती है।</div>
+<div class="topic-title">Molar Specific Heat – मोलर विशिष्ट ऊष्मा</div>
+<p>एक मोल पदार्थ का तापमान 1 K बढ़ाने के लिए आवश्यक ऊष्मा को मोलर विशिष्ट ऊष्मा कहते हैं।</p>
+<div class="math">Q = nCΔT</div>
+<p>जहाँ n = मोलों की संख्या और C = मोलर ऊष्मा धारिता। इसकी SI Unit J mol⁻¹ K⁻¹ है।</p>
+</section>
+
+<section id="calorimetry">
+<div class="module-title">7. Calorimetry – कैलोरीमिति</div>
+<p>ऊष्मा के आदान-प्रदान का मात्रात्मक अध्ययन Calorimetry कहलाता है। इसमें ऊष्मा प्राप्त करने और छोड़ने वाली वस्तुओं के तापमान तथा द्रव्यमान का अध्ययन किया जाता है।</p>
+<div class="topic-title">Principle of Calorimetry – कैलोरीमिति का सिद्धांत</div>
+<p>यदि एक पृथक ऊष्मीय प्रणाली में गर्म वस्तु और ठंडी वस्तु को संपर्क में रखा जाए, तो आदर्श स्थिति में गर्म वस्तु द्वारा छोड़ी गई ऊष्मा, ठंडी वस्तु द्वारा प्राप्त ऊष्मा के बराबर होती है।</p>
+<div class="math">Heat Lost = Heat Gained</div>
+<div class="math">m₁c₁(T₁ - T) = m₂c₂(T - T₂)</div>
+<p>यहाँ T अंतिम साम्य तापमान है, जबकि T₁ और T₂ क्रमशः गर्म और ठंडी वस्तु के प्रारंभिक तापमान हैं।</p>
+<div class="example"><b>उदाहरण:</b> गर्म पानी में ठंडा पानी मिलाने पर गर्म पानी ऊष्मा छोड़ता है और ठंडा पानी ऊष्मा प्राप्त करता है। कुछ समय बाद दोनों का तापमान समान हो जाता है।</div>
+<div class="warning">वास्तविक प्रयोग में पात्र, वातावरण और अन्य वस्तुएँ भी ऊष्मा ले सकती हैं। इसलिए Heat Lost = Heat Gained का सरल समीकरण तभी सीधे लागू होता है जब बाहरी ऊष्मा हानि नगण्य हो या उसे गणना में शामिल किया जाए।</div>
+</section>
+
+<section id="latent">
+<div class="module-title">8. Latent Heat – गुप्त ऊष्मा</div>
+<p>किसी पदार्थ की अवस्था बदलने के दौरान तापमान स्थिर रह सकता है, जबकि पदार्थ ऊष्मा प्राप्त या छोड़ रहा होता है। अवस्था परिवर्तन के दौरान प्रति इकाई द्रव्यमान आवश्यक ऊष्मा को गुप्त ऊष्मा कहते हैं।</p>
+<div class="math">Q = mL</div>
+<p>जहाँ Q = ऊष्मा, m = द्रव्यमान और L = विशिष्ट गुप्त ऊष्मा।</p>
+<div class="topic-title">1. Latent Heat of Fusion – गलन की गुप्त ऊष्मा</div>
+<p>एक इकाई द्रव्यमान के ठोस को उसके गलनांक पर तापमान बदले बिना द्रव में बदलने के लिए आवश्यक ऊष्मा को गलन की गुप्त ऊष्मा कहते हैं।</p>
+<div class="example"><b>उदाहरण:</b> 0°C पर बर्फ पिघलकर 0°C का पानी बनती है। इस दौरान दी गई ऊष्मा अवस्था बदलने में खर्च होती है।</div>
+<div class="topic-title">2. Latent Heat of Vaporisation – वाष्पन की गुप्त ऊष्मा</div>
+<p>एक इकाई द्रव्यमान के द्रव को उसके क्वथनांक पर तापमान बदले बिना गैस में बदलने के लिए आवश्यक ऊष्मा को वाष्पन की गुप्त ऊष्मा कहते हैं।</p>
+<div class="example"><b>उदाहरण:</b> 100°C पर पानी भाप में बदलते समय उचित दाब पर तापमान स्थिर रह सकता है।</div>
+<div class="important">अवस्था परिवर्तन के समय दी गई ऊष्मा कणों की व्यवस्था और उनके बीच की स्थितिज ऊर्जा बदलने में उपयोग होती है; तापमान आवश्यक नहीं कि बढ़े।</div>
+</section>
+
+<section id="transfer">
+<div class="module-title">9. Modes of Heat Transfer – ऊष्मा संचरण के तरीके</div>
+<p>ऊष्मा एक स्थान से दूसरे स्थान तक मुख्यतः तीन तरीकों से पहुँचती है:</p>
+<ol>
+<li>Conduction – चालन।</li>
+<li>Convection – संवहन।</li>
+<li>Radiation – विकिरण।</li>
+</ol>
+<table>
+<tr><th>तरीका</th><th>मुख्य विशेषता</th><th>उदाहरण</th></tr>
+<tr><td>चालन</td><td>कणों के बीच ऊर्जा का स्थानांतरण; पदार्थ का सामूहिक प्रवाह आवश्यक नहीं।</td><td>गर्म चाय में रखा धातु का चम्मच।</td></tr>
+<tr><td>संवहन</td><td>द्रव या गैस के वास्तविक प्रवाह से ऊष्मा का स्थानांतरण।</td><td>पानी गर्म होना।</td></tr>
+<tr><td>विकिरण</td><td>विद्युतचुंबकीय तरंगों द्वारा ऊष्मा का स्थानांतरण।</td><td>सूर्य से पृथ्वी तक ऊर्जा।</td></tr>
+</table>
+</section>
+
+<section id="conduction">
+<div class="module-title">10. Conduction – चालन</div>
+<p>जब किसी पदार्थ के एक सिरे को गर्म किया जाता है, तो उसके गर्म भाग के कण अधिक ऊर्जा प्राप्त करते हैं और अपने आसपास के कणों को ऊर्जा देते हैं। इस प्रकार पदार्थ के भीतर ऊष्मा का स्थानांतरण होता है। इसे Conduction कहते हैं। इसमें पदार्थ का संपूर्ण भाग एक स्थान से दूसरे स्थान तक नहीं बहता।</p>
+<div class="example"><b>उदाहरण:</b> धातु की छड़ का एक सिरा गर्म करने पर कुछ समय बाद दूसरा सिरा भी गर्म हो जाता है।</div>
+<div class="topic-title">Thermal Conductivity – ऊष्मीय चालकता</div>
+<p>किसी पदार्थ की ऊष्मा चालन करने की क्षमता को Thermal Conductivity कहते हैं। अधिक चालकता वाले पदार्थ ऊष्मा को अधिक आसानी से संचरित करते हैं।</p>
+<div class="math">Q/t = kA(T₁-T₂)/L</div>
+<div class="formula">
+जहाँ:
+<ul>
+<li>Q/t = प्रति सेकंड ऊष्मा प्रवाह।</li>
+<li>k = ऊष्मीय चालकता।</li>
+<li>A = अनुप्रस्थ क्षेत्रफल।</li>
+<li>T₁-T₂ = दोनों सिरों के तापमान का अंतर।</li>
+<li>L = छड़ की लंबाई।</li>
+</ul>
+</div>
+<div class="topic-title">चालक और कुचालक</div>
+<ul>
+<li><b>चालक:</b> ताँबा, एल्युमिनियम, चाँदी।</li>
+<li><b>कुचालक:</b> लकड़ी, रबर, प्लास्टिक, हवा।</li>
+</ul>
+<div class="note">धातुओं में मुक्त इलेक्ट्रॉन ऊष्मा के चालन में महत्वपूर्ण भूमिका निभाते हैं।</div>
+</section>
+
+<section id="convection">
+<div class="module-title">11. Convection – संवहन</div>
+<p>द्रव और गैस में ऊष्मा का स्थानांतरण पदार्थ के वास्तविक सामूहिक प्रवाह के कारण हो सकता है। इसे संवहन कहते हैं। गर्म होने पर कई द्रवों का घनत्व घटता है और वे ऊपर उठते हैं, जबकि अपेक्षाकृत ठंडा और अधिक घनत्व वाला द्रव नीचे आता है। इससे संवहन धाराएँ बन सकती हैं।</p>
+<div class="example"><b>उदाहरण:</b> बर्तन में पानी गर्म करने पर नीचे का गर्म पानी ऊपर उठता है और ऊपर का ठंडा पानी नीचे आता है।</div>
+<div class="topic-title">Land Breeze – स्थल समीर</div>
+<p>रात में स्थल समुद्र की तुलना में जल्दी ठंडा हो सकता है। समुद्र के ऊपर की हवा अपेक्षाकृत गर्म होकर ऊपर उठती है और स्थल की ठंडी हवा समुद्र की ओर बहती है। इसे स्थल समीर कहते हैं।</p>
+<div class="topic-title">Sea Breeze – समुद्री समीर</div>
+<p>दिन में स्थल समुद्र की तुलना में जल्दी गर्म होता है। स्थल के ऊपर की गर्म हवा ऊपर उठती है और समुद्र की ठंडी हवा स्थल की ओर आती है। इसे समुद्री समीर कहते हैं।</p>
+<div class="note">संवहन मुख्यतः द्रव और गैसों में होता है। निर्वात में संवहन नहीं हो सकता।</div>
+</section>
+
+<section id="radiation">
+<div class="module-title">12. Radiation – विकिरण</div>
+<p>ऊष्मा का विद्युतचुंबकीय तरंगों के रूप में संचरण Radiation कहलाता है। इसके लिए किसी भौतिक माध्यम की आवश्यकता नहीं होती। इसलिए सूर्य की ऊर्जा अंतरिक्ष के निर्वात से होकर पृथ्वी तक पहुँचती है।</p>
+<div class="topic-title">Black Body – कृष्णिका</div>
+<p>आदर्श कृष्णिका वह पिंड है जो उस पर पड़ने वाले सभी प्रकार के विकिरण को पूरी तरह अवशोषित कर लेता है। यह आदर्श उत्सर्जक भी होता है।</p>
+<div class="topic-title">Stefan-Boltzmann Law – स्टीफन-बोल्ट्जमान नियम</div>
+<p>कृष्णिका द्वारा प्रति सेकंड प्रति इकाई क्षेत्रफल उत्सर्जित ऊर्जा, उसके परम तापमान की चौथी घात के समानुपाती होती है।</p>
+<div class="math">P = σAT⁴</div>
+<p>वास्तविक पिंड के लिए:</p>
+<div class="math">P = εσAT⁴</div>
+<p>यहाँ ε = उत्सर्जकता (Emissivity), σ = Stefan-Boltzmann Constant और A = क्षेत्रफल।</p>
+<div class="topic-title">Net Radiation – शुद्ध विकिरण</div>
+<p>यदि तापमान T वाला पिंड तापमान T₀ वाले वातावरण में हो, तो आदर्श स्थिर वातावरण के लिए शुद्ध विकिरण ऊर्जा का प्रवाह:</p>
+<div class="math">Pnet = εσA(T⁴ - T₀⁴)</div>
+<div class="topic-title">Wien's Displacement Law – वीन का विस्थापन नियम</div>
+<p>कृष्णिका के विकिरण की अधिकतम तीव्रता जिस तरंगदैर्ध्य पर होती है, वह उसके परम तापमान के व्युत्क्रमानुपाती होता है।</p>
+<div class="math">λmax T = b</div>
+<p>जहाँ b लगभग 2.898 × 10⁻³ m K है।</p>
+<div class="example"><b>उदाहरण:</b> सूर्य की ऊर्जा पृथ्वी तक विकिरण द्वारा पहुँचती है।</div>
+</section>
+
+<section id="newton">
+<div class="module-title">13. Newton's Law of Cooling – न्यूटन का शीतलन नियम</div>
+<p>न्यूटन के शीतलन नियम के अनुसार, छोटे तापांतर और अन्य स्थितियाँ लगभग समान रहने पर किसी वस्तु के ठंडा होने की दर, वस्तु और आसपास के वातावरण के तापमान के अंतर के समानुपाती होती है।</p>
+<div class="math">-dT/dt ∝ (T - T₀)</div>
+<div class="math">-dT/dt = k(T - T₀)</div>
+<p>जहाँ T = वस्तु का तापमान, T₀ = वातावरण का तापमान और k = परिस्थितियों पर निर्भर नियतांक।</p>
+<div class="topic-title">ऋणात्मक चिह्न क्यों?</div>
+<p>ठंडा होने पर समय के साथ वस्तु का तापमान घटता है, अर्थात dT/dt ऋणात्मक होता है। इसलिए दर को धनात्मक रूप में दिखाने के लिए समीकरण में ऋणात्मक चिह्न लगाया जाता है।</p>
+<div class="example"><b>उदाहरण:</b> गर्म चाय शुरुआत में तेजी से ठंडी होती है, लेकिन कमरे के तापमान के पास पहुँचने पर ठंडी होने की दर कम हो जाती है।</div>
+<div class="warning">न्यूटन का शीतलन नियम छोटे तापांतर के लिए एक अच्छा अनुमान है। बहुत बड़े तापांतर पर विकिरण का अधिक सटीक नियम उपयोग करना पड़ सकता है।</div>
+</section>
+
+<section id="numericals">
+<div class="module-title">14. Solved Numericals – हल किए हुए प्रश्न</div>
+
+<div class="topic-title">Numerical 1: Celsius से Kelvin</div>
+<p>27°C को Kelvin में बदलिए।</p>
+<div class="example">
+<b>सूत्र:</b> K = °C + 273.15<br>
+K = 27 + 273.15<br>
+<b>उत्तर:</b> 300.15 K
+</div>
+
+<div class="topic-title">Numerical 2: ऊष्मा की गणना</div>
+<p>2 kg पानी का तापमान 10°C बढ़ाने के लिए कितनी ऊष्मा चाहिए? पानी की विशिष्ट ऊष्मा 4200 J kg⁻¹ K⁻¹ है।</p>
+<div class="example">
+<b>दिया है:</b> m = 2 kg, c = 4200 J/kg K, ΔT = 10 K<br>
+<b>सूत्र:</b> Q = mcΔT<br>
+Q = 2 × 4200 × 10<br>
+<b>उत्तर:</b> 84,000 J
+</div>
+
+<div class="topic-title">Numerical 3: रैखिक प्रसार</div>
+<p>2 m लंबी छड़ का तापमान 50 K बढ़ाया गया। यदि α = 12 × 10⁻⁶ K⁻¹ हो, तो लंबाई में वृद्धि ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> L₀ = 2 m, ΔT = 50 K, α = 12 × 10⁻⁶ K⁻¹<br>
+<b>सूत्र:</b> ΔL = αL₀ΔT<br>
+= 12 × 10⁻⁶ × 2 × 50<br>
+= 0.0012 m<br>
+<b>उत्तर:</b> 1.2 mm
+</div>
+
+<div class="topic-title">Numerical 4: गुप्त ऊष्मा</div>
+<p>0.5 kg बर्फ को 0°C पर पानी में बदलने के लिए कितनी ऊष्मा चाहिए? बर्फ की गलन की गुप्त ऊष्मा 3.34 × 10⁵ J/kg लें।</p>
+<div class="example">
+<b>दिया है:</b> m = 0.5 kg, L = 3.34 × 10⁵ J/kg<br>
+<b>सूत्र:</b> Q = mL<br>
+Q = 0.5 × 3.34 × 10⁵<br>
+<b>उत्तर:</b> 1.67 × 10⁵ J
+</div>
+
+<div class="topic-title">Numerical 5: क्षेत्रीय प्रसार</div>
+<p>एक धातु की प्लेट का प्रारंभिक क्षेत्रफल 2 m² है। β = 2 × 10⁻⁵ K⁻¹ और तापमान वृद्धि 100 K है। क्षेत्रफल में वृद्धि ज्ञात करें।</p>
+<div class="example">
+<b>दिया है:</b> A₀ = 2 m², β = 2 × 10⁻⁵ K⁻¹, ΔT = 100 K<br>
+<b>सूत्र:</b> ΔA = βA₀ΔT<br>
+= 2 × 10⁻⁵ × 2 × 100<br>
+<b>उत्तर:</b> 0.004 m²
+</div>
+
+<div class="topic-title">Numerical 6: तापमान परिवर्तन</div>
+<p>100 g पानी को 20°C से 30°C तक गर्म किया जाता है। आवश्यक ऊष्मा ज्ञात करें। c = 4200 J kg⁻¹ K⁻¹ लें।</p>
+<div class="example">
+<b>दिया है:</b> m = 100 g = 0.1 kg, ΔT = 10 K<br>
+<b>सूत्र:</b> Q = mcΔT<br>
+Q = 0.1 × 4200 × 10<br>
+<b>उत्तर:</b> 4200 J
+</div>
+</section>
+
+<section id="revision">
+<div class="module-title">15. Quick Revision – महत्वपूर्ण सूत्र</div>
+<table>
+<tr><th>विषय</th><th>सूत्र</th></tr>
+<tr><td>Celsius से Kelvin</td><td>K = °C + 273.15</td></tr>
+<tr><td>Celsius-Fahrenheit</td><td>C/5 = (F-32)/9</td></tr>
+<tr><td>रैखिक प्रसार</td><td>ΔL = αL₀ΔT</td></tr>
+<tr><td>क्षेत्रीय प्रसार</td><td>ΔA = βA₀ΔT</td></tr>
+<tr><td>आयतन प्रसार</td><td>ΔV = γV₀ΔT</td></tr>
+<tr><td>समदैशिक ठोस के लिए</td><td>β ≈ 2α, γ ≈ 3α</td></tr>
+<tr><td>ऊष्मा</td><td>Q = mcΔT</td></tr>
+<tr><td>मोलर ऊष्मा</td><td>Q = nCΔT</td></tr>
+<tr><td>गुप्त ऊष्मा</td><td>Q = mL</td></tr>
+<tr><td>चालन</td><td>Q/t = kA(T₁-T₂)/L</td></tr>
+<tr><td>Stefan-Boltzmann</td><td>P = εσAT⁴</td></tr>
+<tr><td>Wien's Law</td><td>λmax T = b</td></tr>
+<tr><td>Newton Cooling</td><td>-dT/dt = k(T-T₀)</td></tr>
+</table>
+<div class="important">
+<b>परीक्षा के लिए याद रखें:</b>
+<ul>
+<li>ऊष्मा की SI Unit Joule है।</li>
+<li>तापमान की SI Unit Kelvin है।</li>
+<li>पानी का घनत्व 4°C पर अधिकतम होता है।</li>
+<li>ऊष्मा का संचरण चालन, संवहन और विकिरण से होता है।</li>
+<li>विकिरण के लिए माध्यम आवश्यक नहीं है।</li>
+<li>अवस्था परिवर्तन के समय तापमान स्थिर रह सकता है।</li>
+<li>कैलोरीमिति का सिद्धांत: ऊष्मा हानि = ऊष्मा लाभ (पृथक प्रणाली में)।</li>
+</ul>
+</div>
+</section>
+
+<section id="quiz">
+<div class="module-title">16. Chapter 11 – Practice MCQ Quiz</div>
+<p>सभी 10 प्रश्न हल करें। सही उत्तर हरा और गलत उत्तर लाल दिखाई देगा। हर उत्तर के साथ Explanation भी मिलेगा।</p>
+<div id="quizArea"></div>
+<div class="scorebox" id="score">अभी तक कोई प्रश्न हल नहीं किया गया है।</div>
+<button onclick="restartQuiz()" style="padding:12px 20px;background:#1769aa;color:white;border:0;border-radius:8px;cursor:pointer;font-weight:bold">↻ Restart Quiz</button>
+</section>
+
+<div class="nav-buttons">
+<a href="physics11chapter10.html">⬅ Previous Chapter</a>
+<a href="physics11.html">⌂ Home</a>
+<a href="physics11chapter12.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+<b>NRT STUDY ZONE</b><br>
+Learn Today, Lead Tomorrow<br>
+Class 11 Physics – Chapter 11
+</footer>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+const questions=[
+{q:"1. तापमान की SI इकाई क्या है?",o:["Joule","Kelvin","Newton","Watt"],a:1,e:"तापमान की SI इकाई Kelvin (K) है।"},
+{q:"2. ऊष्मा की SI इकाई क्या है?",o:["Pascal","Joule","Kelvin","Metre"],a:1,e:"ऊष्मा ऊर्जा का स्थानांतरण है, इसलिए इसकी SI इकाई Joule है।"},
+{q:"3. पानी का घनत्व किस तापमान पर अधिकतम होता है?",o:["0°C","2°C","4°C","100°C"],a:2,e:"सामान्य वायुमंडलीय दाब पर पानी का घनत्व लगभग 4°C पर अधिकतम होता है।"},
+{q:"4. रैखिक प्रसार का सही सूत्र कौन-सा है?",o:["ΔL=αL₀ΔT","Q=mcΔT","P=F/A","F=ma"],a:0,e:"रैखिक प्रसार में लंबाई की वृद्धि ΔL = αL₀ΔT होती है।"},
+{q:"5. विशिष्ट ऊष्मा धारिता की SI Unit क्या है?",o:["J/kg K","N/m","Pa","kg/m³"],a:0,e:"विशिष्ट ऊष्मा धारिता की इकाई J kg⁻¹ K⁻¹ है।"},
+{q:"6. अवस्था परिवर्तन के दौरान तापमान सामान्यतः कैसा रहता है?",o:["लगातार बढ़ता है","स्थिर रह सकता है","हमेशा शून्य होता है","हमेशा घटता है"],a:1,e:"अवस्था परिवर्तन के दौरान दी गई ऊष्मा गुप्त ऊष्मा के रूप में उपयोग हो सकती है, इसलिए तापमान स्थिर रह सकता है।"},
+{q:"7. सूर्य से पृथ्वी तक ऊष्मा किस विधि से पहुँचती है?",o:["चालन","संवहन","विकिरण","इनमें से कोई नहीं"],a:2,e:"अंतरिक्ष में लगभग निर्वात है, इसलिए सूर्य की ऊर्जा विकिरण से पृथ्वी तक पहुँचती है।"},
+{q:"8. पानी में संवहन किसके कारण होता है?",o:["केवल रंग बदलने से","घनत्व के अंतर से उत्पन्न प्रवाह","केवल प्रकाश से","विद्युत आवेश से"],a:1,e:"गर्म और ठंडे पानी के घनत्व के अंतर से संवहन धाराएँ बन सकती हैं।"},
+{q:"9. Stefan-Boltzmann नियम में कृष्णिका की उत्सर्जित शक्ति किसके समानुपाती है?",o:["T","T²","T³","T⁴"],a:3,e:"कृष्णिका की प्रति इकाई क्षेत्रफल उत्सर्जित शक्ति उसके परम तापमान की चौथी घात के समानुपाती होती है।"},
+{q:"10. न्यूटन का शीतलन नियम किसके लिए अच्छा अनुमान देता है?",o:["बहुत बड़े तापांतर पर हमेशा","छोटे तापांतर पर","केवल निर्वात में","केवल शून्य ताप पर"],a:1,e:"न्यूटन का शीतलन नियम छोटे तापांतर और लगभग स्थिर परिस्थितियों में अच्छा अनुमान देता है।"}
+];
+
+let score=0,attempted=0,locked=[];
+
+function loadQuiz(){
+ const area=document.getElementById("quizArea");
+ area.innerHTML="";
+ questions.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=item.q;
+  card.appendChild(heading);
+  item.o.forEach((option,i)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+i)+". "+option;
+   btn.onclick=()=>checkAnswer(index,i,btn);
+   card.appendChild(btn);
+  });
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.id="exp"+index;
+  exp.textContent="Explanation: "+item.e;
+  card.appendChild(exp);
+  area.appendChild(card);
+ });
+ updateScore();
+}
+function checkAnswer(qIndex,selected,button){
+ if(locked[qIndex])return;
+ locked[qIndex]=true;
+ attempted++;
+ const card=button.parentElement;
+ const buttons=card.querySelectorAll(".option");
+ const correct=questions[qIndex].a;
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+ });
+ if(selected===correct){score++;}
+ else{button.classList.add("wrong");}
+ document.getElementById("exp"+qIndex).style.display="block";
+ updateScore();
+}
+function updateScore(){
+ const box=document.getElementById("score");
+ box.textContent="Attempted: "+attempted+"/10 | Correct: "+score+" | Score: "+score*10+"/100";
+ if(attempted===10)box.textContent+=" | Quiz Complete!";
+}
+function restartQuiz(){
+ score=0;attempted=0;locked=[];loadQuiz();
+}
+loadQuiz();
+</script>
+
+</body>
+</html>

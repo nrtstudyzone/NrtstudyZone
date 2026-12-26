@@ -1,0 +1,566 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 - Motion in a Plane | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#202b3c;line-height:1.75}
+header{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;text-align:center;padding:22px 12px}
+header h1{margin:5px;font-size:25px}
+header p{margin:5px}
+.topbar{position:sticky;top:0;z-index:1000;background:#102a71;padding:10px 14px;display:flex;align-items:center;gap:12px;color:white}
+.menu-btn{border:0;background:linear-gradient(135deg,#ffb703,#fb5607);color:white;font-size:25px;border-radius:9px;width:44px;height:42px;cursor:pointer}
+.sidebar{position:fixed;z-index:999;top:62px;left:0;width:285px;height:calc(100vh - 62px);overflow-y:auto;background:white;box-shadow:4px 0 15px #0002;padding:14px;transform:translateX(-110%);transition:.3s}
+.sidebar.open{transform:translateX(0)}
+.sidebar h3{text-align:center;color:#102a71}
+.nav-topic{display:block;color:white;text-decoration:none;padding:10px 12px;margin:8px 0;border-radius:9px;font-weight:bold}
+.nav-topic:nth-of-type(1){background:#e63946}
+.nav-topic:nth-of-type(2){background:#457b9d}
+.nav-topic:nth-of-type(3){background:#6a4c93}
+.nav-topic:nth-of-type(4){background:#f77f00}
+.nav-topic:nth-of-type(5){background:#0081a7}
+.nav-topic:nth-of-type(6){background:#2a9d8f}
+.nav-topic:nth-of-type(7){background:#d45087}
+.nav-topic:nth-of-type(8){background:#577590}
+.nav-topic:nth-of-type(9){background:#7b2cbf}
+.nav-topic:nth-of-type(10){background:#bc6c25}
+.nav-topic:nth-of-type(11){background:#386641}
+.nav-topic:nth-of-type(12){background:#264653}
+.nav-topic:nth-of-type(13){background:#d00000}
+.nav-topic:nth-of-type(14){background:#4361ee}
+.nav-topic:hover{filter:brightness(.88)}
+.container{max-width:1050px;margin:18px auto;padding:0 13px}
+.module-title{background:linear-gradient(100deg,#102a71,#16a6a1);color:white;text-align:center;padding:17px;border-radius:13px;font-size:23px;font-weight:bold}
+.yellow{background:linear-gradient(90deg,#ffb703,#fb8500);color:#222;padding:9px 13px;border-radius:8px;margin-top:22px;font-size:19px}
+.green{background:#d8f3dc;border-left:5px solid #2d9b55;padding:8px 12px;border-radius:6px;margin-top:15px;color:#14532d;font-size:17px}
+.note,.example,.formula,.important,.warning{padding:12px 15px;margin:12px 0;border-radius:9px}
+.note{background:#e8f4ff;border-left:5px solid #168aad}
+.example{background:#fff3cd;border-left:5px solid #f4a261}
+.formula{background:#f0eaff;border-left:5px solid #805ad5}
+.important{background:#e5f7e9;border-left:5px solid #239b56}
+.warning{background:#ffe8e8;border-left:5px solid #e63946}
+.formula strong{color:#5426a8}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
+th{background:#dceeff}
+.quiz-question{background:white;border:1px solid #d9e2f0;padding:15px;border-radius:12px;margin:15px 0}
+.quiz-question h3{margin-top:0;color:#173b76}
+.quiz-option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:15px}
+.quiz-option:hover{background:#e8f1ff}
+.quiz-option.correct{background:#c8f7d2;border:2px solid #16803b;color:#14532d}
+.quiz-option.wrong{background:#ffd6d6;border:2px solid #d62828;color:#8b1111}
+.quiz-option:disabled{cursor:not-allowed;opacity:1}
+.explanation{font-weight:bold;margin-top:8px}
+.quiz-result{display:none;background:#e0f2fe;border:2px solid #168aad;padding:16px;border-radius:10px;text-align:center;font-size:19px;font-weight:bold;margin:20px 0}
+.quiz-btn{background:linear-gradient(90deg,#6a4c93,#4361ee);color:white;border:0;border-radius:9px;padding:11px 18px;cursor:pointer;font-weight:bold}
+.chapter-navigation{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{text-decoration:none;color:white;padding:12px 17px;border-radius:9px;font-weight:bold}
+.prev{background:linear-gradient(90deg,#64748b,#475569)}
+.home{background:linear-gradient(90deg,#7b2cbf,#4361ee)}
+.next{background:linear-gradient(90deg,#11998e,#38b000)}
+footer{background:#102a71;color:white;text-align:center;padding:17px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:20px}.module-title{font-size:19px}.sidebar{width:82%}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NRT STUDY ZONE</h1>
+<p>Learn Today, Lead Tomorrow</p>
+<h2>Class 11 Physics – Complete Self Study Notes</h2>
+<p>कक्षा 11 भौतिक विज्ञान | Hindi + English</p>
+</header>
+
+<div class="topbar">
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+<strong>Chapter 04 – Motion in a Plane</strong>
+</div>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Navigation</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#scalar">02. अदिश एवं सदिश राशियाँ</a>
+<a class="nav-topic" href="#types">03. सदिशों के प्रकार</a>
+<a class="nav-topic" href="#addition">04. सदिशों का योग</a>
+<a class="nav-topic" href="#subtraction">05. सदिशों का घटाव</a>
+<a class="nav-topic" href="#multiplication">06. सदिशों का गुणन</a>
+<a class="nav-topic" href="#resolution">07. सदिश का वियोजन</a>
+<a class="nav-topic" href="#components">08. आयताकार घटक</a>
+<a class="nav-topic" href="#motion">09. द्विविमीय गति</a>
+<a class="nav-topic" href="#projectile">10. प्रक्षेप्य गति</a>
+<a class="nav-topic" href="#timeheight">11. उड़ान समय और ऊँचाई</a>
+<a class="nav-topic" href="#range">12. क्षैतिज परास</a>
+<a class="nav-topic" href="#circular">13. वृत्तीय गति</a>
+<a class="nav-topic" href="#numerical">14. हल किए उदाहरण</a>
+<a class="nav-topic" href="#quiz">15. 10 MCQ Quiz</a>
+</nav>
+
+<main class="container">
+
+<div class="module-title">
+Chapter 04: Motion in a Plane<br>
+समतल में गति
+</div>
+
+<section id="intro">
+<h2 class="yellow">1. परिचय (Introduction)</h2>
+<p>भौतिक विज्ञान में जब कोई वस्तु एक से अधिक दिशाओं में गति करती है, तो उसकी गति को समझने के लिए सदिश राशियों का अध्ययन आवश्यक होता है। पिछले अध्याय में हमने सरल रेखा में गति पढ़ी थी। इस अध्याय में हम दो विमाओं में होने वाली गति का अध्ययन करेंगे।</p>
+<div class="example"><b>उदाहरण:</b> हवा में फेंकी गई गेंद आगे और ऊपर दोनों दिशाओं में गति करती है। इसी प्रकार वृत्ताकार पथ पर घूमती वस्तु की गति भी समतल में गति का उदाहरण है।</div>
+<div class="important"><b>मुख्य उद्देश्य:</b> सदिशों के नियमों की सहायता से दो विमाओं में गति, प्रक्षेप्य गति तथा वृत्तीय गति को समझना।</div>
+</section>
+
+<section id="scalar">
+<h2 class="yellow">2. अदिश एवं सदिश राशियाँ (Scalars and Vectors)</h2>
+<h3 class="green">2.1 अदिश राशि (Scalar Quantity)</h3>
+<p>ऐसी भौतिक राशि जिसे पूरी तरह व्यक्त करने के लिए केवल परिमाण (Magnitude) की आवश्यकता होती है, दिशा की नहीं, अदिश राशि कहलाती है।</p>
+<div class="example"><b>उदाहरण:</b> द्रव्यमान, समय, दूरी, चाल, तापमान, ऊर्जा, आयतन और कार्य। यदि किसी वस्तु का द्रव्यमान 5 kg है, तो दिशा बताने की आवश्यकता नहीं होती।</div>
+
+<h3 class="green">2.2 सदिश राशि (Vector Quantity)</h3>
+<p>ऐसी भौतिक राशि जिसे व्यक्त करने के लिए परिमाण और दिशा दोनों की आवश्यकता होती है, सदिश राशि कहलाती है।</p>
+<div class="example"><b>उदाहरण:</b> विस्थापन, वेग, त्वरण, बल और संवेग। जैसे 10 मीटर पूर्व दिशा में विस्थापन।</div>
+
+<h3 class="green">2.3 अदिश और सदिश में अंतर</h3>
+<table>
+<tr><th>अदिश राशि</th><th>सदिश राशि</th></tr>
+<tr><td>केवल परिमाण होता है।</td><td>परिमाण और दिशा दोनों होते हैं।</td></tr>
+<tr><td>सामान्य बीजगणित से जोड़ी जाती है।</td><td>सदिश जोड़ के नियमों से जोड़ी जाती है।</td></tr>
+<tr><td>उदाहरण: दूरी, चाल, समय।</td><td>उदाहरण: विस्थापन, वेग, बल।</td></tr>
+</table>
+<div class="important">दूरी अदिश है जबकि विस्थापन सदिश है। चाल अदिश है जबकि वेग सदिश है।</div>
+</section>
+
+<section id="types">
+<h2 class="yellow">3. सदिशों के प्रकार (Types of Vectors)</h2>
+<h3 class="green">3.1 शून्य सदिश (Zero Vector)</h3>
+<p>जिस सदिश का परिमाण शून्य होता है, उसे शून्य सदिश कहते हैं। इसे 0 से दर्शाते हैं। इसकी कोई निश्चित दिशा नहीं मानी जाती।</p>
+
+<h3 class="green">3.2 इकाई सदिश (Unit Vector)</h3>
+<p>जिस सदिश का परिमाण एक इकाई होता है, उसे इकाई सदिश कहते हैं। यह किसी दिशा को बताने के लिए उपयोगी है।</p>
+<div class="formula"><strong>Â = A / |A|</strong><br>यहाँ A सदिश है और |A| उसका परिमाण है।</div>
+
+<h3 class="green">3.3 समान सदिश (Equal Vectors)</h3>
+<p>दो सदिश समान कहलाते हैं यदि उनके परिमाण और दिशाएँ दोनों समान हों। उनका प्रारंभिक बिंदु अलग हो सकता है।</p>
+
+<h3 class="green">3.4 ऋणात्मक सदिश (Negative Vector)</h3>
+<p>किसी सदिश के समान परिमाण लेकिन विपरीत दिशा वाले सदिश को उसका ऋणात्मक सदिश कहते हैं।</p>
+<div class="formula"><strong>यदि सदिश A है, तो उसका ऋणात्मक सदिश −A होगा।</strong></div>
+
+<h3 class="green">3.5 स्थिति सदिश (Position Vector)</h3>
+<p>मूल बिंदु से किसी बिंदु तक खींचा गया सदिश उस बिंदु का स्थिति सदिश कहलाता है।</p>
+<div class="formula"><strong>r = x i + y j</strong><br>यहाँ x और y बिंदु के निर्देशांक हैं तथा i और j क्रमशः x और y दिशा के इकाई सदिश हैं।</div>
+
+<h3 class="green">3.6 सहरेखीय सदिश (Collinear Vectors)</h3>
+<p>जो सदिश एक ही रेखा या समानांतर रेखाओं के अनुदिश कार्य करते हैं, उन्हें सहरेखीय सदिश कहते हैं।</p>
+</section>
+
+<section id="addition">
+<h2 class="yellow">4. सदिशों का योग (Addition of Vectors)</h2>
+<p>दो या अधिक सदिशों को मिलाकर एक परिणामी सदिश प्राप्त करने की प्रक्रिया को सदिशों का योग कहते हैं।</p>
+
+<h3 class="green">4.1 त्रिभुज नियम (Triangle Law)</h3>
+<p>यदि दो सदिशों को इस प्रकार रखा जाए कि पहले सदिश का अंतिम सिरा दूसरे सदिश के प्रारंभिक सिरे से मिले, तो पहले सदिश के प्रारंभ से दूसरे सदिश के अंत तक खींचा गया सदिश परिणामी होता है।</p>
+<div class="formula"><strong>R = A + B</strong></div>
+
+<h3 class="green">4.2 समांतर चतुर्भुज नियम (Parallelogram Law)</h3>
+<p>दो सदिशों को एक ही बिंदु से दो भुजाओं के रूप में दर्शाने पर उनके द्वारा बने समांतर चतुर्भुज का विकर्ण परिणामी सदिश बताता है।</p>
+<div class="formula"><strong>R = √(A² + B² + 2AB cos θ)</strong><br>यहाँ θ दोनों सदिशों के बीच का कोण है।</div>
+
+<h3 class="green">4.3 परिणामी की दिशा</h3>
+<div class="formula"><strong>tan α = (B sin θ) / (A + B cos θ)</strong><br>α परिणामी सदिश का A के साथ बनाया गया कोण है।</div>
+
+<h3 class="green">4.4 सदिश योग की विशेष स्थितियाँ</h3>
+<ul>
+<li>एक ही दिशा: R = A + B</li>
+<li>विपरीत दिशा: R = |A − B|</li>
+<li>परस्पर लंबवत: R = √(A² + B²)</li>
+<li>दो बराबर सदिशों के बीच 90° कोण हो तो परिणामी प्रत्येक से 45° पर होगा।</li>
+</ul>
+
+<h3 class="green">4.5 बहुभुज नियम (Polygon Law)</h3>
+<p>जब कई सदिशों को क्रम से सिरा-से-पूँछ जोड़कर रखा जाता है, तो पहले सदिश के प्रारंभ से अंतिम सदिश के अंत तक खींचा गया सदिश उनका परिणामी होता है।</p>
+</section>
+
+<section id="subtraction">
+<h2 class="yellow">5. सदिशों का घटाव (Subtraction of Vectors)</h2>
+<p>एक सदिश में से दूसरे सदिश को घटाने का अर्थ है दूसरे सदिश के ऋणात्मक को पहले में जोड़ना।</p>
+<div class="formula"><strong>A − B = A + (−B)</strong></div>
+<p>यहाँ −B का परिमाण B के बराबर होता है, लेकिन दिशा विपरीत होती है।</p>
+<div class="example"><b>उदाहरण:</b> यदि A = 8 इकाई पूर्व दिशा में और B = 3 इकाई पूर्व दिशा में है, तो A − B = 5 इकाई पूर्व दिशा में होगा।</div>
+<div class="important">सदिश घटाव में केवल संख्याओं को घटाना पर्याप्त नहीं होता; दिशाओं का ध्यान रखना आवश्यक है।</div>
+</section>
+
+<section id="multiplication">
+<h2 class="yellow">6. सदिशों का गुणन (Multiplication of Vectors)</h2>
+
+<h3 class="green">6.1 अदिश से सदिश का गुणन</h3>
+<p>जब किसी सदिश को किसी अदिश संख्या से गुणा किया जाता है, तो उसके परिमाण में परिवर्तन होता है।</p>
+<div class="formula"><strong>B = kA</strong><br>परिमाण: |B| = |k||A|</div>
+<ul>
+<li>k धनात्मक हो तो दिशा समान रहती है।</li>
+<li>k ऋणात्मक हो तो दिशा विपरीत हो जाती है।</li>
+<li>k = 0 हो तो शून्य सदिश प्राप्त होता है।</li>
+</ul>
+
+<h3 class="green">6.2 अदिश गुणनफल (Scalar Product / Dot Product)</h3>
+<p>दो सदिशों के परिमाण और उनके बीच के कोण की cosine के गुणनफल को अदिश गुणनफल कहते हैं। इसका परिणाम एक अदिश राशि होता है।</p>
+<div class="formula"><strong>A · B = AB cos θ</strong></div>
+<p>यदि दोनों सदिश परस्पर लंबवत हों, तो θ = 90° और उनका अदिश गुणनफल शून्य होता है।</p>
+<div class="example"><b>उदाहरण:</b> कार्य (Work) का सूत्र W = F · s है। यहाँ बल और विस्थापन का अदिश गुणनफल लिया जाता है।</div>
+
+<h3 class="green">6.3 सदिश गुणनफल (Vector Product / Cross Product)</h3>
+<p>दो सदिशों के परिमाण और उनके बीच के कोण की sine के गुणनफल को सदिश गुणनफल कहते हैं। इसका परिणाम एक सदिश होता है।</p>
+<div class="formula"><strong>|A × B| = AB sin θ</strong></div>
+<p>इसकी दिशा दोनों सदिशों के तल पर लंबवत होती है और दाहिने हाथ के नियम से निर्धारित की जाती है।</p>
+<div class="note">इस अध्याय में गुणन की मूल अवधारणा समझना जरूरी है। Dot product का परिणाम scalar और cross product का परिणाम vector होता है।</div>
+</section>
+
+<section id="resolution">
+<h2 class="yellow">7. सदिश का वियोजन (Resolution of Vectors)</h2>
+<p>किसी एक सदिश को दो या अधिक दिशाओं में घटकों के रूप में व्यक्त करने की प्रक्रिया को सदिश का वियोजन कहते हैं।</p>
+<p>यदि कोई सदिश A, x-अक्ष से θ कोण बनाता है, तो उसे दो परस्पर लंबवत घटकों में बाँटा जा सकता है।</p>
+<div class="formula"><strong>Aₓ = A cos θ</strong><br><strong>Aᵧ = A sin θ</strong></div>
+<div class="example">यदि A = 10 इकाई और θ = 30° हो, तो Aₓ = 10 × 0.866 = 8.66 इकाई और Aᵧ = 10 × 0.5 = 5 इकाई।</div>
+<p>सदिश का वियोजन कठिन गति समस्याओं को x तथा y दिशाओं में अलग-अलग हल करने में मदद करता है।</p>
+</section>
+
+<section id="components">
+<h2 class="yellow">8. आयताकार घटक (Rectangular Components)</h2>
+<p>जब किसी सदिश को परस्पर लंबवत x और y अक्षों के अनुदिश व्यक्त किया जाता है, तो उन्हें आयताकार घटक कहते हैं।</p>
+<div class="formula"><strong>A = Aₓ i + Aᵧ j</strong></div>
+<p>तीन विमाओं में:</p>
+<div class="formula"><strong>A = Aₓ i + Aᵧ j + Aᶻ k</strong></div>
+<h3 class="green">8.1 घटकों से परिमाण निकालना</h3>
+<div class="formula"><strong>A = √(Aₓ² + Aᵧ²)</strong></div>
+<h3 class="green">8.2 दिशा निकालना</h3>
+<div class="formula"><strong>tan θ = Aᵧ / Aₓ</strong></div>
+<div class="warning">यदि घटक ऋणात्मक हो, तो कोण निकालते समय सही चतुर्थांश (Quadrant) का ध्यान रखना चाहिए।</div>
+</section>
+
+<section id="motion">
+<h2 class="yellow">9. द्विविमीय गति (Motion in Two Dimensions)</h2>
+<p>जब किसी वस्तु की स्थिति दो निर्देशांकों x और y से व्यक्त की जाती है, तो उसकी गति को द्विविमीय गति कहते हैं।</p>
+
+<h3 class="green">9.1 स्थिति सदिश</h3>
+<div class="formula"><strong>r = x i + y j</strong></div>
+
+<h3 class="green">9.2 विस्थापन सदिश</h3>
+<p>अंतिम स्थिति सदिश और प्रारंभिक स्थिति सदिश के अंतर को विस्थापन कहते हैं।</p>
+<div class="formula"><strong>Δr = r₂ − r₁</strong></div>
+
+<h3 class="green">9.3 औसत वेग</h3>
+<div class="formula"><strong>v(avg) = Δr / Δt</strong></div>
+
+<h3 class="green">9.4 तात्क्षणिक वेग</h3>
+<div class="formula"><strong>v = dr / dt</strong></div>
+<p>किसी विशेष क्षण पर वस्तु का वेग तात्क्षणिक वेग कहलाता है।</p>
+
+<h3 class="green">9.5 औसत त्वरण</h3>
+<div class="formula"><strong>a(avg) = Δv / Δt</strong></div>
+
+<h3 class="green">9.6 तात्क्षणिक त्वरण</h3>
+<div class="formula"><strong>a = dv / dt</strong></div>
+<p>द्विविमीय गति में x और y दिशाओं के वेग तथा त्वरण को अलग-अलग घटकों में व्यक्त किया जा सकता है।</p>
+</section>
+
+<section id="projectile">
+<h2 class="yellow">10. प्रक्षेप्य गति (Projectile Motion)</h2>
+<h3 class="green">10.1 प्रक्षेप्य की परिभाषा</h3>
+<p>जब किसी वस्तु को प्रारंभिक वेग देकर हवा में फेंका जाता है और उसके बाद वह मुख्य रूप से गुरुत्वाकर्षण के प्रभाव में गति करती है, तो उसकी गति प्रक्षेप्य गति कहलाती है।</p>
+<div class="example"><b>उदाहरण:</b> गेंद को कोण बनाकर फेंकना, बास्केटबॉल का हवा में जाना।</div>
+
+<h3 class="green">10.2 प्रक्षेप्य गति की मान्यताएँ</h3>
+<ul>
+<li>वायु प्रतिरोध नगण्य माना जाता है।</li>
+<li>गुरुत्वीय त्वरण g स्थिर माना जाता है।</li>
+<li>पृथ्वी की सतह को स्थानीय स्तर पर समतल माना जाता है।</li>
+</ul>
+
+<h3 class="green">10.3 प्रारंभिक वेग के घटक</h3>
+<p>मान लीजिए वस्तु को u वेग से क्षैतिज दिशा के साथ θ कोण बनाकर फेंका गया है।</p>
+<div class="formula"><strong>uₓ = u cos θ</strong><br><strong>uᵧ = u sin θ</strong></div>
+
+<h3 class="green">10.4 क्षैतिज गति</h3>
+<p>क्षैतिज दिशा में त्वरण शून्य होता है। इसलिए क्षैतिज वेग स्थिर रहता है।</p>
+<div class="formula"><strong>x = (u cos θ)t</strong><br><strong>vₓ = u cos θ</strong></div>
+
+<h3 class="green">10.5 ऊर्ध्वाधर गति</h3>
+<p>ऊर्ध्वाधर दिशा में गुरुत्वीय त्वरण नीचे की ओर कार्य करता है। ऊपर की दिशा को धनात्मक मानने पर:</p>
+<div class="formula"><strong>y = (u sin θ)t − ½gt²</strong><br><strong>vᵧ = u sin θ − gt</strong></div>
+
+<h3 class="green">10.6 प्रक्षेप्य का पथ (Trajectory)</h3>
+<p>क्षैतिज और ऊर्ध्वाधर समीकरणों से समय हटाने पर प्रक्षेप्य के पथ का समीकरण मिलता है:</p>
+<div class="formula"><strong>y = x tan θ − (g x²)/(2u² cos² θ)</strong></div>
+<p>यह द्विघात समीकरण है, इसलिए प्रक्षेप्य का पथ परवलयाकार होता है।</p>
+</section>
+
+<section id="timeheight">
+<h2 class="yellow">11. उड़ान का समय और अधिकतम ऊँचाई</h2>
+
+<h3 class="green">11.1 उड़ान का समय (Time of Flight)</h3>
+<p>वस्तु को फेंकने से लेकर उसी ऊँचाई पर वापस आने तक का कुल समय उड़ान का समय कहलाता है।</p>
+<div class="formula"><strong>T = 2u sin θ / g</strong></div>
+<p>यह सूत्र तभी लागू होता है जब प्रक्षेप्य प्रारंभिक ऊँचाई पर ही वापस आता है।</p>
+
+<h3 class="green">11.2 अधिकतम ऊँचाई (Maximum Height)</h3>
+<p>प्रक्षेप्य द्वारा प्राप्त सबसे अधिक ऊँचाई को अधिकतम ऊँचाई कहते हैं। उच्चतम बिंदु पर ऊर्ध्वाधर वेग शून्य होता है।</p>
+<div class="formula"><strong>H = u² sin² θ / 2g</strong></div>
+
+<div class="example"><b>उदाहरण:</b> u = 20 m/s, θ = 30°, g = 10 m/s² हो।<br>
+H = (20² × sin²30°) / (2 × 10)<br>
+= (400 × 0.25) / 20<br><b>उत्तर: 5 मीटर</b></div>
+</section>
+
+<section id="range">
+<h2 class="yellow">12. क्षैतिज परास (Horizontal Range)</h2>
+<p>प्रक्षेप्य द्वारा समान प्रारंभिक और अंतिम ऊँचाई के बीच तय की गई क्षैतिज दूरी को परास कहते हैं।</p>
+<div class="formula"><strong>R = u² sin 2θ / g</strong></div>
+
+<h3 class="green">12.1 अधिकतम परास</h3>
+<p>जब sin 2θ का मान 1 होता है, तब परास अधिकतम होता है। ऐसा 2θ = 90° अर्थात θ = 45° पर होता है।</p>
+<div class="formula"><strong>R(max) = u² / g</strong></div>
+
+<h3 class="green">12.2 पूरक कोणों पर परास</h3>
+<p>यदि प्रक्षेपण कोण θ और (90° − θ) हो, तो समान प्रारंभिक वेग पर दोनों के परास बराबर होते हैं।</p>
+<div class="important">उदाहरण: 30° और 60° पर फेंकी गई वस्तुओं का परास समान होगा, यदि प्रारंभिक वेग समान हो और दोनों समान ऊँचाई पर उतरें।</div>
+</section>
+
+<section id="circular">
+<h2 class="yellow">13. एकसमान वृत्तीय गति (Uniform Circular Motion)</h2>
+<h3 class="green">13.1 परिभाषा</h3>
+<p>जब कोई वस्तु वृत्ताकार पथ पर स्थिर चाल से गति करती है, तो उसकी गति को एकसमान वृत्तीय गति कहते हैं।</p>
+<div class="example"><b>उदाहरण:</b> घड़ी की सुई, वृत्ताकार पथ पर घूमता पहिया।</div>
+
+<h3 class="green">13.2 कोणीय विस्थापन (Angular Displacement)</h3>
+<p>वृत्त के केंद्र पर वस्तु की प्रारंभिक और अंतिम स्थिति के बीच बना कोण कोणीय विस्थापन कहलाता है। इसे θ से दर्शाते हैं।</p>
+
+<h3 class="green">13.3 कोणीय वेग (Angular Velocity)</h3>
+<p>कोणीय विस्थापन में परिवर्तन की दर को कोणीय वेग कहते हैं।</p>
+<div class="formula"><strong>ω = Δθ / Δt</strong></div>
+
+<h3 class="green">13.4 आवर्तकाल और आवृत्ति</h3>
+<p>एक पूरा चक्कर लगाने में लगा समय आवर्तकाल (Time Period) कहलाता है। एक सेकंड में लगाए गए चक्करों की संख्या आवृत्ति (Frequency) कहलाती है।</p>
+<div class="formula"><strong>f = 1 / T</strong><br><strong>ω = 2π / T = 2πf</strong></div>
+
+<h3 class="green">13.5 रेखीय वेग और कोणीय वेग</h3>
+<div class="formula"><strong>v = rω</strong></div>
+<p>रेखीय वेग की दिशा वृत्त के प्रत्येक बिंदु पर स्पर्शरेखा के अनुदिश होती है।</p>
+
+<h3 class="green">13.6 अभिकेंद्रीय त्वरण (Centripetal Acceleration)</h3>
+<p>वृत्तीय गति में वेग की दिशा लगातार बदलती रहती है। इस दिशा परिवर्तन के कारण केंद्र की ओर त्वरण होता है।</p>
+<div class="formula"><strong>aᶜ = v²/r</strong><br><strong>aᶜ = rω²</strong></div>
+<div class="important">एकसमान वृत्तीय गति में चाल स्थिर हो सकती है, लेकिन वेग स्थिर नहीं होता क्योंकि उसकी दिशा लगातार बदलती रहती है।</div>
+</section>
+
+<section id="numerical">
+<h2 class="yellow">14. हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</h2>
+
+<div class="example"><b>प्रश्न 1:</b> दो लंबवत सदिशों के परिमाण 3 और 4 इकाई हैं। परिणामी ज्ञात करें।<br>
+R = √(3² + 4²) = √25<br><b>उत्तर: 5 इकाई</b></div>
+
+<div class="example"><b>प्रश्न 2:</b> 10 इकाई का सदिश x-अक्ष से 60° का कोण बनाता है। x-घटक ज्ञात करें।<br>
+Aₓ = A cos θ = 10 × 0.5<br><b>उत्तर: 5 इकाई</b></div>
+
+<div class="example"><b>प्रश्न 3:</b> एक वस्तु 5 सेकंड में 20 मीटर विस्थापन करती है। औसत वेग ज्ञात करें।<br>
+v = 20/5<br><b>उत्तर: 4 m/s</b></div>
+
+<div class="example"><b>प्रश्न 4:</b> 2 मीटर त्रिज्या के वृत्त में वस्तु 6 m/s की चाल से घूमती है। अभिकेंद्रीय त्वरण ज्ञात करें।<br>
+a = v²/r = 36/2<br><b>उत्तर: 18 m/s²</b></div>
+
+<div class="example"><b>प्रश्न 5:</b> एक गेंद को 20 m/s के वेग से 30° पर फेंका गया। g = 10 m/s² हो तो उड़ान समय ज्ञात करें।<br>
+T = 2u sin θ/g = (2×20×0.5)/10<br><b>उत्तर: 2 सेकंड</b></div>
+
+<div class="example"><b>प्रश्न 6:</b> एक प्रक्षेप्य को 10 m/s से 90° पर ऊपर फेंका जाता है। g = 10 m/s² हो तो अधिकतम ऊँचाई ज्ञात करें।<br>
+H = u² sin² θ / 2g = 100/20<br><b>उत्तर: 5 मीटर</b></div>
+</section>
+
+<section id="quiz">
+<h2 class="yellow">15. अभ्यास प्रश्न – 10 MCQ Quiz</h2>
+<p>प्रत्येक प्रश्न का सही उत्तर चुनें। उत्तर चुनते ही सही उत्तर हरे और गलत उत्तर लाल रंग में दिखाई देगा।</p>
+<div id="quizProgress" class="note">प्रयास किए गए प्रश्न: 0 / 10</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q1. अदिश राशि में क्या होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. केवल दिशा</button>
+<button class="quiz-option" onclick="answer(this,1)">B. केवल परिमाण</button>
+<button class="quiz-option" onclick="answer(this,2)">C. परिमाण और दिशा</button>
+<button class="quiz-option" onclick="answer(this,3)">D. इनमें से कोई नहीं</button>
+<div class="explanation" data-explain="अदिश राशि को केवल परिमाण से व्यक्त किया जाता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q2. निम्न में से कौन सदिश राशि है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. समय</button>
+<button class="quiz-option" onclick="answer(this,1)">B. तापमान</button>
+<button class="quiz-option" onclick="answer(this,2)">C. वेग</button>
+<button class="quiz-option" onclick="answer(this,3)">D. द्रव्यमान</button>
+<div class="explanation" data-explain="वेग में परिमाण और दिशा दोनों होते हैं।"></div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h3>Q3. इकाई सदिश का परिमाण कितना होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. 1</button>
+<button class="quiz-option" onclick="answer(this,1)">B. 0</button>
+<button class="quiz-option" onclick="answer(this,2)">C. 2</button>
+<button class="quiz-option" onclick="answer(this,3)">D. 10</button>
+<div class="explanation" data-explain="इकाई सदिश का परिमाण एक होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h3>Q4. दो लंबवत सदिशों का परिणामी क्या होगा?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. A+B</button>
+<button class="quiz-option" onclick="answer(this,1)">B. A−B</button>
+<button class="quiz-option" onclick="answer(this,2)">C. AB</button>
+<button class="quiz-option" onclick="answer(this,3)">D. √(A²+B²)</button>
+<div class="explanation" data-explain="लंबवत सदिशों के लिए पाइथागोरस प्रमेय लागू होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q5. अदिश गुणनफल का परिणाम क्या होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. सदिश</button>
+<button class="quiz-option" onclick="answer(this,1)">B. अदिश</button>
+<button class="quiz-option" onclick="answer(this,2)">C. हमेशा शून्य</button>
+<button class="quiz-option" onclick="answer(this,3)">D. इकाई सदिश</button>
+<div class="explanation" data-explain="Dot product का परिणाम अदिश राशि होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q6. प्रक्षेप्य का पथ कैसा होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. वृत्ताकार</button>
+<button class="quiz-option" onclick="answer(this,1)">B. सीधी रेखा</button>
+<button class="quiz-option" onclick="answer(this,2)">C. परवलयाकार</button>
+<button class="quiz-option" onclick="answer(this,3)">D. दीर्घवृत्ताकार</button>
+<div class="explanation" data-explain="आदर्श प्रक्षेप्य का पथ परवलयाकार होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h3>Q7. समान ऊँचाई पर वापस आने वाले प्रक्षेप्य का उड़ान समय क्या है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. 2u sin θ/g</button>
+<button class="quiz-option" onclick="answer(this,1)">B. u cos θ/g</button>
+<button class="quiz-option" onclick="answer(this,2)">C. u²/g</button>
+<button class="quiz-option" onclick="answer(this,3)">D. u sin θ/2g</button>
+<div class="explanation" data-explain="समान प्रारंभिक और अंतिम ऊँचाई के लिए T = 2u sin θ/g होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h3>Q8. अधिकतम परास किस कोण पर प्राप्त होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. 30°</button>
+<button class="quiz-option" onclick="answer(this,1)">B. 60°</button>
+<button class="quiz-option" onclick="answer(this,2)">C. 90°</button>
+<button class="quiz-option" onclick="answer(this,3)">D. 45°</button>
+<div class="explanation" data-explain="आदर्श स्थिति में 45° पर परास अधिकतम होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q9. वृत्तीय गति में रेखीय वेग की दिशा क्या होती है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. केंद्र की ओर</button>
+<button class="quiz-option" onclick="answer(this,1)">B. स्पर्शरेखा की दिशा में</button>
+<button class="quiz-option" onclick="answer(this,2)">C. केंद्र से बाहर</button>
+<button class="quiz-option" onclick="answer(this,3)">D. हमेशा ऊपर</button>
+<div class="explanation" data-explain="रेखीय वेग वृत्त के प्रत्येक बिंदु पर स्पर्शरेखा की दिशा में होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q10. अभिकेंद्रीय त्वरण की दिशा कहाँ होती है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. वृत्त से बाहर</button>
+<button class="quiz-option" onclick="answer(this,1)">B. स्पर्शरेखा की दिशा में</button>
+<button class="quiz-option" onclick="answer(this,2)">C. वृत्त के केंद्र की ओर</button>
+<button class="quiz-option" onclick="answer(this,3)">D. गति के विपरीत हमेशा</button>
+<div class="explanation" data-explain="अभिकेंद्रीय त्वरण हमेशा वृत्त के केंद्र की ओर होता है।"></div>
+</div>
+
+<div id="quizResult" class="quiz-result"></div>
+<button class="quiz-btn" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+<div class="chapter-navigation">
+<a class="prev" href="physics11chapter3.html">⬅ Previous Chapter</a>
+<a class="home" href="physics11.html">⌂ All Chapters</a>
+<a class="next" href="physics11chapter5.html">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Class 11 Physics – Chapter 04</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-topic").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+let score=0;
+let attempted=0;
+
+function answer(button,selected){
+ const question=button.closest(".quiz-question");
+ if(question.dataset.done==="yes") return;
+
+ question.dataset.done="yes";
+ const correct=Number(question.dataset.answer);
+ const options=question.querySelectorAll(".quiz-option");
+ const explanation=question.querySelector(".explanation");
+
+ attempted++;
+
+ options.forEach(function(option,index){
+  option.disabled=true;
+  if(index===correct) option.classList.add("correct");
+ });
+
+ if(selected===correct){
+  score++;
+  explanation.textContent="✓ सही उत्तर! "+explanation.dataset.explain;
+  explanation.style.color="#16803b";
+ }else{
+  button.classList.add("wrong");
+  explanation.textContent="✗ गलत उत्तर। "+explanation.dataset.explain;
+  explanation.style.color="#d62828";
+ }
+
+ document.getElementById("quizProgress").textContent=
+ "प्रयास किए गए प्रश्न: "+attempted+" / 10";
+
+ if(attempted===10){
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  result.textContent="आपका परिणाम: "+score+" / 10 अंक";
+ }
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(function(question){
+  question.dataset.done="no";
+
+  question.querySelectorAll(".quiz-option").forEach(function(option){
+   option.disabled=false;
+   option.classList.remove("correct","wrong");
+  });
+
+  const explanation=question.querySelector(".explanation");
+  explanation.textContent="";
+  explanation.style.color="";
+ });
+
+ document.getElementById("quizProgress").textContent=
+ "प्रयास किए गए प्रश्न: 0 / 10";
+ document.getElementById("quizResult").style.display="none";
+}
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 14: Oscillations | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f2f6ff;color:#202b3c;line-height:1.75}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);color:white;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px #0003}
+.menu-btn{border:2px solid white;background:#ffbd35;color:#172554;font-size:25px;font-weight:bold;border-radius:10px;width:45px;height:43px;cursor:pointer}
+.brand{font-size:19px;font-weight:bold}
+.brand small{display:block;font-size:12px;font-weight:normal;color:#e0f7ff}
+.sidebar{position:fixed;top:70px;left:-310px;width:290px;height:calc(100vh - 70px);overflow-y:auto;background:#102a71;padding:15px;z-index:999;transition:.3s;box-shadow:4px 0 15px #0003}
+.sidebar.open{left:0}
+.sidebar h3{color:#ffe082;text-align:center;margin:5px 0 14px}
+.nav-topic{display:block;text-decoration:none;color:white;padding:10px 12px;margin:7px 0;border-radius:9px;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#1769aa,#16a6a1);border-left:5px solid #ffd166}
+.nav-topic:nth-of-type(3n){background:linear-gradient(100deg,#6a3eb5,#a14d9c);border-left-color:#ffb4a2}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#087f5b,#20a879);border-left-color:#ffe082}
+.nav-topic:hover{transform:translateX(4px);filter:brightness(1.15)}
+.overlay{display:none;position:fixed;inset:70px 0 0;background:#0007;z-index:998}
+.overlay.show{display:block}
+.container{max-width:1050px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;padding:27px 18px;border-radius:18px;text-align:center;box-shadow:0 6px 18px #163b6d33}
+.hero h1{font-size:clamp(23px,4vw,34px);margin-bottom:8px}
+.hero p{font-size:15px}
+.tag{display:inline-block;background:#ffdf80;color:#263238;padding:5px 13px;border-radius:20px;margin-top:12px;font-size:13px;font-weight:bold}
+.section{background:linear-gradient(90deg,#ffb52e,#ffdf75);color:#342500;padding:10px 14px;border-radius:9px;margin:27px 0 13px;font-size:20px;font-weight:bold;border-left:7px solid #e67e00}
+.topic{background:linear-gradient(90deg,#087f5b,#29b879);color:white;padding:8px 12px;border-radius:8px;margin:18px 0 9px;font-size:17px}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.card{background:white;padding:17px;margin:12px 0;border-radius:12px;box-shadow:0 3px 12px #17365d12;border:1px solid #e4ebf5}
+.note{background:#e8f4ff;border-left:5px solid #1684d8;padding:13px;margin:12px 0;border-radius:8px}
+.important{background:#fff4d6;border-left:5px solid #f0a000;padding:13px;margin:12px 0;border-radius:8px}
+.example{background:#e8fff1;border-left:5px solid #15965c;padding:13px;margin:12px 0;border-radius:8px}
+.warning{background:#fff0ed;border-left:5px solid #e45a45;padding:13px;margin:12px 0;border-radius:8px}
+.formula{background:#f0eaff;border:1px solid #c9b6ff;padding:13px;margin:12px 0;border-radius:9px;text-align:center;font-size:18px;font-weight:bold;color:#4d2a91;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #d5dfec;padding:9px;text-align:left}
+th{background:#dcecff;color:#163b6d}
+.navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
+.navbtn{display:inline-block;text-decoration:none;color:white;font-weight:bold;padding:12px 19px;border-radius:10px;box-shadow:0 3px 8px #0002}
+.prev{background:linear-gradient(90deg,#e67e22,#f5b041)}
+.home{background:linear-gradient(90deg,#1769aa,#16a6a1)}
+.next{background:linear-gradient(90deg,#087f5b,#28b879)}
+.quiz-question{background:white;border:1px solid #dce5f1;border-radius:12px;padding:15px;margin:14px 0}
+.quiz-question h4{margin-bottom:10px;color:#173c70}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;background:#f7faff;border-radius:8px;cursor:pointer;font-size:15px;color:#263445}
+.option:hover{background:#e7f2ff}
+.option.correct{background:#c9f7d9;border-color:#159447;color:#075b2a;font-weight:bold}
+.option.wrong{background:#ffd8d8;border-color:#d22;color:#9a1010;font-weight:bold}
+.explanation{display:none;background:#eaf7ff;padding:10px;border-radius:8px;margin-top:8px}
+.result{background:#e8f4ff;border-radius:10px;padding:15px;text-align:center;font-size:18px;font-weight:bold;margin:15px 0}
+.restart{background:#6a3eb5;color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:bold;cursor:pointer}
+footer{text-align:center;background:#102a71;color:white;padding:18px;margin-top:35px}
+@media(max-width:600px){.container{padding:0 10px}.hero{padding:22px 12px}.section{font-size:18px}.brand{font-size:16px}.card{padding:13px}th,td{font-size:13px;padding:6px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open topics menu">⋮</button>
+<div class="brand">NRT STUDY ZONE<small>Learn Today, Lead Tomorrow</small></div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 14 Topics</h3>
+<a class="nav-topic" href="#intro">01. दोलन का परिचय</a>
+<a class="nav-topic" href="#periodic">02. आवर्ती गति</a>
+<a class="nav-topic" href="#shm">03. सरल आवर्त गति</a>
+<a class="nav-topic" href="#terms">04. SHM की राशियाँ</a>
+<a class="nav-topic" href="#equation">05. SHM का समीकरण</a>
+<a class="nav-topic" href="#velocity">06. वेग और त्वरण</a>
+<a class="nav-topic" href="#force">07. पुनर्स्थापन बल</a>
+<a class="nav-topic" href="#spring">08. स्प्रिंग का दोलन</a>
+<a class="nav-topic" href="#energy">09. SHM में ऊर्जा</a>
+<a class="nav-topic" href="#pendulum">10. सरल लोलक</a>
+<a class="nav-topic" href="#phase">11. कला और कला-अंतर</a>
+<a class="nav-topic" href="#damping">12. अवमंदित दोलन</a>
+<a class="nav-topic" href="#forced">13. प्रणोदित दोलन और अनुनाद</a>
+<a class="nav-topic" href="#numericals">14. हल किए गए प्रश्न</a>
+<a class="nav-topic" href="#revision">15. त्वरित पुनरावृत्ति</a>
+<a class="nav-topic" href="#quiz">16. 10 MCQ टेस्ट</a>
+</nav>
+
+<main class="container">
+<div class="hero">
+<h1>Chapter 14: Oscillations</h1>
+<p>अध्याय 14 – दोलन | Class 11 Physics</p>
+<p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+<span class="tag">Basic to Advanced Learning</span>
+</div>
+
+<section id="intro">
+<div class="section">01. दोलन का परिचय (Introduction to Oscillations)</div>
+<div class="card">
+<p>जब कोई वस्तु अपनी माध्य या संतुलन स्थिति के इधर-उधर बार-बार गति करती है, तो इस गति को <b>दोलन (Oscillation)</b> कहते हैं।</p>
+<p>दोलन में वस्तु एक निश्चित संतुलन स्थिति के आसपास आगे और पीछे गति करती है। यह गति नियमित भी हो सकती है और अनियमित भी।</p>
+<div class="example"><b>उदाहरण:</b> दीवार घड़ी का लोलक, स्प्रिंग से जुड़ा भार, झूले की आगे-पीछे गति और कंपन करता हुआ ट्यूनिंग फोर्क दोलन के उदाहरण हैं।</div>
+<div class="topic">दोलन के मुख्य भाग</div>
+<ul>
+<li><b>माध्य स्थिति (Mean Position):</b> वह स्थिति जहाँ वस्तु संतुलन में रहती है।</li>
+<li><b>चरम स्थिति (Extreme Position):</b> माध्य स्थिति से सबसे अधिक विस्थापन वाली स्थिति।</li>
+<li><b>विस्थापन (Displacement):</b> माध्य स्थिति से वस्तु की वर्तमान दूरी और दिशा।</li>
+</ul>
+<div class="note"><b>ध्यान दें:</b> प्रत्येक दोलन गति आवर्ती हो सकती है, लेकिन प्रत्येक आवर्ती गति दोलन नहीं होती। उदाहरण के लिए वृत्तीय गति आवर्ती है, पर सामान्य अर्थ में माध्य स्थिति के इधर-उधर दोलन नहीं करती।</div>
+</div>
+</section>
+
+<section id="periodic">
+<div class="section">02. आवर्ती गति (Periodic Motion)</div>
+<div class="card">
+<p>जिस गति में कोई वस्तु समान समय अंतराल के बाद अपनी गति की वही अवस्था दोहराती है, उसे <b>आवर्ती गति (Periodic Motion)</b> कहते हैं।</p>
+<div class="topic">आवर्तकाल (Time Period)</div>
+<p>एक पूरा दोलन या एक पूरा चक्र पूरा करने में लगा समय आवर्तकाल कहलाता है। इसे T से दर्शाते हैं।</p>
+<div class="formula">T = कुल समय / दोलनों की संख्या</div>
+<p>SI मात्रक सेकंड (s) है।</p>
+<div class="topic">आवृत्ति (Frequency)</div>
+<p>एक सेकंड में पूरे किए गए दोलनों की संख्या आवृत्ति कहलाती है। इसे f या ν से दर्शाते हैं।</p>
+<div class="formula">f = 1/T</div>
+<p>आवृत्ति का SI मात्रक हर्ट्ज (Hz) है।</p>
+<div class="example"><b>उदाहरण:</b> यदि कोई वस्तु 10 सेकंड में 20 दोलन पूरे करती है, तो उसकी आवृत्ति 2 Hz और आवर्तकाल 0.5 s होगा।</div>
+<div class="formula">f = 20/10 = 2 Hz</div>
+<div class="formula">T = 1/2 = 0.5 s</div>
+</div>
+</section>
+
+<section id="shm">
+<div class="section">03. सरल आवर्त गति (Simple Harmonic Motion – SHM)</div>
+<div class="card">
+<p>सरल आवर्त गति एक विशेष प्रकार की आवर्ती गति है, जिसमें वस्तु पर लगने वाला पुनर्स्थापन बल या त्वरण विस्थापन के समानुपाती होता है और हमेशा माध्य स्थिति की ओर निर्देशित होता है।</p>
+<div class="formula">F ∝ −x</div>
+<div class="formula">F = −kx</div>
+<div class="formula">a = −ω²x</div>
+<p>यहाँ x = माध्य स्थिति से विस्थापन, k = बल नियतांक और ω = कोणीय आवृत्ति है। ऋणात्मक चिह्न बताता है कि बल या त्वरण विस्थापन की विपरीत दिशा में है।</p>
+<div class="topic">SHM की आवश्यक शर्तें</div>
+<ol>
+<li>वस्तु में एक स्थिर माध्य स्थिति होनी चाहिए।</li>
+<li>वस्तु पर पुनर्स्थापन बल लगना चाहिए।</li>
+<li>पुनर्स्थापन बल विस्थापन के समानुपाती होना चाहिए।</li>
+<li>बल की दिशा हमेशा माध्य स्थिति की ओर होनी चाहिए।</li>
+</ol>
+<div class="example"><b>उदाहरण:</b> आदर्श स्प्रिंग से जुड़ा छोटा भार, जिसे थोड़ा खींचकर छोड़ दिया जाए, घर्षण नगण्य होने पर सरल आवर्त गति कर सकता है।</div>
+<div class="important"><b>याद रखें:</b> हर SHM आवर्ती गति है, लेकिन हर आवर्ती गति SHM नहीं होती।</div>
+</div>
+</section>
+
+<section id="terms">
+<div class="section">04. सरल आवर्त गति की मुख्य राशियाँ</div>
+<div class="card">
+<div class="topic">1. आयाम (Amplitude – A)</div>
+<p>माध्य स्थिति से वस्तु का अधिकतम विस्थापन आयाम कहलाता है।</p>
+<div class="formula">अधिकतम विस्थापन = A</div>
+<p>SI मात्रक मीटर (m) है। आयाम हमेशा धनात्मक परिमाण के रूप में लिया जाता है।</p>
+<div class="topic">2. आवर्तकाल (Time Period – T)</div>
+<p>एक पूरा दोलन पूरा करने में लगा समय आवर्तकाल कहलाता है।</p>
+<div class="formula">T = 2π/ω</div>
+<div class="topic">3. आवृत्ति (Frequency – f)</div>
+<p>एक सेकंड में पूरे दोलनों की संख्या आवृत्ति कहलाती है।</p>
+<div class="formula">f = 1/T = ω/2π</div>
+<div class="topic">4. कोणीय आवृत्ति (Angular Frequency – ω)</div>
+<p>यह बताती है कि दोलन की कला समय के साथ कितनी तेजी से बदलती है।</p>
+<div class="formula">ω = 2πf = 2π/T</div>
+<p>इसका SI मात्रक rad/s है।</p>
+<div class="topic">5. कला (Phase)</div>
+<p>कला बताती है कि किसी निश्चित समय पर दोलन करने वाली वस्तु किस अवस्था में है।</p>
+<div class="formula">θ = ωt + φ</div>
+<p>यहाँ φ प्रारंभिक कला है।</p>
+</div>
+</section>
+
+<section id="equation">
+<div class="section">05. सरल आवर्त गति का समीकरण (Equation of SHM)</div>
+<div class="card">
+<p>सरल आवर्त गति में किसी समय t पर वस्तु का विस्थापन निम्न समीकरण से व्यक्त किया जा सकता है:</p>
+<div class="formula">x = A cos(ωt + φ)</div>
+<p>कभी-कभी प्रारंभिक अवस्था के अनुसार साइन रूप भी प्रयोग किया जाता है:</p>
+<div class="formula">x = A sin(ωt + φ)</div>
+<p>दोनों समीकरण SHM को दर्शा सकते हैं। इनके बीच अंतर केवल प्रारंभिक कला का है।</p>
+<div class="topic">समीकरण के प्रत्येक पद का अर्थ</div>
+<ul>
+<li>x = समय t पर विस्थापन।</li>
+<li>A = अधिकतम विस्थापन या आयाम।</li>
+<li>ω = कोणीय आवृत्ति।</li>
+<li>t = समय।</li>
+<li>φ = प्रारंभिक कला।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> यदि किसी वस्तु का विस्थापन x = 5 cos(2t) cm है, तो आयाम 5 cm और कोणीय आवृत्ति 2 rad/s है।</div>
+<div class="important"><b>विशेष बात:</b> जब t = 0 और φ = 0 हो, तब x = A cos 0 = A। अर्थात वस्तु चरम स्थिति से गति शुरू करती है।</div>
+</div>
+</section>
+
+<section id="velocity">
+<div class="section">06. SHM में वेग और त्वरण (Velocity and Acceleration)</div>
+<div class="card">
+<div class="topic">वेग (Velocity)</div>
+<p>विस्थापन का समय के सापेक्ष अवकलन करने पर वेग प्राप्त होता है। यदि:</p>
+<div class="formula">x = A cos(ωt + φ)</div>
+<p>तो वेग:</p>
+<div class="formula">v = −Aω sin(ωt + φ)</div>
+<p>अधिकतम वेग का परिमाण:</p>
+<div class="formula">vmax = Aω</div>
+<p>विस्थापन के रूप में वेग का संबंध:</p>
+<div class="formula">v = ±ω√(A² − x²)</div>
+<div class="topic">त्वरण (Acceleration)</div>
+<p>वेग का समय के सापेक्ष अवकलन करने पर त्वरण प्राप्त होता है।</p>
+<div class="formula">a = −ω²A cos(ωt + φ)</div>
+<p>क्योंकि x = A cos(ωt + φ), इसलिए:</p>
+<div class="formula">a = −ω²x</div>
+<p>अधिकतम त्वरण:</p>
+<div class="formula">amax = ω²A</div>
+<div class="topic">माध्य और चरम स्थिति पर वेग-त्वरण</div>
+<table>
+<tr><th>स्थिति</th><th>वेग</th><th>त्वरण</th></tr>
+<tr><td>माध्य स्थिति (x=0)</td><td>अधिकतम</td><td>शून्य</td></tr>
+<tr><td>चरम स्थिति (x=±A)</td><td>शून्य</td><td>अधिकतम परिमाण</td></tr>
+</table>
+<div class="note"><b>समझिए:</b> माध्य स्थिति पर वस्तु सबसे तेज होती है, जबकि चरम स्थिति पर क्षणभर के लिए रुकती है और फिर विपरीत दिशा में लौटती है।</div>
+</div>
+</section>
+
+<section id="force">
+<div class="section">07. पुनर्स्थापन बल (Restoring Force)</div>
+<div class="card">
+<p>वह बल जो वस्तु को उसकी संतुलन या माध्य स्थिति में वापस लाने का प्रयास करता है, पुनर्स्थापन बल कहलाता है। SHM में यह बल विस्थापन के समानुपाती और विपरीत दिशा में होता है।</p>
+<div class="formula">F = −kx</div>
+<p>न्यूटन के द्वितीय नियम से:</p>
+<div class="formula">ma = −kx</div>
+<div class="formula">a = −(k/m)x</div>
+<p>SHM के त्वरण समीकरण a = −ω²x से तुलना करने पर:</p>
+<div class="formula">ω² = k/m</div>
+<div class="formula">ω = √(k/m)</div>
+<p>इसलिए स्प्रिंग से जुड़े द्रव्यमान का आवर्तकाल:</p>
+<div class="formula">T = 2π√(m/k)</div>
+<div class="example"><b>उदाहरण:</b> स्प्रिंग को खींचने पर वह वापस अपनी प्राकृतिक लंबाई में आने का प्रयास करता है। यही प्रत्यास्थ पुनर्स्थापन बल है।</div>
+</div>
+</section>
+
+<section id="spring">
+<div class="section">08. स्प्रिंग से जुड़े द्रव्यमान का दोलन (Spring-Mass System)</div>
+<div class="card">
+<p>जब किसी द्रव्यमान m को स्प्रिंग से जोड़कर संतुलन स्थिति से थोड़ा हटाया जाता है और छोड़ा जाता है, तो आदर्श स्थिति में वह SHM करता है।</p>
+<div class="topic">स्प्रिंग का बल</div>
+<p>हुक के नियम के अनुसार स्प्रिंग का पुनर्स्थापन बल:</p>
+<div class="formula">F = −kx</div>
+<p>यहाँ k स्प्रिंग नियतांक है। k अधिक होने पर स्प्रिंग अधिक कठोर होती है।</p>
+<div class="topic">आवर्तकाल</div>
+<div class="formula">T = 2π√(m/k)</div>
+<div class="topic">आवृत्ति</div>
+<div class="formula">f = (1/2π)√(k/m)</div>
+<div class="topic">स्प्रिंग नियतांक का SI मात्रक</div>
+<div class="formula">N/m</div>
+<div class="important"><b>निष्कर्ष:</b> द्रव्यमान बढ़ाने पर आवर्तकाल बढ़ता है। स्प्रिंग नियतांक बढ़ाने पर आवर्तकाल घटता है। आदर्श स्प्रिंग-द्रव्यमान प्रणाली का आवर्तकाल आयाम पर निर्भर नहीं करता।</div>
+<div class="topic">ऊर्ध्वाधर स्प्रिंग</div>
+<p>जब स्प्रिंग को ऊपर से लटकाकर उसके नीचे द्रव्यमान लगाया जाता है, तो गुरुत्वाकर्षण के कारण नई संतुलन स्थिति बनती है। इस नई संतुलन स्थिति के आसपास छोटे दोलनों का आवर्तकाल भी:</p>
+<div class="formula">T = 2π√(m/k)</div>
+<p>होगा। गुरुत्वाकर्षण के कारण संतुलन स्थिति बदलती है, लेकिन आदर्श स्थिति में आवर्तकाल का यह सूत्र नहीं बदलता।</p>
+</div>
+</section>
+
+<section id="energy">
+<div class="section">09. सरल आवर्त गति में ऊर्जा (Energy in SHM)</div>
+<div class="card">
+<p>आदर्श SHM में कुल यांत्रिक ऊर्जा संरक्षित रहती है। ऊर्जा गतिज ऊर्जा और स्थितिज ऊर्जा के बीच बदलती रहती है।</p>
+<div class="topic">1. स्थितिज ऊर्जा (Potential Energy)</div>
+<p>पुनर्स्थापन बल F = −kx के लिए माध्य स्थिति से x विस्थापन पर स्थितिज ऊर्जा:</p>
+<div class="formula">U = (1/2)kx²</div>
+<div class="topic">2. गतिज ऊर्जा (Kinetic Energy)</div>
+<p>वस्तु का वेग v होने पर:</p>
+<div class="formula">K = (1/2)mv²</div>
+<p>SHM में v² = ω²(A² − x²), और k = mω², इसलिए:</p>
+<div class="formula">K = (1/2)k(A² − x²)</div>
+<div class="topic">3. कुल ऊर्जा (Total Energy)</div>
+<p>कुल ऊर्जा स्थितिज और गतिज ऊर्जा का योग है।</p>
+<div class="formula">E = K + U</div>
+<div class="formula">E = (1/2)kA²</div>
+<p>यह स्थिर रहती है, यदि घर्षण या ऊर्जा का नुकसान न हो।</p>
+<table>
+<tr><th>स्थिति</th><th>गतिज ऊर्जा</th><th>स्थितिज ऊर्जा</th></tr>
+<tr><td>माध्य स्थिति (x=0)</td><td>अधिकतम</td><td>शून्य</td></tr>
+<tr><td>चरम स्थिति (x=±A)</td><td>शून्य</td><td>अधिकतम</td></tr>
+<tr><td>मध्य विस्थापन (|x|=A/√2)</td><td>कुल ऊर्जा का आधा</td><td>कुल ऊर्जा का आधा</td></tr>
+</table>
+<div class="example"><b>समझिए:</b> जब स्प्रिंग से जुड़ा भार माध्य स्थिति से गुजरता है, तो उसकी चाल अधिकतम और गतिज ऊर्जा अधिकतम होती है। चरम स्थिति पर वह क्षणभर रुकता है, इसलिए गतिज ऊर्जा शून्य और स्थितिज ऊर्जा अधिकतम होती है।</div>
+</div>
+</section>
+
+<section id="pendulum">
+<div class="section">10. सरल लोलक (Simple Pendulum)</div>
+<div class="card">
+<p>एक भारी छोटे गोले को हल्के, अविस्तारणीय धागे से किसी स्थिर बिंदु पर लटकाने से सरल लोलक बनता है। जब गोले को ऊर्ध्वाधर संतुलन स्थिति से थोड़ा हटाकर छोड़ा जाता है, तो वह आगे-पीछे दोलन करता है।</p>
+<div class="topic">लोलक के मुख्य भाग</div>
+<ul>
+<li>निलंबन बिंदु (Point of Suspension)।</li>
+<li>हल्का और अविस्तारणीय धागा।</li>
+<li>छोटा भारी गोला (Bob)।</li>
+<li>लोलक की लंबाई (Length – L)।</li>
+<li>माध्य स्थिति और चरम स्थितियाँ।</li>
+</ul>
+<div class="topic">सरल लोलक का आवर्तकाल</div>
+<p>छोटे कोणीय विस्थापन के लिए लोलक का पुनर्स्थापन बल लगभग विस्थापन के समानुपाती होता है। इसलिए वह लगभग SHM करता है।</p>
+<div class="formula">T = 2π√(L/g)</div>
+<p>जहाँ L = लोलक की प्रभावी लंबाई और g = गुरुत्वीय त्वरण है।</p>
+<div class="topic">आवर्तकाल से जुड़े निष्कर्ष</div>
+<ol>
+<li>लंबाई बढ़ाने पर आवर्तकाल बढ़ता है।</li>
+<li>गुरुत्वीय त्वरण बढ़ने पर आवर्तकाल घटता है।</li>
+<li>छोटे कोणों के लिए आवर्तकाल आयाम पर निर्भर नहीं करता।</li>
+<li>आदर्श सरल लोलक का आवर्तकाल गोले के द्रव्यमान पर निर्भर नहीं करता।</li>
+</ol>
+<div class="example"><b>उदाहरण:</b> यदि लोलक की लंबाई चार गुनी कर दी जाए, तो उसका आवर्तकाल दोगुना हो जाएगा क्योंकि T ∝ √L।</div>
+<div class="warning"><b>महत्त्वपूर्ण शर्त:</b> T = 2π√(L/g) का सूत्र छोटे कोणीय विस्थापन और आदर्श सरल लोलक के लिए लागू होता है। बड़े कोणों पर गति ठीक-ठीक SHM नहीं होती।</div>
+</div>
+</section>
+
+<section id="phase">
+<div class="section">11. कला और कला-अंतर (Phase and Phase Difference)</div>
+<div class="card">
+<p>दोलन करने वाली वस्तु की किसी क्षण की स्थिति और गति की अवस्था को उसकी कला (Phase) से व्यक्त किया जाता है।</p>
+<div class="formula">θ = ωt + φ</div>
+<p>यहाँ θ वर्तमान कला, ω कोणीय आवृत्ति, t समय और φ प्रारंभिक कला है।</p>
+<div class="topic">कला-अंतर (Phase Difference)</div>
+<p>दो समान आवृत्ति वाले दोलनों की कलाओं के अंतर को कला-अंतर कहते हैं।</p>
+<div class="formula">Δφ = φ₂ − φ₁</div>
+<p>यदि दोलनों के बीच समय अंतर Δt हो, तो:</p>
+<div class="formula">Δφ = ωΔt = (2π/T)Δt</div>
+<ul>
+<li>Δφ = 0: दोनों दोलन समान कला में हैं।</li>
+<li>Δφ = π: दोनों दोलन विपरीत कला में हैं।</li>
+<li>Δφ = 2π: एक पूरा चक्र पूरा होने के बाद अवस्था फिर समान हो जाती है।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> x₁ = A sinωt और x₂ = A sin(ωt + π) विपरीत कला वाले दोलन हैं।</div>
+</div>
+</section>
+
+<section id="damping">
+<div class="section">12. अवमंदित दोलन (Damped Oscillations)</div>
+<div class="card">
+<p>जब दोलन करती वस्तु पर घर्षण या प्रतिरोधी बल लगता है और उसकी यांत्रिक ऊर्जा धीरे-धीरे कम होती जाती है, तो ऐसे दोलन अवमंदित दोलन कहलाते हैं।</p>
+<div class="example"><b>उदाहरण:</b> किसी झूले को धक्का देने के बाद यदि दोबारा धक्का न दिया जाए, तो हवा के प्रतिरोध और घर्षण के कारण उसकी गति धीरे-धीरे कम होती जाती है।</div>
+<div class="topic">अवमंदन के कारण</div>
+<ul>
+<li>वायु प्रतिरोध।</li>
+<li>घर्षण बल।</li>
+<li>माध्यम का प्रतिरोध।</li>
+</ul>
+<div class="topic">अवमंदन का प्रभाव</div>
+<ol>
+<li>दोलन का आयाम समय के साथ कम होता है।</li>
+<li>यांत्रिक ऊर्जा का कुछ भाग ऊष्मा आदि में बदलता है।</li>
+<li>अंत में वस्तु संतुलन स्थिति में रुक सकती है।</li>
+</ol>
+<div class="note">अवमंदित दोलन में ऊर्जा संरक्षित रहती है यदि वस्तु और परिवेश को मिलाकर देखें, लेकिन केवल दोलन करती वस्तु की यांत्रिक ऊर्जा कम हो सकती है।</div>
+</div>
+</section>
+
+<section id="forced">
+<div class="section">13. प्रणोदित दोलन और अनुनाद (Forced Oscillations and Resonance)</div>
+<div class="card">
+<div class="topic">प्रणोदित दोलन (Forced Oscillations)</div>
+<p>जब किसी दोलन करने वाली वस्तु पर बाहरी आवर्ती बल लगाया जाता है और वह उस बल के कारण दोलन करती है, तो उसे प्रणोदित दोलन कहते हैं।</p>
+<div class="example"><b>उदाहरण:</b> किसी झूले को नियमित अंतराल पर धक्का देना प्रणोदित दोलन का उदाहरण है।</div>
+<div class="topic">प्रणोदित आवृत्ति</div>
+<p>बाहरी आवर्ती बल जिस आवृत्ति से लगाया जाता है, उसे प्रणोदित आवृत्ति कहते हैं। स्थिर अवस्था में वस्तु का दोलन सामान्यतः इसी आवृत्ति से होता है।</p>
+<div class="topic">अनुनाद (Resonance)</div>
+<p>जब बाहरी आवर्ती बल की आवृत्ति किसी प्रणाली की प्राकृतिक आवृत्ति के बराबर या उसके बहुत निकट हो जाती है, तो आदर्श परिस्थितियों में दोलन का आयाम बहुत अधिक हो सकता है। इस घटना को अनुनाद कहते हैं।</p>
+<div class="formula">Driving Frequency ≈ Natural Frequency</div>
+<div class="example"><b>उदाहरण:</b> झूले को उसकी प्राकृतिक आवृत्ति के अनुरूप समय पर धक्का देने से उसका आयाम बढ़ सकता है।</div>
+<div class="important"><b>उपयोग:</b> अनुनाद का उपयोग संगीत वाद्ययंत्रों, रेडियो ट्यूनिंग और विभिन्न वैज्ञानिक उपकरणों में किया जाता है।</div>
+<div class="warning"><b>ध्यान दें:</b> वास्तविक प्रणालियों में घर्षण और अवमंदन के कारण अनुनाद पर आयाम सीमित रहता है।</div>
+</div>
+</section>
+
+<section id="numericals">
+<div class="section">14. हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</div>
+<div class="card">
+<div class="topic">प्रश्न 1: आवर्तकाल और आवृत्ति</div>
+<p>एक वस्तु 20 सेकंड में 40 दोलन करती है। आवृत्ति और आवर्तकाल ज्ञात करें।</p>
+<p><b>हल:</b> n = 40, t = 20 s</p>
+<div class="formula">f = n/t = 40/20 = 2 Hz</div>
+<div class="formula">T = 1/f = 0.5 s</div>
+<p><b>उत्तर:</b> आवृत्ति 2 Hz और आवर्तकाल 0.5 s।</p>
+
+<div class="topic">प्रश्न 2: कोणीय आवृत्ति</div>
+<p>किसी वस्तु का आवर्तकाल 2 सेकंड है। कोणीय आवृत्ति ज्ञात करें।</p>
+<div class="formula">ω = 2π/T = 2π/2 = π rad/s</div>
+<p><b>उत्तर:</b> π rad/s।</p>
+
+<div class="topic">प्रश्न 3: स्प्रिंग का आवर्तकाल</div>
+<p>0.5 kg द्रव्यमान को 200 N/m स्प्रिंग से जोड़ा गया है। आवर्तकाल ज्ञात करें।</p>
+<p><b>हल:</b> m = 0.5 kg, k = 200 N/m</p>
+<div class="formula">T = 2π√(m/k)</div>
+<div class="formula">T = 2π√(0.5/200)</div>
+<div class="formula">T = 2π × 0.05 ≈ 0.314 s</div>
+<p><b>उत्तर:</b> लगभग 0.314 s।</p>
+
+<div class="topic">प्रश्न 4: सरल लोलक</div>
+<p>एक सरल लोलक की लंबाई 1 m है। g = 9.8 m/s² लेने पर उसका आवर्तकाल ज्ञात करें।</p>
+<div class="formula">T = 2π√(L/g)</div>
+<div class="formula">T = 2π√(1/9.8) ≈ 2.01 s</div>
+<p><b>उत्तर:</b> लगभग 2.01 सेकंड।</p>
+
+<div class="topic">प्रश्न 5: अधिकतम वेग</div>
+<p>एक SHM का आयाम 0.1 m और कोणीय आवृत्ति 5 rad/s है। अधिकतम वेग ज्ञात करें।</p>
+<div class="formula">vmax = Aω = 0.1 × 5 = 0.5 m/s</div>
+<p><b>उत्तर:</b> 0.5 m/s।</p>
+
+<div class="topic">प्रश्न 6: अधिकतम त्वरण</div>
+<p>एक दोलन का आयाम 0.2 m और कोणीय आवृत्ति 4 rad/s है। अधिकतम त्वरण ज्ञात करें।</p>
+<div class="formula">amax = ω²A = 4² × 0.2</div>
+<div class="formula">amax = 16 × 0.2 = 3.2 m/s²</div>
+<p><b>उत्तर:</b> 3.2 m/s²।</p>
+
+<div class="topic">प्रश्न 7: SHM की कुल ऊर्जा</div>
+<p>स्प्रिंग नियतांक 100 N/m और आयाम 0.2 m है। कुल ऊर्जा ज्ञात करें।</p>
+<div class="formula">E = (1/2)kA²</div>
+<div class="formula">E = (1/2) × 100 × (0.2)² = 2 J</div>
+<p><b>उत्तर:</b> 2 J।</p>
+
+<div class="topic">प्रश्न 8: आयाम बदलने पर ऊर्जा</div>
+<p>यदि किसी आदर्श स्प्रिंग-द्रव्यमान प्रणाली का आयाम दोगुना कर दिया जाए, तो कुल ऊर्जा कितनी गुनी होगी?</p>
+<p><b>हल:</b> E ∝ A²</p>
+<div class="formula">E₂/E₁ = (2A/A)² = 4</div>
+<p><b>उत्तर:</b> कुल ऊर्जा चार गुनी हो जाएगी।</p>
+</div>
+</section>
+
+<section id="revision">
+<div class="section">15. त्वरित पुनरावृत्ति (Quick Revision)</div>
+<div class="card">
+<table>
+<tr><th>विषय</th><th>मुख्य सूत्र</th></tr>
+<tr><td>आवृत्ति</td><td>f = 1/T</td></tr>
+<tr><td>कोणीय आवृत्ति</td><td>ω = 2πf = 2π/T</td></tr>
+<tr><td>SHM विस्थापन</td><td>x = A cos(ωt + φ)</td></tr>
+<tr><td>SHM त्वरण</td><td>a = −ω²x</td></tr>
+<tr><td>पुनर्स्थापन बल</td><td>F = −kx</td></tr>
+<tr><td>अधिकतम वेग</td><td>vmax = Aω</td></tr>
+<tr><td>अधिकतम त्वरण</td><td>amax = Aω²</td></tr>
+<tr><td>वेग-विस्थापन संबंध</td><td>v = ±ω√(A² − x²)</td></tr>
+<tr><td>स्प्रिंग का आवर्तकाल</td><td>T = 2π√(m/k)</td></tr>
+<tr><td>लोलक का आवर्तकाल</td><td>T = 2π√(L/g)</td></tr>
+<tr><td>स्थितिज ऊर्जा</td><td>U = (1/2)kx²</td></tr>
+<tr><td>गतिज ऊर्जा</td><td>K = (1/2)k(A² − x²)</td></tr>
+<tr><td>कुल ऊर्जा</td><td>E = (1/2)kA²</td></tr>
+</table>
+<div class="important"><b>परीक्षा के लिए महत्त्वपूर्ण:</b> SHM की परिभाषा, विस्थापन-वेग-त्वरण के समीकरण, स्प्रिंग का आवर्तकाल, सरल लोलक का आवर्तकाल और ऊर्जा के सूत्र विशेष रूप से तैयार करें।</div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="section">16. Chapter 14 – 10 MCQ Test</div>
+<div class="card">
+<p>हर प्रश्न का एक सही उत्तर चुनें। उत्तर चुनने के बाद सही विकल्प हरा और गलत विकल्प लाल दिखाई देगा।</p>
+<div id="quizContainer"></div>
+<div class="result" id="result">आपका स्कोर: 0 / 10</div>
+<button class="restart" onclick="restartQuiz()">🔄 टेस्ट दोबारा शुरू करें</button>
+</div>
+</section>
+
+<div class="navigation">
+<a class="navbtn prev" href="physics11chapter13.html">⬅ Previous Chapter</a>
+<a class="navbtn home" href="physics11.html">⌂ Physics Home</a>
+<a class="navbtn next" href="physics11chapter15.html">Next Chapter ➜</a>
+</div>
+</main>
+
+<footer>
+<b>NRT Study Zone</b><br>
+Learn Today, Lead Tomorrow<br>
+Class 11 Physics – Oscillations
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+ });
+});
+
+const questions=[
+{q:"एक पूरा दोलन करने में लगे समय को क्या कहते हैं?",o:["आवृत्ति","आयाम","आवर्तकाल","कला"],a:2,e:"एक पूरा दोलन पूरा करने में लगा समय आवर्तकाल कहलाता है।"},
+{q:"सरल आवर्त गति में त्वरण किसके समानुपाती होता है?",o:["वेग","विस्थापन के विपरीत दिशा में","समय","द्रव्यमान के वर्ग"],a:1,e:"SHM में a = −ω²x होता है। ऋणात्मक चिह्न विपरीत दिशा बताता है।"},
+{q:"SHM में माध्य स्थिति पर वेग कैसा होता है?",o:["शून्य","अधिकतम","न्यूनतम लेकिन शून्य नहीं","अनंत"],a:1,e:"माध्य स्थिति पर वस्तु का वेग अधिकतम होता है।"},
+{q:"SHM में चरम स्थिति पर वेग कितना होता है?",o:["अधिकतम","शून्य","अनंत","आधा अधिकतम"],a:1,e:"चरम स्थिति पर वस्तु क्षणभर रुकती है, इसलिए वेग शून्य होता है।"},
+{q:"स्प्रिंग से जुड़े द्रव्यमान का आवर्तकाल क्या है?",o:["2π√(k/m)","2π√(m/k)","√(mk)","2πmk"],a:1,e:"आदर्श स्प्रिंग-द्रव्यमान प्रणाली के लिए T = 2π√(m/k)।"},
+{q:"सरल लोलक का आवर्तकाल किस पर निर्भर करता है?",o:["गोले के द्रव्यमान पर","धागे की लंबाई और g पर","गोले के रंग पर","गोले के पदार्थ पर"],a:1,e:"छोटे दोलनों के लिए T = 2π√(L/g)।"},
+{q:"SHM में कुल यांत्रिक ऊर्जा कैसी रहती है?",o:["लगातार बढ़ती है","लगातार घटती है","आदर्श स्थिति में स्थिर रहती है","हमेशा शून्य रहती है"],a:2,e:"घर्षण रहित आदर्श SHM में कुल यांत्रिक ऊर्जा संरक्षित रहती है।"},
+{q:"SHM में अधिकतम त्वरण कहाँ होता है?",o:["माध्य स्थिति पर","चरम स्थिति पर","हर जगह शून्य","केवल आधे आयाम पर"],a:1,e:"a = −ω²x, इसलिए त्वरण का परिमाण चरम स्थिति पर अधिकतम होता है।"},
+{q:"अनुनाद कब होता है?",o:["जब बाहरी आवृत्ति प्राकृतिक आवृत्ति के निकट हो","जब आयाम शून्य हो","जब वस्तु स्थिर हो","जब कोई बल न लगे"],a:0,e:"बाहरी आवर्ती बल की आवृत्ति प्राकृतिक आवृत्ति के निकट होने पर अनुनाद होता है।"},
+{q:"यदि आयाम दोगुना हो जाए तो आदर्श SHM की कुल ऊर्जा कितनी गुनी होगी?",o:["दो गुनी","तीन गुनी","चार गुनी","आधी"],a:2,e:"कुल ऊर्जा E = (1/2)kA² है। आयाम दोगुना करने पर ऊर्जा चार गुनी होती है।"}
+];
+
+let score=0,answered=0,locked=[];
+function renderQuiz(){
+ const box=document.getElementById("quizContainer");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=(i+1)+". "+q.q;
+  div.appendChild(heading);
+  q.o.forEach((option,j)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+j)+". "+option;
+   btn.onclick=()=>checkAnswer(i,j,div);
+   div.appendChild(btn);
+  });
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.textContent="व्याख्या: "+q.e;
+  div.appendChild(exp);
+  box.appendChild(div);
+ });
+ updateResult();
+}
+function checkAnswer(index,choice,div){
+ if(locked[index])return;
+ locked[index]=true;
+ answered++;
+ const q=questions[index];
+ const buttons=div.querySelectorAll(".option");
+ buttons[q.a].classList.add("correct");
+ if(choice===q.a){score++;}
+ else{buttons[choice].classList.add("wrong");}
+ div.querySelector(".explanation").style.display="block";
+ buttons.forEach(btn=>btn.disabled=true);
+ updateResult();
+}
+function updateResult(){
+ const result=document.getElementById("result");
+ result.textContent="आपका स्कोर: "+score+" / 10 | Attempted: "+answered+" / 10";
+ if(answered===10){
+  result.textContent="टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+ }
+}
+function restartQuiz(){
+ score=0;answered=0;locked=[];
+ renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>

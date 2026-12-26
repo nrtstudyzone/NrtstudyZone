@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 13: Kinetic Theory | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f2f6ff;color:#202b3c;line-height:1.75}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);color:white;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px #0003}
+.menu-btn{border:2px solid white;background:#ffbd35;color:#172554;font-size:25px;font-weight:bold;border-radius:10px;width:45px;height:43px;cursor:pointer}
+.brand{font-size:19px;font-weight:bold}
+.brand small{display:block;font-size:12px;font-weight:normal;color:#e0f7ff}
+.sidebar{position:fixed;top:70px;left:-310px;width:290px;height:calc(100vh - 70px);overflow-y:auto;background:#102a71;padding:15px;z-index:999;transition:.3s;box-shadow:4px 0 15px #0003}
+.sidebar.open{left:0}
+.sidebar h3{color:#ffe082;text-align:center;margin:5px 0 14px}
+.nav-topic{display:block;text-decoration:none;color:white;padding:10px 12px;margin:7px 0;border-radius:9px;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#1769aa,#16a6a1);border-left:5px solid #ffd166}
+.nav-topic:nth-of-type(3n){background:linear-gradient(100deg,#6a3eb5,#a14d9c);border-left-color:#ffb4a2}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#087f5b,#20a879);border-left-color:#ffe082}
+.nav-topic:hover{transform:translateX(4px);filter:brightness(1.15)}
+.overlay{display:none;position:fixed;inset:70px 0 0;background:#0007;z-index:998}
+.overlay.show{display:block}
+.container{max-width:1050px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;padding:27px 18px;border-radius:18px;text-align:center;box-shadow:0 6px 18px #163b6d33}
+.hero h1{font-size:clamp(23px,4vw,34px);margin-bottom:8px}
+.hero p{font-size:15px}
+.tag{display:inline-block;background:#ffdf80;color:#263238;padding:5px 13px;border-radius:20px;margin-top:12px;font-size:13px;font-weight:bold}
+.section{background:linear-gradient(90deg,#ffb52e,#ffdf75);color:#342500;padding:10px 14px;border-radius:9px;margin:27px 0 13px;font-size:20px;font-weight:bold;border-left:7px solid #e67e00}
+.topic{background:linear-gradient(90deg,#087f5b,#29b879);color:white;padding:8px 12px;border-radius:8px;margin:18px 0 9px;font-size:17px}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.card{background:white;padding:17px;margin:12px 0;border-radius:12px;box-shadow:0 3px 12px #17365d12;border:1px solid #e4ebf5}
+.note{background:#e8f4ff;border-left:5px solid #1684d8;padding:13px;margin:12px 0;border-radius:8px}
+.important{background:#fff4d6;border-left:5px solid #f0a000;padding:13px;margin:12px 0;border-radius:8px}
+.example{background:#e8fff1;border-left:5px solid #15965c;padding:13px;margin:12px 0;border-radius:8px}
+.warning{background:#fff0ed;border-left:5px solid #e45a45;padding:13px;margin:12px 0;border-radius:8px}
+.formula{background:#f0eaff;border:1px solid #c9b6ff;padding:13px;margin:12px 0;border-radius:9px;text-align:center;font-size:18px;font-weight:bold;color:#4d2a91;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #d5dfec;padding:9px;text-align:left}
+th{background:#dcecff;color:#163b6d}
+.navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
+.navbtn{display:inline-block;text-decoration:none;color:white;font-weight:bold;padding:12px 19px;border-radius:10px;box-shadow:0 3px 8px #0002}
+.prev{background:linear-gradient(90deg,#e67e22,#f5b041)}
+.home{background:linear-gradient(90deg,#1769aa,#16a6a1)}
+.next{background:linear-gradient(90deg,#087f5b,#28b879)}
+.quiz-question{background:white;border:1px solid #dce5f1;border-radius:12px;padding:15px;margin:14px 0}
+.quiz-question h4{margin-bottom:10px;color:#173c70}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;background:#f7faff;border-radius:8px;cursor:pointer;font-size:15px;color:#263445}
+.option:hover{background:#e7f2ff}
+.option.correct{background:#c9f7d9;border-color:#159447;color:#075b2a;font-weight:bold}
+.option.wrong{background:#ffd8d8;border-color:#d22;color:#9a1010;font-weight:bold}
+.explanation{display:none;background:#eaf7ff;padding:10px;border-radius:8px;margin-top:8px}
+.result{background:#e8f4ff;border-radius:10px;padding:15px;text-align:center;font-size:18px;font-weight:bold;margin:15px 0}
+.restart{background:#6a3eb5;color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:bold;cursor:pointer}
+footer{text-align:center;background:#102a71;color:white;padding:18px;margin-top:35px}
+@media(max-width:600px){.container{padding:0 10px}.hero{padding:22px 12px}.section{font-size:18px}.brand{font-size:16px}.card{padding:13px}th,td{font-size:13px;padding:6px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open topics menu">⋮</button>
+<div class="brand">NRT STUDY ZONE<small>Learn Today, Lead Tomorrow</small></div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 13 Topics</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#molecular">02. पदार्थ की आणविक प्रकृति</a>
+<a class="nav-topic" href="#gas">03. गैसों का व्यवहार</a>
+<a class="nav-topic" href="#ideal">04. आदर्श गैस</a>
+<a class="nav-topic" href="#assumptions">05. अणुगति सिद्धांत की मान्यताएँ</a>
+<a class="nav-topic" href="#pressure">06. गैस के दाब की व्याख्या</a>
+<a class="nav-topic" href="#temperature">07. तापमान और गतिज ऊर्जा</a>
+<a class="nav-topic" href="#speed">08. RMS चाल</a>
+<a class="nav-topic" href="#degrees">09. स्वतंत्रता की कोटि</a>
+<a class="nav-topic" href="#equipartition">10. ऊर्जा का समविभाजन</a>
+<a class="nav-topic" href="#specific">11. विशिष्ट ऊष्मा धारिता</a>
+<a class="nav-topic" href="#meanfree">12. माध्य मुक्त पथ</a>
+<a class="nav-topic" href="#numericals">13. हल किए गए प्रश्न</a>
+<a class="nav-topic" href="#revision">14. त्वरित पुनरावृत्ति</a>
+<a class="nav-topic" href="#quiz">15. 10 MCQ टेस्ट</a>
+</nav>
+
+<main class="container">
+<div class="hero">
+<h1>Chapter 13: Kinetic Theory</h1>
+<p>अध्याय 13 – गैसों का अणुगति सिद्धांत | Class 11 Physics</p>
+<p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+<span class="tag">Basic to Advanced Learning</span>
+</div>
+
+<section id="intro">
+<div class="section">01. अणुगति सिद्धांत का परिचय (Introduction)</div>
+<div class="card">
+<p><b>अणुगति सिद्धांत (Kinetic Theory)</b> पदार्थ, विशेषकर गैसों के व्यवहार को उनके सूक्ष्म कणों अर्थात अणुओं की गति के आधार पर समझाने वाला सिद्धांत है।</p>
+<p>हम जानते हैं कि गैस किसी पात्र में रखी जाती है तो वह पूरे पात्र में फैल जाती है। गैस पात्र की दीवारों पर दाब भी डालती है। अणुगति सिद्धांत इन घटनाओं को अणुओं की निरंतर और अनियमित गति के आधार पर समझाता है।</p>
+<div class="example"><b>उदाहरण:</b> कमरे में इत्र छिड़कने पर उसकी सुगंध धीरे-धीरे पूरे कमरे में फैल जाती है। ऐसा इत्र के वाष्प के अणुओं की अनियमित गति और विसरण (Diffusion) के कारण होता है।</div>
+<p>इस सिद्धांत का मुख्य उद्देश्य गैस के स्थूल गुणों जैसे दाब, तापमान और आयतन को अणुओं के सूक्ष्म व्यवहार से जोड़ना है।</p>
+<div class="note"><b>याद रखें:</b> गैस का दाब अणुओं के पात्र की दीवारों से टकराने के कारण उत्पन्न होता है। तापमान अणुओं की औसत स्थानांतरीय गतिज ऊर्जा से संबंधित है।</div>
+</div>
+</section>
+
+<section id="molecular">
+<div class="section">02. पदार्थ की आणविक प्रकृति (Molecular Nature of Matter)</div>
+<div class="card">
+<p>पदार्थ बहुत छोटे कणों से मिलकर बना होता है। इन कणों को परमाणु (Atoms) और अणु (Molecules) कहा जाता है। सामान्य परिस्थितियों में ये कण लगातार गति करते रहते हैं।</p>
+<div class="topic">अणुओं की मुख्य विशेषताएँ</div>
+<ol>
+<li>अणु अत्यंत छोटे होते हैं और सामान्य आँखों से दिखाई नहीं देते।</li>
+<li>अणुओं के बीच रिक्त स्थान होता है।</li>
+<li>अणुओं के बीच आकर्षण और प्रतिकर्षण बल हो सकते हैं।</li>
+<li>अणु लगातार गति करते रहते हैं।</li>
+<li>तापमान बढ़ाने पर अणुओं की औसत गतिज ऊर्जा बढ़ती है।</li>
+</ol>
+<div class="topic">परमाणु और अणु में अंतर</div>
+<table>
+<tr><th>परमाणु (Atom)</th><th>अणु (Molecule)</th></tr>
+<tr><td>तत्व का सबसे छोटा रासायनिक कण।</td><td>दो या अधिक परमाणुओं से बना कण हो सकता है।</td></tr>
+<tr><td>उदाहरण: He, Ne</td><td>उदाहरण: H₂, O₂, N₂</td></tr>
+</table>
+<div class="example"><b>उदाहरण:</b> ऑक्सीजन गैस सामान्यतः O₂ अणुओं से बनी होती है। प्रत्येक O₂ अणु में दो ऑक्सीजन परमाणु होते हैं।</div>
+<div class="note"><b>विसरण (Diffusion):</b> दो पदार्थों के अणुओं का अपने आप एक-दूसरे में मिलना विसरण कहलाता है। गैसों में विसरण सामान्यतः तेजी से होता है।</div>
+</div>
+</section>
+
+<section id="gas">
+<div class="section">03. गैसों का व्यवहार (Behaviour of Gases)</div>
+<div class="card">
+<p>गैस का व्यवहार मुख्यतः तीन स्थूल राशियों से बताया जाता है: दाब (Pressure), आयतन (Volume) और तापमान (Temperature)। इनके बीच संबंध गैस के नियमों से समझे जाते हैं।</p>
+<div class="topic">बॉयल का नियम (Boyle's Law)</div>
+<p>निश्चित मात्रा की गैस का तापमान स्थिर रखने पर उसका दाब आयतन के व्युत्क्रमानुपाती होता है।</p>
+<div class="formula">P ∝ 1/V</div>
+<div class="formula">PV = Constant</div>
+<p>अर्थात आयतन कम करने पर दाब बढ़ता है और आयतन बढ़ाने पर दाब घटता है।</p>
+<div class="topic">चार्ल्स का नियम (Charles' Law)</div>
+<p>निश्चित दाब पर निश्चित मात्रा की गैस का आयतन उसके परम तापमान के समानुपाती होता है।</p>
+<div class="formula">V ∝ T &nbsp; या &nbsp; V/T = Constant</div>
+<div class="topic">दाब का नियम (Pressure Law)</div>
+<p>निश्चित आयतन पर गैस का दाब उसके परम तापमान के समानुपाती होता है।</p>
+<div class="formula">P ∝ T &nbsp; या &nbsp; P/T = Constant</div>
+<div class="topic">आवोगाद्रो का नियम (Avogadro's Law)</div>
+<p>समान तापमान और दाब पर समान आयतन वाली सभी गैसों में अणुओं की संख्या समान होती है।</p>
+<div class="formula">V ∝ n</div>
+<div class="important"><b>महत्त्वपूर्ण:</b> गैसों के नियमों में तापमान हमेशा Kelvin में लेना चाहिए। Celsius तापमान को Kelvin में बदलने के लिए T(K) = t(°C) + 273.15 का उपयोग करें।</div>
+</div>
+</section>
+
+<section id="ideal">
+<div class="section">04. आदर्श गैस (Ideal Gas)</div>
+<div class="card">
+<p>आदर्श गैस एक काल्पनिक गैस है जिसके अणुओं का अपना आयतन नगण्य माना जाता है और अणुओं के बीच टक्कर के अतिरिक्त पारस्परिक बलों को नगण्य माना जाता है। आदर्श गैस सभी तापमान और दाब पर गैस के नियमों का पालन करती है।</p>
+<div class="formula">PV = nRT</div>
+<p>जहाँ:</p>
+<ul>
+<li>P = गैस का दाब (Pressure)</li>
+<li>V = गैस का आयतन (Volume)</li>
+<li>n = गैस के मोलों की संख्या</li>
+<li>R = सार्वत्रिक गैस नियतांक</li>
+<li>T = परम तापमान (Kelvin)</li>
+</ul>
+<div class="formula">R = 8.314 J mol⁻¹ K⁻¹</div>
+<p>यदि गैस में N अणु हैं, तो n = N/Nₐ, जहाँ Nₐ आवोगाद्रो नियतांक है।</p>
+<div class="formula">Nₐ ≈ 6.022 × 10²³ mol⁻¹</div>
+<p>बोल्ट्जमान नियतांक:</p>
+<div class="formula">k = R/Nₐ ≈ 1.38 × 10⁻²³ J K⁻¹</div>
+<p>इसलिए आदर्श गैस समीकरण को इस रूप में भी लिख सकते हैं:</p>
+<div class="formula">PV = NkT</div>
+<div class="note"><b>ध्यान दें:</b> वास्तविक गैसें कम दाब और उच्च तापमान पर आदर्श गैस के व्यवहार के अधिक निकट होती हैं।</div>
+</div>
+</section>
+
+<section id="assumptions">
+<div class="section">05. अणुगति सिद्धांत की मुख्य मान्यताएँ (Assumptions)</div>
+<div class="card">
+<p>आदर्श गैस के अणुगति सिद्धांत को समझने के लिए कुछ सरल मान्यताएँ अपनाई जाती हैं।</p>
+<ol>
+<li>गैस बहुत बड़ी संख्या में छोटे-छोटे अणुओं से बनी होती है।</li>
+<li>अणुओं का स्वयं का आयतन गैस के कुल आयतन की तुलना में नगण्य माना जाता है।</li>
+<li>अणु लगातार अनियमित गति करते रहते हैं।</li>
+<li>अणुओं के बीच टक्कर के समय को छोड़कर पारस्परिक बल नगण्य माने जाते हैं।</li>
+<li>अणुओं और पात्र की दीवारों के बीच टक्कर पूर्णतः प्रत्यास्थ मानी जाती है।</li>
+<li>टक्कर का समय दो टक्करों के बीच के समय की तुलना में बहुत कम होता है।</li>
+<li>अणु न्यूटन के गति नियमों का पालन करते हैं।</li>
+<li>संतुलन अवस्था में सभी दिशाओं में अणुओं की गति सांख्यिकीय रूप से समान होती है।</li>
+</ol>
+<div class="important"><b>पूर्णतः प्रत्यास्थ टक्कर:</b> ऐसी टक्कर जिसमें कुल गतिज ऊर्जा संरक्षित रहती है। अणुओं की दिशा और वेग बदल सकते हैं, लेकिन कुल गतिज ऊर्जा नहीं बदलती।</div>
+<div class="warning"><b>सीमा:</b> वास्तविक गैसों में अणुओं का आयतन और पारस्परिक बल पूरी तरह शून्य नहीं होते। इसलिए आदर्श गैस का मॉडल एक अनुमानित मॉडल है।</div>
+</div>
+</section>
+
+<section id="pressure">
+<div class="section">06. गैस के दाब की अणुगति व्याख्या (Kinetic Interpretation of Pressure)</div>
+<div class="card">
+<p>जब गैस के अणु पात्र की दीवारों से टकराते हैं, तो उनका संवेग बदलता है। न्यूटन के द्वितीय नियम के अनुसार संवेग परिवर्तन के कारण दीवार पर बल लगता है। दीवार पर लगने वाले बल का प्रति इकाई क्षेत्रफल मान दाब कहलाता है।</p>
+<div class="topic">दाब का अणुगति समीकरण</div>
+<p>मान लें कि गैस के पात्र में कुल N अणु हैं। प्रत्येक अणु का द्रव्यमान m है और सभी अणुओं की वर्ग माध्य चाल का मान cᵣₘₛ है। तब गैस का दाब:</p>
+<div class="formula">P = (1/3) (N/V) m cᵣₘₛ²</div>
+<p>चूँकि घनत्व ρ = Nm/V होता है, इसलिए:</p>
+<div class="formula">P = (1/3) ρ cᵣₘₛ²</div>
+<p>या</p>
+<div class="formula">PV = (1/3) Nm cᵣₘₛ²</div>
+<p>यह गैस के दाब और अणुओं की गति के बीच मुख्य संबंध है।</p>
+<div class="topic">सूत्र का अर्थ समझिए</div>
+<ul>
+<li>P = गैस का दाब।</li>
+<li>ρ = गैस का घनत्व।</li>
+<li>N = अणुओं की कुल संख्या।</li>
+<li>m = एक अणु का द्रव्यमान।</li>
+<li>cᵣₘₛ = वर्ग माध्य मूल चाल।</li>
+</ul>
+<div class="example"><b>समझने का उदाहरण:</b> यदि समान आयतन में अणुओं की चाल बढ़ जाए, तो दीवारों से टक्कर के कारण संवेग परिवर्तन की दर बढ़ती है। परिणामस्वरूप दाब बढ़ता है।</div>
+<div class="important"><b>निष्कर्ष:</b> गैस का दाब अणुओं की अनियमित गति और दीवारों से उनकी टक्करों का स्थूल परिणाम है।</div>
+</div>
+</section>
+
+<section id="temperature">
+<div class="section">07. तापमान और औसत गतिज ऊर्जा का संबंध</div>
+<div class="card">
+<p>अणुगति सिद्धांत की एक बहुत महत्त्वपूर्ण उपलब्धि यह है कि यह गैस के तापमान को अणुओं की औसत स्थानांतरीय गतिज ऊर्जा से जोड़ता है।</p>
+<p>आदर्श गैस के लिए:</p>
+<div class="formula">(1/2)m cᵣₘₛ² = (3/2)kT</div>
+<p>अर्थात एक अणु की औसत स्थानांतरीय गतिज ऊर्जा:</p>
+<div class="formula">औसत KE = (3/2)kT</div>
+<p>एक मोल गैस के लिए:</p>
+<div class="formula">औसत कुल KE = (3/2)RT</div>
+<p>यहाँ k बोल्ट्जमान नियतांक और T परम तापमान है।</p>
+<div class="topic">इस संबंध से क्या समझते हैं?</div>
+<ol>
+<li>तापमान बढ़ने पर अणुओं की औसत स्थानांतरीय गतिज ऊर्जा बढ़ती है।</li>
+<li>एक ही तापमान पर अलग-अलग आदर्श गैसों के अणुओं की औसत स्थानांतरीय गतिज ऊर्जा समान होती है।</li>
+<li>हल्के अणुओं की औसत चाल भारी अणुओं की तुलना में अधिक हो सकती है।</li>
+</ol>
+<div class="example"><b>उदाहरण:</b> 300 K तापमान पर हाइड्रोजन और ऑक्सीजन गैस के प्रत्येक अणु की औसत स्थानांतरीय गतिज ऊर्जा समान होगी, लेकिन उनकी RMS चाल समान नहीं होगी।</div>
+<div class="note"><b>विशेष बात:</b> तापमान केवल अणुओं की चाल का नाम नहीं है। यह उनकी औसत स्थानांतरीय गतिज ऊर्जा से संबंधित माप है।</div>
+</div>
+</section>
+
+<section id="speed">
+<div class="section">08. वर्ग माध्य मूल चाल (Root Mean Square Speed)</div>
+<div class="card">
+<p>गैस के अणु अलग-अलग चालों से चलते हैं। इसलिए सभी अणुओं की चाल का एक उपयोगी औसत निकालने के लिए वर्ग माध्य मूल चाल का प्रयोग किया जाता है।</p>
+<p>अणुओं की चालों के वर्गों के औसत का वर्गमूल RMS चाल कहलाता है।</p>
+<div class="formula">cᵣₘₛ = √[(c₁² + c₂² + ... + cₙ²)/N]</div>
+<p>आदर्श गैस के लिए:</p>
+<div class="formula">cᵣₘₛ = √(3kT/m)</div>
+<p>एक मोल के द्रव्यमान M के रूप में:</p>
+<div class="formula">cᵣₘₛ = √(3RT/M)</div>
+<p>जहाँ M गैस का मोलर द्रव्यमान kg/mol में है।</p>
+<div class="topic">RMS चाल पर प्रभाव</div>
+<ul>
+<li>तापमान बढ़ने पर RMS चाल बढ़ती है।</li>
+<li>मोलर द्रव्यमान बढ़ने पर समान तापमान पर RMS चाल घटती है।</li>
+<li>समान तापमान पर हल्की गैस के अणु अधिक RMS चाल से चलते हैं।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> समान तापमान पर हाइड्रोजन के अणु ऑक्सीजन के अणुओं से अधिक RMS चाल रखते हैं, क्योंकि हाइड्रोजन का मोलर द्रव्यमान कम है।</div>
+<div class="important"><b>परीक्षा सूत्र:</b> cᵣₘₛ ∝ √T और cᵣₘₛ ∝ 1/√M।</div>
+</div>
+</section>
+
+<section id="degrees">
+<div class="section">09. स्वतंत्रता की कोटि (Degrees of Freedom)</div>
+<div class="card">
+<p>किसी अणु की स्थिति या गति को बताने के लिए जितने स्वतंत्र निर्देशांकों की आवश्यकता होती है, उनकी संख्या को स्वतंत्रता की कोटि (Degrees of Freedom) कहते हैं। इसे सामान्यतः f से दर्शाते हैं।</p>
+<div class="topic">1. स्थानांतरीय स्वतंत्रता (Translational)</div>
+<p>किसी अणु की गति तीन परस्पर लंबवत दिशाओं x, y और z में हो सकती है। इसलिए तीन स्थानांतरीय स्वतंत्रताएँ होती हैं।</p>
+<div class="formula">f = 3</div>
+<div class="topic">2. घूर्णन स्वतंत्रता (Rotational)</div>
+<p>अणु अपने केंद्र के आसपास घूर्णन भी कर सकता है। अणु की बनावट के अनुसार प्रभावी घूर्णन स्वतंत्रताओं की संख्या अलग हो सकती है।</p>
+<div class="topic">3. कंपन स्वतंत्रता (Vibrational)</div>
+<p>बहुपरमाणुक अणुओं में परमाणु एक-दूसरे के सापेक्ष कंपन कर सकते हैं। कंपन के प्रत्येक सामान्य मोड में गतिज और स्थितिज ऊर्जा के योगदान होते हैं।</p>
+<table>
+<tr><th>अणु का प्रकार</th><th>सामान्य ताप पर सरल मॉडल</th><th>स्वतंत्रता की कोटि</th></tr>
+<tr><td>एकपरमाणुक</td><td>3 स्थानांतरीय</td><td>3</td></tr>
+<tr><td>द्विपरमाणुक</td><td>3 स्थानांतरीय + 2 घूर्णन</td><td>5</td></tr>
+<tr><td>अरैखिक बहुपरमाणुक</td><td>3 स्थानांतरीय + 3 घूर्णन</td><td>6</td></tr>
+</table>
+<div class="note">यह तालिका सामान्य तापमान पर कंपन मोडों को अनदेखा करने वाले सरल मॉडल के लिए है। उच्च तापमान पर कंपन मोड भी सक्रिय हो सकते हैं।</div>
+</div>
+</section>
+
+<section id="equipartition">
+<div class="section">10. ऊर्जा का समविभाजन नियम (Law of Equipartition of Energy)</div>
+<div class="card">
+<p>ऊर्जा के समविभाजन नियम के अनुसार तापीय संतुलन में किसी अणु की ऊर्जा के प्रत्येक स्वतंत्र द्विघात पद में औसतन (1/2)kT ऊर्जा होती है।</p>
+<div class="formula">प्रति स्वतंत्रता औसत ऊर्जा = (1/2)kT</div>
+<p>यदि किसी अणु की स्वतंत्रता की कुल कोटि f है, तो उसकी औसत ऊर्जा:</p>
+<div class="formula">E = (f/2)kT</div>
+<p>एक मोल गैस की आंतरिक ऊर्जा:</p>
+<div class="formula">U = (f/2)RT</div>
+<div class="topic">उदाहरण से समझिए</div>
+<ul>
+<li>एकपरमाणुक गैस के लिए f = 3, इसलिए औसत ऊर्जा = (3/2)kT।</li>
+<li>सामान्य ताप पर द्विपरमाणुक गैस के सरल मॉडल में f = 5, इसलिए औसत ऊर्जा = (5/2)kT।</li>
+</ul>
+<div class="important"><b>महत्त्व:</b> यह नियम गैसों की आंतरिक ऊर्जा और उनकी मोलर विशिष्ट ऊष्मा धारिता समझने में सहायता करता है।</div>
+<div class="warning">कंपन मोडों का सक्रिय होना तापमान पर निर्भर करता है। इसलिए हर गैस के लिए स्वतंत्रता की कोटि हर तापमान पर समान नहीं रहती।</div>
+</div>
+</section>
+
+<section id="specific">
+<div class="section">11. गैसों की विशिष्ट ऊष्मा धारिता (Specific Heat Capacities)</div>
+<div class="card">
+<p>किसी पदार्थ के एक इकाई द्रव्यमान का तापमान 1 K बढ़ाने के लिए आवश्यक ऊष्मा को उसकी विशिष्ट ऊष्मा धारिता कहते हैं। गैसों के लिए मोलर ऊष्मा धारिता का उपयोग अधिक किया जाता है।</p>
+<div class="topic">स्थिर आयतन पर मोलर ऊष्मा धारिता (Cv)</div>
+<p>एक मोल गैस का तापमान 1 K बढ़ाने के लिए स्थिर आयतन पर आवश्यक ऊष्मा:</p>
+<div class="formula">Q = Cv ΔT</div>
+<p>आदर्श गैस के लिए, यदि f स्वतंत्रताएँ सक्रिय हों:</p>
+<div class="formula">Cv = (f/2)R</div>
+<div class="topic">स्थिर दाब पर मोलर ऊष्मा धारिता (Cp)</div>
+<p>एक मोल गैस का तापमान 1 K बढ़ाने के लिए स्थिर दाब पर आवश्यक ऊष्मा:</p>
+<div class="formula">Cp = Cv + R</div>
+<p>अर्थात मेयर संबंध:</p>
+<div class="formula">Cp − Cv = R</div>
+<div class="topic">विशिष्ट ऊष्मा का अनुपात</div>
+<div class="formula">γ = Cp/Cv</div>
+<p>समविभाजन नियम के अनुसार:</p>
+<div class="formula">Cv = (f/2)R</div>
+<div class="formula">Cp = [(f+2)/2]R</div>
+<div class="formula">γ = (f+2)/f</div>
+<table>
+<tr><th>गैस का सरल मॉडल</th><th>Cv</th><th>Cp</th><th>γ</th></tr>
+<tr><td>एकपरमाणुक (f=3)</td><td>3R/2</td><td>5R/2</td><td>5/3</td></tr>
+<tr><td>द्विपरमाणुक (f=5)</td><td>5R/2</td><td>7R/2</td><td>7/5</td></tr>
+</table>
+<div class="example"><b>समझिए:</b> स्थिर दाब पर गैस को गर्म करने में दी गई ऊर्जा का एक भाग आंतरिक ऊर्जा बढ़ाता है और दूसरा भाग गैस के फैलने पर कार्य करने में लगता है। इसलिए सामान्यतः Cp, Cv से अधिक होता है।</div>
+</div>
+</section>
+
+<section id="meanfree">
+<div class="section">12. माध्य मुक्त पथ (Mean Free Path)</div>
+<div class="card">
+<p>गैस का कोई अणु दो लगातार टक्करों के बीच जितनी दूरी तय करता है, उसे मुक्त पथ (Free Path) कहते हैं। बहुत बड़ी संख्या में अणुओं के मुक्त पथों का औसत माध्य मुक्त पथ (Mean Free Path) कहलाता है। इसे λ से दर्शाते हैं।</p>
+<p>सरल कठोर-गोला मॉडल में:</p>
+<div class="formula">λ = 1/(√2 π d² n)</div>
+<p>जहाँ:</p>
+<ul>
+<li>λ = माध्य मुक्त पथ।</li>
+<li>d = अणु का प्रभावी व्यास।</li>
+<li>n = प्रति इकाई आयतन अणुओं की संख्या।</li>
+</ul>
+<p>आदर्श गैस समीकरण से n = P/kT रखने पर:</p>
+<div class="formula">λ = kT/(√2 π d² P)</div>
+<div class="topic">माध्य मुक्त पथ पर प्रभाव</div>
+<ul>
+<li>दाब बढ़ने पर समान तापमान पर माध्य मुक्त पथ घटता है।</li>
+<li>तापमान बढ़ने पर समान दाब पर माध्य मुक्त पथ बढ़ता है।</li>
+<li>अणुओं का प्रभावी व्यास बढ़ने पर माध्य मुक्त पथ घटता है।</li>
+</ul>
+<div class="example"><b>उदाहरण:</b> किसी गैस को अधिक दबाव पर संपीड़ित करने से अणुओं की संख्या प्रति इकाई आयतन बढ़ती है। इसलिए अणुओं के बीच औसत दूरी और माध्य मुक्त पथ कम हो सकता है।</div>
+<div class="note">यह सूत्र कठोर गोलाकार अणुओं के सरल मॉडल पर आधारित है। वास्तविक गैसों में अणुओं के बीच बल और अन्य प्रभाव भी महत्त्वपूर्ण हो सकते हैं।</div>
+</div>
+</section>
+
+<section id="numericals">
+<div class="section">13. हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</div>
+<div class="card">
+<div class="topic">प्रश्न 1: आदर्श गैस समीकरण</div>
+<p>एक मोल आदर्श गैस 300 K तापमान पर है। गैस के लिए PV का मान ज्ञात कीजिए। R = 8.314 J mol⁻¹ K⁻¹।</p>
+<p><b>हल:</b> PV = nRT</p>
+<div class="formula">PV = 1 × 8.314 × 300 = 2494.2 J</div>
+<p><b>उत्तर:</b> PV = 2494.2 Pa m³।</p>
+
+<div class="topic">प्रश्न 2: औसत गतिज ऊर्जा</div>
+<p>300 K पर एक आदर्श गैस के अणु की औसत स्थानांतरीय गतिज ऊर्जा ज्ञात करें। k = 1.38 × 10⁻²³ J/K।</p>
+<p><b>हल:</b> औसत KE = (3/2)kT</p>
+<div class="formula">= (3/2) × 1.38 × 10⁻²³ × 300</div>
+<div class="formula">= 6.21 × 10⁻²¹ J</div>
+<p><b>उत्तर:</b> 6.21 × 10⁻²¹ J।</p>
+
+<div class="topic">प्रश्न 3: RMS चाल</div>
+<p>एक गैस का मोलर द्रव्यमान 0.004 kg/mol है। 300 K पर RMS चाल ज्ञात करें। R = 8.314 J mol⁻¹ K⁻¹।</p>
+<p><b>हल:</b> cᵣₘₛ = √(3RT/M)</p>
+<div class="formula">= √[(3 × 8.314 × 300)/0.004]</div>
+<div class="formula">≈ 1368 m/s</div>
+<p><b>उत्तर:</b> लगभग 1368 m/s।</p>
+
+<div class="topic">प्रश्न 4: गैस का दाब</div>
+<p>किसी गैस का घनत्व 1.2 kg/m³ और RMS चाल 500 m/s है। दाब ज्ञात करें।</p>
+<p><b>हल:</b> P = (1/3)ρcᵣₘₛ²</p>
+<div class="formula">P = (1/3) × 1.2 × 500²</div>
+<div class="formula">P = 100000 Pa</div>
+<p><b>उत्तर:</b> 1 × 10⁵ Pa।</p>
+
+<div class="topic">प्रश्न 5: एकपरमाणुक गैस की Cv</div>
+<p>एकपरमाणुक आदर्श गैस के लिए Cv ज्ञात करें। R = 8.314 J mol⁻¹ K⁻¹।</p>
+<p><b>हल:</b> एकपरमाणुक गैस के लिए f = 3</p>
+<div class="formula">Cv = (3/2)R = 1.5 × 8.314</div>
+<div class="formula">Cv = 12.471 J mol⁻¹ K⁻¹</div>
+<p><b>उत्तर:</b> लगभग 12.47 J mol⁻¹ K⁻¹।</p>
+
+<div class="topic">प्रश्न 6: द्विपरमाणुक गैस का γ</div>
+<p>सामान्य ताप पर द्विपरमाणुक गैस के सरल मॉडल में f = 5 है। γ ज्ञात करें।</p>
+<div class="formula">γ = (f + 2)/f = 7/5 = 1.4</div>
+<p><b>उत्तर:</b> 1.4।</p>
+
+<div class="topic">प्रश्न 7: तापमान दोगुना होने पर RMS चाल</div>
+<p>यदि किसी गैस का परम तापमान चार गुना कर दिया जाए, तो RMS चाल कितनी गुनी होगी?</p>
+<p><b>हल:</b> cᵣₘₛ ∝ √T</p>
+<div class="formula">c₂/c₁ = √(T₂/T₁) = √4 = 2</div>
+<p><b>उत्तर:</b> RMS चाल दोगुनी हो जाएगी।</p>
+
+<div class="topic">प्रश्न 8: अणुओं की संख्या</div>
+<p>एक मोल गैस में लगभग कितने अणु होते हैं?</p>
+<div class="formula">N = Nₐ = 6.022 × 10²³</div>
+<p><b>उत्तर:</b> लगभग 6.022 × 10²³ अणु।</p>
+</div>
+</section>
+
+<section id="revision">
+<div class="section">14. त्वरित पुनरावृत्ति (Quick Revision)</div>
+<div class="card">
+<table>
+<tr><th>विषय</th><th>मुख्य सूत्र / तथ्य</th></tr>
+<tr><td>आदर्श गैस समीकरण</td><td>PV = nRT = NkT</td></tr>
+<tr><td>बोल्ट्जमान नियतांक</td><td>k = R/Nₐ</td></tr>
+<tr><td>गैस का दाब</td><td>P = (1/3)ρcᵣₘₛ²</td></tr>
+<tr><td>दाब का दूसरा रूप</td><td>PV = (1/3)Nm cᵣₘₛ²</td></tr>
+<tr><td>औसत KE प्रति अणु</td><td>(3/2)kT</td></tr>
+<tr><td>RMS चाल</td><td>√(3RT/M)</td></tr>
+<tr><td>प्रति स्वतंत्रता ऊर्जा</td><td>(1/2)kT</td></tr>
+<tr><td>औसत ऊर्जा प्रति अणु</td><td>(f/2)kT</td></tr>
+<tr><td>एक मोल की आंतरिक ऊर्जा</td><td>U = (f/2)RT</td></tr>
+<tr><td>स्थिर आयतन ऊष्मा धारिता</td><td>Cv = (f/2)R</td></tr>
+<tr><td>स्थिर दाब ऊष्मा धारिता</td><td>Cp = Cv + R</td></tr>
+<tr><td>मेयर संबंध</td><td>Cp − Cv = R</td></tr>
+<tr><td>ऊष्मा धारिता अनुपात</td><td>γ = Cp/Cv</td></tr>
+<tr><td>माध्य मुक्त पथ</td><td>λ = 1/(√2πd²n)</td></tr>
+</table>
+<div class="important"><b>परीक्षा के लिए महत्त्वपूर्ण:</b> गैस के दाब का अणुगति समीकरण, तापमान और औसत गतिज ऊर्जा का संबंध, RMS चाल, स्वतंत्रता की कोटि, ऊर्जा का समविभाजन नियम तथा Cp और Cv का संबंध अच्छी तरह समझें।</div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="section">15. Chapter 13 – 10 MCQ Test</div>
+<div class="card">
+<p>हर प्रश्न का एक सही उत्तर चुनें। उत्तर चुनने के बाद सही विकल्प हरा और गलत विकल्प लाल दिखाई देगा।</p>
+<div id="quizContainer"></div>
+<div class="result" id="result">आपका स्कोर: 0 / 10</div>
+<button class="restart" onclick="restartQuiz()">🔄 टेस्ट दोबारा शुरू करें</button>
+</div>
+</section>
+
+<div class="navigation">
+<a class="navbtn prev" href="physics11chapter12.html">⬅ Previous Chapter</a>
+<a class="navbtn home" href="physics11.html">⌂ Physics Home</a>
+<a class="navbtn next" href="physics11chapter14.html">Next Chapter ➜</a>
+</div>
+</main>
+
+<footer>
+<b>NRT Study Zone</b><br>
+Learn Today, Lead Tomorrow<br>
+Class 11 Physics – Kinetic Theory
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+ });
+});
+
+const questions=[
+{q:"अणुगति सिद्धांत के अनुसार गैस का दाब किस कारण उत्पन्न होता है?",o:["अणुओं के रंग से","अणुओं की दीवारों से टक्कर से","गैस के आकार से","गुरुत्वाकर्षण से"],a:1,e:"गैस के अणु पात्र की दीवारों से टकराते हैं। संवेग परिवर्तन के कारण दीवारों पर बल लगता है और दाब उत्पन्न होता है।"},
+{q:"आदर्श गैस का सही समीकरण कौन-सा है?",o:["PV = nRT","P = nVRT","PT = nRV","PV = RT/n"],a:0,e:"आदर्श गैस का समीकरण PV = nRT है।"},
+{q:"एक अणु की औसत स्थानांतरीय गतिज ऊर्जा कितनी होती है?",o:["kT","2kT","(3/2)kT","(1/2)RT"],a:2,e:"आदर्श गैस के एक अणु की औसत स्थानांतरीय गतिज ऊर्जा (3/2)kT होती है।"},
+{q:"गैस के दाब का अणुगति समीकरण कौन-सा है?",o:["P = ρc²","P = (1/3)ρcᵣₘₛ²","P = 3ρcᵣₘₛ²","P = ρ/cᵣₘₛ"],a:1,e:"अणुगति सिद्धांत के अनुसार P = (1/3)ρcᵣₘₛ²।"},
+{q:"RMS चाल तापमान के किस घात के समानुपाती होती है?",o:["T","T²","√T","1/T"],a:2,e:"cᵣₘₛ = √(3RT/M), इसलिए RMS चाल √T के समानुपाती होती है।"},
+{q:"एकपरमाणुक आदर्श गैस की स्वतंत्रता की कोटि सामान्य मॉडल में कितनी होती है?",o:["2","3","5","6"],a:1,e:"एकपरमाणुक गैस के लिए तीन स्थानांतरीय स्वतंत्रताएँ होती हैं।"},
+{q:"ऊर्जा के समविभाजन नियम के अनुसार प्रत्येक स्वतंत्र द्विघात पद की औसत ऊर्जा क्या है?",o:["kT","(1/2)kT","(3/2)kT","2kT"],a:1,e:"प्रत्येक स्वतंत्र द्विघात पद की औसत ऊर्जा (1/2)kT होती है।"},
+{q:"आदर्श गैस के लिए मेयर का संबंध क्या है?",o:["Cp + Cv = R","Cp − Cv = R","Cp = Cv","Cp/Cv = R"],a:1,e:"आदर्श गैस के लिए Cp − Cv = R होता है।"},
+{q:"समान तापमान पर किस गैस के अणुओं की औसत स्थानांतरीय गतिज ऊर्जा समान होगी?",o:["केवल हल्की गैस","केवल भारी गैस","सभी आदर्श गैसों की","किसी की नहीं"],a:2,e:"एक ही तापमान पर सभी आदर्श गैसों के अणुओं की औसत स्थानांतरीय गतिज ऊर्जा (3/2)kT समान होती है।"},
+{q:"माध्य मुक्त पथ किसे कहते हैं?",o:["दो अणुओं का कुल आकार","दो लगातार टक्करों के बीच तय दूरी का औसत","पात्र की लंबाई","गैस का कुल आयतन"],a:1,e:"अणुओं द्वारा दो लगातार टक्करों के बीच तय की गई दूरियों का औसत माध्य मुक्त पथ कहलाता है।"}
+];
+
+let score=0,answered=0,locked=[];
+function renderQuiz(){
+ const box=document.getElementById("quizContainer");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=(i+1)+". "+q.q;
+  div.appendChild(heading);
+  q.o.forEach((option,j)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+j)+". "+option;
+   btn.onclick=()=>checkAnswer(i,j,div);
+   div.appendChild(btn);
+  });
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.textContent="व्याख्या: "+q.e;
+  div.appendChild(exp);
+  box.appendChild(div);
+ });
+ updateResult();
+}
+function checkAnswer(index,choice,div){
+ if(locked[index])return;
+ locked[index]=true;
+ answered++;
+ const q=questions[index];
+ const buttons=div.querySelectorAll(".option");
+ buttons[q.a].classList.add("correct");
+ if(choice===q.a){score++;}
+ else{buttons[choice].classList.add("wrong");}
+ div.querySelector(".explanation").style.display="block";
+ buttons.forEach(btn=>btn.disabled=true);
+ updateResult();
+}
+function updateResult(){
+ const result=document.getElementById("result");
+ result.textContent="आपका स्कोर: "+score+" / 10 | Attempted: "+answered+" / 10";
+ if(answered===10){
+  result.textContent="टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+ }
+}
+function restartQuiz(){
+ score=0;answered=0;locked=[];
+ renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>

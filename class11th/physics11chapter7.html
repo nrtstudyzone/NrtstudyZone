@@ -1,0 +1,1006 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 - System of Particles and Rotational Motion | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7ff;color:#172033;line-height:1.8}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(100deg,#102a71,#1769aa,#16a6a1);color:white;padding:13px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px #0002}
+.menu-btn{border:0;background:#ffcf33;color:#172033;font-size:25px;font-weight:bold;border-radius:10px;width:43px;height:43px;cursor:pointer}
+.topbar h2{font-size:17px;line-height:1.4}
+.sidebar{position:fixed;top:69px;left:-310px;width:290px;height:calc(100vh - 69px);overflow-y:auto;background:white;z-index:999;padding:15px;box-shadow:4px 5px 18px #0002;transition:.3s}
+.sidebar.open{left:0}
+.sidebar h3{background:linear-gradient(90deg,#102a71,#16a6a1);color:white;padding:11px;border-radius:9px;margin-bottom:12px;text-align:center}
+.nav-topic{display:block;text-decoration:none;color:#14213d;padding:10px 12px;margin:8px 0;border-radius:9px;font-weight:bold;border-left:5px solid #1769aa;background:#e8f3ff;transition:.2s}
+.nav-topic:nth-of-type(2){background:#fff0d9;border-color:#ff9800}
+.nav-topic:nth-of-type(3){background:#e4ffe9;border-color:#16a34a}
+.nav-topic:nth-of-type(4){background:#f4e8ff;border-color:#9333ea}
+.nav-topic:nth-of-type(5){background:#ffe8ed;border-color:#e11d48}
+.nav-topic:nth-of-type(6){background:#e0f7fa;border-color:#0891b2}
+.nav-topic:nth-of-type(7){background:#fff7cc;border-color:#eab308}
+.nav-topic:nth-of-type(8){background:#e9e7ff;border-color:#6366f1}
+.nav-topic:nth-of-type(9){background:#ffe9d5;border-color:#ea580c}
+.nav-topic:nth-of-type(10){background:#e2f2e8;border-color:#15803d}
+.nav-topic:nth-of-type(11){background:#fce7f3;border-color:#db2777}
+.nav-topic:nth-of-type(12){background:#e0e7ff;border-color:#4f46e5}
+.nav-topic:nth-of-type(13){background:#e0f2fe;border-color:#0284c7}
+.nav-topic:hover{transform:translateX(5px);filter:brightness(.97)}
+.container{max-width:1050px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;padding:25px 17px;border-radius:16px;text-align:center;margin:12px 0 20px;box-shadow:0 5px 15px #1233}
+.hero h1{font-size:25px;margin-bottom:7px}
+.hero p{font-size:15px}
+.section{background:linear-gradient(90deg,#ffb300,#ffdf70);color:#252525;padding:10px 14px;border-radius:9px;margin:25px 0 13px;font-size:19px;font-weight:bold;border-left:6px solid #e07800}
+.topic{background:#d8f6df;color:#14532d;padding:8px 12px;border-radius:8px;margin:17px 0 9px;border-left:5px solid #16a34a;font-size:17px}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.note,.example,.formula,.important,.warning,.teacher{padding:13px 15px;margin:12px 0;border-radius:10px}
+.note{background:#e8f3ff;border-left:5px solid #1683d8}
+.example{background:#fff2dc;border-left:5px solid #f59e0b}
+.formula{background:#e9e5ff;border-left:5px solid #7654d6}
+.important{background:#e0f7ed;border-left:5px solid #0d9b68}
+.warning{background:#ffe8e8;border-left:5px solid #e53935}
+.teacher{background:#fff7cc;border-left:5px solid #d6a500}
+.big-formula{text-align:center;font-size:19px;font-weight:bold;color:#4525a5;padding:8px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e1;padding:9px;text-align:left}
+th{background:#dcecff}
+.quiz-question{background:white;border:1px solid #d9e1ec;border-radius:12px;padding:15px;margin:16px 0;box-shadow:0 2px 7px #0001}
+.quiz-question h4{margin-bottom:10px;color:#102a71}
+.option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:15px}
+.option:hover{background:#e8f3ff}
+.option.correct{background:#c8f7d5;border:2px solid #159447;color:#075c2b}
+.option.wrong{background:#ffd7d7;border:2px solid #d62828;color:#8a1010}
+.explanation{display:none;background:#eef6ff;padding:10px;border-radius:8px;margin-top:9px}
+.quiz-result{background:#dff8e7;padding:15px;border-radius:10px;font-weight:bold;text-align:center;display:none;margin:15px 0}
+.quiz-controls{text-align:center;margin:15px 0}
+.action-btn{border:0;border-radius:9px;padding:11px 17px;margin:5px;background:linear-gradient(90deg,#1769aa,#16a6a1);color:white;font-weight:bold;cursor:pointer}
+.chapter-navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 20px}
+.chapter-navigation a{text-decoration:none;color:white;font-weight:bold;padding:12px 17px;border-radius:10px;background:linear-gradient(100deg,#102a71,#1685ad);box-shadow:0 3px 8px #0002}
+.chapter-navigation a:nth-child(2){background:linear-gradient(100deg,#e68a00,#ffbd32)}
+.chapter-navigation a:nth-child(3){background:linear-gradient(100deg,#118548,#20b77a)}
+footer{text-align:center;background:#102a71;color:white;padding:18px;border-radius:12px;margin-top:25px}
+@media(max-width:600px){.hero h1{font-size:21px}.section{font-size:17px}.container{padding:11px}table{font-size:13px}}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+<h2>NRT Study Zone<br>Class 11 Physics – Chapter 07</h2>
+</header>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Navigation</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#system">02. कणों का निकाय</a>
+<a class="nav-topic" href="#com">03. द्रव्यमान केंद्र</a>
+<a class="nav-topic" href="#momentum">04. संवेग और द्रव्यमान केंद्र की गति</a>
+<a class="nav-topic" href="#vector">05. सदिश गुणनफल</a>
+<a class="nav-topic" href="#torque">06. बल आघूर्ण</a>
+<a class="nav-topic" href="#angular">07. कोणीय संवेग</a>
+<a class="nav-topic" href="#equilibrium">08. संतुलन की शर्तें</a>
+<a class="nav-topic" href="#rotation">09. घूर्णी गति के समीकरण</a>
+<a class="nav-topic" href="#inertia">10. जड़त्व आघूर्ण</a>
+<a class="nav-topic" href="#theorems">11. जड़त्व आघूर्ण के प्रमेय</a>
+<a class="nav-topic" href="#energy">12. घूर्णन गतिज ऊर्जा</a>
+<a class="nav-topic" href="#rolling">13. लुढ़कना (Rolling Motion)</a>
+<a class="nav-topic" href="#numerical">14. हल किए हुए सवाल</a>
+<a class="nav-topic" href="#summary">15. त्वरित पुनरावृत्ति</a>
+<a class="nav-topic" href="#quiz">16. 10 MCQ अभ्यास</a>
+</nav>
+
+<main class="container">
+
+<div class="hero">
+<h1>Chapter 07: System of Particles and Rotational Motion</h1>
+<p>कणों का निकाय तथा घूर्णी गति</p>
+<p><b>NCERT Based Self Study Notes | Hindi + English</b></p>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="section">01. अध्याय का परिचय (Introduction)</div>
+
+<p>बच्चो! आपने देखा होगा कि जब कोई गेंद जमीन पर लुढ़कती है, तो वह आगे भी बढ़ती है और अपने केंद्र के चारों ओर घूमती भी है। इसी प्रकार पंखा घूमता है, साइकिल का पहिया घूमता है और दरवाजे अपने कब्जों के चारों ओर घूमते हैं। इन सभी घटनाओं को समझने के लिए हमें घूर्णी गति (Rotational Motion) का अध्ययन करना पड़ता है।</p>
+
+<div class="teacher">
+<b>शिक्षक की तरह समझिए:</b><br>
+पिछले अध्यायों में हमने अधिकतर किसी वस्तु को एक कण मानकर उसकी गति पढ़ी थी। लेकिन वास्तविक वस्तुओं का आकार होता है। उनमें बहुत सारे कण होते हैं। जब हमें किसी वस्तु के पूरे समूह की गति समझनी होती है, तब हम कणों के निकाय (System of Particles) का अध्ययन करते हैं।
+</div>
+
+<div class="topic">इस अध्याय में मुख्य रूप से क्या सीखेंगे?</div>
+<ul>
+<li>कणों का निकाय और द्रव्यमान केंद्र।</li>
+<li>बल आघूर्ण और कोणीय संवेग।</li>
+<li>घूर्णी गति के समीकरण।</li>
+<li>जड़त्व आघूर्ण और परिभ्रमण अक्ष।</li>
+<li>घूर्णन गतिज ऊर्जा।</li>
+<li>लुढ़कने की गति और बिना फिसले लुढ़कना।</li>
+</ul>
+
+<div class="note"><b>महत्वपूर्ण:</b> इस अध्याय में रेखीय गति (Linear Motion) और घूर्णी गति (Rotational Motion) के बीच संबंध समझना बहुत जरूरी है।</div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system">
+<div class="section">02. कणों का निकाय (System of Particles)</div>
+
+<div class="topic">कण क्या होता है?</div>
+<p>भौतिकी में जब किसी वस्तु का आकार अध्ययन की तुलना में बहुत छोटा माना जा सकता है, तो उसे कण (Particle) मानकर अध्ययन किया जाता है। उदाहरण के लिए, पृथ्वी की सूर्य के चारों ओर गति का अध्ययन करते समय कई बार पृथ्वी को एक कण माना जा सकता है।</p>
+
+<div class="topic">कणों का निकाय क्या है?</div>
+<p>जब दो या दो से अधिक कण एक समूह के रूप में अध्ययन किए जाते हैं, तो उस समूह को कणों का निकाय कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> सौरमंडल में सूर्य और ग्रहों का समूह, किसी गैस के अणुओं का समूह और किसी ठोस वस्तु के सूक्ष्म कण—इनका अध्ययन कणों के निकाय के रूप में किया जा सकता है।
+</div>
+
+<div class="topic">विस्तृत वस्तु (Extended Body)</div>
+<p>जिस वस्तु के आकार और आकृति को नजरअंदाज नहीं किया जा सकता, उसे विस्तृत वस्तु कहते हैं। जैसे मेज, दरवाजा, पहिया और छड़।</p>
+
+<div class="topic">दृढ़ पिंड (Rigid Body)</div>
+<p>ऐसी आदर्श वस्तु जिसमें किसी भी दो कणों के बीच की दूरी बाहरी बल लगाने पर भी अपरिवर्तित रहती है, दृढ़ पिंड कहलाती है। वास्तविक वस्तुएँ थोड़ी-बहुत विकृत हो सकती हैं, लेकिन कई स्थितियों में उन्हें दृढ़ पिंड मानकर अध्ययन करना उपयोगी होता है।</p>
+</section>
+
+<!-- COM -->
+<section id="com">
+<div class="section">03. द्रव्यमान केंद्र (Centre of Mass)</div>
+
+<div class="topic">द्रव्यमान केंद्र की परिभाषा</div>
+<p>किसी कण निकाय का वह विशेष बिंदु जहाँ हम पूरे निकाय के कुल द्रव्यमान को केंद्रित मानकर उसकी स्थानांतरण गति का अध्ययन कर सकते हैं, द्रव्यमान केंद्र कहलाता है।</p>
+<p><b>English:</b> The centre of mass is the point at which the entire mass of a system may be considered to be concentrated for describing its translational motion.</p>
+
+<div class="teacher">
+<b>आसान उदाहरण:</b><br>
+एक समान छड़ को बीच से सहारा देने पर वह संतुलित रहती है। उसकी लंबाई और द्रव्यमान समान रूप से वितरित होने के कारण उसका द्रव्यमान केंद्र बीच में होता है। लेकिन यदि छड़ का एक सिरा भारी हो, तो द्रव्यमान केंद्र भारी सिरे की ओर खिसक जाएगा।
+</div>
+
+<div class="topic">दो कणों के लिए द्रव्यमान केंद्र</div>
+<p>मान लीजिए दो कणों के द्रव्यमान m₁ और m₂ हैं तथा उनके स्थान क्रमशः x₁ और x₂ हैं। तब द्रव्यमान केंद्र का स्थान:</p>
+
+<div class="formula">
+<div class="big-formula">x<sub>cm</sub> = (m₁x₁ + m₂x₂)/(m₁ + m₂)</div>
+</div>
+
+<p>यहाँ xcm द्रव्यमान केंद्र का निर्देशांक है।</p>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+दो कणों के द्रव्यमान 2 kg और 3 kg हैं। उनके स्थान x₁ = 0 m और x₂ = 5 m हैं। द्रव्यमान केंद्र ज्ञात करें।<br><br>
+xcm = (2×0 + 3×5)/(2+3)<br>
+= 15/5<br>
+<b>उत्तर = 3 m</b>
+</div>
+
+<div class="topic">अनेक कणों के लिए द्रव्यमान केंद्र</div>
+<p>यदि किसी निकाय में n कण हों, तो एक दिशा में द्रव्यमान केंद्र का स्थान:</p>
+
+<div class="formula">
+<div class="big-formula">x<sub>cm</sub> = Σmᵢxᵢ / Σmᵢ</div>
+</div>
+
+<p>इसी प्रकार y और z दिशाओं में:</p>
+<div class="formula">
+ycm = Σmᵢyᵢ / Σmᵢ<br>
+zcm = Σmᵢzᵢ / Σmᵢ
+</div>
+
+<p>कुल द्रव्यमान M = Σmᵢ होता है।</p>
+
+<div class="topic">द्रव्यमान केंद्र का सदिश रूप</div>
+<div class="formula">
+<div class="big-formula">Rcm = (Σmᵢrᵢ)/M</div>
+</div>
+<p>यहाँ rᵢ प्रत्येक कण का स्थिति सदिश और M निकाय का कुल द्रव्यमान है।</p>
+
+<div class="topic">कुछ महत्वपूर्ण वस्तुओं के द्रव्यमान केंद्र</div>
+<table>
+<tr><th>वस्तु</th><th>द्रव्यमान केंद्र</th></tr>
+<tr><td>एकसमान छड़</td><td>मध्य बिंदु</td></tr>
+<tr><td>एकसमान वृत्ताकार डिस्क</td><td>केंद्र</td></tr>
+<tr><td>एकसमान गोला</td><td>केंद्र</td></tr>
+<tr><td>एकसमान आयताकार प्लेट</td><td>विकर्णों का प्रतिच्छेद बिंदु</td></tr>
+<tr><td>असमान वस्तु</td><td>द्रव्यमान वितरण पर निर्भर</td></tr>
+</table>
+
+<div class="important">
+<b>याद रखें:</b> द्रव्यमान केंद्र हमेशा वस्तु के अंदर ही हो, यह जरूरी नहीं। उदाहरण के लिए एक समान वलय का द्रव्यमान केंद्र उसके खाली मध्य भाग में होता है।
+</div>
+</section>
+
+<!-- MOMENTUM -->
+<section id="momentum">
+<div class="section">04. संवेग और द्रव्यमान केंद्र की गति</div>
+
+<div class="topic">रेखीय संवेग (Linear Momentum)</div>
+<p>किसी वस्तु के द्रव्यमान और वेग के गुणनफल को उसका रेखीय संवेग कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">p = mv</div>
+</div>
+<p>संवेग एक सदिश राशि है। इसकी दिशा वेग की दिशा में होती है। SI इकाई kg m/s है।</p>
+
+<div class="topic">निकाय का कुल संवेग</div>
+<p>कई कणों वाले निकाय का कुल संवेग सभी कणों के संवेगों का सदिश योग होता है।</p>
+<div class="formula">
+P = m₁v₁ + m₂v₂ + ... + mₙvₙ
+</div>
+
+<div class="topic">द्रव्यमान केंद्र का वेग</div>
+<p>किसी निकाय के द्रव्यमान केंद्र का वेग उसके सभी कणों के संवेग के योग से संबंधित होता है।</p>
+<div class="formula">
+<div class="big-formula">Vcm = P/M</div>
+या<br>
+P = M Vcm
+</div>
+
+<div class="topic">द्रव्यमान केंद्र का त्वरण</div>
+<p>यदि निकाय पर बाहरी परिणामी बल लगता है, तो द्रव्यमान केंद्र में त्वरण उत्पन्न होता है।</p>
+<div class="formula">
+<div class="big-formula">Fext = M Acm</div>
+</div>
+<p>यहाँ Fext निकाय पर लगने वाला कुल बाहरी बल है। आंतरिक बलों का कुल प्रभाव निकाय के कुल संवेग के परिवर्तन में एक-दूसरे के साथ निरस्त हो जाता है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> 10 kg के निकाय का द्रव्यमान केंद्र 2 m/s वेग से चल रहा है। निकाय का कुल संवेग:<br>
+P = MVcm = 10 × 2<br>
+<b>उत्तर = 20 kg m/s</b>
+</div>
+
+<div class="topic">संवेग संरक्षण का नियम</div>
+<p>यदि किसी निकाय पर बाहरी परिणामी बल शून्य हो, तो निकाय का कुल रेखीय संवेग स्थिर रहता है।</p>
+<div class="formula">
+<div class="big-formula">Pinitial = Pfinal</div>
+</div>
+<p>इस नियम का उपयोग टक्कर, विस्फोट और अन्य परस्पर क्रियाओं में किया जाता है।</p>
+</section>
+
+<!-- VECTOR -->
+<section id="vector">
+<div class="section">05. सदिश गुणनफल (Vector Product)</div>
+
+<p>दो सदिश राशियों का ऐसा गुणनफल जिसका परिणाम भी एक सदिश हो, सदिश गुणनफल या Cross Product कहलाता है।</p>
+
+<div class="formula">
+<div class="big-formula">A × B = AB sin θ n̂</div>
+</div>
+
+<p>यहाँ θ दोनों सदिशों के बीच का कोण है और n̂ उस दिशा में इकाई सदिश है जो दोनों सदिशों के तल पर लंबवत होती है। दिशा दाएँ हाथ के नियम (Right Hand Rule) से ज्ञात की जाती है।</p>
+
+<div class="topic">सदिश गुणनफल की विशेषताएँ</div>
+<ul>
+<li>A × B = -(B × A), अर्थात क्रम बदलने पर दिशा उलट जाती है।</li>
+<li>A × A = 0, क्योंकि एक सदिश का स्वयं से कोण शून्य है।</li>
+<li>यदि दोनों सदिश समानांतर हों, तो उनका Cross Product शून्य होता है।</li>
+<li>यदि दोनों सदिश लंबवत हों, तो Cross Product का परिमाण अधिकतम होता है।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> यदि A = 4 और B = 3 तथा उनके बीच कोण 90° है, तो:<br>
+|A × B| = 4 × 3 × sin 90°<br>
+= 12 × 1<br>
+<b>उत्तर = 12 इकाई²</b>
+</div>
+
+<div class="note">बल आघूर्ण और कोणीय संवेग को समझने के लिए सदिश गुणनफल बहुत महत्वपूर्ण है।</div>
+</section>
+
+<!-- TORQUE -->
+<section id="torque">
+<div class="section">06. बल आघूर्ण (Torque)</div>
+
+<div class="topic">बल आघूर्ण की परिभाषा</div>
+<p>किसी बल की वह क्षमता जिसके कारण कोई वस्तु किसी अक्ष के चारों ओर घूमने लगती है, बल आघूर्ण कहलाती है। इसे Torque भी कहते हैं।</p>
+
+<div class="example">
+<b>रोजमर्रा का उदाहरण:</b> दरवाजा खोलते समय हम कब्जे के पास नहीं, बल्कि हैंडल के पास बल लगाते हैं। ऐसा इसलिए क्योंकि कब्जे से दूरी अधिक होने पर समान बल अधिक घूर्णन प्रभाव पैदा करता है।
+</div>
+
+<div class="formula">
+<div class="big-formula">τ = r × F</div>
+परिमाण:<br>
+<div class="big-formula">τ = rF sin θ</div>
+</div>
+
+<p>जहाँ r अक्ष से बल लगाने के बिंदु तक स्थिति सदिश और F लगाया गया बल है। θ इनके बीच का कोण है।</p>
+
+<div class="topic">बल आघूर्ण का SI मात्रक</div>
+<p>बल आघूर्ण की SI इकाई न्यूटन-मीटर (N m) है। इसकी विमा [ML²T⁻²] है।</p>
+<p>ध्यान दें: इसकी इकाई कार्य की इकाई जैसी दिखती है, लेकिन बल आघूर्ण और कार्य अलग-अलग भौतिक राशियाँ हैं।</p>
+
+<div class="topic">बल आघूर्ण किन बातों पर निर्भर करता है?</div>
+<ul>
+<li>लगाए गए बल के परिमाण पर।</li>
+<li>घूर्णन अक्ष से बल लगाने के बिंदु की दूरी पर।</li>
+<li>बल और स्थिति सदिश के बीच कोण पर।</li>
+</ul>
+
+<div class="topic">लंबवत दूरी और बल आघूर्ण</div>
+<p>घूर्णन अक्ष से बल की क्रिया-रेखा तक की न्यूनतम लंबवत दूरी को बल की भुजा (Moment Arm) कहते हैं।</p>
+<div class="formula">
+τ = F × लंबवत दूरी
+</div>
+
+<div class="example">
+<b>उदाहरण:</b> किसी दरवाजे पर 10 N बल लगाया जाता है। कब्जे से लंबवत दूरी 0.5 m है। बल आघूर्ण:<br>
+τ = 10 × 0.5<br>
+<b>उत्तर = 5 N m</b>
+</div>
+
+<div class="topic">दाएँ हाथ का नियम (Right Hand Rule)</div>
+<p>सदिश गुणनफल की दिशा जानने के लिए दाएँ हाथ की उँगलियों को पहले सदिश से दूसरे सदिश की ओर मोड़ने पर अंगूठा Cross Product की दिशा बताता है। बल आघूर्ण की दिशा घूर्णन अक्ष के साथ होती है।</p>
+</section>
+
+<!-- ANGULAR MOMENTUM -->
+<section id="angular">
+<div class="section">07. कोणीय संवेग (Angular Momentum)</div>
+
+<div class="topic">कोणीय संवेग की परिभाषा</div>
+<p>किसी कण के स्थिति सदिश और रेखीय संवेग के सदिश गुणनफल को कोणीय संवेग कहते हैं।</p>
+<p><b>English:</b> Angular momentum is the cross product of the position vector and linear momentum of a particle.</p>
+
+<div class="formula">
+<div class="big-formula">L = r × p</div>
+परिमाण:<br>
+L = rp sin θ
+</div>
+
+<p>चूँकि p = mv, इसलिए:</p>
+<div class="formula">
+L = mvr sin θ
+</div>
+
+<div class="topic">वृत्तीय गति में कोणीय संवेग</div>
+<p>जब कण वृत्तीय गति करता है और उसका वेग स्थिति सदिश के लंबवत होता है, तब θ = 90° होता है।</p>
+<div class="formula">
+<div class="big-formula">L = mvr</div>
+</div>
+
+<div class="topic">दृढ़ पिंड के लिए कोणीय संवेग</div>
+<p>एक निश्चित अक्ष के चारों ओर घूमते दृढ़ पिंड के लिए:</p>
+<div class="formula">
+<div class="big-formula">L = Iω</div>
+</div>
+<p>यहाँ I जड़त्व आघूर्ण और ω कोणीय वेग है। यह संबंध निश्चित अक्ष के चारों ओर घूर्णन के लिए है।</p>
+
+<div class="topic">बल आघूर्ण और कोणीय संवेग का संबंध</div>
+<p>किसी कण के कोणीय संवेग में परिवर्तन की दर उस पर लगने वाले परिणामी बाहरी बल आघूर्ण के बराबर होती है।</p>
+<div class="formula">
+<div class="big-formula">τ = dL/dt</div>
+</div>
+
+<div class="topic">कोणीय संवेग संरक्षण का नियम</div>
+<p>यदि किसी निकाय पर परिणामी बाहरी बल आघूर्ण शून्य हो, तो उसका कुल कोणीय संवेग स्थिर रहता है।</p>
+<div class="formula">
+<div class="big-formula">L = Constant</div>
+या<br>
+I₁ω₁ = I₂ω₂
+</div>
+
+<div class="example">
+<b>उदाहरण:</b> जब कोई स्केटर अपने हाथों को शरीर के पास ले आता है, तो उसका जड़त्व आघूर्ण कम हो जाता है। कोणीय संवेग संरक्षण के कारण उसका कोणीय वेग बढ़ जाता है। इसलिए वह तेजी से घूमने लगता है।
+</div>
+
+<div class="important">यह नियम तभी लागू होता है जब चुने गए अक्ष के बारे में निकाय पर परिणामी बाहरी बल आघूर्ण शून्य हो।</div>
+</section>
+
+<!-- EQUILIBRIUM -->
+<section id="equilibrium">
+<div class="section">08. दृढ़ पिंड का संतुलन (Equilibrium of Rigid Bodies)</div>
+
+<div class="topic">संतुलन का अर्थ</div>
+<p>जब किसी वस्तु की अवस्था में कोई परिवर्तन नहीं होता और वह विराम में रहती है या नियत वेग से चलती है, तो उसे संतुलन की अवस्था में कहा जा सकता है। दृढ़ पिंड के पूर्ण यांत्रिक संतुलन के लिए दो शर्तें आवश्यक हैं।</p>
+
+<div class="topic">पहली शर्त: स्थानांतरण संतुलन (Translational Equilibrium)</div>
+<p>किसी वस्तु पर लगने वाले सभी बाहरी बलों का सदिश योग शून्य होना चाहिए।</p>
+<div class="formula">
+<div class="big-formula">ΣF = 0</div>
+</div>
+
+<div class="topic">दूसरी शर्त: घूर्णन संतुलन (Rotational Equilibrium)</div>
+<p>किसी चुने हुए बिंदु या अक्ष के बारे में सभी बाहरी बल आघूर्णों का बीजीय योग शून्य होना चाहिए।</p>
+<div class="formula">
+<div class="big-formula">Στ = 0</div>
+</div>
+
+<div class="example">
+<b>उदाहरण:</b> एक सी-सॉ (Seesaw) पर दोनों ओर बैठे बच्चों के भार के कारण बल आघूर्ण पैदा होता है। यदि दोनों ओर के बल आघूर्ण बराबर और विपरीत हों, तो सी-सॉ घूर्णन संतुलन में रह सकता है।
+</div>
+
+<div class="topic">घड़ी की दिशा और विपरीत दिशा के आघूर्ण</div>
+<p>सामान्य संकेत परंपरा में वामावर्त (Anticlockwise) आघूर्ण को धनात्मक और दक्षिणावर्त (Clockwise) आघूर्ण को ऋणात्मक लिया जा सकता है। सबसे जरूरी बात यह है कि गणना में एक ही संकेत परंपरा लगातार अपनाई जाए।</p>
+
+<div class="note">पूर्ण स्थैतिक संतुलन के लिए ΣF = 0 और Στ = 0 दोनों शर्तें पूरी होनी चाहिए।</div>
+</section>
+
+<!-- ROTATION -->
+<section id="rotation">
+<div class="section">09. घूर्णी गति के समीकरण (Rotational Kinematics)</div>
+
+<p>रेखीय गति में वस्तु सीधी रेखा में चलती है, जबकि घूर्णी गति में वस्तु किसी अक्ष के चारों ओर घूमती है। घूर्णी गति को समझने के लिए कोणीय विस्थापन, कोणीय वेग और कोणीय त्वरण की आवश्यकता होती है।</p>
+
+<div class="topic">कोणीय विस्थापन (Angular Displacement)</div>
+<p>घूमती हुई वस्तु द्वारा तय किए गए कोण में परिवर्तन को कोणीय विस्थापन कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">θ = s/r</div>
+</div>
+<p>यहाँ s चाप की लंबाई और r वृत्त की त्रिज्या है। कोण की SI इकाई रेडियन (rad) है।</p>
+
+<div class="topic">कोणीय वेग (Angular Velocity)</div>
+<p>कोणीय विस्थापन की समय के सापेक्ष दर को कोणीय वेग कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">ω = dθ/dt</div>
+</div>
+<p>औसत कोणीय वेग = कोणीय विस्थापन / समय। इसकी SI इकाई rad/s है।</p>
+
+<div class="topic">कोणीय त्वरण (Angular Acceleration)</div>
+<p>कोणीय वेग के परिवर्तन की समय के सापेक्ष दर को कोणीय त्वरण कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">α = dω/dt</div>
+</div>
+<p>इसकी SI इकाई rad/s² है।</p>
+
+<div class="topic">रेखीय और कोणीय राशियों में संबंध</div>
+<div class="formula">
+<div class="big-formula">v = rω</div>
+<div class="big-formula">aₜ = rα</div>
+<div class="big-formula">aᶜ = rω² = v²/r</div>
+</div>
+<ul>
+<li>v = रेखीय वेग।</li>
+<li>aₜ = स्पर्शरेखीय त्वरण।</li>
+<li>aᶜ = अभिकेंद्रीय त्वरण।</li>
+<li>r = घूर्णन अक्ष से दूरी।</li>
+</ul>
+
+<div class="topic">समान कोणीय त्वरण के लिए समीकरण</div>
+<p>यदि कोणीय त्वरण α नियत हो, तो रेखीय गति के समीकरणों की तरह घूर्णी गति के समीकरण मिलते हैं।</p>
+<div class="formula">
+ω = ω₀ + αt<br>
+θ = ω₀t + ½αt²<br>
+ω² = ω₀² + 2αθ
+</div>
+<p>यहाँ ω₀ प्रारंभिक कोणीय वेग, ω अंतिम कोणीय वेग और t समय है।</p>
+
+<div class="topic">आवर्तकाल और आवृत्ति</div>
+<p>एक पूरा चक्कर लगाने में लगा समय आवर्तकाल (Time Period) कहलाता है। एक सेकंड में पूरे किए गए चक्करों की संख्या आवृत्ति (Frequency) कहलाती है।</p>
+<div class="formula">
+<div class="big-formula">ω = 2πf = 2π/T</div>
+</div>
+<p>जहाँ f आवृत्ति और T आवर्तकाल है।</p>
+</section>
+
+<!-- INERTIA -->
+<section id="inertia">
+<div class="section">10. जड़त्व आघूर्ण (Moment of Inertia)</div>
+
+<div class="topic">जड़त्व आघूर्ण की परिभाषा</div>
+<p>किसी वस्तु का किसी दिए गए घूर्णन अक्ष के चारों ओर घूमने की अवस्था में परिवर्तन का विरोध करने का माप जड़त्व आघूर्ण कहलाता है। इसे Moment of Inertia कहते हैं।</p>
+
+<div class="teacher">
+<b>इसे सरल तरीके से समझिए:</b><br>
+एक घूमते हुए पहिए में यदि अधिक द्रव्यमान अक्ष से दूर लगाया जाए, तो उसे घुमाना या उसकी घूर्णन गति बदलना अधिक कठिन होता है। इसलिए जड़त्व आघूर्ण केवल कुल द्रव्यमान पर नहीं, बल्कि घूर्णन अक्ष से द्रव्यमान की दूरी पर भी निर्भर करता है।
+</div>
+
+<div class="topic">कण के लिए जड़त्व आघूर्ण</div>
+<div class="formula">
+<div class="big-formula">I = mr²</div>
+</div>
+<p>यहाँ m कण का द्रव्यमान और r घूर्णन अक्ष से उसकी लंबवत दूरी है।</p>
+
+<div class="topic">कई कणों के निकाय के लिए</div>
+<div class="formula">
+<div class="big-formula">I = Σmᵢrᵢ²</div>
+</div>
+<p>अर्थात् प्रत्येक कण के द्रव्यमान और अक्ष से दूरी के वर्ग के गुणनफल का योग।</p>
+
+<div class="topic">जड़त्व आघूर्ण की SI इकाई और विमा</div>
+<div class="formula">
+SI इकाई = kg m²<br>
+विमा = [ML²]
+</div>
+
+<div class="topic">जड़त्व आघूर्ण किन बातों पर निर्भर करता है?</div>
+<ul>
+<li>वस्तु के कुल द्रव्यमान पर।</li>
+<li>द्रव्यमान किस प्रकार वितरित है, इस पर।</li>
+<li>घूर्णन अक्ष की स्थिति और दिशा पर।</li>
+<li>वस्तु की आकृति और आकार पर।</li>
+</ul>
+
+<div class="topic">घूर्णन त्रिज्या (Radius of Gyration)</div>
+<p>किसी वस्तु की घूर्णन त्रिज्या वह दूरी है जिस पर यदि वस्तु का पूरा द्रव्यमान केंद्रित मान लिया जाए, तो उसी अक्ष के बारे में उसका जड़त्व आघूर्ण वास्तविक वस्तु के बराबर हो।</p>
+<div class="formula">
+<div class="big-formula">I = Mk²</div>
+या<br>
+k = √(I/M)
+</div>
+<p>यहाँ M कुल द्रव्यमान और k घूर्णन त्रिज्या है। इसकी इकाई मीटर है।</p>
+</section>
+
+<!-- THEOREMS -->
+<section id="theorems">
+<div class="section">11. जड़त्व आघूर्ण के महत्वपूर्ण प्रमेय</div>
+
+<div class="topic">1. समानांतर अक्ष प्रमेय (Parallel Axis Theorem)</div>
+<p>किसी वस्तु का किसी अक्ष के बारे में जड़त्व आघूर्ण, उसके द्रव्यमान केंद्र से गुजरने वाले समानांतर अक्ष के बारे में जड़त्व आघूर्ण और कुल द्रव्यमान तथा दोनों अक्षों के बीच की दूरी के वर्ग के गुणनफल के योग के बराबर होता है।</p>
+
+<div class="formula">
+<div class="big-formula">I = Icm + Md²</div>
+</div>
+
+<p>यहाँ:</p>
+<ul>
+<li>I = दिए गए अक्ष के बारे में जड़त्व आघूर्ण।</li>
+<li>Icm = द्रव्यमान केंद्र से गुजरने वाले समानांतर अक्ष के बारे में जड़त्व आघूर्ण।</li>
+<li>M = वस्तु का कुल द्रव्यमान।</li>
+<li>d = दोनों समानांतर अक्षों के बीच की दूरी।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> यदि Icm = 2 kg m², M = 3 kg और d = 2 m है, तो:<br>
+I = Icm + Md²<br>
+I = 2 + 3 × 4<br>
+<b>उत्तर = 14 kg m²</b>
+</div>
+
+<div class="topic">2. लंबवत अक्ष प्रमेय (Perpendicular Axis Theorem)</div>
+<p>किसी समतलीय पटल के लिए, पटल के तल में एक ही बिंदु से गुजरने वाले दो परस्पर लंबवत अक्षों के बारे में जड़त्व आघूर्णों का योग, उसी बिंदु से गुजरने वाले पटल पर लंबवत अक्ष के बारे में जड़त्व आघूर्ण के बराबर होता है।</p>
+
+<div class="formula">
+<div class="big-formula">I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub></div>
+</div>
+
+<div class="warning">
+<b>ध्यान दें:</b> लंबवत अक्ष प्रमेय केवल समतलीय पटल (Plane Lamina) के लिए लागू होता है। इसे हर त्रिविमीय वस्तु पर सीधे लागू नहीं कर सकते।
+</div>
+
+<div class="topic">कुछ नियमित वस्तुओं के जड़त्व आघूर्ण</div>
+<table>
+<tr><th>वस्तु और अक्ष</th><th>जड़त्व आघूर्ण</th></tr>
+<tr><td>पतली छड़, केंद्र से लंबवत अक्ष</td><td>ML²/12</td></tr>
+<tr><td>पतली छड़, एक सिरे से लंबवत अक्ष</td><td>ML²/3</td></tr>
+<tr><td>वृत्ताकार वलय, केंद्र से लंबवत अक्ष</td><td>MR²</td></tr>
+<tr><td>वृत्ताकार डिस्क, केंद्र से लंबवत अक्ष</td><td>MR²/2</td></tr>
+<tr><td>ठोस बेलन, अपनी धुरी के चारों ओर</td><td>MR²/2</td></tr>
+<tr><td>ठोस गोला, व्यास के चारों ओर</td><td>2MR²/5</td></tr>
+<tr><td>खोखला पतला गोला, व्यास के चारों ओर</td><td>2MR²/3</td></tr>
+</table>
+
+<div class="note">इन सूत्रों को याद करने के साथ यह भी समझें कि कौन-सा अक्ष दिया गया है। एक ही वस्तु के लिए अक्ष बदलने पर जड़त्व आघूर्ण बदल सकता है।</div>
+</section>
+
+<!-- ENERGY -->
+<section id="energy">
+<div class="section">12. घूर्णन गतिज ऊर्जा (Rotational Kinetic Energy)</div>
+
+<p>जब कोई वस्तु किसी निश्चित अक्ष के चारों ओर घूमती है, तो उसकी गति के कारण उसमें ऊर्जा होती है। इसे घूर्णन गतिज ऊर्जा कहते हैं।</p>
+
+<div class="formula">
+<div class="big-formula">K = ½Iω²</div>
+</div>
+
+<p>यहाँ I जड़त्व आघूर्ण और ω कोणीय वेग है।</p>
+
+<div class="topic">सूत्र की व्युत्पत्ति (Derivation)</div>
+<p>मान लीजिए किसी दृढ़ पिंड के कण घूर्णन अक्ष से r₁, r₂, r₃ ... दूरी पर हैं। सभी कणों का कोणीय वेग ω समान होगा। किसी कण का रेखीय वेग v = rω होगा।</p>
+
+<p>कुल गतिज ऊर्जा:</p>
+<div class="formula">
+K = ½m₁v₁² + ½m₂v₂² + ...<br>
+K = ½m₁r₁²ω² + ½m₂r₂²ω² + ...<br>
+K = ½ω²(m₁r₁² + m₂r₂² + ...)<br>
+</div>
+
+<p>क्योंकि I = Σmᵢrᵢ², इसलिए:</p>
+<div class="formula">
+<div class="big-formula">K = ½Iω²</div>
+</div>
+<p>अतः घूर्णन गतिज ऊर्जा का सूत्र सिद्ध हुआ।</p>
+
+<div class="topic">घूर्णन में किया गया कार्य</div>
+<p>यदि किसी वस्तु पर स्थिर बल आघूर्ण τ लगे और वह θ कोण घूमे, तो किया गया कार्य:</p>
+<div class="formula">
+<div class="big-formula">W = τθ</div>
+</div>
+<p>यदि बल आघूर्ण कोण के साथ बदलता है, तो:</p>
+<div class="formula">W = ∫τ dθ</div>
+
+<div class="topic">घूर्णन में शक्ति</div>
+<p>घूर्णन गति में शक्ति बल आघूर्ण और कोणीय वेग के गुणनफल के बराबर होती है।</p>
+<div class="formula">
+<div class="big-formula">P = τω</div>
+</div>
+</section>
+
+<!-- ROLLING -->
+<section id="rolling">
+<div class="section">13. लुढ़कना (Rolling Motion)</div>
+
+<div class="topic">लुढ़कने की गति क्या है?</div>
+<p>जब कोई वस्तु किसी सतह पर आगे बढ़ते हुए अपने केंद्र के चारों ओर घूमती भी है, तो उसकी गति को लुढ़कने की गति कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> सड़क पर चलती साइकिल का पहिया, जमीन पर लुढ़कती गेंद और आगे बढ़ता हुआ बेलन।
+</div>
+
+<div class="topic">शुद्ध लुढ़कना (Pure Rolling)</div>
+<p>जब कोई वस्तु सतह पर बिना फिसले लुढ़कती है, तो उसे शुद्ध लुढ़कना कहते हैं। इसमें संपर्क बिंदु का सतह के सापेक्ष तात्कालिक वेग शून्य होता है।</p>
+
+<div class="formula">
+<div class="big-formula">vcm = Rω</div>
+</div>
+
+<p>यहाँ vcm वस्तु के द्रव्यमान केंद्र का रेखीय वेग, R त्रिज्या और ω कोणीय वेग है।</p>
+
+<div class="topic">शुद्ध लुढ़कने में त्वरण का संबंध</div>
+<p>यदि वस्तु बिना फिसले लुढ़क रही है, तो स्पर्शरेखीय त्वरण और द्रव्यमान केंद्र के रेखीय त्वरण का परिमाण:</p>
+<div class="formula">
+<div class="big-formula">acm = Rα</div>
+</div>
+
+<div class="topic">लुढ़कती वस्तु की कुल गतिज ऊर्जा</div>
+<p>लुढ़कती वस्तु में दो प्रकार की गति होती है:</p>
+<ol>
+<li>द्रव्यमान केंद्र की स्थानांतरण गति।</li>
+<li>द्रव्यमान केंद्र से गुजरने वाले अक्ष के चारों ओर घूर्णन गति।</li>
+</ol>
+
+<div class="formula">
+<div class="big-formula">Ktotal = ½Mvcm² + ½Icmω²</div>
+</div>
+
+<p>पहला पद स्थानांतरण गतिज ऊर्जा और दूसरा पद घूर्णन गतिज ऊर्जा है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> एक पहिया सड़क पर लुढ़कता है। उसका केंद्र आगे बढ़ता है और पहिया अपने केंद्र के चारों ओर घूमता है। इसलिए उसकी कुल गतिज ऊर्जा में दोनों प्रकार की ऊर्जा शामिल होगी।
+</div>
+
+<div class="important">
+<b>परीक्षा के लिए याद रखें:</b>
+<ul>
+<li>शुद्ध लुढ़कने में vcm = Rω।</li>
+<li>संपर्क बिंदु का सतह के सापेक्ष तात्कालिक वेग शून्य होता है।</li>
+<li>लुढ़कने की कुल गतिज ऊर्जा स्थानांतरण और घूर्णन ऊर्जा का योग है।</li>
+</ul>
+</div>
+</section>
+
+<!-- NUMERICAL -->
+<section id="numerical">
+<div class="section">14. हल किए हुए संख्यात्मक प्रश्न (Solved Numericals)</div>
+
+<div class="topic">प्रश्न 1: द्रव्यमान केंद्र</div>
+<p>दो कणों के द्रव्यमान 2 kg और 3 kg हैं। उनके स्थान 0 m और 5 m हैं। द्रव्यमान केंद्र ज्ञात करें।</p>
+<div class="example">
+xcm = (m₁x₁ + m₂x₂)/(m₁+m₂)<br>
+= (2×0 + 3×5)/(2+3)<br>
+= 15/5<br>
+<b>उत्तर = 3 m</b>
+</div>
+
+<div class="topic">प्रश्न 2: कुल संवेग</div>
+<p>5 kg द्रव्यमान की वस्तु 4 m/s वेग से चल रही है। उसका संवेग ज्ञात करें।</p>
+<div class="example">
+p = mv<br>
+p = 5 × 4<br>
+<b>उत्तर = 20 kg m/s</b>
+</div>
+
+<div class="topic">प्रश्न 3: बल आघूर्ण</div>
+<p>एक बल 10 N है और घूर्णन अक्ष से लंबवत दूरी 0.5 m है। बल आघूर्ण ज्ञात करें।</p>
+<div class="example">
+τ = F × d<br>
+τ = 10 × 0.5<br>
+<b>उत्तर = 5 N m</b>
+</div>
+
+<div class="topic">प्रश्न 4: कोणीय संवेग</div>
+<p>एक कण का द्रव्यमान 2 kg, वेग 3 m/s और अक्ष से लंबवत दूरी 4 m है। कोणीय संवेग ज्ञात करें।</p>
+<div class="example">
+L = mvr<br>
+L = 2 × 3 × 4<br>
+<b>उत्तर = 24 kg m²/s</b>
+</div>
+
+<div class="topic">प्रश्न 5: जड़त्व आघूर्ण</div>
+<p>एक 2 kg का कण घूर्णन अक्ष से 3 m दूर है। जड़त्व आघूर्ण ज्ञात करें।</p>
+<div class="example">
+I = mr²<br>
+I = 2 × 3²<br>
+I = 2 × 9<br>
+<b>उत्तर = 18 kg m²</b>
+</div>
+
+<div class="topic">प्रश्न 6: समानांतर अक्ष प्रमेय</div>
+<p>किसी वस्तु का Icm = 4 kg m², द्रव्यमान 2 kg और अक्षों के बीच दूरी 3 m है। नया जड़त्व आघूर्ण ज्ञात करें।</p>
+<div class="example">
+I = Icm + Md²<br>
+I = 4 + 2 × 3²<br>
+I = 4 + 18<br>
+<b>उत्तर = 22 kg m²</b>
+</div>
+
+<div class="topic">प्रश्न 7: घूर्णन गतिज ऊर्जा</div>
+<p>किसी वस्तु का जड़त्व आघूर्ण 2 kg m² और कोणीय वेग 3 rad/s है। घूर्णन गतिज ऊर्जा ज्ञात करें।</p>
+<div class="example">
+K = ½Iω²<br>
+K = ½ × 2 × 3²<br>
+K = 9<br>
+<b>उत्तर = 9 J</b>
+</div>
+
+<div class="topic">प्रश्न 8: शुद्ध लुढ़कना</div>
+<p>एक पहिए की त्रिज्या 0.5 m और कोणीय वेग 10 rad/s है। शुद्ध लुढ़कने पर केंद्र का वेग ज्ञात करें।</p>
+<div class="example">
+vcm = Rω<br>
+vcm = 0.5 × 10<br>
+<b>उत्तर = 5 m/s</b>
+</div>
+
+<div class="topic">प्रश्न 9: घूर्णन शक्ति</div>
+<p>किसी वस्तु पर 5 N m बल आघूर्ण लगता है और कोणीय वेग 4 rad/s है। शक्ति ज्ञात करें।</p>
+<div class="example">
+P = τω<br>
+P = 5 × 4<br>
+<b>उत्तर = 20 W</b>
+</div>
+
+<div class="topic">प्रश्न 10: घूर्णन गति का समीकरण</div>
+<p>किसी पहिए का प्रारंभिक कोणीय वेग 2 rad/s और कोणीय त्वरण 3 rad/s² है। 4 सेकंड बाद कोणीय वेग ज्ञात करें।</p>
+<div class="example">
+ω = ω₀ + αt<br>
+ω = 2 + 3 × 4<br>
+<b>उत्तर = 14 rad/s</b>
+</div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+<div class="section">15. त्वरित पुनरावृत्ति (Quick Revision)</div>
+
+<table>
+<tr><th>विषय</th><th>महत्वपूर्ण सूत्र</th></tr>
+<tr><td>द्रव्यमान केंद्र</td><td>xcm = Σmᵢxᵢ / M</td></tr>
+<tr><td>कुल संवेग</td><td>P = MVcm</td></tr>
+<tr><td>बाहरी बल</td><td>Fext = MAcm</td></tr>
+<tr><td>सदिश गुणनफल</td><td>A × B = AB sin θ n̂</td></tr>
+<tr><td>बल आघूर्ण</td><td>τ = r × F</td></tr>
+<tr><td>कोणीय संवेग</td><td>L = r × p</td></tr>
+<tr><td>घूर्णन कोणीय संवेग</td><td>L = Iω</td></tr>
+<tr><td>कोणीय त्वरण</td><td>α = dω/dt</td></tr>
+<tr><td>रेखीय वेग</td><td>v = rω</td></tr>
+<tr><td>स्पर्शरेखीय त्वरण</td><td>aₜ = rα</td></tr>
+<tr><td>अभिकेंद्रीय त्वरण</td><td>ac = rω²</td></tr>
+<tr><td>जड़त्व आघूर्ण</td><td>I = Σmᵢrᵢ²</td></tr>
+<tr><td>घूर्णन त्रिज्या</td><td>I = Mk²</td></tr>
+<tr><td>समानांतर अक्ष प्रमेय</td><td>I = Icm + Md²</td></tr>
+<tr><td>लंबवत अक्ष प्रमेय</td><td>Iz = Ix + Iy</td></tr>
+<tr><td>घूर्णन गतिज ऊर्जा</td><td>K = ½Iω²</td></tr>
+<tr><td>घूर्णन शक्ति</td><td>P = τω</td></tr>
+<tr><td>शुद्ध लुढ़कना</td><td>vcm = Rω</td></tr>
+<tr><td>लुढ़कने की कुल ऊर्जा</td><td>K = ½Mvcm² + ½Icmω²</td></tr>
+</table>
+
+<div class="important">
+<b>सबसे महत्वपूर्ण परीक्षा बिंदु:</b>
+<ul>
+<li>द्रव्यमान केंद्र निकाय के द्रव्यमान वितरण पर निर्भर करता है।</li>
+<li>बल आघूर्ण घूर्णन प्रभाव का माप है।</li>
+<li>बाहरी परिणामी बल आघूर्ण शून्य होने पर कोणीय संवेग संरक्षित रहता है।</li>
+<li>पूर्ण संतुलन के लिए ΣF = 0 और Στ = 0 आवश्यक हैं।</li>
+<li>जड़त्व आघूर्ण घूर्णन अक्ष पर निर्भर करता है।</li>
+<li>शुद्ध लुढ़कने में vcm = Rω होता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="section">16. अभ्यास प्रश्न – 10 MCQ Quiz</div>
+<p>अब अपने ज्ञान की जाँच कीजिए। हर प्रश्न का एक सही विकल्प चुनें। सही उत्तर हरा और गलत उत्तर लाल होगा। हर उत्तर के बाद उसका स्पष्टीकरण भी दिखाई देगा।</p>
+
+<div id="quizArea">
+
+<div class="quiz-question" data-answer="1">
+<h4>Q1. द्रव्यमान केंद्र का सूत्र कौन-सा है?</h4>
+<button class="option" onclick="answer(this,0)">A. Σxᵢ / M</button>
+<button class="option" onclick="answer(this,1)">B. Σmᵢxᵢ / M</button>
+<button class="option" onclick="answer(this,2)">C. mv</button>
+<button class="option" onclick="answer(this,3)">D. F × s</button>
+<div class="explanation">सही उत्तर B है। द्रव्यमान केंद्र का निर्देशांक द्रव्यमानों और उनके निर्देशांकों के गुणनफल के योग को कुल द्रव्यमान से भाग देकर मिलता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q2. रेखीय संवेग का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. F = ma</button>
+<button class="option" onclick="answer(this,1)">B. Iω</button>
+<button class="option" onclick="answer(this,2)">C. p = mv</button>
+<button class="option" onclick="answer(this,3)">D. mgh</button>
+<div class="explanation">सही उत्तर C है। रेखीय संवेग द्रव्यमान और वेग का गुणनफल होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q3. बल आघूर्ण का सूत्र कौन-सा है?</h4>
+<button class="option" onclick="answer(this,0)">A. τ = r × F</button>
+<button class="option" onclick="answer(this,1)">B. τ = mv</button>
+<button class="option" onclick="answer(this,2)">C. τ = mgh</button>
+<button class="option" onclick="answer(this,3)">D. τ = Fs/t</button>
+<div class="explanation">सही उत्तर A है। बल आघूर्ण स्थिति सदिश और बल के सदिश गुणनफल के बराबर होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q4. कोणीय संवेग का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. mv²</button>
+<button class="option" onclick="answer(this,1)">B. F/r</button>
+<button class="option" onclick="answer(this,2)">C. mgh</button>
+<button class="option" onclick="answer(this,3)">D. L = r × p</button>
+<div class="explanation">सही उत्तर D है। कोणीय संवेग स्थिति सदिश और रेखीय संवेग का Cross Product है।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q5. जड़त्व आघूर्ण की SI इकाई क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. kg m</button>
+<button class="option" onclick="answer(this,1)">B. kg m²</button>
+<button class="option" onclick="answer(this,2)">C. N/m</button>
+<button class="option" onclick="answer(this,3)">D. kg/s</button>
+<div class="explanation">सही उत्तर B है। जड़त्व आघूर्ण की SI इकाई kg m² होती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q6. समानांतर अक्ष प्रमेय का सूत्र कौन-सा है?</h4>
+<button class="option" onclick="answer(this,0)">A. I = mr</button>
+<button class="option" onclick="answer(this,1)">B. I = Icm - Md²</button>
+<button class="option" onclick="answer(this,2)">C. I = Icm + Md²</button>
+<button class="option" onclick="answer(this,3)">D. I = M/d</button>
+<div class="explanation">सही उत्तर C है। समानांतर अक्ष प्रमेय में I = Icm + Md² होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q7. घूर्णन गतिज ऊर्जा का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. ½Iω²</button>
+<button class="option" onclick="answer(this,1)">B. ½mv</button>
+<button class="option" onclick="answer(this,2)">C. mgh</button>
+<button class="option" onclick="answer(this,3)">D. Fd</button>
+<div class="explanation">सही उत्तर A है। घूर्णन गतिज ऊर्जा K = ½Iω² होती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q8. शुद्ध लुढ़कने के लिए कौन-सा संबंध सही है?</h4>
+<button class="option" onclick="answer(this,0)">A. v = R/ω</button>
+<button class="option" onclick="answer(this,1)">B. v = ω/R</button>
+<button class="option" onclick="answer(this,2)">C. v = R²ω</button>
+<button class="option" onclick="answer(this,3)">D. vcm = Rω</button>
+<div class="explanation">सही उत्तर D है। बिना फिसले लुढ़कने में केंद्र का रेखीय वेग vcm = Rω होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q9. पूर्ण यांत्रिक संतुलन के लिए कौन-सी शर्तें आवश्यक हैं?</h4>
+<button class="option" onclick="answer(this,0)">A. केवल ΣF = 0</button>
+<button class="option" onclick="answer(this,1)">B. ΣF = 0 और Στ = 0</button>
+<button class="option" onclick="answer(this,2)">C. केवल Στ = 0</button>
+<button class="option" onclick="answer(this,3)">D. F = ma</button>
+<div class="explanation">सही उत्तर B है। पूर्ण यांत्रिक संतुलन के लिए स्थानांतरण और घूर्णन दोनों संतुलन आवश्यक हैं।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q10. बाहरी परिणामी बल आघूर्ण शून्य होने पर कौन-सी राशि संरक्षित रहती है?</h4>
+<button class="option" onclick="answer(this,0)">A. केवल बल</button>
+<button class="option" onclick="answer(this,1)">B. केवल त्वरण</button>
+<button class="option" onclick="answer(this,2)">C. कोणीय संवेग</button>
+<button class="option" onclick="answer(this,3)">D. केवल कोणीय वेग</button>
+<div class="explanation">सही उत्तर C है। बाहरी परिणामी बल आघूर्ण शून्य होने पर कुल कोणीय संवेग स्थिर रहता है।</div>
+</div>
+
+</div>
+
+<div class="quiz-result" id="quizResult"></div>
+<div class="quiz-controls">
+<button class="action-btn" onclick="showResult()">अपना परिणाम देखें</button>
+<button class="action-btn" onclick="restartQuiz()">दोबारा टेस्ट दें</button>
+</div>
+</section>
+
+<div class="chapter-navigation">
+<a href="physics11chapter6.html">⬅ Previous Chapter</a>
+<a href="physics11.html">🏠 Home</a>
+<a href="physics11chapter8.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+<h3>NRT Study Zone</h3>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Class 11 Physics | Chapter 07</p>
+<p>पढ़ो, समझो और सफलता की ओर बढ़ो।</p>
+</footer>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-topic").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+let score=0;
+let attempted=0;
+
+function answer(button,selected){
+ const question=button.closest(".quiz-question");
+ if(question.dataset.done==="yes") return;
+
+ question.dataset.done="yes";
+ attempted++;
+
+ const correct=Number(question.dataset.answer);
+ const options=question.querySelectorAll(".option");
+
+ options.forEach(function(option,index){
+  option.disabled=true;
+  if(index===correct){
+   option.classList.add("correct");
+  }
+ });
+
+ if(selected===correct){
+  score++;
+ }else{
+  button.classList.add("wrong");
+ }
+
+ question.querySelector(".explanation").style.display="block";
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+ result.innerHTML="प्रयास किए गए प्रश्न: "+attempted+" / 10 | सही उत्तर: "+score;
+}
+
+function showResult(){
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+
+ let message="आपने "+attempted+" प्रश्न हल किए हैं।";
+
+ if(attempted===10){
+  message="टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+  if(score>=8) message+=" — बहुत शानदार!";
+  else if(score>=5) message+=" — अच्छा प्रयास, दोबारा अभ्यास करें।";
+  else message+=" — नोट्स फिर से पढ़कर प्रयास करें।";
+ }
+
+ result.innerHTML=message;
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(function(question){
+  question.dataset.done="no";
+
+  question.querySelectorAll(".option").forEach(function(option){
+   option.disabled=false;
+   option.classList.remove("correct","wrong");
+  });
+
+  question.querySelector(".explanation").style.display="none";
+ });
+
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.innerHTML="";
+}
+</script>
+
+</body>
+</html>
+```

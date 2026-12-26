@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 9 - Mechanical Properties of Solids | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:#f3f7ff;color:#263238;line-height:1.75
+}
+.topbar{
+ position:sticky;top:0;z-index:1000;
+ background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);
+ color:white;padding:13px 16px;
+ display:flex;align-items:center;gap:15px;
+ box-shadow:0 3px 12px #0003
+}
+.menu-btn{
+ border:0;background:#ffca28;color:#172554;
+ font-size:25px;font-weight:bold;
+ width:43px;height:43px;border-radius:12px;cursor:pointer
+}
+.brand{font-size:17px;font-weight:bold}
+.brand small{display:block;font-size:11px;font-weight:normal}
+.sidebar{
+ position:fixed;top:69px;left:-310px;width:290px;
+ height:calc(100vh - 69px);overflow-y:auto;
+ background:#fff;padding:16px;z-index:999;
+ box-shadow:4px 5px 18px #0003;transition:.3s
+}
+.sidebar.open{left:0}
+.sidebar h3{
+ color:#123c80;margin:5px 0 13px;
+ border-bottom:3px solid #ffb300;padding-bottom:8px
+}
+.nav-topic{
+ display:block;text-decoration:none;color:#fff;
+ padding:10px 12px;margin:8px 0;border-radius:9px;
+ font-size:14px;font-weight:bold;
+ background:linear-gradient(100deg,#1769aa,#16a6a1)
+}
+.nav-topic:nth-of-type(3n+1){background:linear-gradient(100deg,#f57c00,#ffb300)}
+.nav-topic:nth-of-type(3n+2){background:linear-gradient(100deg,#388e3c,#8bc34a)}
+.nav-topic:hover{transform:translateX(4px)}
+.container{max-width:1050px;margin:auto;padding:18px}
+.hero{
+ background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+ color:white;text-align:center;padding:28px 15px;
+ border-radius:17px;margin-bottom:20px;
+ box-shadow:0 5px 15px #0002
+}
+.hero h1{font-size:25px}
+.hero p{margin-top:8px}
+.module-title{
+ background:linear-gradient(90deg,#ff9800,#ffc107);
+ color:#332000;padding:11px 14px;border-radius:9px;
+ margin:25px 0 13px;font-size:19px;font-weight:bold
+}
+.topic-title{
+ background:linear-gradient(90deg,#2e7d32,#8bc34a);
+ color:white;padding:8px 12px;border-radius:7px;
+ margin:18px 0 9px;font-size:17px
+}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.note,.example,.formula,.important,.warning{
+ padding:13px 15px;margin:12px 0;border-radius:10px;
+ border-left:5px solid
+}
+.note{background:#e3f2fd;border-color:#1976d2}
+.example{background:#fff8e1;border-color:#ff9800}
+.formula{background:#e8f5e9;border-color:#2e7d32}
+.important{background:#f3e5f5;border-color:#8e24aa}
+.warning{background:#ffebee;border-color:#e53935}
+.formula strong{color:#17652a}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
+th{background:#dcecff;color:#173b70}
+.math{
+ background:#f0f4ff;padding:10px;border-radius:8px;
+ text-align:center;font-weight:bold;margin:10px 0;
+ overflow-wrap:anywhere
+}
+.quiz-question{
+ background:white;border:1px solid #d5deea;
+ border-radius:12px;padding:15px;margin:15px 0;
+ box-shadow:0 2px 7px #0001
+}
+.quiz-question h4{margin-bottom:9px;color:#173b70}
+.option{
+ display:block;width:100%;text-align:left;
+ padding:10px;margin:7px 0;border:1px solid #b8c7d9;
+ background:#f6f9ff;border-radius:8px;cursor:pointer;
+ color:#263238;font-size:15px
+}
+.option:hover{background:#e4efff}
+.option.correct{background:#c8e6c9!important;border-color:#2e7d32;color:#155724}
+.option.wrong{background:#ffcdd2!important;border-color:#c62828;color:#8e0000}
+.explanation{display:none;background:#eef7ee;padding:9px;border-radius:7px;margin-top:8px}
+.scorebox{background:#e3f2fd;padding:15px;border-radius:10px;text-align:center;margin:15px 0;font-weight:bold}
+.nav-buttons{
+ display:flex;gap:10px;justify-content:space-between;
+ flex-wrap:wrap;margin:28px 0
+}
+.nav-buttons a{
+ flex:1;min-width:120px;text-align:center;
+ text-decoration:none;color:white;font-weight:bold;
+ padding:12px;border-radius:10px;
+ background:linear-gradient(100deg,#1565c0,#00a6a6);
+ box-shadow:0 3px 8px #0002
+}
+.nav-buttons a:first-child{background:linear-gradient(100deg,#ef6c00,#ffb300)}
+.nav-buttons a:last-child{background:linear-gradient(100deg,#2e7d32,#8bc34a)}
+footer{text-align:center;background:#102a71;color:white;padding:17px;border-radius:12px}
+button:disabled{cursor:not-allowed}
+@media(max-width:600px){
+ .container{padding:11px}.hero h1{font-size:21px}
+ .module-title{font-size:17px}.topic-title{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+ <div class="brand">NRT STUDY ZONE
+  <small>Learn Today, Lead Tomorrow</small>
+ </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+ <h3>📚 Chapter 09 Topics</h3>
+ <a class="nav-topic" href="#intro">01. परिचय</a>
+ <a class="nav-topic" href="#elasticity">02. प्रत्यास्थता</a>
+ <a class="nav-topic" href="#deformation">03. विरूपण</a>
+ <a class="nav-topic" href="#stress">04. प्रतिबल (Stress)</a>
+ <a class="nav-topic" href="#strain">05. विकृति (Strain)</a>
+ <a class="nav-topic" href="#hooke">06. हुक का नियम</a>
+ <a class="nav-topic" href="#curve">07. प्रतिबल-विकृति वक्र</a>
+ <a class="nav-topic" href="#young">08. यंग प्रत्यास्थता गुणांक</a>
+ <a class="nav-topic" href="#bulk">09. आयतन प्रत्यास्थता गुणांक</a>
+ <a class="nav-topic" href="#shear">10. अपरूपण गुणांक</a>
+ <a class="nav-topic" href="#poisson">11. पॉइसन अनुपात</a>
+ <a class="nav-topic" href="#energy">12. प्रत्यास्थ स्थितिज ऊर्जा</a>
+ <a class="nav-topic" href="#applications">13. दैनिक जीवन में उपयोग</a>
+ <a class="nav-topic" href="#numericals">14. हल किए Numerical</a>
+ <a class="nav-topic" href="#revision">15. Quick Revision</a>
+ <a class="nav-topic" href="#quiz">16. 10 MCQ Quiz</a>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+ <h1>Chapter 09: Mechanical Properties of Solids</h1>
+ <p>ठोसों के यांत्रिक गुण | Class 11 Physics</p>
+ <p>NCERT Based • Hindi + English • Complete Self Study Notes</p>
+</section>
+
+<section id="intro">
+ <div class="module-title">1. Introduction – परिचय</div>
+ <p>बच्चों! हमारे आसपास अनेक ठोस वस्तुएँ हैं, जैसे लोहे की छड़, रबर, लकड़ी, स्प्रिंग और पत्थर। जब हम किसी वस्तु पर बल लगाते हैं, तो उसके आकार या माप में परिवर्तन हो सकता है। भौतिक विज्ञान की वह शाखा जिसमें बल लगाने पर ठोस वस्तुओं के व्यवहार का अध्ययन किया जाता है, उसे <b>Mechanical Properties of Solids</b> कहते हैं।</p>
+
+ <div class="note"><b>सरल उदाहरण:</b> रबर बैंड को खींचने पर उसकी लंबाई बढ़ जाती है। बल हटाने पर वह लगभग अपनी पुरानी लंबाई में लौट आता है। यह ठोस के यांत्रिक गुण का उदाहरण है।</div>
+
+ <div class="topic-title">इस अध्याय में हम क्या सीखेंगे?</div>
+ <ul>
+  <li>ठोस पदार्थ बल लगाने पर कैसे व्यवहार करते हैं।</li>
+  <li>प्रत्यास्थता और सुघट्यता में अंतर।</li>
+  <li>Stress और Strain का अर्थ तथा सूत्र।</li>
+  <li>Hooke's Law और Stress-Strain Curve।</li>
+  <li>Young, Bulk और Shear Modulus।</li>
+  <li>Poisson's Ratio और Elastic Potential Energy।</li>
+ </ul>
+</section>
+
+<section id="elasticity">
+ <div class="module-title">2. Elasticity – प्रत्यास्थता</div>
+ <p>जब किसी ठोस वस्तु पर बाहरी बल लगाया जाता है, तो उसके आकार या माप में परिवर्तन हो सकता है। यदि बल हटाने पर वस्तु अपनी प्रारंभिक अवस्था में वापस आ जाती है, तो इस गुण को <b>Elasticity (प्रत्यास्थता)</b> कहते हैं।</p>
+
+ <div class="example"><b>उदाहरण:</b> स्प्रिंग को थोड़ा खींचकर छोड़ने पर वह अपनी पुरानी अवस्था में लौट आती है। यह प्रत्यास्थता है।</div>
+
+ <div class="topic-title">Plasticity – सुघट्यता</div>
+ <p>यदि किसी वस्तु पर बल हटाने के बाद भी उसका बदला हुआ आकार बना रहता है, तो इस गुण को <b>Plasticity (सुघट्यता)</b> कहते हैं।</p>
+ <div class="example"><b>उदाहरण:</b> गीली मिट्टी को दबाकर उसका आकार बदलने पर वह उसी आकार में बनी रह सकती है।</div>
+
+ <table>
+ <tr><th>प्रत्यास्थता (Elasticity)</th><th>सुघट्यता (Plasticity)</th></tr>
+ <tr><td>बल हटाने पर वस्तु पुरानी अवस्था में लौटती है।</td><td>बल हटाने पर बदला आकार बना रह सकता है।</td></tr>
+ <tr><td>उदाहरण – स्प्रिंग, सीमित सीमा तक रबर।</td><td>उदाहरण – मिट्टी, मोम।</td></tr>
+ </table>
+
+ <div class="important"><b>ध्यान दें:</b> कोई भी वास्तविक ठोस पदार्थ अनंत बल सहन नहीं कर सकता। प्रत्येक पदार्थ की प्रत्यास्थता की एक सीमा होती है।</div>
+</section>
+
+<section id="deformation">
+ <div class="module-title">3. Deformation – विरूपण</div>
+ <p>किसी वस्तु के आकार (Shape) या आकार-माप (Size) में बाहरी बल के कारण होने वाले परिवर्तन को <b>Deformation (विरूपण)</b> कहते हैं।</p>
+
+ <div class="topic-title">विरूपण के प्रमुख प्रकार</div>
+ <ol>
+  <li><b>लंबाई में परिवर्तन:</b> तार को खींचने पर उसकी लंबाई बढ़ सकती है।</li>
+  <li><b>आयतन में परिवर्तन:</b> किसी वस्तु पर सभी दिशाओं से दबाव डालने पर उसका आयतन बदल सकता है।</li>
+  <li><b>आकार में परिवर्तन:</b> किसी वस्तु की ऊपरी सतह पर समानांतर बल लगाने से उसका आकार बदल सकता है।</li>
+ </ol>
+ <div class="note">विरूपण को समझने के लिए दो महत्वपूर्ण राशियाँ हैं – Stress (प्रतिबल) और Strain (विकृति)।</div>
+</section>
+
+<section id="stress">
+ <div class="module-title">4. Stress – प्रतिबल</div>
+ <p>जब किसी वस्तु पर बाहरी बल लगाया जाता है, तो वस्तु के अंदर उस परिवर्तन का विरोध करने के लिए आंतरिक प्रत्यानयन बल विकसित होता है। प्रति इकाई क्षेत्रफल पर लगने वाले आंतरिक प्रत्यानयन बल को <b>Stress (प्रतिबल)</b> कहते हैं।</p>
+
+ <div class="math">Stress = Restoring Force / Area</div>
+ <div class="formula">
+  <b>सूत्र:</b>
+  <p>σ = F / A</p>
+  <p>जहाँ, σ = प्रतिबल (Stress), F = बल (Force), A = अनुप्रस्थ काट का क्षेत्रफल (Area)।</p>
+ </div>
+
+ <div class="topic-title">Stress की SI Unit</div>
+ <p>बल की SI इकाई Newton (N) और क्षेत्रफल की इकाई m² है। इसलिए Stress की SI इकाई N/m² होती है, जिसे Pascal (Pa) कहते हैं।</p>
+ <div class="math">1 Pascal = 1 N/m²</div>
+
+ <div class="topic-title">Stress के प्रकार</div>
+ <ol>
+  <li><b>Longitudinal Stress (अनुदैर्ध्य प्रतिबल):</b> जब बल वस्तु की लंबाई की दिशा में लगाया जाता है। यह दो प्रकार का हो सकता है:
+   <ul>
+    <li><b>Tensile Stress:</b> खींचने वाला प्रतिबल।</li>
+    <li><b>Compressive Stress:</b> दबाने वाला प्रतिबल।</li>
+   </ul>
+  </li>
+  <li><b>Bulk Stress (आयतन प्रतिबल):</b> जब वस्तु की सतह पर सभी दिशाओं से समान दबाव लगाया जाता है।</li>
+  <li><b>Shearing Stress (अपरूपण प्रतिबल):</b> जब बल सतह के समानांतर लगाया जाता है और वस्तु का आकार बदलता है।</li>
+ </ol>
+
+ <div class="example"><b>उदाहरण:</b> किसी तार को दोनों सिरों से खींचने पर उसमें Tensile Stress उत्पन्न होता है।</div>
+</section>
+
+<section id="strain">
+ <div class="module-title">5. Strain – विकृति</div>
+ <p>बाहरी बल लगाने के कारण किसी वस्तु के आकार या माप में होने वाले परिवर्तन और उसके प्रारंभिक माप के अनुपात को <b>Strain (विकृति)</b> कहते हैं।</p>
+
+ <div class="formula">
+  <b>Longitudinal Strain:</b>
+  <div class="math">Strain = Change in Length / Original Length</div>
+  <div class="math">ε = ΔL / L</div>
+  जहाँ ΔL = लंबाई में परिवर्तन और L = प्रारंभिक लंबाई।
+ </div>
+
+ <div class="topic-title">Strain के प्रकार</div>
+ <ol>
+  <li><b>Longitudinal Strain:</b> लंबाई में परिवर्तन और प्रारंभिक लंबाई का अनुपात।</li>
+  <li><b>Volumetric Strain:</b> आयतन में परिवर्तन और प्रारंभिक आयतन का अनुपात।
+   <div class="math">Volumetric Strain = ΔV / V</div>
+  </li>
+  <li><b>Shearing Strain:</b> अपरूपण के कारण कोणीय परिवर्तन। छोटे कोण के लिए इसे θ (रेडियन में) से व्यक्त करते हैं।
+   <div class="math">Shearing Strain ≈ tan θ ≈ θ</div>
+  </li>
+ </ol>
+
+ <div class="important"><b>महत्वपूर्ण:</b> Strain दो समान प्रकार की राशियों का अनुपात है, इसलिए इसकी कोई इकाई नहीं होती। यह विमाहीन (Dimensionless) राशि है।</div>
+</section>
+
+<section id="hooke">
+ <div class="module-title">6. Hooke's Law – हुक का नियम</div>
+ <p>वैज्ञानिक Robert Hooke ने प्रत्यास्थता के संबंध में एक महत्वपूर्ण नियम दिया। इस नियम के अनुसार, <b>प्रत्यास्थता सीमा के भीतर किसी पदार्थ में उत्पन्न Stress, Strain के समानुपाती होता है।</b></p>
+
+ <div class="math">Stress ∝ Strain</div>
+ <div class="math">Stress = E × Strain</div>
+
+ <p>यहाँ E एक समानुपातिक नियतांक है, जिसे संबंधित स्थिति में Elastic Modulus (प्रत्यास्थता गुणांक) कहते हैं।</p>
+
+ <div class="example"><b>आसान उदाहरण:</b> स्प्रिंग को थोड़ा खींचने पर खिंचाव बढ़ता है। यदि स्प्रिंग अपनी प्रत्यास्थ सीमा के अंदर है, तो लगाया गया बल और बढ़ाव एक-दूसरे के समानुपाती होते हैं।</div>
+
+ <div class="warning"><b>सीमा:</b> Hooke's Law हर परिस्थिति में लागू नहीं होता। यह केवल उस सीमा तक सही है जहाँ Stress और Strain का संबंध रैखिक (Linear) रहता है।</div>
+</section>
+
+<section id="curve">
+ <div class="module-title">7. Stress-Strain Curve – प्रतिबल-विकृति वक्र</div>
+ <p>जब किसी तार या छड़ पर धीरे-धीरे बढ़ता हुआ बल लगाया जाता है और प्रत्येक अवस्था में Stress तथा Strain मापा जाता है, तो इनके बीच ग्राफ बनाया जा सकता है। इसे Stress-Strain Curve कहते हैं।</p>
+
+ <div class="note">
+  <b>ग्राफ को कैसे समझें?</b><br>
+  - X-अक्ष पर Strain लिया जाता है।<br>
+  - Y-अक्ष पर Stress लिया जाता है।<br>
+  - शुरुआती सीधा भाग बताता है कि Stress और Strain समानुपाती हैं।
+ </div>
+
+ <div class="topic-title">वक्र के महत्वपूर्ण क्षेत्र और बिंदु</div>
+ <ol>
+  <li><b>Proportional Limit (समानुपातिक सीमा):</b> वह सीमा जहाँ तक Stress और Strain में सीधा समानुपाती संबंध रहता है।</li>
+  <li><b>Elastic Limit (प्रत्यास्थ सीमा):</b> वह अधिकतम सीमा जिसके अंदर बल हटाने पर वस्तु अपनी मूल अवस्था में लौट सकती है।</li>
+  <li><b>Yield Point (पराभव बिंदु):</b> इस क्षेत्र में Strain में काफी वृद्धि हो सकती है, जबकि Stress में बहुत कम वृद्धि होती है।</li>
+  <li><b>Ultimate Tensile Strength:</b> पदार्थ द्वारा सहन किया गया अधिकतम Tensile Stress।</li>
+  <li><b>Breaking Point (टूटने का बिंदु):</b> वह अवस्था जहाँ पदार्थ टूट जाता है।</li>
+ </ol>
+
+ <div class="important"><b>याद रखें:</b> Proportional Limit और Elastic Limit एक ही चीज नहीं हैं। समानुपातिक संबंध समाप्त होने के बाद भी कुछ पदार्थ थोड़ी सीमा तक प्रत्यास्थ व्यवहार कर सकते हैं।</div>
+
+ <div class="topic-title">Ductile और Brittle पदार्थ</div>
+ <p><b>Ductile पदार्थ (तन्य पदार्थ):</b> ऐसे पदार्थ जिनमें टूटने से पहले काफी Plastic Deformation हो सकता है। उदाहरण – तांबा, एल्युमिनियम और हल्का इस्पात।</p>
+ <p><b>Brittle पदार्थ (भंगुर पदार्थ):</b> ऐसे पदार्थ जो बहुत कम Plastic Deformation के बाद टूट सकते हैं। उदाहरण – काँच और कुछ प्रकार के सिरेमिक।</p>
+</section>
+
+<section id="young">
+ <div class="module-title">8. Young's Modulus – यंग प्रत्यास्थता गुणांक</div>
+ <p>जब किसी तार या छड़ को उसकी लंबाई की दिशा में खींचा या दबाया जाता है, तब Longitudinal Stress और Longitudinal Strain के अनुपात को <b>Young's Modulus (यंग गुणांक)</b> कहते हैं।</p>
+
+ <div class="math">Y = Longitudinal Stress / Longitudinal Strain</div>
+ <div class="math">Y = (F/A) / (ΔL/L)</div>
+ <div class="formula">
+  <b>अंतिम सूत्र:</b>
+  <div class="math">Y = FL / (A × ΔL)</div>
+  <p>F = लगाया गया बल, L = मूल लंबाई, A = अनुप्रस्थ काट का क्षेत्रफल, ΔL = लंबाई में परिवर्तन।</p>
+ </div>
+
+ <div class="topic-title">Young's Modulus का अर्थ</div>
+ <p>किसी पदार्थ का Young's Modulus जितना अधिक होगा, समान Stress के लिए उसकी Longitudinal Strain उतनी ही कम होगी। सरल भाषा में, अधिक Young's Modulus वाला पदार्थ लंबाई में विरूपण का अधिक विरोध करता है।</p>
+
+ <div class="example"><b>उदाहरण:</b> सामान्य परिस्थितियों में इस्पात का Young's Modulus रबर से बहुत अधिक होता है। इसलिए समान Stress पर इस्पात में रबर की तुलना में बहुत कम लंबाई-विकृति होती है।</div>
+
+ <div class="note"><b>SI Unit:</b> N/m² या Pascal (Pa)। Young's Modulus की विमा Stress के समान होती है।</div>
+</section>
+
+<section id="bulk">
+ <div class="module-title">9. Bulk Modulus – आयतन प्रत्यास्थता गुणांक</div>
+ <p>जब किसी वस्तु पर सभी दिशाओं से समान दबाव लगाया जाता है, तो उसके आयतन में परिवर्तन हो सकता है। Bulk Stress और Volumetric Strain के अनुपात को <b>Bulk Modulus</b> कहते हैं।</p>
+
+ <div class="math">K = - Pressure Change / Volumetric Strain</div>
+ <div class="math">K = - ΔP / (ΔV/V)</div>
+ <div class="formula">
+  <b>सूत्र:</b>
+  <div class="math">K = - VΔP / ΔV</div>
+  <p>V = प्रारंभिक आयतन, ΔP = दाब में परिवर्तन, ΔV = आयतन में परिवर्तन।</p>
+ </div>
+
+ <p>सूत्र में ऋणात्मक चिह्न इसलिए आता है क्योंकि दबाव बढ़ने पर सामान्यतः वस्तु का आयतन घटता है। यानी ΔP और ΔV के चिह्न विपरीत होते हैं।</p>
+
+ <div class="topic-title">Compressibility – संपीड्यता</div>
+ <p>किसी पदार्थ के Bulk Modulus के व्युत्क्रम को Compressibility कहते हैं। यह बताती है कि दबाव बदलने पर पदार्थ का आयतन कितना आसानी से बदल सकता है।</p>
+ <div class="math">Compressibility = 1/K</div>
+ <div class="note">Bulk Modulus अधिक होने का अर्थ है कि पदार्थ को दबाकर उसका आयतन बदलना अपेक्षाकृत कठिन है।</div>
+</section>
+
+<section id="shear">
+ <div class="module-title">10. Shear Modulus – अपरूपण गुणांक</div>
+ <p>जब किसी ठोस वस्तु की सतह पर समानांतर बल लगाया जाता है, तो उसका आकार बदल सकता है। Shearing Stress और Shearing Strain के अनुपात को <b>Shear Modulus (अपरूपण गुणांक)</b> कहते हैं। इसे Rigidity Modulus भी कहते हैं।</p>
+
+ <div class="math">G = Shearing Stress / Shearing Strain</div>
+ <div class="math">G = (F/A) / θ</div>
+ <div class="formula">
+  जहाँ F = समानांतर बल, A = सतह का क्षेत्रफल और θ = छोटे कोणीय परिवर्तन (रेडियन में)।<br>
+  <b>SI Unit:</b> Pascal (Pa)।
+ </div>
+
+ <div class="example"><b>उदाहरण:</b> किसी रबर के ब्लॉक की ऊपरी सतह को एक ओर खिसकाने वाला बल लगाने पर उसका आकार बदलता है। यह Shearing Deformation है।</div>
+
+ <div class="important"><b>ध्यान दें:</b> आदर्श द्रव स्थिर अवस्था में Shear Stress को बनाए नहीं रख सकता, जबकि ठोस पदार्थ अपरूपण बल का विरोध कर सकते हैं।</div>
+</section>
+
+<section id="poisson">
+ <div class="module-title">11. Poisson's Ratio – पॉइसन अनुपात</div>
+ <p>जब किसी तार को लंबाई की दिशा में खींचा जाता है, तो उसकी लंबाई बढ़ती है और सामान्यतः उसका व्यास घटता है। अनुदैर्ध्य विकृति के साथ अनुप्रस्थ विकृति भी उत्पन्न होती है।</p>
+
+ <p>अनुप्रस्थ विकृति और अनुदैर्ध्य विकृति के अनुपात के ऋणात्मक मान को Poisson's Ratio कहते हैं।</p>
+
+ <div class="math">ν = - (Lateral Strain / Longitudinal Strain)</div>
+ <div class="formula">
+  <p>ν = - (Δd/d) / (ΔL/L)</p>
+  <p>यहाँ d = प्रारंभिक व्यास और Δd = व्यास में परिवर्तन।</p>
+ </div>
+
+ <p>ऋणात्मक चिह्न इसलिए लगाया जाता है क्योंकि खींचने पर लंबाई बढ़ती है, जबकि सामान्यतः व्यास घटता है।</p>
+
+ <div class="note"><b>महत्वपूर्ण:</b> Poisson's Ratio विमाहीन है, क्योंकि यह दो Strain का अनुपात है।</div>
+</section>
+
+<section id="energy">
+ <div class="module-title">12. Elastic Potential Energy – प्रत्यास्थ स्थितिज ऊर्जा</div>
+ <p>जब किसी प्रत्यास्थ वस्तु, जैसे स्प्रिंग या तार, को खींचा या दबाया जाता है, तो उसमें ऊर्जा संचित हो जाती है। बल हटाने पर यह ऊर्जा वापस प्राप्त हो सकती है। इस संचित ऊर्जा को Elastic Potential Energy कहते हैं।</p>
+
+ <div class="topic-title">स्प्रिंग में संचित ऊर्जा</div>
+ <p>यदि स्प्रिंग को उसकी संतुलन स्थिति से x दूरी तक खींचा जाए और Hooke's Law लागू हो, तो स्प्रिंग का बल F = kx होता है। यहाँ k स्प्रिंग नियतांक है।</p>
+
+ <p>बल शून्य से kx तक बढ़ता है। इसलिए किया गया कार्य बल-विस्थापन ग्राफ के नीचे के त्रिभुज के क्षेत्रफल के बराबर होगा।</p>
+
+ <div class="math">U = 1/2 × (kx) × x</div>
+ <div class="formula">
+  <b>स्प्रिंग की स्थितिज ऊर्जा:</b>
+  <div class="math">U = 1/2 kx²</div>
+  k = Spring Constant और x = स्प्रिंग का बढ़ाव या संपीड़न।
+ </div>
+
+ <div class="topic-title">ठोस में संचित ऊर्जा</div>
+ <p>प्रत्यास्थ सीमा के भीतर प्रति इकाई आयतन संचित ऊर्जा (Energy Density) का सूत्र है:</p>
+ <div class="math">Energy Density = 1/2 × Stress × Strain</div>
+ <div class="math">u = 1/2 σε</div>
+
+ <div class="important">यह ऊर्जा-संबंध तब लागू होता है जब पदार्थ का Stress-Strain संबंध रैखिक हो और Hooke's Law मान्य हो।</div>
+</section>
+
+<section id="applications">
+ <div class="module-title">13. Applications – दैनिक जीवन में उपयोग</div>
+ <ol>
+  <li><b>इमारतों का निर्माण:</b> इंजीनियर निर्माण सामग्री के प्रत्यास्थ गुणों का ध्यान रखते हैं ताकि भवन सुरक्षित भार सह सके।</li>
+  <li><b>पुलों का निर्माण:</b> पुलों में प्रयुक्त सामग्री का Stress और Strain सहने का व्यवहार महत्वपूर्ण होता है।</li>
+  <li><b>क्रेन और तार:</b> भारी वस्तुओं को उठाने वाले तारों के लिए पर्याप्त मजबूती और उपयुक्त प्रत्यास्थ गुण आवश्यक हैं।</li>
+  <li><b>स्प्रिंग:</b> मशीनों, खिलौनों और विभिन्न उपकरणों में स्प्रिंग का उपयोग होता है।</li>
+  <li><b>वाहनों के सस्पेंशन:</b> स्प्रिंग और अन्य प्रत्यास्थ भाग झटकों को कम करने में सहायता करते हैं।</li>
+ </ol>
+ <div class="note">इंजीनियरिंग में केवल अधिक कठोरता ही पर्याप्त नहीं होती। सामग्री की मजबूती, प्रत्यास्थ सीमा, थकान और सुरक्षा गुणांक भी महत्वपूर्ण होते हैं।</div>
+</section>
+
+<section id="numericals">
+ <div class="module-title">14. Solved Numericals – हल किए हुए प्रश्न</div>
+
+ <div class="topic-title">Numerical 1: Stress ज्ञात कीजिए</div>
+ <p>एक तार पर 100 N बल लगाया गया। उसका अनुप्रस्थ काट क्षेत्रफल 2 × 10⁻⁴ m² है। Stress ज्ञात कीजिए।</p>
+ <div class="example">
+  <b>दिया है:</b><br>
+  F = 100 N<br>
+  A = 2 × 10⁻⁴ m²<br><br>
+  <b>सूत्र:</b> Stress = F/A<br>
+  = 100 / (2 × 10⁻⁴)<br>
+  = 5 × 10⁵ N/m²<br><br>
+  <b>उत्तर:</b> 5 × 10⁵ Pa
+ </div>
+
+ <div class="topic-title">Numerical 2: Longitudinal Strain</div>
+ <p>एक तार की मूल लंबाई 2 m है। खींचने पर उसकी लंबाई 2.001 m हो जाती है। Strain ज्ञात कीजिए।</p>
+ <div class="example">
+  <b>दिया है:</b><br>
+  L = 2 m<br>
+  ΔL = 2.001 - 2 = 0.001 m<br><br>
+  <b>सूत्र:</b> Strain = ΔL/L<br>
+  = 0.001/2<br>
+  = 0.0005<br><br>
+  <b>उत्तर:</b> 5 × 10⁻⁴ (कोई इकाई नहीं)
+ </div>
+
+ <div class="topic-title">Numerical 3: Young's Modulus</div>
+ <p>एक तार की लंबाई 2 m, क्षेत्रफल 1 × 10⁻⁶ m² है। उस पर 100 N बल लगाने से लंबाई में 1 mm वृद्धि होती है। Young's Modulus ज्ञात कीजिए।</p>
+ <div class="example">
+  <b>दिया है:</b><br>
+  L = 2 m, F = 100 N<br>
+  A = 1 × 10⁻⁶ m²<br>
+  ΔL = 1 mm = 0.001 m<br><br>
+  <b>सूत्र:</b> Y = FL/(A × ΔL)<br>
+  = (100 × 2)/(1 × 10⁻⁶ × 0.001)<br>
+  = 200/(10⁻⁹)<br>
+  = 2 × 10¹¹ Pa<br><br>
+  <b>उत्तर:</b> 2 × 10¹¹ Pa
+ </div>
+
+ <div class="topic-title">Numerical 4: Spring Energy</div>
+ <p>एक स्प्रिंग का Spring Constant 200 N/m है। उसे 0.1 m खींचा जाता है। संचित ऊर्जा ज्ञात कीजिए।</p>
+ <div class="example">
+  <b>दिया है:</b> k = 200 N/m, x = 0.1 m<br>
+  <b>सूत्र:</b> U = 1/2 kx²<br>
+  = 1/2 × 200 × (0.1)²<br>
+  = 100 × 0.01<br>
+  = 1 J<br>
+  <b>उत्तर:</b> 1 Joule
+ </div>
+</section>
+
+<section id="revision">
+ <div class="module-title">15. Quick Revision – महत्वपूर्ण सूत्र</div>
+ <table>
+ <tr><th>राशि</th><th>सूत्र</th><th>SI Unit</th></tr>
+ <tr><td>Stress</td><td>σ = F/A</td><td>Pa</td></tr>
+ <tr><td>Longitudinal Strain</td><td>ε = ΔL/L</td><td>कोई इकाई नहीं</td></tr>
+ <tr><td>Volumetric Strain</td><td>ΔV/V</td><td>कोई इकाई नहीं</td></tr>
+ <tr><td>Young's Modulus</td><td>Y = FL/(AΔL)</td><td>Pa</td></tr>
+ <tr><td>Bulk Modulus</td><td>K = -VΔP/ΔV</td><td>Pa</td></tr>
+ <tr><td>Shear Modulus</td><td>G = Shear Stress/Shear Strain</td><td>Pa</td></tr>
+ <tr><td>Poisson's Ratio</td><td>ν = - Lateral Strain/Longitudinal Strain</td><td>कोई इकाई नहीं</td></tr>
+ <tr><td>Spring Energy</td><td>U = 1/2 kx²</td><td>J</td></tr>
+ <tr><td>Energy Density</td><td>u = 1/2 × Stress × Strain</td><td>J/m³</td></tr>
+ </table>
+
+ <div class="important">
+  <b>परीक्षा के लिए याद रखने योग्य बातें:</b>
+  <ul>
+   <li>Stress की SI Unit Pascal है।</li>
+   <li>Strain विमाहीन होता है।</li>
+   <li>Hooke's Law केवल रैखिक प्रत्यास्थ क्षेत्र में लागू होता है।</li>
+   <li>Young's Modulus लंबाई में परिवर्तन से संबंधित है।</li>
+   <li>Bulk Modulus आयतन परिवर्तन से संबंधित है।</li>
+   <li>Shear Modulus आकार में परिवर्तन से संबंधित है।</li>
+   <li>Poisson's Ratio अनुप्रस्थ और अनुदैर्ध्य विकृति से संबंधित है।</li>
+  </ul>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="module-title">16. Chapter 9 – Practice MCQ Quiz</div>
+ <p>नीचे दिए गए 10 प्रश्न हल करें। सही उत्तर चुनने पर विकल्प हरा और गलत उत्तर चुनने पर चुना गया विकल्प लाल दिखाई देगा। हर प्रश्न के बाद Explanation भी मिलेगा।</p>
+
+ <div id="quizArea"></div>
+ <div class="scorebox" id="score">अभी तक कोई प्रश्न हल नहीं किया गया है।</div>
+ <button onclick="restartQuiz()" style="padding:12px 20px;background:#1769aa;color:white;border:0;border-radius:8px;cursor:pointer;font-weight:bold">↻ Restart Quiz</button>
+</section>
+
+<div class="nav-buttons">
+ <a href="physics11chapter8.html">⬅ Previous Chapter</a>
+ <a href="physics11.html">⌂ Home</a>
+ <a href="physics11chapter10.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+ <b>NRT STUDY ZONE</b><br>
+ Learn Today, Lead Tomorrow<br>
+ Class 11 Physics – Chapter 09
+</footer>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+document.querySelectorAll(".nav-topic").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+const questions = [
+ {
+  q:"1. प्रत्यास्थता (Elasticity) का अर्थ क्या है?",
+  options:["वस्तु का टूट जाना","बल हटाने पर मूल अवस्था में लौटने का गुण","वस्तु का रंग बदलना","वस्तु का ताप बढ़ना"],
+  answer:1,
+  exp:"प्रत्यास्थता वह गुण है जिसमें बाहरी बल हटाने पर वस्तु अपनी मूल अवस्था में लौटने का प्रयास करती है।"
+ },
+ {
+  q:"2. Stress की SI Unit क्या है?",
+  options:["Newton","Joule","Pascal","Watt"],
+  answer:2,
+  exp:"Stress = Force/Area, इसलिए इसकी SI Unit N/m² अर्थात Pascal है।"
+ },
+ {
+  q:"3. Strain किस प्रकार की राशि है?",
+  options:["विमाहीन","केवल लंबाई वाली","केवल बल वाली","ऊर्जा वाली"],
+  answer:0,
+  exp:"Strain दो समान प्रकार की राशियों का अनुपात है, इसलिए इसकी कोई इकाई नहीं होती।"
+ },
+ {
+  q:"4. Hooke's Law के अनुसार प्रत्यास्थ सीमा के भीतर:",
+  options:["Stress ∝ Strain","Stress ∝ 1/Strain","Stress = 0","Strain हमेशा शून्य"],
+  answer:0,
+  exp:"Hooke's Law के अनुसार रैखिक प्रत्यास्थ क्षेत्र में Stress, Strain के समानुपाती होता है।"
+ },
+ {
+  q:"5. Young's Modulus किससे संबंधित है?",
+  options:["आयतन में परिवर्तन","लंबाई में परिवर्तन","ताप में परिवर्तन","द्रव्यमान में परिवर्तन"],
+  answer:1,
+  exp:"Young's Modulus, Longitudinal Stress और Longitudinal Strain का अनुपात है।"
+ },
+ {
+  q:"6. Bulk Modulus किस परिवर्तन का अध्ययन करता है?",
+  options:["लंबाई","रंग","आयतन","विद्युत आवेश"],
+  answer:2,
+  exp:"Bulk Modulus दबाव के कारण होने वाले आयतन परिवर्तन से संबंधित है।"
+ },
+ {
+  q:"7. Shear Modulus को अन्य किस नाम से जाना जाता है?",
+  options:["Volume Modulus","Rigidity Modulus","Thermal Modulus","Electric Modulus"],
+  answer:1,
+  exp:"Shear Modulus को Rigidity Modulus भी कहते हैं।"
+ },
+ {
+  q:"8. Poisson's Ratio किसका अनुपात है?",
+  options:["दो बलों का","दो ऊर्जाओं का","अनुप्रस्थ और अनुदैर्ध्य विकृति का","द्रव्यमान और आयतन का"],
+  answer:2,
+  exp:"Poisson's Ratio अनुप्रस्थ Strain और Longitudinal Strain के अनुपात के ऋणात्मक मान से परिभाषित होता है।"
+ },
+ {
+  q:"9. स्प्रिंग में संचित स्थितिज ऊर्जा का सूत्र क्या है?",
+  options:["kx","1/2 kx²","2kx²","k/x"],
+  answer:1,
+  exp:"Hooke's Law मानने पर स्प्रिंग में संचित ऊर्जा U = 1/2 kx² होती है।"
+ },
+ {
+  q:"10. अधिक Young's Modulus सामान्यतः क्या दर्शाता है?",
+  options:["समान Stress पर अधिक Strain","समान Stress पर कम Longitudinal Strain","शून्य Stress","अधिक आयतन"],
+  answer:1,
+  exp:"अधिक Young's Modulus का अर्थ है कि समान Stress पर पदार्थ में कम Longitudinal Strain उत्पन्न होगी।"
+ }
+];
+
+let score=0;
+let attempted=0;
+let locked=[];
+
+function loadQuiz(){
+ const area=document.getElementById("quizArea");
+ area.innerHTML="";
+ questions.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="quiz-question";
+  const heading=document.createElement("h4");
+  heading.textContent=item.q;
+  card.appendChild(heading);
+
+  item.options.forEach((option,i)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=String.fromCharCode(65+i)+". "+option;
+   btn.onclick=()=>checkAnswer(index,i,btn);
+   card.appendChild(btn);
+  });
+
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.id="exp"+index;
+  exp.textContent="Explanation: "+item.exp;
+  card.appendChild(exp);
+  area.appendChild(card);
+ });
+ updateScore();
+}
+
+function checkAnswer(qIndex,selected,button){
+ if(locked[qIndex])return;
+ locked[qIndex]=true;
+ attempted++;
+
+ const card=button.parentElement;
+ const buttons=card.querySelectorAll(".option");
+ const correct=questions[qIndex].answer;
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+ });
+ if(selected===correct){
+  score++;
+ }else{
+  button.classList.add("wrong");
+ }
+ document.getElementById("exp"+qIndex).style.display="block";
+ updateScore();
+}
+
+function updateScore(){
+ const box=document.getElementById("score");
+ box.textContent="Attempted: "+attempted+"/10  |  Correct: "+score+"  |  Score: "+score*10+"/100";
+ if(attempted===10){
+  box.textContent+="  |  Quiz Complete!";
+ }
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+ locked=[];
+ loadQuiz();
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

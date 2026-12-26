@@ -1,0 +1,543 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 - Laws of Motion | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#202b3c;line-height:1.75}
+header{background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);color:white;text-align:center;padding:22px 12px}
+header h1{margin:5px;font-size:25px}
+.topbar{position:sticky;top:0;z-index:1000;background:#102a71;padding:10px 14px;display:flex;align-items:center;gap:12px;color:white}
+.menu-btn{border:0;background:linear-gradient(135deg,#ffb703,#fb5607);color:white;font-size:25px;border-radius:9px;width:44px;height:42px;cursor:pointer}
+.sidebar{position:fixed;z-index:999;top:62px;left:0;width:285px;height:calc(100vh - 62px);overflow-y:auto;background:white;box-shadow:4px 0 15px #0002;padding:14px;transform:translateX(-110%);transition:.3s}
+.sidebar.open{transform:translateX(0)}
+.sidebar h3{text-align:center;color:#102a71}
+.nav-topic{display:block;color:white;text-decoration:none;padding:10px 12px;margin:8px 0;border-radius:9px;font-weight:bold}
+.nav-topic:nth-of-type(1){background:#e63946}
+.nav-topic:nth-of-type(2){background:#457b9d}
+.nav-topic:nth-of-type(3){background:#6a4c93}
+.nav-topic:nth-of-type(4){background:#f77f00}
+.nav-topic:nth-of-type(5){background:#0081a7}
+.nav-topic:nth-of-type(6){background:#2a9d8f}
+.nav-topic:nth-of-type(7){background:#d45087}
+.nav-topic:nth-of-type(8){background:#577590}
+.nav-topic:nth-of-type(9){background:#7b2cbf}
+.nav-topic:nth-of-type(10){background:#bc6c25}
+.nav-topic:nth-of-type(11){background:#386641}
+.nav-topic:nth-of-type(12){background:#264653}
+.nav-topic:nth-of-type(13){background:#d00000}
+.nav-topic:hover{filter:brightness(.88)}
+.container{max-width:1050px;margin:18px auto;padding:0 13px}
+.module-title{background:linear-gradient(100deg,#102a71,#16a6a1);color:white;text-align:center;padding:17px;border-radius:13px;font-size:23px;font-weight:bold}
+.yellow{background:linear-gradient(90deg,#ffb703,#fb8500);color:#222;padding:9px 13px;border-radius:8px;margin-top:22px;font-size:19px}
+.green{background:#d8f3dc;border-left:5px solid #2d9b55;padding:8px 12px;border-radius:6px;margin-top:15px;color:#14532d;font-size:17px}
+.note,.example,.formula,.important,.warning{padding:12px 15px;margin:12px 0;border-radius:9px}
+.note{background:#e8f4ff;border-left:5px solid #168aad}
+.example{background:#fff3cd;border-left:5px solid #f4a261}
+.formula{background:#f0eaff;border-left:5px solid #805ad5}
+.important{background:#e5f7e9;border-left:5px solid #239b56}
+.warning{background:#ffe8e8;border-left:5px solid #e63946}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
+th{background:#dceeff}
+.quiz-question{background:white;border:1px solid #d9e2f0;padding:15px;border-radius:12px;margin:15px 0}
+.quiz-question h3{margin-top:0;color:#173b76}
+.quiz-option{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:15px}
+.quiz-option.correct{background:#c8f7d2;border:2px solid #16803b;color:#14532d}
+.quiz-option.wrong{background:#ffd6d6;border:2px solid #d62828;color:#8b1111}
+.quiz-option:disabled{cursor:not-allowed;opacity:1}
+.explanation{font-weight:bold;margin-top:8px}
+.quiz-result{display:none;background:#e0f2fe;border:2px solid #168aad;padding:16px;border-radius:10px;text-align:center;font-size:19px;font-weight:bold;margin:20px 0}
+.quiz-btn{background:linear-gradient(90deg,#6a4c93,#4361ee);color:white;border:0;border-radius:9px;padding:11px 18px;cursor:pointer;font-weight:bold}
+.chapter-navigation{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{text-decoration:none;color:white;padding:12px 17px;border-radius:9px;font-weight:bold}
+.prev{background:linear-gradient(90deg,#64748b,#475569)}
+.home{background:linear-gradient(90deg,#7b2cbf,#4361ee)}
+.next{background:linear-gradient(90deg,#11998e,#38b000)}
+footer{background:#102a71;color:white;text-align:center;padding:17px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:20px}.module-title{font-size:19px}.sidebar{width:82%}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NRT STUDY ZONE</h1>
+<p>Learn Today, Lead Tomorrow</p>
+<h2>Class 11 Physics – Complete Self Study Notes</h2>
+<p>कक्षा 11 भौतिक विज्ञान | Hindi + English</p>
+</header>
+
+<div class="topbar">
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
+<strong>Chapter 05 – Laws of Motion</strong>
+</div>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter Navigation</h3>
+<a class="nav-topic" href="#intro">01. परिचय</a>
+<a class="nav-topic" href="#force">02. बल की अवधारणा</a>
+<a class="nav-topic" href="#inertia">03. जड़त्व</a>
+<a class="nav-topic" href="#first">04. न्यूटन का प्रथम नियम</a>
+<a class="nav-topic" href="#momentum">05. संवेग</a>
+<a class="nav-topic" href="#second">06. न्यूटन का द्वितीय नियम</a>
+<a class="nav-topic" href="#third">07. न्यूटन का तृतीय नियम</a>
+<a class="nav-topic" href="#impulse">08. आवेग</a>
+<a class="nav-topic" href="#conservation">09. संवेग संरक्षण</a>
+<a class="nav-topic" href="#friction">10. घर्षण बल</a>
+<a class="nav-topic" href="#circular">11. वृत्तीय गति में बल</a>
+<a class="nav-topic" href="#numerical">12. हल किए उदाहरण</a>
+<a class="nav-topic" href="#summary">13. अध्याय सारांश</a>
+<a class="nav-topic" href="#quiz">14. 10 MCQ Quiz</a>
+</nav>
+
+<main class="container">
+
+<div class="module-title">
+Chapter 05: Laws of Motion<br>
+गति के नियम
+</div>
+
+<section id="intro">
+<h2 class="yellow">1. परिचय (Introduction)</h2>
+<p>हमारे आसपास अनेक वस्तुएँ गति करती हैं। कोई वस्तु क्यों चलती है? कोई वस्तु क्यों रुकती है? किसी वस्तु की गति की दिशा क्यों बदलती है? इन प्रश्नों के उत्तर बल और गति के नियमों से मिलते हैं।</p>
+<p>वैज्ञानिक सर आइजैक न्यूटन ने गति को समझाने के लिए तीन महत्वपूर्ण नियम दिए। इन्हें न्यूटन के गति के नियम कहा जाता है।</p>
+<div class="important"><b>इस अध्याय का उद्देश्य:</b> बल, जड़त्व, संवेग, न्यूटन के तीन नियम, आवेग, संवेग संरक्षण और घर्षण को समझना।</div>
+</section>
+
+<section id="force">
+<h2 class="yellow">2. बल की अवधारणा (Concept of Force)</h2>
+<h3 class="green">2.1 बल क्या है?</h3>
+<p>बल (Force) वह बाहरी प्रभाव है जो किसी वस्तु की विराम अवस्था या गति की अवस्था में परिवर्तन कर सकता है अथवा वस्तु के आकार में परिवर्तन कर सकता है।</p>
+<div class="example"><b>उदाहरण:</b> फुटबॉल को पैर से मारने पर वह गति करने लगती है। दरवाजे को धक्का देने पर वह खुल सकता है। ये बल के प्रभाव हैं।</div>
+
+<h3 class="green">2.2 बल के प्रभाव</h3>
+<ul>
+<li>स्थिर वस्तु को गति में ला सकता है।</li>
+<li>गतिशील वस्तु की चाल बदल सकता है।</li>
+<li>वस्तु की गति की दिशा बदल सकता है।</li>
+<li>वस्तु के आकार या आकृति में परिवर्तन कर सकता है।</li>
+</ul>
+
+<h3 class="green">2.3 बल एक सदिश राशि है</h3>
+<p>बल में परिमाण और दिशा दोनों होते हैं। इसलिए बल एक सदिश राशि है।</p>
+
+<h3 class="green">2.4 बल का SI मात्रक</h3>
+<div class="formula"><b>SI मात्रक = न्यूटन (N)</b></div>
+<p>एक न्यूटन वह बल है जो 1 kg द्रव्यमान की वस्तु में 1 m/s² का त्वरण उत्पन्न करता है।</p>
+<div class="formula"><b>1 N = 1 kg m/s²</b></div>
+</section>
+
+<section id="inertia">
+<h2 class="yellow">3. जड़त्व (Inertia)</h2>
+<h3 class="green">3.1 जड़त्व की परिभाषा</h3>
+<p>किसी वस्तु का वह गुण जिसके कारण वह अपनी विराम अवस्था या एकसमान सरल रेखीय गति की अवस्था में परिवर्तन का विरोध करती है, जड़त्व कहलाता है।</p>
+<div class="example"><b>उदाहरण 1:</b> बस अचानक चलने पर यात्री पीछे की ओर झुकते हैं, क्योंकि उनका शरीर विराम अवस्था बनाए रखना चाहता है।</div>
+<div class="example"><b>उदाहरण 2:</b> चलती बस अचानक रुकती है, तो यात्री आगे की ओर झुकते हैं, क्योंकि उनका शरीर गति की अवस्था बनाए रखना चाहता है।</div>
+
+<h3 class="green">3.2 जड़त्व के प्रकार</h3>
+<p><b>1. विराम का जड़त्व (Inertia of Rest):</b> वस्तु अपनी विराम अवस्था में बने रहना चाहती है।</p>
+<p><b>2. गति का जड़त्व (Inertia of Motion):</b> वस्तु अपनी एकसमान गति की अवस्था बनाए रखना चाहती है।</p>
+<p><b>3. दिशा का जड़त्व (Inertia of Direction):</b> वस्तु अपनी गति की दिशा में परिवर्तन का विरोध करती है।</p>
+
+<h3 class="green">3.3 द्रव्यमान और जड़त्व</h3>
+<p>किसी वस्तु का द्रव्यमान उसके जड़त्व का माप होता है। अधिक द्रव्यमान वाली वस्तु में जड़त्व अधिक होता है।</p>
+<div class="important">इसी कारण भारी वस्तु की गति बदलने के लिए हल्की वस्तु की तुलना में अधिक बल की आवश्यकता होती है।</div>
+</section>
+
+<section id="first">
+<h2 class="yellow">4. न्यूटन का प्रथम गति नियम (Newton's First Law)</h2>
+<h3 class="green">4.1 नियम का कथन</h3>
+<p>यदि कोई वस्तु विराम अवस्था में है, तो वह विराम अवस्था में ही रहेगी और यदि वह एकसमान वेग से सरल रेखा में गति कर रही है, तो उसी प्रकार गति करती रहेगी, जब तक उस पर कोई बाहरी असंतुलित बल कार्य न करे।</p>
+<div class="important"><b>इसे जड़त्व का नियम (Law of Inertia) भी कहते हैं।</b></div>
+
+<h3 class="green">4.2 उदाहरण</h3>
+<ul>
+<li>मेज पर रखी पुस्तक तब तक स्थिर रहती है, जब तक उस पर बाहरी असंतुलित बल न लगाया जाए।</li>
+<li>चलती गेंद घर्षण के कारण धीरे-धीरे रुक जाती है।</li>
+<li>बस के अचानक चलने पर यात्री पीछे की ओर झुकते हैं।</li>
+</ul>
+
+<h3 class="green">4.3 संतुलित और असंतुलित बल</h3>
+<p><b>संतुलित बल (Balanced Forces):</b> जब किसी वस्तु पर लगने वाले सभी बलों का परिणामी शून्य हो, तो बल संतुलित कहलाते हैं।</p>
+<p><b>असंतुलित बल (Unbalanced Forces):</b> जब बलों का परिणामी शून्य न हो, तो बल असंतुलित कहलाते हैं।</p>
+<div class="formula"><b>संतुलन की स्थिति: ΣF = 0</b></div>
+</section>
+
+<section id="momentum">
+<h2 class="yellow">5. संवेग (Momentum)</h2>
+<h3 class="green">5.1 संवेग की परिभाषा</h3>
+<p>किसी वस्तु के द्रव्यमान और वेग के गुणनफल को उसका रेखीय संवेग कहते हैं। इसे p से दर्शाते हैं।</p>
+<div class="formula"><b>p = mv</b><br>p = संवेग, m = द्रव्यमान, v = वेग</div>
+
+<h3 class="green">5.2 संवेग का SI मात्रक</h3>
+<div class="formula"><b>kg m/s</b></div>
+<p>संवेग एक सदिश राशि है। इसकी दिशा वस्तु के वेग की दिशा में होती है।</p>
+
+<h3 class="green">5.3 संवेग का महत्व</h3>
+<p>समान वेग से चल रही भारी वस्तु का संवेग हल्की वस्तु की तुलना में अधिक होता है। इसी प्रकार समान द्रव्यमान की दो वस्तुओं में अधिक वेग वाली वस्तु का संवेग अधिक होगा।</p>
+<div class="example"><b>उदाहरण:</b> 2 kg द्रव्यमान की वस्तु 3 m/s से चल रही है।<br>p = mv = 2 × 3<br><b>उत्तर: 6 kg m/s</b></div>
+</section>
+
+<section id="second">
+<h2 class="yellow">6. न्यूटन का द्वितीय गति नियम (Newton's Second Law)</h2>
+<h3 class="green">6.1 नियम का कथन</h3>
+<p>किसी वस्तु के संवेग में परिवर्तन की दर उस पर लगाए गए परिणामी बाहरी बल के समानुपाती होती है तथा संवेग में परिवर्तन बल की दिशा में होता है।</p>
+
+<h3 class="green">6.2 गणितीय रूप</h3>
+<p>यदि वस्तु का प्रारंभिक संवेग p₁ और अंतिम संवेग p₂ है, तो:</p>
+<div class="formula"><b>F ∝ Δp / Δt</b></div>
+<p>SI पद्धति में समानुपाती स्थिरांक 1 होता है:</p>
+<div class="formula"><b>F = Δp / Δt</b></div>
+<p>यदि द्रव्यमान स्थिर हो, तो p = mv के आधार पर:</p>
+<div class="formula"><b>F = ma</b></div>
+<p>यहाँ F = परिणामी बल, m = द्रव्यमान और a = त्वरण।</p>
+
+<h3 class="green">6.3 बल, द्रव्यमान और त्वरण का संबंध</h3>
+<ul>
+<li>द्रव्यमान स्थिर हो तो बल बढ़ाने पर त्वरण बढ़ता है।</li>
+<li>बल स्थिर हो तो द्रव्यमान बढ़ाने पर त्वरण घटता है।</li>
+<li>त्वरण की दिशा परिणामी बल की दिशा में होती है।</li>
+</ul>
+
+<h3 class="green">6.4 न्यूटन (Newton)</h3>
+<div class="formula"><b>1 N = 1 kg × 1 m/s²</b></div>
+<p>अर्थात 1 kg वस्तु में 1 m/s² त्वरण उत्पन्न करने के लिए 1 N परिणामी बल चाहिए।</p>
+</section>
+
+<section id="third">
+<h2 class="yellow">7. न्यूटन का तृतीय गति नियम (Newton's Third Law)</h2>
+<h3 class="green">7.1 नियम का कथन</h3>
+<p>प्रत्येक क्रिया के बराबर और विपरीत दिशा में प्रतिक्रिया होती है।</p>
+<div class="formula"><b>F₁₂ = −F₂₁</b></div>
+
+<h3 class="green">7.2 क्रिया और प्रतिक्रिया की विशेषताएँ</h3>
+<ul>
+<li>क्रिया और प्रतिक्रिया का परिमाण बराबर होता है।</li>
+<li>उनकी दिशाएँ विपरीत होती हैं।</li>
+<li>वे अलग-अलग वस्तुओं पर कार्य करती हैं।</li>
+<li>वे एक ही समय पर उत्पन्न होती हैं।</li>
+</ul>
+
+<h3 class="green">7.3 उदाहरण</h3>
+<div class="example"><b>चलना:</b> हम जमीन को पीछे की ओर धकेलते हैं। जमीन हमें आगे की ओर घर्षण बल देती है।</div>
+<div class="example"><b>तैरना:</b> तैराक पानी को पीछे धकेलता है और पानी तैराक को आगे की ओर धकेलता है।</div>
+<div class="example"><b>बंदूक का प्रतिक्षेप:</b> गोली आगे की ओर गति करती है और बंदूक पीछे की ओर प्रतिक्षेप करती है।</div>
+
+<div class="warning">क्रिया और प्रतिक्रिया एक ही वस्तु पर नहीं लगतीं। इसलिए वे एक-दूसरे को निरस्त नहीं करतीं।</div>
+</section>
+
+<section id="impulse">
+<h2 class="yellow">8. आवेग (Impulse)</h2>
+<h3 class="green">8.1 आवेग की परिभाषा</h3>
+<p>किसी वस्तु पर लगाए गए बल और उस बल के कार्य करने के समयांतराल के गुणनफल को आवेग कहते हैं, जब बल स्थिर हो।</p>
+<div class="formula"><b>J = F Δt</b></div>
+
+<h3 class="green">8.2 आवेग और संवेग में संबंध</h3>
+<p>न्यूटन के द्वितीय नियम के अनुसार बल संवेग परिवर्तन की दर है। इसलिए:</p>
+<div class="formula"><b>J = Δp = p₂ − p₁</b></div>
+<p>आवेग वस्तु के संवेग में परिवर्तन के बराबर होता है।</p>
+
+<h3 class="green">8.3 आवेग का SI मात्रक</h3>
+<div class="formula"><b>N s या kg m/s</b></div>
+
+<h3 class="green">8.4 उदाहरण</h3>
+<div class="example">क्रिकेट में खिलाड़ी गेंद पकड़ते समय हाथों को पीछे की ओर ले जाता है। इससे गेंद को रोकने का समय बढ़ जाता है और औसत बल कम हो जाता है।</div>
+</section>
+
+<section id="conservation">
+<h2 class="yellow">9. रेखीय संवेग संरक्षण का नियम (Conservation of Linear Momentum)</h2>
+<h3 class="green">9.1 नियम का कथन</h3>
+<p>यदि किसी निकाय पर कोई बाहरी परिणामी बल कार्य नहीं करता है, तो निकाय का कुल रेखीय संवेग स्थिर रहता है।</p>
+<div class="formula"><b>कुल प्रारंभिक संवेग = कुल अंतिम संवेग</b></div>
+
+<h3 class="green">9.2 दो वस्तुओं के लिए</h3>
+<p>दो वस्तुओं के द्रव्यमान m₁ और m₂ हैं। प्रारंभिक वेग u₁ और u₂ तथा अंतिम वेग v₁ और v₂ हैं।</p>
+<div class="formula"><b>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</b></div>
+
+<h3 class="green">9.3 उदाहरण</h3>
+<div class="example">दो वस्तुएँ टकराती हैं। यदि बाहरी परिणामी बल नगण्य हो, तो टक्कर से पहले दोनों का कुल संवेग टक्कर के बाद के कुल संवेग के बराबर रहेगा।</div>
+<div class="important">संवेग संरक्षण का नियम टक्करों, विस्फोटों और कई प्रकार की यांत्रिक घटनाओं को समझने में उपयोगी है।</div>
+</section>
+
+<section id="friction">
+<h2 class="yellow">10. घर्षण बल (Frictional Force)</h2>
+<h3 class="green">10.1 घर्षण की परिभाषा</h3>
+<p>जब दो सतहें एक-दूसरे के संपर्क में होती हैं और उनके बीच सापेक्ष गति होती है या होने की प्रवृत्ति होती है, तो उनके बीच गति का विरोध करने वाला बल घर्षण कहलाता है।</p>
+<div class="example"><b>उदाहरण:</b> फर्श पर रखे डिब्बे को धक्का देने पर वह घर्षण के कारण गति का विरोध अनुभव करता है।</div>
+
+<h3 class="green">10.2 घर्षण के प्रकार</h3>
+<p><b>1. स्थैतिक घर्षण (Static Friction):</b> जब संपर्क में रखी सतहों के बीच सापेक्ष गति नहीं होती, लेकिन गति होने की प्रवृत्ति होती है, तब स्थैतिक घर्षण कार्य करता है।</p>
+<p><b>2. सीमांत घर्षण (Limiting Friction):</b> स्थैतिक घर्षण का अधिकतम मान, जब वस्तु बस गति शुरू करने वाली होती है।</p>
+<p><b>3. गतिज घर्षण (Kinetic Friction):</b> जब सतहें एक-दूसरे के सापेक्ष गति कर रही होती हैं, तब गतिज घर्षण कार्य करता है।</p>
+
+<h3 class="green">10.3 स्थैतिक घर्षण का सूत्र</h3>
+<div class="formula"><b>fₛ ≤ μₛ N</b></div>
+<p>अधिकतम स्थैतिक घर्षण:</p>
+<div class="formula"><b>fₛ(max) = μₛ N</b></div>
+
+<h3 class="green">10.4 गतिज घर्षण</h3>
+<div class="formula"><b>fₖ = μₖ N</b></div>
+<p>यहाँ μₖ गतिज घर्षण गुणांक और N अभिलंब प्रतिक्रिया है।</p>
+
+<h3 class="green">10.5 घर्षण गुणांक (Coefficient of Friction)</h3>
+<p>घर्षण बल और अभिलंब प्रतिक्रिया के अनुपात को घर्षण गुणांक कहते हैं। यह विमाहीन राशि है।</p>
+<div class="formula"><b>μ = f / N</b></div>
+
+<h3 class="green">10.6 घर्षण के लाभ</h3>
+<ul>
+<li>हम जमीन पर चल पाते हैं।</li>
+<li>वाहनों के टायर सड़क पर पकड़ बनाते हैं।</li>
+<li>ब्रेक लगाने पर वाहन की गति कम होती है।</li>
+<li>पेन या पेंसिल से कागज पर लिखा जा सकता है।</li>
+</ul>
+
+<h3 class="green">10.7 घर्षण की हानियाँ</h3>
+<ul>
+<li>मशीनों के भाग घिसते हैं।</li>
+<li>ऊर्जा का कुछ भाग ऊष्मा में बदलता है।</li>
+<li>मशीनों की कार्यक्षमता कम हो सकती है।</li>
+</ul>
+</section>
+
+<section id="circular">
+<h2 class="yellow">11. वृत्तीय गति में बल (Force in Circular Motion)</h2>
+<h3 class="green">11.1 अभिकेंद्रीय बल (Centripetal Force)</h3>
+<p>जब कोई वस्तु वृत्ताकार पथ पर गति करती है, तो उसकी गति की दिशा बदलने के लिए केंद्र की ओर परिणामी बल आवश्यक होता है। इस बल को अभिकेंद्रीय बल कहते हैं।</p>
+<div class="formula"><b>F = mv²/r</b><br>या <b>F = mrω²</b></div>
+
+<h3 class="green">11.2 अभिकेंद्रीय बल की दिशा</h3>
+<p>अभिकेंद्रीय बल हमेशा वृत्त के केंद्र की ओर होता है। यह कोई अलग प्रकार का मूलभूत बल नहीं है; आवश्यक केंद्राभिमुख परिणामी बल घर्षण, तनाव या गुरुत्वाकर्षण जैसे बलों से मिल सकता है।</p>
+
+<h3 class="green">11.3 उदाहरण</h3>
+<ul>
+<li>धागे से बँधे पत्थर को वृत्त में घुमाने पर धागे का तनाव केंद्र की ओर बल देता है।</li>
+<li>वाहन के मुड़ने पर सड़क और टायर के बीच घर्षण आवश्यक अभिकेंद्रीय बल दे सकता है।</li>
+</ul>
+
+<h3 class="green">11.4 अपकेंद्रीय बल (Centrifugal Force)</h3>
+<p>घूमते हुए संदर्भ तंत्र में बाहर की ओर अनुभव होने वाले आभासी बल को अपकेंद्रीय बल कहते हैं। यह गैर-जड़त्वीय संदर्भ तंत्र में गति का वर्णन करने के लिए उपयोग किया जाता है।</p>
+<div class="warning">जड़त्वीय संदर्भ तंत्र में वास्तविक अभिकेंद्रीय बल केंद्र की ओर होता है। अपकेंद्रीय बल को उसी घूमते संदर्भ तंत्र में आभासी बल के रूप में समझना चाहिए।</div>
+</section>
+
+<section id="numerical">
+<h2 class="yellow">12. हल किए गए संख्यात्मक प्रश्न (Solved Numericals)</h2>
+
+<div class="example"><b>प्रश्न 1:</b> 5 kg द्रव्यमान की वस्तु में 2 m/s² त्वरण उत्पन्न होता है। बल ज्ञात करें।<br>
+दिया: m = 5 kg, a = 2 m/s²<br>
+F = ma = 5 × 2<br><b>उत्तर: 10 N</b></div>
+
+<div class="example"><b>प्रश्न 2:</b> 4 kg की वस्तु 3 m/s के वेग से चल रही है। संवेग ज्ञात करें।<br>
+p = mv = 4 × 3<br><b>उत्तर: 12 kg m/s</b></div>
+
+<div class="example"><b>प्रश्न 3:</b> 10 N बल 2 सेकंड तक कार्य करता है। आवेग ज्ञात करें।<br>
+J = F Δt = 10 × 2<br><b>उत्तर: 20 N s</b></div>
+
+<div class="example"><b>प्रश्न 4:</b> 20 kg वस्तु पर 100 N का क्षैतिज बल लगाया जाता है। घर्षण को नगण्य मानकर त्वरण ज्ञात करें।<br>
+a = F/m = 100/20<br><b>उत्तर: 5 m/s²</b></div>
+
+<div class="example"><b>प्रश्न 5:</b> 2 kg की वस्तु 4 m/s की चाल से 2 m त्रिज्या वाले वृत्त में घूमती है। अभिकेंद्रीय बल ज्ञात करें।<br>
+F = mv²/r = (2 × 16)/2<br><b>उत्तर: 16 N</b></div>
+
+<div class="example"><b>प्रश्न 6:</b> किसी वस्तु का संवेग 10 से 16 kg m/s हो जाता है। संवेग में परिवर्तन ज्ञात करें।<br>
+Δp = p₂ − p₁ = 16 − 10<br><b>उत्तर: 6 kg m/s</b></div>
+</section>
+
+<section id="summary">
+<h2 class="yellow">13. अध्याय का सारांश (Chapter Summary)</h2>
+<ul>
+<li>बल वस्तु की गति या आकार में परिवर्तन कर सकता है।</li>
+<li>जड़त्व वस्तु की अवस्था में परिवर्तन का विरोध करने का गुण है।</li>
+<li>न्यूटन का प्रथम नियम जड़त्व का नियम कहलाता है।</li>
+<li>संवेग = द्रव्यमान × वेग।</li>
+<li>न्यूटन का द्वितीय नियम बल और संवेग परिवर्तन की दर का संबंध बताता है।</li>
+<li>न्यूटन का तृतीय नियम क्रिया और प्रतिक्रिया का नियम है।</li>
+<li>आवेग = बल × समयांतराल = संवेग में परिवर्तन।</li>
+<li>बाहरी परिणामी बल शून्य होने पर कुल संवेग संरक्षित रहता है।</li>
+<li>घर्षण सापेक्ष गति या गति की प्रवृत्ति का विरोध करता है।</li>
+<li>वृत्तीय गति के लिए केंद्र की ओर परिणामी बल आवश्यक होता है।</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2 class="yellow">14. अभ्यास प्रश्न – 10 MCQ Quiz</h2>
+<p>सही विकल्प चुनें। उत्तर देने के बाद सही विकल्प हरा और गलत विकल्प लाल दिखाई देगा।</p>
+<div id="quizProgress" class="note">प्रयास किए गए प्रश्न: 0 / 10</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q1. न्यूटन का प्रथम गति नियम किस नाम से जाना जाता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. संवेग नियम</button>
+<button class="quiz-option" onclick="answer(this,1)">B. जड़त्व का नियम</button>
+<button class="quiz-option" onclick="answer(this,2)">C. ऊर्जा का नियम</button>
+<button class="quiz-option" onclick="answer(this,3)">D. गुरुत्व का नियम</button>
+<div class="explanation" data-explain="प्रथम नियम वस्तु के जड़त्व को बताता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q2. बल का SI मात्रक क्या है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. जूल</button>
+<button class="quiz-option" onclick="answer(this,1)">B. वाट</button>
+<button class="quiz-option" onclick="answer(this,2)">C. न्यूटन</button>
+<button class="quiz-option" onclick="answer(this,3)">D. पास्कल</button>
+<div class="explanation" data-explain="बल का SI मात्रक न्यूटन है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h3>Q3. संवेग का सूत्र क्या है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. p = mv</button>
+<button class="quiz-option" onclick="answer(this,1)">B. p = ma</button>
+<button class="quiz-option" onclick="answer(this,2)">C. p = m/v</button>
+<button class="quiz-option" onclick="answer(this,3)">D. p = F/a</button>
+<div class="explanation" data-explain="संवेग द्रव्यमान और वेग का गुणनफल है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h3>Q4. न्यूटन के द्वितीय नियम का सामान्य रूप किससे संबंधित है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. दूरी</button>
+<button class="quiz-option" onclick="answer(this,1)">B. ऊर्जा</button>
+<button class="quiz-option" onclick="answer(this,2)">C. तापमान</button>
+<button class="quiz-option" onclick="answer(this,3)">D. संवेग परिवर्तन की दर</button>
+<div class="explanation" data-explain="द्वितीय नियम के अनुसार बल संवेग परिवर्तन की दर के समानुपाती है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q5. न्यूटन का तृतीय नियम क्या बताता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. बल शून्य होता है</button>
+<button class="quiz-option" onclick="answer(this,1)">B. प्रत्येक क्रिया की बराबर और विपरीत प्रतिक्रिया होती है</button>
+<button class="quiz-option" onclick="answer(this,2)">C. संवेग हमेशा शून्य होता है</button>
+<button class="quiz-option" onclick="answer(this,3)">D. वस्तु हमेशा विराम में रहती है</button>
+<div class="explanation" data-explain="तृतीय नियम क्रिया और प्रतिक्रिया के बराबर तथा विपरीत होने की बात करता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q6. आवेग का सूत्र क्या है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. F/a</button>
+<button class="quiz-option" onclick="answer(this,1)">B. mv</button>
+<button class="quiz-option" onclick="answer(this,2)">C. F Δt</button>
+<button class="quiz-option" onclick="answer(this,3)">D. m/a</button>
+<div class="explanation" data-explain="स्थिर बल के लिए आवेग बल और समयांतराल का गुणनफल है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h3>Q7. संवेग संरक्षण के लिए बाहरी परिणामी बल कितना होना चाहिए?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. शून्य</button>
+<button class="quiz-option" onclick="answer(this,1)">B. अधिकतम</button>
+<button class="quiz-option" onclick="answer(this,2)">C. ऋणात्मक</button>
+<button class="quiz-option" onclick="answer(this,3)">D. अनंत</button>
+<div class="explanation" data-explain="अलग-थलग निकाय में बाहरी परिणामी बल शून्य होने पर कुल संवेग संरक्षित रहता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h3>Q8. घर्षण बल किसका विरोध करता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. द्रव्यमान</button>
+<button class="quiz-option" onclick="answer(this,1)">B. तापमान</button>
+<button class="quiz-option" onclick="answer(this,2)">C. समय</button>
+<button class="quiz-option" onclick="answer(this,3)">D. सापेक्ष गति या उसकी प्रवृत्ति</button>
+<div class="explanation" data-explain="घर्षण संपर्क सतहों के बीच सापेक्ष गति या उसकी प्रवृत्ति का विरोध करता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h3>Q9. अभिकेंद्रीय बल की दिशा कहाँ होती है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. बाहर की ओर</button>
+<button class="quiz-option" onclick="answer(this,1)">B. वृत्त के केंद्र की ओर</button>
+<button class="quiz-option" onclick="answer(this,2)">C. स्पर्शरेखा की दिशा में</button>
+<button class="quiz-option" onclick="answer(this,3)">D. हमेशा ऊपर</button>
+<div class="explanation" data-explain="अभिकेंद्रीय बल वृत्त के केंद्र की ओर होता है।"></div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h3>Q10. जड़त्व का माप किससे होता है?</h3>
+<button class="quiz-option" onclick="answer(this,0)">A. वेग</button>
+<button class="quiz-option" onclick="answer(this,1)">B. त्वरण</button>
+<button class="quiz-option" onclick="answer(this,2)">C. द्रव्यमान</button>
+<button class="quiz-option" onclick="answer(this,3)">D. समय</button>
+<div class="explanation" data-explain="द्रव्यमान वस्तु के जड़त्व का माप है।"></div>
+</div>
+
+<div id="quizResult" class="quiz-result"></div>
+<button class="quiz-btn" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+<div class="chapter-navigation">
+<a class="prev" href="physics11chapter4.html">⬅ Previous Chapter</a>
+<a class="home" href="physics11.html">⌂ All Chapters</a>
+<a class="next" href="physics11chapter6.html">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Class 11 Physics – Chapter 05</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+document.querySelectorAll(".nav-topic").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+let score=0;
+let attempted=0;
+
+function answer(button,selected){
+ const question=button.closest(".quiz-question");
+ if(question.dataset.done==="yes") return;
+ question.dataset.done="yes";
+
+ const correct=Number(question.dataset.answer);
+ const options=question.querySelectorAll(".quiz-option");
+ const explanation=question.querySelector(".explanation");
+ attempted++;
+
+ options.forEach(function(option,index){
+  option.disabled=true;
+  if(index===correct) option.classList.add("correct");
+ });
+
+ if(selected===correct){
+  score++;
+  explanation.textContent="✓ सही उत्तर! "+explanation.dataset.explain;
+  explanation.style.color="#16803b";
+ }else{
+  button.classList.add("wrong");
+  explanation.textContent="✗ गलत उत्तर। "+explanation.dataset.explain;
+  explanation.style.color="#d62828";
+ }
+
+ document.getElementById("quizProgress").textContent=
+ "प्रयास किए गए प्रश्न: "+attempted+" / 10";
+
+ if(attempted===10){
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  result.textContent="आपका परिणाम: "+score+" / 10 अंक";
+ }
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+ document.querySelectorAll(".quiz-question").forEach(function(question){
+  question.dataset.done="no";
+  question.querySelectorAll(".quiz-option").forEach(function(option){
+   option.disabled=false;
+   option.classList.remove("correct","wrong");
+  });
+  const explanation=question.querySelector(".explanation");
+  explanation.textContent="";
+  explanation.style.color="";
+ });
+ document.getElementById("quizProgress").textContent="प्रयास किए गए प्रश्न: 0 / 10";
+ document.getElementById("quizResult").style.display="none";
+}
+</script>
+</body>
+</html>
+```

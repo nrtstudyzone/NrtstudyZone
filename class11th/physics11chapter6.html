@@ -1,0 +1,992 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6 - Work, Energy and Power | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:#f3f7ff;color:#172033;line-height:1.8;
+}
+.topbar{
+ position:sticky;top:0;z-index:1000;
+ background:linear-gradient(100deg,#102a71,#1769aa,#16a6a1);
+ color:white;padding:13px 16px;
+ display:flex;align-items:center;gap:14px;
+ box-shadow:0 3px 12px #0002;
+}
+.menu-btn{
+ border:0;background:#ffcf33;color:#172033;
+ font-size:25px;font-weight:bold;border-radius:10px;
+ width:43px;height:43px;cursor:pointer;
+}
+.topbar h2{font-size:17px;line-height:1.4}
+.sidebar{
+ position:fixed;top:69px;left:-310px;width:290px;
+ height:calc(100vh - 69px);overflow-y:auto;
+ background:#fff;z-index:999;padding:15px;
+ box-shadow:4px 5px 18px #0002;transition:.3s;
+}
+.sidebar.open{left:0}
+.sidebar h3{
+ background:linear-gradient(90deg,#102a71,#16a6a1);
+ color:white;padding:11px;border-radius:9px;
+ margin-bottom:12px;text-align:center;
+}
+.nav-topic{
+ display:block;text-decoration:none;color:#14213d;
+ padding:10px 12px;margin:8px 0;border-radius:9px;
+ font-weight:bold;border-left:5px solid #1769aa;
+ background:#e8f3ff;transition:.2s;
+}
+.nav-topic:nth-of-type(2){background:#fff0d9;border-color:#ff9800}
+.nav-topic:nth-of-type(3){background:#e4ffe9;border-color:#16a34a}
+.nav-topic:nth-of-type(4){background:#f4e8ff;border-color:#9333ea}
+.nav-topic:nth-of-type(5){background:#ffe8ed;border-color:#e11d48}
+.nav-topic:nth-of-type(6){background:#e0f7fa;border-color:#0891b2}
+.nav-topic:nth-of-type(7){background:#fff7cc;border-color:#eab308}
+.nav-topic:nth-of-type(8){background:#e9e7ff;border-color:#6366f1}
+.nav-topic:nth-of-type(9){background:#ffe9d5;border-color:#ea580c}
+.nav-topic:nth-of-type(10){background:#e2f2e8;border-color:#15803d}
+.nav-topic:nth-of-type(11){background:#fce7f3;border-color:#db2777}
+.nav-topic:nth-of-type(12){background:#e0e7ff;border-color:#4f46e5}
+.nav-topic:hover{transform:translateX(5px);filter:brightness(.97)}
+.container{max-width:1050px;margin:auto;padding:16px}
+.hero{
+ background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+ color:white;padding:25px 17px;border-radius:16px;
+ text-align:center;margin:12px 0 20px;
+ box-shadow:0 5px 15px #1233;
+}
+.hero h1{font-size:25px;margin-bottom:7px}
+.hero p{font-size:15px}
+.section{
+ background:linear-gradient(90deg,#ffb300,#ffdf70);
+ color:#252525;padding:10px 14px;border-radius:9px;
+ margin:25px 0 13px;font-size:19px;font-weight:bold;
+ border-left:6px solid #e07800;
+}
+.topic{
+ background:#d8f6df;color:#14532d;padding:8px 12px;
+ border-radius:8px;margin:17px 0 9px;
+ border-left:5px solid #16a34a;font-size:17px;
+}
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.note,.example,.formula,.important,.warning,.teacher{
+ padding:13px 15px;margin:12px 0;border-radius:10px;
+}
+.note{background:#e8f3ff;border-left:5px solid #1683d8}
+.example{background:#fff2dc;border-left:5px solid #f59e0b}
+.formula{background:#e9e5ff;border-left:5px solid #7654d6}
+.important{background:#e0f7ed;border-left:5px solid #0d9b68}
+.warning{background:#ffe8e8;border-left:5px solid #e53935}
+.teacher{background:#fff7cc;border-left:5px solid #d6a500}
+.formula strong{color:#4525a5}
+.big-formula{
+ text-align:center;font-size:19px;font-weight:bold;
+ color:#4525a5;padding:8px;overflow-wrap:anywhere;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #ccd5e1;padding:9px;text-align:left}
+th{background:#dcecff}
+.quiz-question{
+ background:white;border:1px solid #d9e1ec;
+ border-radius:12px;padding:15px;margin:16px 0;
+ box-shadow:0 2px 7px #0001;
+}
+.quiz-question h4{margin-bottom:10px;color:#102a71}
+.option{
+ display:block;width:100%;text-align:left;padding:10px;
+ margin:7px 0;border:1px solid #cbd5e1;
+ border-radius:8px;background:#f8fafc;cursor:pointer;
+ font-size:15px;
+}
+.option:hover{background:#e8f3ff}
+.option.correct{background:#c8f7d5;border:2px solid #159447;color:#075c2b}
+.option.wrong{background:#ffd7d7;border:2px solid #d62828;color:#8a1010}
+.explanation{display:none;background:#eef6ff;padding:10px;border-radius:8px;margin-top:9px}
+.quiz-result{
+ background:#dff8e7;padding:15px;border-radius:10px;
+ font-weight:bold;text-align:center;display:none;margin:15px 0;
+}
+.quiz-controls{text-align:center;margin:15px 0}
+.action-btn{
+ border:0;border-radius:9px;padding:11px 17px;
+ margin:5px;background:linear-gradient(90deg,#1769aa,#16a6a1);
+ color:white;font-weight:bold;cursor:pointer;
+}
+.chapter-navigation{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:10px;margin:30px 0 20px;
+}
+.chapter-navigation a{
+ text-decoration:none;color:white;font-weight:bold;
+ padding:12px 17px;border-radius:10px;
+ background:linear-gradient(100deg,#102a71,#1685ad);
+ box-shadow:0 3px 8px #0002;
+}
+.chapter-navigation a:nth-child(2){background:linear-gradient(100deg,#e68a00,#ffbd32)}
+.chapter-navigation a:nth-child(3){background:linear-gradient(100deg,#118548,#20b77a)}
+footer{
+ text-align:center;background:#102a71;color:white;
+ padding:18px;border-radius:12px;margin-top:25px;
+}
+@media(max-width:600px){
+ .hero h1{font-size:21px}
+ .section{font-size:17px}
+ .container{padding:11px}
+ table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+ <h2>NRT Study Zone<br>Class 11 Physics – Chapter 06</h2>
+</header>
+
+<nav class="sidebar" id="sidebar">
+ <h3>📚 Chapter Navigation</h3>
+ <a class="nav-topic" href="#intro">01. परिचय</a>
+ <a class="nav-topic" href="#work">02. कार्य (Work)</a>
+ <a class="nav-topic" href="#dot">03. अदिश गुणनफल</a>
+ <a class="nav-topic" href="#variable">04. परिवर्ती बल द्वारा कार्य</a>
+ <a class="nav-topic" href="#energy">05. गतिज ऊर्जा</a>
+ <a class="nav-topic" href="#theorem">06. कार्य-ऊर्जा प्रमेय</a>
+ <a class="nav-topic" href="#power">07. शक्ति (Power)</a>
+ <a class="nav-topic" href="#potential">08. स्थितिज ऊर्जा</a>
+ <a class="nav-topic" href="#conservative">09. संरक्षी एवं असंरक्षी बल</a>
+ <a class="nav-topic" href="#spring">10. स्प्रिंग की स्थितिज ऊर्जा</a>
+ <a class="nav-topic" href="#mechanical">11. यांत्रिक ऊर्जा संरक्षण</a>
+ <a class="nav-topic" href="#collision">12. टक्कर (Collision)</a>
+ <a class="nav-topic" href="#numerical">13. हल किए हुए सवाल</a>
+ <a class="nav-topic" href="#summary">14. त्वरित पुनरावृत्ति</a>
+ <a class="nav-topic" href="#quiz">15. 10 MCQ अभ्यास</a>
+</nav>
+
+<main class="container">
+
+<div class="hero">
+ <h1>Chapter 06: Work, Energy and Power</h1>
+ <p>कार्य, ऊर्जा तथा शक्ति | कार्य को समझो, ऊर्जा को पहचानो और भौतिकी को आसान बनाओ।</p>
+ <p><b>NCERT आधारित Self Study Notes | Hindi + English</b></p>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="section">01. अध्याय का परिचय (Introduction)</div>
+
+<p>बच्चो! आज हम भौतिक विज्ञान के एक बहुत महत्वपूर्ण अध्याय को समझेंगे—कार्य, ऊर्जा तथा शक्ति। इस अध्याय को समझने के लिए सबसे पहले अपने आसपास की चीजों पर ध्यान दीजिए। जब कोई व्यक्ति किसी वस्तु को धक्का देकर आगे बढ़ाता है, जब कोई गेंद ऊपर फेंकी जाती है, या जब कोई मशीन काम करती है, तब भौतिकी के ये सिद्धांत काम करते हैं।</p>
+
+<div class="teacher">
+<b>शिक्षक की तरह समझिए:</b><br>
+मान लीजिए आपने जमीन पर रखी एक किताब को धक्का दिया और किताब अपनी जगह से आगे चली गई। आपने किताब पर बल लगाया और उसका विस्थापन हुआ। भौतिकी में इसे कार्य (Work) कहते हैं। अब वही किताब यदि मेज पर रखी है, तो उसमें गुरुत्वीय स्थितिज ऊर्जा होती है। यदि किताब नीचे गिरती है, तो उसकी स्थितिज ऊर्जा गतिज ऊर्जा में बदलती है।
+</div>
+
+<div class="topic">इस अध्याय में हम क्या सीखेंगे?</div>
+<ul>
+<li>कार्य कब होता है और कब नहीं होता?</li>
+<li>गतिज ऊर्जा तथा स्थितिज ऊर्जा क्या हैं?</li>
+<li>कार्य-ऊर्जा प्रमेय क्या बताता है?</li>
+<li>शक्ति से किसी कार्य की गति कैसे मापते हैं?</li>
+<li>ऊर्जा संरक्षण का नियम क्या है?</li>
+<li>टक्कर में संवेग और ऊर्जा का क्या होता है?</li>
+</ul>
+
+<div class="note"><b>याद रखें:</b> कार्य, ऊर्जा और शक्ति तीन अलग-अलग भौतिक राशियाँ हैं। कार्य और ऊर्जा की SI इकाई जूल (J) तथा शक्ति की SI इकाई वाट (W) है।</div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+<div class="section">02. कार्य (Work)</div>
+
+<div class="topic">कार्य की परिभाषा (Definition of Work)</div>
+<p>जब किसी वस्तु पर बल लगाया जाता है और उस बल के कारण वस्तु में विस्थापन होता है, तब बल द्वारा कार्य किया जाता है।</p>
+<p><b>English:</b> Work is said to be done when a force acting on an object produces displacement.</p>
+
+<div class="example">
+<b>उदाहरण:</b> आपने एक मेज को धक्का दिया और वह आगे खिसक गई। यहाँ बल भी लगाया गया और मेज का विस्थापन भी हुआ, इसलिए कार्य हुआ।
+</div>
+
+<div class="teacher">
+<b>एक जरूरी बात:</b> केवल बल लगाने से हमेशा कार्य नहीं होता। यदि आप दीवार को धक्का देते हैं और दीवार नहीं हिलती, तो भौतिकी के अर्थ में दीवार पर किया गया कार्य शून्य है, क्योंकि विस्थापन शून्य है।
+</div>
+
+<div class="topic">स्थिर बल द्वारा कार्य (Work Done by Constant Force)</div>
+<p>जब किसी वस्तु पर स्थिर बल लगाया जाता है और वस्तु का विस्थापन होता है, तब कार्य का सूत्र है:</p>
+<div class="formula">
+<div class="big-formula">W = F s cos θ</div>
+जहाँ:<br>
+<b>W</b> = किया गया कार्य (Work)<br>
+<b>F</b> = लगाया गया बल (Force)<br>
+<b>s</b> = विस्थापन (Displacement)<br>
+<b>θ</b> = बल और विस्थापन के बीच का कोण
+</div>
+
+<p>इस सूत्र में cos θ इसलिए आता है क्योंकि बल का केवल वही घटक कार्य करता है जो विस्थापन की दिशा में होता है।</p>
+
+<div class="topic">कार्य के तीन महत्वपूर्ण प्रकार</div>
+<p><b>1. धनात्मक कार्य (Positive Work):</b> जब बल और विस्थापन एक ही दिशा में हों, तब कार्य धनात्मक होता है।</p>
+<div class="example">उदाहरण: किसी ट्रॉली को आगे की दिशा में धक्का देना। यहाँ θ = 0° और cos 0° = 1 होता है। इसलिए W = Fs।</div>
+
+<p><b>2. ऋणात्मक कार्य (Negative Work):</b> जब बल और विस्थापन विपरीत दिशाओं में हों, तब कार्य ऋणात्मक होता है।</p>
+<div class="example">उदाहरण: चलती हुई साइकिल पर ब्रेक लगाने से घर्षण बल गति के विपरीत लगता है। इसलिए घर्षण द्वारा किया गया कार्य ऋणात्मक होता है।</div>
+
+<p><b>3. शून्य कार्य (Zero Work):</b> जब बल और विस्थापन के बीच कोण 90° हो या विस्थापन शून्य हो, तब कार्य शून्य होता है।</p>
+<div class="example">उदाहरण: सिर पर सामान रखकर सीधी सड़क पर चलने वाले व्यक्ति द्वारा सामान पर लगाया गया ऊपर की ओर बल, क्षैतिज विस्थापन के लिए शून्य कार्य करता है।</div>
+
+<table>
+<tr><th>कोण θ</th><th>कार्य</th><th>स्थिति</th></tr>
+<tr><td>0°</td><td>W = +Fs</td><td>अधिकतम धनात्मक</td></tr>
+<tr><td>0° से 90° के बीच</td><td>धनात्मक</td><td>बल का घटक विस्थापन की दिशा में</td></tr>
+<tr><td>90°</td><td>W = 0</td><td>शून्य</td></tr>
+<tr><td>90° से 180° के बीच</td><td>ऋणात्मक</td><td>बल का घटक विस्थापन के विपरीत</td></tr>
+<tr><td>180°</td><td>W = -Fs</td><td>अधिकतम ऋणात्मक</td></tr>
+</table>
+
+<div class="topic">कार्य की SI इकाई और विमा</div>
+<div class="formula">
+कार्य = बल × विस्थापन<br>
+1 Joule = 1 Newton × 1 metre<br>
+<b>SI इकाई = Joule (J)</b><br>
+विमा = [ML²T⁻²]
+</div>
+<p>एक जूल कार्य तब होता है जब 1 न्यूटन बल किसी वस्तु को बल की दिशा में 1 मीटर विस्थापित करता है।</p>
+
+<div class="topic">कार्य अदिश राशि क्यों है?</div>
+<p>कार्य में बल और विस्थापन दोनों सदिश राशियाँ हैं, लेकिन उनका अदिश गुणनफल लेने पर कार्य प्राप्त होता है। कार्य का केवल परिमाण और चिह्न होता है, दिशा नहीं। इसलिए कार्य अदिश राशि है।</p>
+</section>
+
+<!-- DOT PRODUCT -->
+<section id="dot">
+<div class="section">03. सदिशों का अदिश गुणनफल (Scalar or Dot Product)</div>
+<p>दो सदिश राशियों का ऐसा गुणनफल जिसका परिणाम एक अदिश राशि हो, अदिश गुणनफल कहलाता है। इसे Dot Product भी कहते हैं।</p>
+
+<div class="formula">
+<div class="big-formula">A · B = AB cos θ</div>
+A और B सदिशों के परिमाण हैं तथा θ उनके बीच का कोण है।
+</div>
+
+<p>कार्य के सूत्र में भी यही विचार प्रयोग होता है:</p>
+<div class="formula"><div class="big-formula">W = F · s</div></div>
+
+<div class="topic">Dot Product की विशेषताएँ</div>
+<ul>
+<li>परिणाम एक अदिश राशि होता है।</li>
+<li>A · B = B · A अर्थात क्रम बदलने पर परिणाम नहीं बदलता।</li>
+<li>A · A = A², क्योंकि एक सदिश का स्वयं से कोण 0° होता है।</li>
+<li>यदि दोनों सदिश परस्पर लंबवत हों, तो A · B = 0।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> यदि A = 4 इकाई, B = 3 इकाई और θ = 60° है, तो<br>
+A · B = 4 × 3 × cos 60°<br>
+= 12 × 1/2 = <b>6 इकाई²</b>
+</div>
+</section>
+
+<!-- VARIABLE FORCE -->
+<section id="variable">
+<div class="section">04. परिवर्ती बल द्वारा कार्य (Work Done by Variable Force)</div>
+<p>अब तक हमने स्थिर बल की बात की। लेकिन वास्तविक जीवन में कई बार बल बदलता रहता है। उदाहरण के लिए, स्प्रिंग को खींचने पर उसका प्रत्यानयन बल खिंचाव के साथ बढ़ता है। ऐसे बल को परिवर्ती बल (Variable Force) कहते हैं।</p>
+
+<div class="topic">परिवर्ती बल का कार्य</div>
+<p>जब बल विस्थापन के साथ बदलता है, तब छोटे-छोटे विस्थापन पर किए गए कार्यों को जोड़कर कुल कार्य निकाला जाता है।</p>
+
+<div class="formula">
+<div class="big-formula">W = ∫ F(x) dx</div>
+यहाँ F(x) स्थिति x पर बल है। निश्चित सीमाओं x₁ से x₂ तक:<br>
+W = ∫<sub>x₁</sub><sup>x₂</sup> F(x) dx
+</div>
+
+<p>यदि बल एक दिशा में है, तो बल-विस्थापन (F-x) ग्राफ के नीचे का क्षेत्रफल कार्य के बराबर होता है।</p>
+
+<div class="example">
+<b>आसान उदाहरण:</b> यदि बल 0 से 10 N तक रैखिक रूप से बढ़ता है और वस्तु 2 m तक विस्थापित होती है, तो F-x ग्राफ त्रिभुज बनेगा।<br>
+कार्य = त्रिभुज का क्षेत्रफल<br>
+W = ½ × आधार × ऊँचाई<br>
+W = ½ × 2 × 10 = <b>10 J</b>
+</div>
+
+<div class="note">ध्यान दें: ग्राफ में विस्थापन-अक्ष के ऊपर का क्षेत्रफल धनात्मक कार्य और नीचे का क्षेत्रफल ऋणात्मक कार्य दर्शाता है।</div>
+</section>
+
+<!-- KINETIC ENERGY -->
+<section id="energy">
+<div class="section">05. गतिज ऊर्जा (Kinetic Energy)</div>
+
+<div class="topic">गतिज ऊर्जा की परिभाषा</div>
+<p>किसी वस्तु में उसकी गति के कारण जो ऊर्जा होती है, उसे गतिज ऊर्जा कहते हैं।</p>
+<p><b>English:</b> The energy possessed by a body due to its motion is called kinetic energy.</p>
+
+<div class="example">
+<b>उदाहरण:</b> चलती हुई कार, दौड़ता हुआ व्यक्ति, बहता हुआ पानी और हवा—इन सभी में गति के कारण गतिज ऊर्जा होती है।
+</div>
+
+<div class="topic">गतिज ऊर्जा का सूत्र (Formula)</div>
+<div class="formula">
+<div class="big-formula">K = ½ mv²</div>
+जहाँ:<br>
+m = वस्तु का द्रव्यमान (kg)<br>
+v = वस्तु का वेग (m/s)<br>
+K = गतिज ऊर्जा (J)
+</div>
+
+<div class="topic">सूत्र को समझिए</div>
+<p>गतिज ऊर्जा द्रव्यमान के समानुपाती और वेग के वर्ग के समानुपाती होती है। इसका अर्थ है:</p>
+<ul>
+<li>द्रव्यमान दोगुना करने पर, समान वेग के लिए ऊर्जा दोगुनी होगी।</li>
+<li>वेग दोगुना करने पर ऊर्जा चार गुनी हो जाएगी।</li>
+<li>वेग तीन गुना करने पर ऊर्जा नौ गुनी हो जाएगी।</li>
+</ul>
+
+<div class="teacher">
+<b>शिक्षक की विशेष सलाह:</b> सड़क पर तेज गति से चलती गाड़ी को रोकना कठिन होता है, क्योंकि उसकी गतिज ऊर्जा अधिक होती है। वेग का वर्ग होने के कारण गति में थोड़ा बदलाव भी ऊर्जा में बड़ा बदलाव ला सकता है।
+</div>
+
+<div class="topic">गतिज ऊर्जा की विमा और इकाई</div>
+<div class="formula">
+SI इकाई = Joule (J)<br>
+विमा = [ML²T⁻²]
+</div>
+</section>
+
+<!-- WORK ENERGY THEOREM -->
+<section id="theorem">
+<div class="section">06. कार्य-ऊर्जा प्रमेय (Work-Energy Theorem)</div>
+
+<p>यह इस अध्याय का सबसे महत्वपूर्ण सिद्धांत है। इसे ध्यान से समझिए।</p>
+
+<div class="topic">प्रमेय का कथन</div>
+<p>किसी वस्तु पर लगने वाले परिणामी बल द्वारा किया गया कुल कार्य, उस वस्तु की गतिज ऊर्जा में हुए परिवर्तन के बराबर होता है।</p>
+<p><b>English:</b> The net work done on a body is equal to the change in its kinetic energy.</p>
+
+<div class="formula">
+<div class="big-formula">W<sub>net</sub> = K<sub>f</sub> - K<sub>i</sub></div>
+या<br>
+<div class="big-formula">W<sub>net</sub> = ΔK</div>
+अर्थात् अंतिम गतिज ऊर्जा - प्रारंभिक गतिज ऊर्जा।
+</div>
+
+<div class="topic">कार्य-ऊर्जा प्रमेय की व्युत्पत्ति (Derivation)</div>
+<p>मान लीजिए m द्रव्यमान की कोई वस्तु प्रारंभिक वेग u से चल रही है। उस पर परिणामी बल F लगाने से उसका वेग v हो जाता है और वह s दूरी तय करती है।</p>
+<p>न्यूटन के द्वितीय नियम से:</p>
+<div class="formula">F = ma</div>
+<p>गति के समीकरण से:</p>
+<div class="formula">v² - u² = 2as</div>
+<p>इससे:</p>
+<div class="formula">as = (v² - u²)/2</div>
+<p>अब किया गया कार्य:</p>
+<div class="formula">
+W = Fs<br>
+W = mas<br>
+W = m × a × (v²-u²)/2<br>
+W = ½mv² - ½mu²
+</div>
+<p>क्योंकि ½mv² अंतिम गतिज ऊर्जा और ½mu² प्रारंभिक गतिज ऊर्जा है:</p>
+<div class="formula">
+<div class="big-formula">W = K<sub>f</sub> - K<sub>i</sub></div>
+</div>
+<p>अतः सिद्ध हुआ कि परिणामी बल द्वारा किया गया कार्य गतिज ऊर्जा में परिवर्तन के बराबर है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> यदि किसी वस्तु की गतिज ऊर्जा 20 J से बढ़कर 50 J हो जाती है, तो उस पर किया गया परिणामी कार्य कितना है?<br>
+W = 50 - 20 = <b>30 J</b>
+</div>
+
+<div class="important">यदि परिणामी कार्य धनात्मक है तो गतिज ऊर्जा बढ़ती है। यदि परिणामी कार्य ऋणात्मक है तो गतिज ऊर्जा घटती है। यदि परिणामी कार्य शून्य है तो गतिज ऊर्जा में परिवर्तन नहीं होता।</div>
+</section>
+
+<!-- POWER -->
+<section id="power">
+<div class="section">07. शक्ति (Power)</div>
+
+<div class="topic">शक्ति की परिभाषा (Definition of Power)</div>
+<p>कार्य करने की दर को शक्ति कहते हैं। सरल भाषा में, कोई व्यक्ति या मशीन कितनी जल्दी कार्य करती है, यह शक्ति बताती है।</p>
+<p><b>English:</b> Power is the rate of doing work.</p>
+
+<div class="formula">
+<div class="big-formula">P = W/t</div>
+P = शक्ति, W = कार्य, t = समय
+</div>
+
+<p>यदि बहुत कम समय में अधिक कार्य किया जाता है, तो शक्ति अधिक होती है।</p>
+
+<div class="topic">शक्ति की SI इकाई</div>
+<p>शक्ति की SI इकाई वाट (Watt) है।</p>
+<div class="formula">
+1 Watt = 1 Joule/second<br>
+1 W = 1 J/s<br>
+1 kW = 1000 W
+</div>
+
+<div class="topic">औसत शक्ति (Average Power)</div>
+<p>कुल किए गए कार्य और कुल लगे समय के अनुपात को औसत शक्ति कहते हैं।</p>
+<div class="formula">P<sub>avg</sub> = कुल कार्य / कुल समय</div>
+
+<div class="topic">तात्क्षणिक शक्ति (Instantaneous Power)</div>
+<p>किसी विशेष क्षण पर कार्य करने की दर को तात्क्षणिक शक्ति कहते हैं।</p>
+<div class="formula">
+<div class="big-formula">P = F · v</div>
+या<br>
+P = Fv cos θ
+</div>
+<p>जहाँ F बल और v वेग है। यदि बल और वेग एक ही दिशा में हों, तो P = Fv।</p>
+
+<div class="example">
+<b>उदाहरण:</b> एक मशीन 500 J कार्य 10 सेकंड में करती है। उसकी शक्ति ज्ञात कीजिए।<br>
+P = W/t = 500/10 = <b>50 W</b>
+</div>
+
+<div class="topic">शक्ति की अन्य इकाइयाँ</div>
+<ul>
+<li>1 किलोवाट = 1000 वाट</li>
+<li>1 मेगावाट = 10⁶ वाट</li>
+<li>1 हॉर्स पावर (hp) लगभग 746 वाट होता है।</li>
+</ul>
+
+<div class="note">ध्यान दें: ऊर्जा कार्य करने की क्षमता है, जबकि शक्ति ऊर्जा के उपयोग या कार्य करने की दर बताती है। दोनों को एक जैसा न समझें।</div>
+</section>
+
+<!-- POTENTIAL ENERGY -->
+<section id="potential">
+<div class="section">08. स्थितिज ऊर्जा (Potential Energy)</div>
+
+<div class="topic">स्थितिज ऊर्जा की परिभाषा</div>
+<p>किसी वस्तु में उसकी स्थिति या विन्यास (Configuration) के कारण जो ऊर्जा होती है, उसे स्थितिज ऊर्जा कहते हैं।</p>
+<p><b>English:</b> Potential energy is the energy possessed by a body due to its position or configuration.</p>
+
+<div class="example">
+<b>उदाहरण:</b> किसी ऊँचाई पर रखी किताब, बाँध में जमा पानी और खिंचा हुआ धनुष—इनमें स्थितिज ऊर्जा होती है।
+</div>
+
+<div class="topic">गुरुत्वीय स्थितिज ऊर्जा (Gravitational Potential Energy)</div>
+<p>जब किसी वस्तु को पृथ्वी की सतह से ऊपर उठाया जाता है, तो उसमें गुरुत्वीय स्थितिज ऊर्जा बढ़ जाती है।</p>
+
+<div class="formula">
+<div class="big-formula">U = mgh</div>
+जहाँ:<br>
+m = वस्तु का द्रव्यमान (kg)<br>
+g = गुरुत्वीय त्वरण (लगभग 9.8 m/s²)<br>
+h = चुने गए संदर्भ स्तर से ऊँचाई (m)
+</div>
+
+<p>यह सूत्र पृथ्वी की सतह के पास, जहाँ g को लगभग स्थिर माना जा सकता है, लागू होता है।</p>
+
+<div class="topic">स्थितिज ऊर्जा की व्याख्या</div>
+<p>मान लीजिए 2 kg की एक वस्तु को जमीन से 5 m ऊँचाई पर उठाया गया है। यदि g = 10 m/s² लें, तो:</p>
+<div class="example">
+U = mgh<br>
+U = 2 × 10 × 5<br>
+U = <b>100 J</b>
+</div>
+<p>अर्थात् वस्तु में 100 जूल गुरुत्वीय स्थितिज ऊर्जा है, जमीन को शून्य स्तर मानने पर।</p>
+
+<div class="topic">गुरुत्वीय स्थितिज ऊर्जा में परिवर्तन</div>
+<p>किसी वस्तु को नीचे से ऊपर उठाने पर गुरुत्वीय बल के विरुद्ध कार्य करना पड़ता है। यह कार्य वस्तु की स्थितिज ऊर्जा में वृद्धि के रूप में संचित होता है।</p>
+<div class="formula">
+ΔU = mg(h₂ - h₁)<br>
+गुरुत्वीय बल द्वारा किया गया कार्य = -ΔU
+</div>
+
+<div class="teacher">
+<b>महत्वपूर्ण बात:</b> स्थितिज ऊर्जा का शून्य स्तर हम अपनी सुविधा से चुन सकते हैं। इसलिए किसी वस्तु की स्थितिज ऊर्जा का मान चुने गए reference level पर निर्भर करता है, लेकिन दो स्थितियों के बीच ऊर्जा का परिवर्तन भौतिक रूप से महत्वपूर्ण होता है।
+</div>
+</section>
+
+<!-- CONSERVATIVE -->
+<section id="conservative">
+<div class="section">09. संरक्षी और असंरक्षी बल (Conservative and Non-Conservative Forces)</div>
+
+<div class="topic">संरक्षी बल (Conservative Force)</div>
+<p>ऐसा बल जिसके द्वारा किसी वस्तु को एक स्थान से दूसरे स्थान तक ले जाने में किया गया कार्य केवल प्रारंभिक और अंतिम स्थिति पर निर्भर करता है, रास्ते पर नहीं, उसे संरक्षी बल कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> गुरुत्वाकर्षण बल और आदर्श स्प्रिंग का बल संरक्षी बल के उदाहरण हैं।
+</div>
+
+<ul>
+<li>बंद पथ में संरक्षी बल द्वारा कुल कार्य शून्य होता है।</li>
+<li>इसके लिए स्थितिज ऊर्जा परिभाषित की जा सकती है।</li>
+<li>कार्य पथ पर निर्भर नहीं करता।</li>
+</ul>
+
+<div class="topic">असंरक्षी बल (Non-Conservative Force)</div>
+<p>ऐसा बल जिसके द्वारा किया गया कार्य वस्तु के चलने के रास्ते पर निर्भर करता है, असंरक्षी बल कहलाता है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> घर्षण बल और वायु प्रतिरोध सामान्य उदाहरण हैं। घर्षण के विरुद्ध किया गया कार्य प्रायः ऊष्मा आदि में बदल जाता है।
+</div>
+
+<table>
+<tr><th>संरक्षी बल</th><th>असंरक्षी बल</th></tr>
+<tr><td>कार्य पथ पर निर्भर नहीं करता।</td><td>कार्य पथ पर निर्भर करता है।</td></tr>
+<tr><td>बंद पथ में कुल कार्य शून्य।</td><td>बंद पथ में कुल कार्य सामान्यतः शून्य नहीं।</td></tr>
+<tr><td>उदाहरण: गुरुत्वाकर्षण बल।</td><td>उदाहरण: घर्षण बल।</td></tr>
+</table>
+
+<div class="formula">
+संरक्षी बल द्वारा कार्य:<br>
+W<sub>conservative</sub> = -ΔU
+</div>
+</section>
+
+<!-- SPRING -->
+<section id="spring">
+<div class="section">10. स्प्रिंग की स्थितिज ऊर्जा (Potential Energy of a Spring)</div>
+
+<p>स्प्रिंग को खींचने या दबाने पर उसमें ऊर्जा संचित होती है। इसे प्रत्यास्थ स्थितिज ऊर्जा (Elastic Potential Energy) कहते हैं।</p>
+
+<div class="topic">हुक का नियम (Hooke's Law)</div>
+<p>प्रत्यास्थता की सीमा के भीतर स्प्रिंग में उत्पन्न प्रत्यानयन बल, उसके विस्थापन के समानुपाती और विस्थापन की विपरीत दिशा में होता है।</p>
+
+<div class="formula">
+<div class="big-formula">F = -kx</div>
+k = स्प्रिंग नियतांक (Spring Constant)<br>
+x = संतुलन स्थिति से विस्थापन<br>
+ऋण चिह्न बताता है कि बल विस्थापन के विपरीत दिशा में है।
+</div>
+
+<div class="topic">स्प्रिंग में संचित ऊर्जा</div>
+<div class="formula">
+<div class="big-formula">U = ½kx²</div>
+</div>
+<p>यहाँ k की SI इकाई N/m तथा x की इकाई मीटर है।</p>
+
+<div class="example">
+<b>उदाहरण:</b> एक स्प्रिंग का नियतांक 200 N/m है। उसे 0.1 m खींचा जाता है। संचित ऊर्जा ज्ञात करें।<br>
+U = ½kx²<br>
+U = ½ × 200 × (0.1)²<br>
+U = 100 × 0.01<br>
+U = <b>1 J</b>
+</div>
+
+<div class="note">स्प्रिंग को खींचने या दबाने पर ऊर्जा संचित होती है। स्प्रिंग को छोड़ने पर यह ऊर्जा अन्य रूपों में बदल सकती है।</div>
+</section>
+
+<!-- MECHANICAL ENERGY -->
+<section id="mechanical">
+<div class="section">11. यांत्रिक ऊर्जा का संरक्षण (Conservation of Mechanical Energy)</div>
+
+<div class="topic">यांत्रिक ऊर्जा क्या है?</div>
+<p>किसी वस्तु की गतिज ऊर्जा और स्थितिज ऊर्जा के योग को यांत्रिक ऊर्जा कहते हैं।</p>
+
+<div class="formula">
+<div class="big-formula">E = K + U</div>
+यांत्रिक ऊर्जा = गतिज ऊर्जा + स्थितिज ऊर्जा
+</div>
+
+<div class="topic">ऊर्जा संरक्षण का नियम</div>
+<p>यदि किसी निकाय पर केवल संरक्षी बल कार्य कर रहे हों, तो उसकी कुल यांत्रिक ऊर्जा स्थिर रहती है। ऊर्जा न उत्पन्न की जा सकती है और न नष्ट की जा सकती है; यह केवल एक रूप से दूसरे रूप में बदलती है।</p>
+
+<div class="formula">
+<div class="big-formula">K + U = Constant</div>
+या<br>
+K₁ + U₁ = K₂ + U₂
+</div>
+
+<div class="topic">गिरती हुई वस्तु का उदाहरण</div>
+<p>मान लीजिए किसी वस्तु को ऊँचाई से छोड़ा गया। शुरू में उसकी ऊँचाई अधिक और वेग शून्य है। इसलिए उसकी स्थितिज ऊर्जा अधिक तथा गतिज ऊर्जा शून्य है। जैसे-जैसे वस्तु नीचे आती है, स्थितिज ऊर्जा घटती है और गतिज ऊर्जा बढ़ती है।</p>
+
+<table>
+<tr><th>स्थिति</th><th>स्थितिज ऊर्जा</th><th>गतिज ऊर्जा</th></tr>
+<tr><td>ऊपर छोड़े जाने से ठीक पहले</td><td>अधिकतम</td><td>शून्य</td></tr>
+<tr><td>बीच में</td><td>कुछ कम</td><td>कुछ अधिक</td></tr>
+<tr><td>जमीन के पास</td><td>न्यूनतम (यदि जमीन शून्य स्तर है)</td><td>अधिकतम</td></tr>
+</table>
+
+<div class="teacher">
+<b>इसे ऐसे याद रखिए:</b> ऊर्जा गायब नहीं होती, केवल रूप बदलती है। गिरती गेंद में स्थितिज ऊर्जा, गतिज ऊर्जा में बदलती है। वास्तविक स्थिति में वायु प्रतिरोध होने पर कुछ यांत्रिक ऊर्जा ऊष्मा और ध्वनि आदि में बदल सकती है।
+</div>
+
+<div class="topic">मुक्त रूप से गिरती वस्तु के लिए</div>
+<p>यदि m द्रव्यमान की वस्तु h ऊँचाई से विराम अवस्था से गिरती है और वायु प्रतिरोध नगण्य है, तो जमीन से y ऊँचाई पर:</p>
+<div class="formula">
+स्थितिज ऊर्जा = mgy<br>
+गतिज ऊर्जा = mg(h-y)<br>
+कुल ऊर्जा = mgy + mg(h-y) = mgh
+</div>
+<p>अतः कुल यांत्रिक ऊर्जा स्थिर रहती है।</p>
+</section>
+
+<!-- COLLISION -->
+<section id="collision">
+<div class="section">12. टक्कर (Collision)</div>
+
+<div class="topic">टक्कर की परिभाषा</div>
+<p>जब दो वस्तुएँ बहुत कम समय के लिए एक-दूसरे पर बल लगाती हैं और उनके वेग में परिवर्तन होता है, तो इस घटना को टक्कर कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> बिलियर्ड की दो गेंदों का टकराना, क्रिकेट में बल्ले और गेंद का संपर्क तथा दो चलती गाड़ियों का टकराना।
+</div>
+
+<div class="topic">टक्कर में संवेग संरक्षण (Conservation of Momentum)</div>
+<p>यदि किसी निकाय पर बाहरी परिणामी बल शून्य हो, तो टक्कर से पहले और टक्कर के बाद निकाय का कुल संवेग समान रहता है।</p>
+
+<div class="formula">
+<div class="big-formula">Total Initial Momentum = Total Final Momentum</div>
+दो वस्तुओं के लिए:<br>
+m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂
+</div>
+
+<p>यहाँ u प्रारंभिक वेग तथा v अंतिम वेग है। वेगों के चिह्न दिशा के अनुसार लिए जाते हैं।</p>
+
+<div class="topic">टक्कर के प्रकार</div>
+
+<p><b>1. प्रत्यास्थ टक्कर (Elastic Collision)</b></p>
+<p>ऐसी टक्कर जिसमें कुल संवेग और कुल गतिज ऊर्जा दोनों संरक्षित रहते हैं, प्रत्यास्थ टक्कर कहलाती है।</p>
+<ul>
+<li>कुल संवेग संरक्षित रहता है।</li>
+<li>कुल गतिज ऊर्जा संरक्षित रहती है।</li>
+<li>आदर्श रूप से टक्कर के बाद वस्तुएँ अलग हो सकती हैं।</li>
+</ul>
+
+<p><b>2. अप्रत्यास्थ टक्कर (Inelastic Collision)</b></p>
+<p>ऐसी टक्कर जिसमें कुल संवेग संरक्षित रहता है, लेकिन कुल गतिज ऊर्जा संरक्षित नहीं रहती, अप्रत्यास्थ टक्कर कहलाती है।</p>
+<ul>
+<li>कुल संवेग संरक्षित रहता है, यदि बाहरी परिणामी बल शून्य हो।</li>
+<li>गतिज ऊर्जा का कुछ भाग ऊष्मा, ध्वनि या विकृति में बदल सकता है।</li>
+</ul>
+
+<p><b>3. पूर्णतः अप्रत्यास्थ टक्कर (Perfectly Inelastic Collision)</b></p>
+<p>ऐसी टक्कर जिसमें दोनों वस्तुएँ टक्कर के बाद एक साथ समान वेग से चलती हैं, पूर्णतः अप्रत्यास्थ टक्कर कहलाती है।</p>
+
+<div class="formula">
+<div class="big-formula">v = (m₁u₁ + m₂u₂)/(m₁ + m₂)</div>
+यह सूत्र बाहरी परिणामी बल नगण्य होने पर लागू होता है।
+</div>
+
+<div class="topic">प्रत्यास्थता गुणांक (Coefficient of Restitution)</div>
+<p>टक्कर के बाद अलग होने की सापेक्ष चाल और टक्कर से पहले पास आने की सापेक्ष चाल के अनुपात को प्रत्यास्थता गुणांक कहते हैं।</p>
+<div class="formula">
+e = अलग होने की सापेक्ष चाल / पास आने की सापेक्ष चाल
+</div>
+<p>एक आयामी टक्कर में उपयुक्त दिशा-चिह्नों के साथ:</p>
+<div class="formula">e = (v₂ - v₁)/(u₁ - u₂)</div>
+
+<table>
+<tr><th>टक्कर का प्रकार</th><th>प्रत्यास्थता गुणांक</th></tr>
+<tr><td>पूर्णतः प्रत्यास्थ</td><td>e = 1</td></tr>
+<tr><td>अप्रत्यास्थ</td><td>0 से 1 के बीच</td></tr>
+<tr><td>पूर्णतः अप्रत्यास्थ</td><td>e = 0</td></tr>
+</table>
+
+<div class="warning">
+<b>बहुत महत्वपूर्ण:</b> अलग-थलग निकाय में टक्कर के दौरान कुल संवेग संरक्षित रहता है। लेकिन गतिज ऊर्जा केवल प्रत्यास्थ टक्कर में संरक्षित रहती है। संवेग संरक्षण और गतिज ऊर्जा संरक्षण को एक ही बात न समझें।
+</div>
+</section>
+
+<!-- NUMERICALS -->
+<section id="numerical">
+<div class="section">13. हल किए हुए संख्यात्मक प्रश्न (Solved Numericals)</div>
+
+<div class="topic">प्रश्न 1: बल द्वारा कार्य</div>
+<p>एक वस्तु पर 20 N बल लगाया जाता है। वस्तु बल की दिशा में 5 m चलती है। कार्य ज्ञात कीजिए।</p>
+<div class="example">
+दिया है: F = 20 N, s = 5 m, θ = 0°<br>
+W = Fs cos θ<br>
+W = 20 × 5 × 1<br>
+<b>उत्तर = 100 J</b>
+</div>
+
+<div class="topic">प्रश्न 2: कोण पर बल द्वारा कार्य</div>
+<p>10 N का बल विस्थापन की दिशा से 60° का कोण बनाता है। विस्थापन 4 m है। कार्य ज्ञात कीजिए।</p>
+<div class="example">
+W = Fs cos θ<br>
+W = 10 × 4 × cos 60°<br>
+W = 40 × ½<br>
+<b>उत्तर = 20 J</b>
+</div>
+
+<div class="topic">प्रश्न 3: गतिज ऊर्जा</div>
+<p>2 kg द्रव्यमान की वस्तु 3 m/s वेग से चल रही है। गतिज ऊर्जा ज्ञात करें।</p>
+<div class="example">
+K = ½mv²<br>
+K = ½ × 2 × 3²<br>
+K = 9<br>
+<b>उत्तर = 9 J</b>
+</div>
+
+<div class="topic">प्रश्न 4: शक्ति</div>
+<p>एक मशीन 2000 J कार्य 20 सेकंड में करती है। शक्ति ज्ञात करें।</p>
+<div class="example">
+P = W/t<br>
+P = 2000/20<br>
+<b>उत्तर = 100 W</b>
+</div>
+
+<div class="topic">प्रश्न 5: स्थितिज ऊर्जा</div>
+<p>5 kg द्रव्यमान की वस्तु को 4 m ऊँचाई पर रखा गया है। g = 10 m/s² लें। स्थितिज ऊर्जा ज्ञात करें।</p>
+<div class="example">
+U = mgh<br>
+U = 5 × 10 × 4<br>
+<b>उत्तर = 200 J</b>
+</div>
+
+<div class="topic">प्रश्न 6: कार्य-ऊर्जा प्रमेय</div>
+<p>किसी वस्तु की प्रारंभिक गतिज ऊर्जा 15 J और अंतिम गतिज ऊर्जा 45 J है। परिणामी बल द्वारा किया गया कार्य ज्ञात करें।</p>
+<div class="example">
+W = Kf - Ki<br>
+W = 45 - 15<br>
+<b>उत्तर = 30 J</b>
+</div>
+
+<div class="topic">प्रश्न 7: स्प्रिंग ऊर्जा</div>
+<p>एक स्प्रिंग का k = 100 N/m है। इसे 0.2 m खींचा जाता है। संचित ऊर्जा ज्ञात करें।</p>
+<div class="example">
+U = ½kx²<br>
+U = ½ × 100 × (0.2)²<br>
+U = 50 × 0.04<br>
+<b>उत्तर = 2 J</b>
+</div>
+
+<div class="topic">प्रश्न 8: वेग दोगुना होने पर गतिज ऊर्जा</div>
+<p>यदि किसी वस्तु का द्रव्यमान स्थिर रखते हुए उसका वेग दोगुना कर दिया जाए, तो गतिज ऊर्जा कितनी गुनी होगी?</p>
+<div class="example">
+K = ½mv²<br>
+नया वेग = 2v<br>
+K' = ½m(2v)² = 4 × ½mv²<br>
+<b>उत्तर = चार गुनी</b>
+</div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+<div class="section">14. त्वरित पुनरावृत्ति (Quick Revision)</div>
+
+<table>
+<tr><th>राशि / सिद्धांत</th><th>सूत्र</th></tr>
+<tr><td>कार्य</td><td>W = Fs cos θ</td></tr>
+<tr><td>अदिश गुणनफल</td><td>A · B = AB cos θ</td></tr>
+<tr><td>परिवर्ती बल द्वारा कार्य</td><td>W = ∫F(x)dx</td></tr>
+<tr><td>गतिज ऊर्जा</td><td>K = ½mv²</td></tr>
+<tr><td>कार्य-ऊर्जा प्रमेय</td><td>Wnet = ΔK</td></tr>
+<tr><td>शक्ति</td><td>P = W/t</td></tr>
+<tr><td>तात्क्षणिक शक्ति</td><td>P = F · v</td></tr>
+<tr><td>गुरुत्वीय स्थितिज ऊर्जा</td><td>U = mgh</td></tr>
+<tr><td>स्प्रिंग बल</td><td>F = -kx</td></tr>
+<tr><td>स्प्रिंग ऊर्जा</td><td>U = ½kx²</td></tr>
+<tr><td>यांत्रिक ऊर्जा</td><td>E = K + U</td></tr>
+<tr><td>संवेग संरक्षण</td><td>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</td></tr>
+</table>
+
+<div class="important">
+<b>परीक्षा के लिए याद रखने योग्य बातें:</b>
+<ul>
+<li>कार्य और ऊर्जा की SI इकाई जूल है।</li>
+<li>शक्ति की SI इकाई वाट है।</li>
+<li>कार्य अदिश राशि है।</li>
+<li>गतिज ऊर्जा वेग के वर्ग के समानुपाती होती है।</li>
+<li>कार्य-ऊर्जा प्रमेय में परिणामी बल का कुल कार्य लिया जाता है।</li>
+<li>संरक्षी बल द्वारा बंद पथ में कुल कार्य शून्य होता है।</li>
+<li>स्प्रिंग की ऊर्जा ½kx² होती है।</li>
+<li>बाहरी परिणामी बल शून्य होने पर कुल संवेग संरक्षित रहता है।</li>
+</ul>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="section">15. अभ्यास प्रश्न – 10 MCQ Quiz</div>
+<p>अब अपनी तैयारी जाँचिए। प्रत्येक प्रश्न का एक सही उत्तर चुनिए। सही उत्तर हरा और गलत उत्तर लाल दिखाई देगा। उत्तर चुनने के बाद उसका स्पष्टीकरण भी मिलेगा।</p>
+
+<div id="quizArea">
+
+<div class="quiz-question" data-answer="1">
+<h4>Q1. कार्य की SI इकाई क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. न्यूटन</button>
+<button class="option" onclick="answer(this,1)">B. जूल</button>
+<button class="option" onclick="answer(this,2)">C. वाट</button>
+<button class="option" onclick="answer(this,3)">D. पास्कल</button>
+<div class="explanation">सही उत्तर जूल है। 1 जूल = 1 न्यूटन-मीटर।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q2. कार्य का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. W = F/s</button>
+<button class="option" onclick="answer(this,1)">B. W = Fs sin θ</button>
+<button class="option" onclick="answer(this,2)">C. W = Fs cos θ</button>
+<button class="option" onclick="answer(this,3)">D. W = mgh</button>
+<div class="explanation">सही उत्तर W = Fs cos θ है। θ बल और विस्थापन के बीच का कोण है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q3. गतिज ऊर्जा किस पर निर्भर करती है?</h4>
+<button class="option" onclick="answer(this,0)">A. द्रव्यमान और वेग के वर्ग पर</button>
+<button class="option" onclick="answer(this,1)">B. केवल समय पर</button>
+<button class="option" onclick="answer(this,2)">C. केवल ऊँचाई पर</button>
+<button class="option" onclick="answer(this,3)">D. केवल बल पर</button>
+<div class="explanation">K = ½mv², इसलिए गतिज ऊर्जा द्रव्यमान और वेग के वर्ग पर निर्भर करती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q4. शक्ति की SI इकाई क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. जूल</button>
+<button class="option" onclick="answer(this,1)">B. न्यूटन</button>
+<button class="option" onclick="answer(this,2)">C. मीटर</button>
+<button class="option" onclick="answer(this,3)">D. वाट</button>
+<div class="explanation">शक्ति की SI इकाई वाट है। 1 वाट = 1 जूल/सेकंड।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q5. गुरुत्वीय स्थितिज ऊर्जा का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. ½mv²</button>
+<button class="option" onclick="answer(this,1)">B. mgh</button>
+<button class="option" onclick="answer(this,2)">C. Fs</button>
+<button class="option" onclick="answer(this,3)">D. Fv</button>
+<div class="explanation">पृथ्वी की सतह के पास गुरुत्वीय स्थितिज ऊर्जा U = mgh होती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q6. कार्य-ऊर्जा प्रमेय के अनुसार कुल कार्य किसके बराबर होता है?</h4>
+<button class="option" onclick="answer(this,0)">A. गतिज ऊर्जा में परिवर्तन</button>
+<button class="option" onclick="answer(this,1)">B. द्रव्यमान</button>
+<button class="option" onclick="answer(this,2)">C. समय</button>
+<button class="option" onclick="answer(this,3)">D. केवल स्थितिज ऊर्जा</button>
+<div class="explanation">Wnet = Kf - Ki, अर्थात् परिणामी कार्य गतिज ऊर्जा में परिवर्तन के बराबर होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="2">
+<h4>Q7. स्प्रिंग में संचित ऊर्जा का सूत्र क्या है?</h4>
+<button class="option" onclick="answer(this,0)">A. kx</button>
+<button class="option" onclick="answer(this,1)">B. 2kx</button>
+<button class="option" onclick="answer(this,2)">C. ½kx²</button>
+<button class="option" onclick="answer(this,3)">D. k/x</button>
+<div class="explanation">स्प्रिंग की स्थितिज ऊर्जा U = ½kx² होती है।</div>
+</div>
+
+<div class="quiz-question" data-answer="1">
+<h4>Q8. संरक्षी बल द्वारा बंद पथ में कुल कार्य कितना होता है?</h4>
+<button class="option" onclick="answer(this,0)">A. अधिकतम</button>
+<button class="option" onclick="answer(this,1)">B. शून्य</button>
+<button class="option" onclick="answer(this,2)">C. अनंत</button>
+<button class="option" onclick="answer(this,3)">D. ऋणात्मक ही होता है</button>
+<div class="explanation">संरक्षी बल द्वारा किसी बंद पथ में कुल कार्य शून्य होता है।</div>
+</div>
+
+<div class="quiz-question" data-answer="3">
+<h4>Q9. बाहरी परिणामी बल शून्य होने पर टक्कर में कौन-सी राशि संरक्षित रहती है?</h4>
+<button class="option" onclick="answer(this,0)">A. केवल वेग</button>
+<button class="option" onclick="answer(this,1)">B. केवल गतिज ऊर्जा</button>
+<button class="option" onclick="answer(this,2)">C. केवल बल</button>
+<button class="option" onclick="answer(this,3)">D. कुल संवेग</button>
+<div class="explanation">अलग-थलग निकाय में कुल संवेग संरक्षित रहता है। गतिज ऊर्जा हर टक्कर में संरक्षित नहीं रहती।</div>
+</div>
+
+<div class="quiz-question" data-answer="0">
+<h4>Q10. यदि किसी वस्तु का वेग दोगुना कर दिया जाए, तो उसकी गतिज ऊर्जा कितनी हो जाएगी?</h4>
+<button class="option" onclick="answer(this,0)">A. चार गुनी</button>
+<button class="option" onclick="answer(this,1)">B. दोगुनी</button>
+<button class="option" onclick="answer(this,2)">C. आधी</button>
+<button class="option" onclick="answer(this,3)">D. समान</button>
+<div class="explanation">K ∝ v², इसलिए वेग दोगुना करने पर गतिज ऊर्जा चार गुनी हो जाती है।</div>
+</div>
+
+</div>
+
+<div class="quiz-result" id="quizResult"></div>
+<div class="quiz-controls">
+<button class="action-btn" onclick="showResult()">अपना परिणाम देखें</button>
+<button class="action-btn" onclick="restartQuiz()">दोबारा टेस्ट दें</button>
+</div>
+</section>
+
+<div class="chapter-navigation">
+ <a href="physics11chapter5.html">⬅ Previous Chapter</a>
+ <a href="physics11.html">🏠 Home</a>
+ <a href="physics11chapter7.html">Next Chapter ➜</a>
+</div>
+
+<footer>
+ <h3>NRT Study Zone</h3>
+ <p>Learn Today, Lead Tomorrow</p>
+ <p>Class 11 Physics | Chapter 06 – Work, Energy and Power</p>
+ <p>पढ़ो, समझो और सफलता की ओर बढ़ो।</p>
+</footer>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-topic").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("sidebar").classList.remove("open");
+ });
+});
+
+let score=0;
+let attempted=0;
+
+function answer(button,selected){
+ const question=button.closest(".quiz-question");
+ if(question.dataset.done==="yes") return;
+
+ question.dataset.done="yes";
+ attempted++;
+
+ const correct=Number(question.dataset.answer);
+ const options=question.querySelectorAll(".option");
+
+ options.forEach(function(option,index){
+  option.disabled=true;
+  if(index===correct) option.classList.add("correct");
+ });
+
+ if(selected===correct){
+  score++;
+ }else{
+  button.classList.add("wrong");
+ }
+
+ question.querySelector(".explanation").style.display="block";
+ document.getElementById("quizResult").style.display="block";
+ document.getElementById("quizResult").innerHTML=
+ "अभी तक प्रयास किए गए प्रश्न: "+attempted+" / 10 | सही उत्तर: "+score;
+}
+
+function showResult(){
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+ let message="अभी आपने "+attempted+" प्रश्न हल किए हैं।";
+ if(attempted===10){
+  message="टेस्ट पूरा हुआ! आपका स्कोर: "+score+" / 10";
+  if(score>=8) message+=" — बहुत शानदार!";
+  else if(score>=5) message+=" — अच्छा प्रयास, एक बार फिर दोहराएँ।";
+  else message+=" — नोट्स दोबारा पढ़कर फिर प्रयास करें।";
+ }
+ result.innerHTML=message;
+}
+
+function restartQuiz(){
+ score=0;
+ attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(function(question){
+  question.dataset.done="no";
+  question.querySelectorAll(".option").forEach(function(option){
+   option.disabled=false;
+   option.classList.remove("correct","wrong");
+  });
+  question.querySelector(".explanation").style.display="none";
+ });
+
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.innerHTML="";
+}
+</script>
+
+</body>
+</html>
+```
