@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 04 - Carbon and Its Compounds | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f3ff;
+    color:#29243a;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(135deg,#7c3aed,#2563eb,#0891b2);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+}
+header h1{font-size:27px}
+header p{margin-top:6px}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    background:#312e81;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:20px;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:#1e1b4b;
+    color:white;
+    padding:65px 18px 20px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{margin-bottom:15px;color:#c4b5fd}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:6px 0;
+    background:#3730a3;
+    border-radius:7px;
+}
+.sidebar a:hover{background:#7c3aed}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    padding:22px;
+    margin:20px 0;
+    border-radius:14px;
+    box-shadow:0 4px 15px #00000012;
+    border-left:5px solid #7c3aed;
+}
+h2{
+    color:#5b21b6;
+    margin-bottom:12px;
+    border-bottom:2px solid #ddd6fe;
+    padding-bottom:7px;
+}
+h3{color:#2563eb;margin:15px 0 8px}
+p{margin:8px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.formula{
+    background:#f5f3ff;
+    border:1px dashed #7c3aed;
+    padding:12px;
+    margin:12px 0;
+    border-radius:8px;
+    font-weight:bold;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+.example{
+    background:#f0fdf4;
+    padding:13px;
+    border-left:4px solid #16a34a;
+    margin:12px 0;
+    border-radius:7px;
+    overflow-wrap:anywhere;
+}
+.warning{
+    background:#fff7ed;
+    border-left:4px solid #f97316;
+    padding:13px;
+    border-radius:7px;
+    margin:12px 0;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #ddd6fe;
+    padding:10px;
+    text-align:left;
+}
+th{background:#ede9fe;color:#5b21b6}
+.quiz-question{
+    background:#faf9ff;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ddd6fe;
+}
+.quiz-question label{
+    display:block;
+    padding:8px;
+    margin:6px 0;
+    border-radius:6px;
+    cursor:pointer;
+    background:white;
+}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#dcfce7!important;color:#166534}
+.wrong-answer{background:#fee2e2!important;color:#991b1b}
+.submit-btn{
+    background:linear-gradient(135deg,#7c3aed,#2563eb);
+    color:white;
+    border:0;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+}
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px;
+    border-radius:10px;
+    font-weight:bold;
+}
+.preview-btn{background:#7c3aed}
+.home-btn{background:#059669}
+.next-btn{background:#0891b2}
+footer{
+    background:#1e1b4b;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .card{padding:16px}
+    .chapter-navigation{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro" onclick="closeMenu()">1. परिचय</a>
+    <a href="#carbon" onclick="closeMenu()">2. कार्बन के गुण</a>
+    <a href="#bond" onclick="closeMenu()">3. सहसंयोजक बंध</a>
+    <a href="#allotrope" onclick="closeMenu()">4. कार्बन के अपररूप</a>
+    <a href="#chain" onclick="closeMenu()">5. श्रृंखलन</a>
+    <a href="#hydrocarbon" onclick="closeMenu()">6. हाइड्रोकार्बन</a>
+    <a href="#homologous" onclick="closeMenu()">7. समजातीय श्रेणी</a>
+    <a href="#functional" onclick="closeMenu()">8. क्रियात्मक समूह</a>
+    <a href="#naming" onclick="closeMenu()">9. नामकरण</a>
+    <a href="#reaction" onclick="closeMenu()">10. रासायनिक अभिक्रियाएँ</a>
+    <a href="#ethanol" onclick="closeMenu()">11. एथेनॉल</a>
+    <a href="#ethanoic" onclick="closeMenu()">12. एथेनोइक अम्ल</a>
+    <a href="#soap" onclick="closeMenu()">13. साबुन और अपमार्जक</a>
+    <a href="#practice" onclick="closeMenu()">14. अभ्यास प्रश्न</a>
+    <a href="#quiz" onclick="closeMenu()">15. Online Test</a>
+</nav>
+
+<header>
+    <h1>Chapter 04: Carbon and Its Compounds</h1>
+    <p>कार्बन एवं उसके यौगिक</p>
+    <p>Class 10th Science | Bihar Board</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. परिचय (Introduction)</h2>
+<p>कार्बन एक बहुत महत्वपूर्ण अधातु तत्व है। हमारे भोजन, कपड़े, ईंधन, दवाइयों और जीवित शरीर में कार्बन के यौगिक पाए जाते हैं। पृथ्वी पर जीवन के लिए कार्बन के यौगिक अत्यंत महत्वपूर्ण हैं।</p>
+
+<div class="example">
+<b>कार्बन यौगिकों के उदाहरण:</b>
+<ul>
+<li>चीनी</li>
+<li>कागज</li>
+<li>पेट्रोल और डीजल</li>
+<li>लकड़ी</li>
+<li>प्राकृतिक गैस</li>
+<li>प्लास्टिक</li>
+</ul>
+</div>
+
+<p>कार्बन का रासायनिक संकेत C है और इसका परमाणु क्रमांक 6 है।</p>
+<div class="formula">कार्बन का परमाणु क्रमांक = 6</div>
+</section>
+
+<section class="card" id="carbon">
+<h2>⚛️ 2. कार्बन के विशेष गुण</h2>
+
+<h3>1. चतुर्संयोजकता (Tetravalency)</h3>
+<p>कार्बन के बाहरी कोश में 4 इलेक्ट्रॉन होते हैं। स्थायी इलेक्ट्रॉनिक व्यवस्था प्राप्त करने के लिए कार्बन सामान्यतः चार सहसंयोजक बंध बनाता है। इस गुण को चतुर्संयोजकता कहते हैं।</p>
+<div class="formula">कार्बन का इलेक्ट्रॉनिक विन्यास = 2, 4</div>
+
+<h3>2. श्रृंखलन (Catenation)</h3>
+<p>कार्बन परमाणुओं की आपस में जुड़कर लंबी श्रृंखला, शाखायुक्त श्रृंखला और वलय बनाने की क्षमता को श्रृंखलन कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b>
+<ul>
+<li>सीधी श्रृंखला – CH₃–CH₂–CH₂–CH₃</li>
+<li>शाखायुक्त श्रृंखला – 2-मिथाइलप्रोपेन</li>
+<li>चक्रीय यौगिक – साइक्लोहेक्सेन</li>
+</ul>
+</div>
+
+<p>कार्बन-कार्बन बंध मजबूत होने के कारण कार्बन बड़ी संख्या में स्थायी यौगिक बना सकता है।</p>
+</section>
+
+<section class="card" id="bond">
+<h2>🔗 3. सहसंयोजक बंध (Covalent Bond)</h2>
+<p>जब दो परमाणु इलेक्ट्रॉनों की एक या अधिक जोड़ियाँ आपस में साझा करते हैं, तो उनके बीच बनने वाला बंध सहसंयोजक बंध कहलाता है।</p>
+
+<h3>सहसंयोजक बंध के प्रकार</h3>
+<table>
+<tr><th>बंध</th><th>साझा इलेक्ट्रॉन जोड़ी</th><th>उदाहरण</th></tr>
+<tr><td>एकल बंध</td><td>1 जोड़ी</td><td>H–H</td></tr>
+<tr><td>द्विबंध</td><td>2 जोड़ियाँ</td><td>O=O</td></tr>
+<tr><td>त्रिबंध</td><td>3 जोड़ियाँ</td><td>N≡N</td></tr>
+</table>
+
+<h3>मीथेन (CH₄) का निर्माण</h3>
+<p>कार्बन के चार बाहरी इलेक्ट्रॉन होते हैं। यह चार हाइड्रोजन परमाणुओं के साथ एक-एक इलेक्ट्रॉन साझा करके चार सहसंयोजक बंध बनाता है। इस प्रकार मीथेन बनता है।</p>
+
+<div class="formula">
+CH₄ = मीथेन
+</div>
+
+<h3>एथेन (C₂H₆) का निर्माण</h3>
+<p>दो कार्बन परमाणु आपस में एक इलेक्ट्रॉन जोड़ी साझा करते हैं और प्रत्येक कार्बन तीन हाइड्रोजन परमाणुओं से भी जुड़ता है।</p>
+<div class="formula">CH₃–CH₃</div>
+
+<h3>सहसंयोजक यौगिकों के गुण</h3>
+<ul>
+<li>इनके गलनांक और क्वथनांक सामान्यतः कम होते हैं।</li>
+<li>अधिकांश सहसंयोजक यौगिक विद्युत के कुचालक होते हैं।</li>
+<li>इनमें इलेक्ट्रॉनों का साझा करना होता है, स्थानांतरण नहीं।</li>
+<li>कई सहसंयोजक यौगिक जल में कम घुलनशील होते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="allotrope">
+<h2>💎 4. कार्बन के अपररूप (Allotropes)</h2>
+<p>जब एक ही तत्व अलग-अलग संरचनाओं में पाया जाता है, तो उन रूपों को उस तत्व के अपररूप कहते हैं।</p>
+
+<h3>कार्बन के प्रमुख अपररूप</h3>
+<table>
+<tr><th>अपररूप</th><th>विशेषता</th></tr>
+<tr><td>हीरा (Diamond)</td><td>बहुत कठोर, प्रत्येक कार्बन चार अन्य कार्बन से जुड़ा होता है।</td></tr>
+<tr><td>ग्रेफाइट (Graphite)</td><td>परतदार संरचना, विद्युत का सुचालक।</td></tr>
+<tr><td>फुलरीन (Fullerene)</td><td>पिंजरे जैसी संरचना वाला कार्बन का रूप।</td></tr>
+</table>
+
+<h3>हीरे के उपयोग</h3>
+<ul>
+<li>आभूषण बनाने में।</li>
+<li>काँच काटने के औजारों में।</li>
+<li>कठोर पदार्थों की कटाई और पॉलिश में।</li>
+</ul>
+
+<h3>ग्रेफाइट के उपयोग</h3>
+<ul>
+<li>पेंसिल की नोक में।</li>
+<li>विद्युत इलेक्ट्रोड में।</li>
+<li>स्नेहक के रूप में।</li>
+</ul>
+</section>
+
+<section class="card" id="chain">
+<h2>⛓️ 5. कार्बन श्रृंखलन और संरचनाएँ</h2>
+<p>कार्बन परमाणु आपस में जुड़कर कई प्रकार की संरचनाएँ बनाते हैं। मुख्य रूप से तीन प्रकार की कार्बन श्रृंखलाएँ होती हैं।</p>
+
+<h3>1. सीधी श्रृंखला</h3>
+<div class="formula">CH₃–CH₂–CH₂–CH₃</div>
+<p>इसमें कार्बन परमाणु एक सीधी श्रृंखला में जुड़े होते हैं।</p>
+
+<h3>2. शाखायुक्त श्रृंखला</h3>
+<div class="formula">CH₃–CH(CH₃)–CH₃</div>
+<p>इसमें मुख्य कार्बन श्रृंखला से एक या अधिक शाखाएँ जुड़ी होती हैं।</p>
+
+<h3>3. चक्रीय श्रृंखला</h3>
+<p>इसमें कार्बन परमाणु आपस में जुड़कर बंद वलय बनाते हैं।</p>
+<div class="formula">साइक्लोहेक्सेन = C₆H₁₂</div>
+</section>
+
+<section class="card" id="hydrocarbon">
+<h2>🔥 6. हाइड्रोकार्बन (Hydrocarbons)</h2>
+<p>वे कार्बनिक यौगिक जिनमें केवल कार्बन और हाइड्रोजन उपस्थित होते हैं, हाइड्रोकार्बन कहलाते हैं।</p>
+
+<h3>1. संतृप्त हाइड्रोकार्बन (Saturated)</h3>
+<p>जिन हाइड्रोकार्बन में कार्बन परमाणुओं के बीच केवल एकल बंध होते हैं, वे संतृप्त हाइड्रोकार्बन कहलाते हैं। इन्हें एल्केन (Alkanes) कहते हैं।</p>
+<div class="formula">सामान्य सूत्र: CₙH₂ₙ₊₂</div>
+
+<table>
+<tr><th>नाम</th><th>सूत्र</th></tr>
+<tr><td>मीथेन</td><td>CH₄</td></tr>
+<tr><td>एथेन</td><td>C₂H₆</td></tr>
+<tr><td>प्रोपेन</td><td>C₃H₈</td></tr>
+<tr><td>ब्यूटेन</td><td>C₄H₁₀</td></tr>
+</table>
+
+<h3>2. असंतृप्त हाइड्रोकार्बन (Unsaturated)</h3>
+<p>जिन हाइड्रोकार्बन में कार्बन परमाणुओं के बीच कम-से-कम एक द्विबंध या त्रिबंध होता है, वे असंतृप्त हाइड्रोकार्बन कहलाते हैं।</p>
+
+<p><b>एल्कीन (Alkenes):</b> इनमें कम-से-कम एक कार्बन-कार्बन द्विबंध होता है। एक खुले श्रृंखला वाले एल्कीन का सामान्य सूत्र CₙH₂ₙ है।</p>
+<div class="formula">उदाहरण: एथीन = C₂H₄</div>
+
+<p><b>एल्काइन (Alkynes):</b> इनमें कम-से-कम एक कार्बन-कार्बन त्रिबंध होता है। एक खुले श्रृंखला वाले एल्काइन का सामान्य सूत्र CₙH₂ₙ₋₂ है।</p>
+<div class="formula">उदाहरण: एथाइन = C₂H₂</div>
+
+<h3>संतृप्त और असंतृप्त में अंतर</h3>
+<table>
+<tr><th>संतृप्त</th><th>असंतृप्त</th></tr>
+<tr><td>केवल एकल बंध</td><td>द्विबंध या त्रिबंध उपस्थित</td></tr>
+<tr><td>एल्केन कहलाते हैं</td><td>एल्कीन या एल्काइन कहलाते हैं</td></tr>
+<tr><td>सामान्यतः कम अभिक्रियाशील</td><td>सामान्यतः अधिक अभिक्रियाशील</td></tr>
+</table>
+</section>
+
+<section class="card" id="homologous">
+<h2>📚 7. समजातीय श्रेणी (Homologous Series)</h2>
+<p>कार्बनिक यौगिकों की ऐसी श्रेणी जिसमें सभी सदस्यों का क्रियात्मक समूह और सामान्य सूत्र समान होता है तथा लगातार दो सदस्यों में –CH₂– का अंतर होता है, समजातीय श्रेणी कहलाती है।</p>
+
+<h3>विशेषताएँ</h3>
+<ul>
+<li>सभी सदस्यों का क्रियात्मक समूह समान होता है।</li>
+<li>लगातार दो सदस्यों में एक –CH₂– समूह का अंतर होता है।</li>
+<li>आणविक द्रव्यमान में 14 u का अंतर होता है।</li>
+<li>रासायनिक गुण सामान्यतः समान होते हैं।</li>
+<li>भौतिक गुणों में क्रमिक परिवर्तन होता है।</li>
+</ul>
+
+<h3>एल्केन की समजातीय श्रेणी</h3>
+<table>
+<tr><th>नाम</th><th>सूत्र</th></tr>
+<tr><td>मीथेन</td><td>CH₄</td></tr>
+<tr><td>एथेन</td><td>C₂H₆</td></tr>
+<tr><td>प्रोपेन</td><td>C₃H₈</td></tr>
+<tr><td>ब्यूटेन</td><td>C₄H₁₀</td></tr>
+<tr><td>पेंटेन</td><td>C₅H₁₂</td></tr>
+</table>
+</section>
+
+<section class="card" id="functional">
+<h2>🧩 8. क्रियात्मक समूह (Functional Groups)</h2>
+<p>कार्बनिक यौगिक में उपस्थित वह परमाणु या परमाणुओं का समूह जो उसके विशेष रासायनिक गुणों के लिए जिम्मेदार होता है, क्रियात्मक समूह कहलाता है।</p>
+
+<table>
+<tr><th>क्रियात्मक समूह</th><th>नाम</th><th>उदाहरण</th></tr>
+<tr><td>–OH</td><td>अल्कोहल</td><td>एथेनॉल</td></tr>
+<tr><td>–CHO</td><td>एल्डिहाइड</td><td>एथेनल</td></tr>
+<tr><td>–COOH</td><td>कार्बोक्सिलिक अम्ल</td><td>एथेनोइक अम्ल</td></tr>
+<tr><td>–CO–</td><td>कीटोन</td><td>प्रोपेनोन</td></tr>
+<tr><td>–Cl</td><td>क्लोरो</td><td>क्लोरोमीथेन</td></tr>
+<tr><td>–Br</td><td>ब्रोमो</td><td>ब्रोमोएथेन</td></tr>
+</table>
+
+<div class="example">
+<b>याद रखने की ट्रिक:</b>
+<ul>
+<li>–OH = अल्कोहल</li>
+<li>–CHO = एल्डिहाइड</li>
+<li>–COOH = कार्बोक्सिलिक अम्ल</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="naming">
+<h2>📝 9. कार्बनिक यौगिकों का नामकरण</h2>
+<p>कार्बन परमाणुओं की संख्या के आधार पर यौगिकों के नाम के प्रारंभिक भाग बदलते हैं।</p>
+
+<table>
+<tr><th>कार्बन परमाणु</th><th>प्रारंभिक भाग</th></tr>
+<tr><td>1</td><td>मेथ (Meth)</td></tr>
+<tr><td>2</td><td>एथ (Eth)</td></tr>
+<tr><td>3</td><td>प्रोप (Prop)</td></tr>
+<tr><td>4</td><td>ब्यूट (But)</td></tr>
+<tr><td>5</td><td>पेंट (Pent)</td></tr>
+<tr><td>6</td><td>हेक्स (Hex)</td></tr>
+</table>
+
+<h3>बंध के आधार पर अंत</h3>
+<ul>
+<li>एकल बंध – ऐन (ane)</li>
+<li>द्विबंध – ईन (ene)</li>
+<li>त्रिबंध – आइन (yne)</li>
+</ul>
+
+<h3>उदाहरण</h3>
+<table>
+<tr><th>सूत्र</th><th>नाम</th></tr>
+<tr><td>CH₄</td><td>मीथेन</td></tr>
+<tr><td>C₂H₆</td><td>एथेन</td></tr>
+<tr><td>C₂H₄</td><td>एथीन</td></tr>
+<tr><td>C₂H₂</td><td>एथाइन</td></tr>
+<tr><td>C₂H₅OH</td><td>एथेनॉल</td></tr>
+<tr><td>CH₃COOH</td><td>एथेनोइक अम्ल</td></tr>
+</table>
+</section>
+
+<section class="card" id="reaction">
+<h2>⚗️ 10. कार्बन यौगिकों की रासायनिक अभिक्रियाएँ</h2>
+
+<h3>(A) दहन अभिक्रिया (Combustion)</h3>
+<p>कार्बन और उसके कई यौगिक ऑक्सीजन में जलकर कार्बन डाइऑक्साइड, जल और ऊष्मा उत्पन्न करते हैं।</p>
+<div class="formula">कार्बन यौगिक + ऑक्सीजन → CO₂ + H₂O + ऊर्जा</div>
+<div class="example">
+CH₄ + 2O₂ → CO₂ + 2H₂O + ऊर्जा
+</div>
+
+<h3>(B) ऑक्सीकरण अभिक्रिया (Oxidation)</h3>
+<p>जब किसी पदार्थ में ऑक्सीजन जुड़ती है या हाइड्रोजन हटती है, तो उसे ऑक्सीकरण कहते हैं।</p>
+<div class="example">
+CH₃CH₂OH + 2[O] → CH₃COOH + H₂O
+</div>
+<p>इस अभिक्रिया में एथेनॉल का ऑक्सीकरण होकर एथेनोइक अम्ल बनता है।</p>
+
+<h3>(C) योगात्मक अभिक्रिया (Addition Reaction)</h3>
+<p>असंतृप्त हाइड्रोकार्बन में हाइड्रोजन जैसे पदार्थ जुड़कर संतृप्त हाइड्रोकार्बन बनाते हैं। इस प्रक्रिया को हाइड्रोजनीकरण कहते हैं।</p>
+<div class="example">
+CH₂=CH₂ + H₂ → CH₃–CH₃
+<br><b>उत्प्रेरक:</b> निकेल (Ni)
+</div>
+<p>इस प्रक्रिया का उपयोग वनस्पति तेलों से वनस्पति घी बनाने में किया जाता है।</p>
+
+<h3>(D) प्रतिस्थापन अभिक्रिया (Substitution Reaction)</h3>
+<p>संतृप्त हाइड्रोकार्बन में किसी परमाणु के स्थान पर दूसरा परमाणु आ जाए, तो इसे प्रतिस्थापन अभिक्रिया कहते हैं।</p>
+<div class="example">
+CH₄ + Cl₂ → CH₃Cl + HCl
+<br><b>स्थिति:</b> सूर्य के प्रकाश की उपस्थिति में
+</div>
+</section>
+
+<section class="card" id="ethanol">
+<h2>🍶 11. एथेनॉल (Ethanol)</h2>
+<p>एथेनॉल एक कार्बनिक यौगिक है। इसे सामान्य भाषा में एथिल अल्कोहल भी कहते हैं।</p>
+<div class="formula">रासायनिक सूत्र: C₂H₅OH</div>
+
+<h3>एथेनॉल के गुण</h3>
+<ul>
+<li>यह रंगहीन द्रव है।</li>
+<li>यह पानी में घुलनशील है।</li>
+<li>यह ज्वलनशील होता है।</li>
+<li>इसका उपयोग विलायक और कुछ औद्योगिक प्रक्रियाओं में होता है।</li>
+</ul>
+
+<h3>सोडियम के साथ अभिक्रिया</h3>
+<div class="example">
+2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂
+</div>
+<p>इस अभिक्रिया में सोडियम एथॉक्साइड और हाइड्रोजन गैस बनती है।</p>
+
+<h3>एथेनॉल का ऑक्सीकरण</h3>
+<div class="example">
+CH₃CH₂OH + 2[O] → CH₃COOH + H₂O
+</div>
+
+<div class="warning">
+<b>महत्वपूर्ण सुरक्षा:</b> एथेनॉल पीने योग्य समझकर प्रयोग नहीं करना चाहिए। औद्योगिक अल्कोहल या रसायन जहरीले हो सकते हैं। इस अध्याय में इसका अध्ययन केवल शैक्षिक उद्देश्य से है।
+</div>
+</section>
+
+<section class="card" id="ethanoic">
+<h2>🍶 12. एथेनोइक अम्ल (Ethanoic Acid)</h2>
+<p>एथेनोइक अम्ल को सामान्य भाषा में एसिटिक अम्ल कहते हैं। सिरके में इसका पतला जलीय विलयन पाया जाता है।</p>
+<div class="formula">रासायनिक सूत्र: CH₃COOH</div>
+
+<h3>एथेनोइक अम्ल के गुण</h3>
+<ul>
+<li>यह रंगहीन द्रव है।</li>
+<li>इसका स्वाद खट्टा होता है।</li>
+<li>यह पानी में घुलनशील है।</li>
+<li>यह एक कार्बोक्सिलिक अम्ल है।</li>
+</ul>
+
+<h3>1. सोडियम हाइड्रोजन कार्बोनेट के साथ</h3>
+<div class="example">
+CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂
+</div>
+
+<h3>2. एस्टरीकरण अभिक्रिया (Esterification)</h3>
+<p>एथेनोइक अम्ल और एथेनॉल की अभिक्रिया से एस्टर बनता है। इस प्रक्रिया को एस्टरीकरण कहते हैं।</p>
+<div class="example">
+CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O
+<br><b>स्थिति:</b> सान्द्र H₂SO₄ की उपस्थिति में
+</div>
+
+<h3>3. एस्टर का क्षारीय जल अपघटन</h3>
+<p>एस्टर की सोडियम हाइड्रॉक्साइड से अभिक्रिया कराने पर अल्कोहल और कार्बोक्सिलेट लवण बनता है।</p>
+<div class="example">
+CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH
+</div>
+</section>
+
+<section class="card" id="soap">
+<h2>🧼 13. साबुन और अपमार्जक (Soaps and Detergents)</h2>
+
+<h3>साबुन (Soap)</h3>
+<p>साबुन लंबी श्रृंखला वाले कार्बोक्सिलिक अम्लों के सोडियम या पोटैशियम लवण होते हैं। इनका उपयोग सफाई के लिए किया जाता है।</p>
+
+<h3>साबुन की संरचना</h3>
+<p>साबुन के अणु के दो भाग होते हैं:</p>
+<ul>
+<li><b>जलरागी सिरा (Hydrophilic Head):</b> पानी की ओर आकर्षित होता है।</li>
+<li><b>जलविरागी पूँछ (Hydrophobic Tail):</b> तेल और चिकनाई की ओर आकर्षित होती है।</li>
+</ul>
+
+<h3>साबुन की सफाई की प्रक्रिया</h3>
+<p>साबुन का जलविरागी सिरा चिकनाई और गंदगी में प्रवेश करता है, जबकि जलरागी सिरा पानी की ओर रहता है। साबुन के अणु गंदगी के चारों ओर समूह बनाते हैं। इस समूह को मिसेल (Micelle) कहते हैं। पानी से धोने पर गंदगी हट जाती है।</p>
+
+<div class="example">
+<b>मिसेल:</b> साबुन के अणुओं का ऐसा समूह जिसमें जलविरागी पूँछ अंदर की ओर और जलरागी सिरे बाहर पानी की ओर रहते हैं।
+</div>
+
+<h3>कठोर जल में साबुन</h3>
+<p>कठोर जल में कैल्शियम और मैग्नीशियम के आयन होते हैं। ये साबुन के साथ अभिक्रिया करके अघुलनशील पदार्थ बनाते हैं, जिसे मैल या स्कम कहते हैं। इससे झाग कम बनता है।</p>
+
+<h3>अपमार्जक (Detergents)</h3>
+<p>अपमार्जक कृत्रिम सफाई पदार्थ हैं। ये कठोर जल में भी प्रभावी ढंग से सफाई कर सकते हैं।</p>
+
+<h3>साबुन और अपमार्जक में अंतर</h3>
+<table>
+<tr><th>साबुन</th><th>अपमार्जक</th></tr>
+<tr><td>वसा अम्लों के लवण होते हैं।</td><td>कृत्रिम सफाई पदार्थ होते हैं।</td></tr>
+<tr><td>कठोर जल में झाग कम बनाते हैं।</td><td>कठोर जल में भी प्रभावी रहते हैं।</td></tr>
+<tr><td>मैल बना सकते हैं।</td><td>सामान्यतः ऐसा मैल नहीं बनाते।</td></tr>
+</table>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 14. महत्वपूर्ण अभ्यास प्रश्न</h2>
+
+<h3>अति लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>कार्बन का परमाणु क्रमांक कितना है?</li>
+<li>कार्बन की संयोजकता कितनी होती है?</li>
+<li>श्रृंखलन किसे कहते हैं?</li>
+<li>सहसंयोजक बंध क्या है?</li>
+<li>मीथेन का रासायनिक सूत्र लिखिए।</li>
+<li>एथेनॉल का सूत्र लिखिए।</li>
+<li>एथेनोइक अम्ल का सूत्र लिखिए।</li>
+<li>साबुन के अणु के दो भाग कौन-से हैं?</li>
+</ol>
+
+<h3>लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>कार्बन चतुर्संयोजी क्यों होता है?</li>
+<li>संतृप्त और असंतृप्त हाइड्रोकार्बन में अंतर बताइए।</li>
+<li>समजातीय श्रेणी की तीन विशेषताएँ लिखिए।</li>
+<li>हीरा और ग्रेफाइट में अंतर बताइए।</li>
+<li>एस्टरीकरण अभिक्रिया क्या है?</li>
+<li>साबुन कठोर जल में कम प्रभावी क्यों होता है?</li>
+</ol>
+
+<h3>दीर्घ उत्तरीय प्रश्न</h3>
+<ol>
+<li>कार्बन के चतुर्संयोजकता और श्रृंखलन गुण को समझाइए।</li>
+<li>सहसंयोजक बंध क्या है? उदाहरण सहित समझाइए।</li>
+<li>कार्बन यौगिकों की प्रमुख रासायनिक अभिक्रियाएँ लिखिए।</li>
+<li>साबुन की सफाई की प्रक्रिया को मिसेल की सहायता से समझाइए।</li>
+</ol>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 15. Online Test – 10 MCQ</h2>
+<p>सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. कार्बन का परमाणु क्रमांक कितना है?</b></p>
+<label><input type="radio" name="q1" value="a"> 8</label>
+<label><input type="radio" name="q1" value="b"> 6</label>
+<label><input type="radio" name="q1" value="c"> 12</label>
+<label><input type="radio" name="q1" value="d"> 14</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>2. कार्बन की संयोजकता कितनी होती है?</b></p>
+<label><input type="radio" name="q2" value="a"> 1</label>
+<label><input type="radio" name="q2" value="b"> 2</label>
+<label><input type="radio" name="q2" value="c"> 4</label>
+<label><input type="radio" name="q2" value="d"> 3</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>3. मीथेन का रासायनिक सूत्र क्या है?</b></p>
+<label><input type="radio" name="q3" value="a"> CH₄</label>
+<label><input type="radio" name="q3" value="b"> C₂H₆</label>
+<label><input type="radio" name="q3" value="c"> C₂H₄</label>
+<label><input type="radio" name="q3" value="d"> C₂H₂</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>4. कार्बन के किस अपररूप में विद्युत चालकता पाई जाती है?</b></p>
+<label><input type="radio" name="q4" value="a"> हीरा</label>
+<label><input type="radio" name="q4" value="b"> सल्फर</label>
+<label><input type="radio" name="q4" value="c"> फॉस्फोरस</label>
+<label><input type="radio" name="q4" value="d"> ग्रेफाइट</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>5. संतृप्त हाइड्रोकार्बन में किस प्रकार के बंध होते हैं?</b></p>
+<label><input type="radio" name="q5" value="a"> द्विबंध</label>
+<label><input type="radio" name="q5" value="b"> केवल एकल बंध</label>
+<label><input type="radio" name="q5" value="c"> त्रिबंध</label>
+<label><input type="radio" name="q5" value="d"> आयनिक बंध</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>6. एथेनॉल का रासायनिक सूत्र क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> CH₃COOH</label>
+<label><input type="radio" name="q6" value="b"> CH₄</label>
+<label><input type="radio" name="q6" value="c"> C₂H₅OH</label>
+<label><input type="radio" name="q6" value="d"> C₂H₂</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>7. एथेनोइक अम्ल का सामान्य नाम क्या है?</b></p>
+<label><input type="radio" name="q7" value="a"> एसिटिक अम्ल</label>
+<label><input type="radio" name="q7" value="b"> साइट्रिक अम्ल</label>
+<label><input type="radio" name="q7" value="c"> लैक्टिक अम्ल</label>
+<label><input type="radio" name="q7" value="d"> टार्टरिक अम्ल</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>8. लगातार दो समजातीय सदस्यों में कितना अंतर होता है?</b></p>
+<label><input type="radio" name="q8" value="a"> CH₃</label>
+<label><input type="radio" name="q8" value="b"> OH</label>
+<label><input type="radio" name="q8" value="c"> COOH</label>
+<label><input type="radio" name="q8" value="d"> CH₂</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>9. असंतृप्त हाइड्रोकार्बन में कौन-सा बंध हो सकता है?</b></p>
+<label><input type="radio" name="q9" value="a"> केवल एकल बंध</label>
+<label><input type="radio" name="q9" value="b"> द्विबंध या त्रिबंध</label>
+<label><input type="radio" name="q9" value="c"> केवल आयनिक बंध</label>
+<label><input type="radio" name="q9" value="d"> केवल धात्विक बंध</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>10. साबुन के अणु का जलरागी सिरा किसकी ओर आकर्षित होता है?</b></p>
+<label><input type="radio" name="q10" value="a"> तेल</label>
+<label><input type="radio" name="q10" value="b"> चिकनाई</label>
+<label><input type="radio" name="q10" value="c"> पानी</label>
+<label><input type="radio" name="q10" value="d"> धूल</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#64748b">Try Again</button>
+
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+    <a href="science10-chapter-03.html" class="preview-btn">⬅ Preview Chapter</a>
+    <a href="science10.html" class="home-btn">🏠 All Chapters</a>
+    <a href="science10-chapter-05.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <h3 style="color:white">NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Keep Learning, Keep Growing! 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+
+    questions.forEach((question)=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका Score: "+score+" / 10"+
+        (score>=8 ? " 🌟 बहुत शानदार!" :
+        score>=5 ? " 👍 अच्छा प्रयास! दोबारा अभ्यास करें।" :
+        " 📚 फिर से नोट्स पढ़कर प्रयास करें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

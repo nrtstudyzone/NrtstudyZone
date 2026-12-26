@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Reactions and Equations | NRT Study Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eff6ff;color:#263445;line-height:1.8}
+header{background:linear-gradient(120deg,#172554,#2563eb,#06b6d4);color:white;text-align:center;padding:27px 15px}
+header h1{font-size:27px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#172554;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#172554;color:white;padding:65px 18px 20px;overflow-y:auto;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#67e8f9;margin-bottom:12px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:9px;border-bottom:1px solid #ffffff25}
+.sidebar a:hover{background:#1e40af;border-radius:7px}
+.container{max-width:1000px;margin:22px auto;padding:0 14px}
+.section{background:white;margin:18px 0;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0000000c;border-left:5px solid #2563eb}
+.section h2{color:#1d4ed8;margin-bottom:12px;font-size:22px}
+.section h3{color:#0369a1;margin:15px 0 7px}
+.highlight{background:#dbeafe;padding:13px;border-radius:9px;margin:12px 0}
+.formula{background:#ecfeff;border:2px dashed #0891b2;padding:15px;text-align:center;border-radius:10px;margin:13px 0;font-size:18px;font-weight:bold;color:#155e75}
+.example{background:#f0f9ff;padding:14px;border-radius:10px;margin:12px 0;border-left:4px solid #0ea5e9}
+.note{background:#fef3c7;padding:13px;border-left:4px solid #f59e0b;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #bfdbfe;padding:9px;text-align:left}
+th{background:#dbeafe;color:#1e3a8a}
+.quiz-question{background:#f8fafc;padding:14px;margin:14px 0;border-radius:10px;border:1px solid #cbd5e1}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{display:block;padding:5px 8px;margin:5px 0;border-radius:6px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.correct-answer{background:#bbf7d0!important;color:#166534}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn{background:#1d4ed8;color:white;border:0;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.result{font-weight:bold;margin-top:15px;color:#1e40af}
+.chapter-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:white;padding:13px;border-radius:10px;font-weight:bold}
+.preview-btn{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.next-btn{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.home-btn{background:linear-gradient(135deg,#059669,#0d9488)}
+footer{text-align:center;background:#172554;color:white;padding:18px;margin-top:30px}
+@media(max-width:600px){
+header h1{font-size:22px}
+.section{padding:15px}
+.chapter-navigation{flex-direction:column}
+.chapter-navigation a{width:100%}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<h3>📚 Chapter 01 Topics</h3>
+<a href="#intro">1. परिचय</a>
+<a href="#meaning">2. रासायनिक अभिक्रिया</a>
+<a href="#signs">3. अभिक्रिया के लक्षण</a>
+<a href="#equation">4. रासायनिक समीकरण</a>
+<a href="#balance">5. समीकरण संतुलित करना</a>
+<a href="#types">6. अभिक्रियाओं के प्रकार</a>
+<a href="#oxidation">7. ऑक्सीकरण एवं अपचयन</a>
+<a href="#daily">8. दैनिक जीवन में अभिक्रियाएँ</a>
+<a href="#examples">9. हल किए उदाहरण</a>
+<a href="#practice">10. अभ्यास प्रश्न</a>
+<a href="#quiz">11. MCQ Test</a>
+</nav>
+
+<header>
+<h1>🧪 Chapter 01: Chemical Reactions and Equations</h1>
+<p>रासायनिक अभिक्रियाएँ एवं समीकरण</p>
+<p>Class 10 Science | Bihar Board</p>
+<p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="section" id="intro">
+<h2>1. Chapter का परिचय</h2>
+<p>हमारे आसपास प्रतिदिन अनेक परिवर्तन होते हैं। जैसे लोहे पर जंग लगना, दूध का दही बनना, भोजन का पकना और लकड़ी का जलना। इनमें से कई परिवर्तनों में नए पदार्थ बनते हैं। ऐसे परिवर्तन रासायनिक परिवर्तन कहलाते हैं।</p>
+<div class="highlight">
+<b>इस अध्याय में हम सीखेंगे:</b>
+<ul>
+<li>रासायनिक अभिक्रिया क्या होती है?</li>
+<li>रासायनिक समीकरण कैसे लिखते हैं?</li>
+<li>समीकरण को संतुलित क्यों करते हैं?</li>
+<li>अभिक्रियाओं के अलग-अलग प्रकार कौन से हैं?</li>
+</ul>
+</div>
+</section>
+
+<section class="section" id="meaning">
+<h2>2. रासायनिक अभिक्रिया (Chemical Reaction)</h2>
+<p>वह प्रक्रिया जिसमें एक या एक से अधिक पदार्थ आपस में क्रिया करके नए गुणों वाले पदार्थ बनाते हैं, रासायनिक अभिक्रिया कहलाती है।</p>
+<div class="formula">
+अभिकारक → उत्पाद
+</div>
+<p><b>अभिकारक (Reactants):</b> वे पदार्थ जो अभिक्रिया में भाग लेते हैं।</p>
+<p><b>उत्पाद (Products):</b> अभिक्रिया के बाद बनने वाले नए पदार्थ।</p>
+<div class="example">
+<b>उदाहरण:</b> मैग्नीशियम ऑक्सीजन में जलकर मैग्नीशियम ऑक्साइड बनाता है।</p>
+2Mg + O₂ → 2MgO
+<p>यहाँ Mg और O₂ अभिकारक हैं तथा MgO उत्पाद है।</p>
+</div>
+</section>
+
+<section class="section" id="signs">
+<h2>3. रासायनिक अभिक्रिया के लक्षण</h2>
+<p>रासायनिक अभिक्रिया होने पर निम्नलिखित परिवर्तन दिखाई दे सकते हैं:</p>
+<table>
+<tr><th>लक्षण</th><th>उदाहरण</th></tr>
+<tr><td>रंग में परिवर्तन</td><td>लोहे पर जंग लगना</td></tr>
+<tr><td>गैस निकलना</td><td>धातु और अम्ल की अभिक्रिया</td></tr>
+<tr><td>ताप में परिवर्तन</td><td>ऊष्मा निकलना या अवशोषित होना</td></tr>
+<tr><td>अवक्षेप बनना</td><td>दो विलयनों से अघुलनशील पदार्थ बनना</td></tr>
+<tr><td>अवस्था में परिवर्तन</td><td>अभिक्रिया में ठोस या गैसीय उत्पाद बनना</td></tr>
+</table>
+<div class="note">ध्यान दें: इनमें से एक या अधिक लक्षण दिखाई दे सकते हैं। केवल अवस्था बदलना हमेशा रासायनिक अभिक्रिया का प्रमाण नहीं है।</div>
+</section>
+
+<section class="section" id="equation">
+<h2>4. रासायनिक समीकरण (Chemical Equation)</h2>
+<p>रासायनिक अभिक्रिया को रासायनिक संकेतों और सूत्रों की सहायता से संक्षेप में लिखना रासायनिक समीकरण कहलाता है।</p>
+<h3>शब्द समीकरण (Word Equation)</h3>
+<div class="formula">मैग्नीशियम + ऑक्सीजन → मैग्नीशियम ऑक्साइड</div>
+<h3>रासायनिक समीकरण</h3>
+<div class="formula">2Mg + O₂ → 2MgO</div>
+<h3>भौतिक अवस्थाओं के संकेत</h3>
+<table>
+<tr><th>संकेत</th><th>अर्थ</th></tr>
+<tr><td>(s)</td><td>ठोस (Solid)</td></tr>
+<tr><td>(l)</td><td>द्रव (Liquid)</td></tr>
+<tr><td>(g)</td><td>गैस (Gas)</td></tr>
+<tr><td>(aq)</td><td>जलीय विलयन (Aqueous)</td></tr>
+<tr><td>Δ</td><td>गर्म करना</td></tr>
+</table>
+<div class="example">
+<b>उदाहरण:</b><br>
+Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)
+<p>इसमें जिंक, सल्फ्यूरिक अम्ल से क्रिया करके जिंक सल्फेट और हाइड्रोजन गैस बनाता है।</p>
+</div>
+</section>
+
+<section class="section" id="balance">
+<h2>5. रासायनिक समीकरण संतुलित करना</h2>
+<p>जिस रासायनिक समीकरण में प्रत्येक तत्व के परमाणुओं की संख्या अभिकारक और उत्पाद दोनों ओर बराबर हो, वह संतुलित समीकरण कहलाता है।</p>
+<div class="highlight">
+<b>द्रव्यमान संरक्षण का नियम:</b> रासायनिक अभिक्रिया में कुल द्रव्यमान न तो उत्पन्न होता है और न ही नष्ट होता है।
+</div>
+<h3>असंतुलित समीकरण</h3>
+<div class="formula">H₂ + O₂ → H₂O</div>
+<h3>संतुलित समीकरण</h3>
+<div class="formula">2H₂ + O₂ → 2H₂O</div>
+<h3>संतुलित करने के चरण</h3>
+<ol>
+<li>समीकरण के दोनों ओर सभी तत्वों के परमाणु गिनें।</li>
+<li>जिस तत्व के परमाणु बराबर नहीं हैं, उसके आगे उचित गुणांक लगाएँ।</li>
+<li>सभी तत्वों की संख्या फिर से जाँचें।</li>
+<li>अंत में गुणांकों को सबसे छोटी पूर्ण संख्या में रखें।</li>
+</ol>
+<div class="note">महत्वपूर्ण: रासायनिक सूत्र के नीचे लिखे छोटे अंकों (Subscripts) को बदलकर समीकरण संतुलित नहीं करना चाहिए। केवल सूत्रों के आगे गुणांक लगाएँ।</div>
+</section>
+
+<section class="section" id="types">
+<h2>6. रासायनिक अभिक्रियाओं के प्रकार</h2>
+
+<h3>(A) संयोजन अभिक्रिया (Combination Reaction)</h3>
+<p>जब दो या दो से अधिक पदार्थ मिलकर एक ही उत्पाद बनाते हैं, तो संयोजन अभिक्रिया कहलाती है।</p>
+<div class="formula">A + B → AB</div>
+<div class="example">CaO + H₂O → Ca(OH)₂ + ऊष्मा</div>
+
+<h3>(B) वियोजन अभिक्रिया (Decomposition Reaction)</h3>
+<p>जब एक यौगिक टूटकर दो या अधिक सरल पदार्थ बनाता है, तो वियोजन अभिक्रिया कहलाती है।</p>
+<div class="formula">AB → A + B</div>
+<p>इसके प्रमुख प्रकार:</p>
+<ul>
+<li>तापीय वियोजन – गर्म करने से</li>
+<li>विद्युत वियोजन – विद्युत धारा से</li>
+<li>प्रकाशीय वियोजन – प्रकाश से</li>
+</ul>
+<div class="example">CaCO₃(s) —गर्म करने पर→ CaO(s) + CO₂(g)</div>
+
+<h3>(C) विस्थापन अभिक्रिया (Displacement Reaction)</h3>
+<p>जब अधिक क्रियाशील तत्व कम क्रियाशील तत्व को उसके यौगिक से हटा देता है, तो विस्थापन अभिक्रिया होती है।</p>
+<div class="formula">A + BC → AC + B</div>
+<div class="example">Fe + CuSO₄ → FeSO₄ + Cu</div>
+
+<h3>(D) द्विविस्थापन अभिक्रिया (Double Displacement)</h3>
+<p>जब दो यौगिकों के आयन आपस में स्थान बदलते हैं, तो द्विविस्थापन अभिक्रिया कहलाती है।</p>
+<div class="formula">AB + CD → AD + CB</div>
+<div class="example">Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</div>
+<p>यहाँ BaSO₄ सफेद अवक्षेप बनाता है।</p>
+
+<h3>(E) अवक्षेपण अभिक्रिया (Precipitation Reaction)</h3>
+<p>जब दो विलयनों की अभिक्रिया से अघुलनशील ठोस पदार्थ बनता है, तो उसे अवक्षेप कहते हैं।</p>
+<div class="example">AgNO₃ + NaCl → AgCl↓ + NaNO₃</div>
+<p>AgCl सफेद अवक्षेप है।</p>
+</section>
+
+<section class="section" id="oxidation">
+<h2>7. ऑक्सीकरण एवं अपचयन</h2>
+<h3>ऑक्सीकरण (Oxidation)</h3>
+<p>किसी पदार्थ में ऑक्सीजन का जुड़ना या हाइड्रोजन का हटना ऑक्सीकरण कहलाता है।</p>
+<h3>अपचयन (Reduction)</h3>
+<p>किसी पदार्थ में ऑक्सीजन का हटना या हाइड्रोजन का जुड़ना अपचयन कहलाता है।</p>
+<div class="example">
+CuO + H₂ → Cu + H₂O<br>
+<p>यहाँ CuO से ऑक्सीजन हटती है, इसलिए CuO का अपचयन होता है। H₂ में ऑक्सीजन जुड़ती है, इसलिए H₂ का ऑक्सीकरण होता है।</p>
+</div>
+<div class="highlight">
+<b>रेडॉक्स अभिक्रिया:</b> जिस अभिक्रिया में ऑक्सीकरण और अपचयन दोनों एक साथ होते हैं, उसे रेडॉक्स अभिक्रिया कहते हैं।
+</div>
+</section>
+
+<section class="section" id="daily">
+<h2>8. दैनिक जीवन में रासायनिक अभिक्रियाएँ</h2>
+<h3>(A) संक्षारण (Corrosion)</h3>
+<p>जब धातुएँ हवा, नमी या अन्य पदार्थों के संपर्क में आकर धीरे-धीरे खराब होती हैं, तो इसे संक्षारण कहते हैं।</p>
+<p><b>उदाहरण:</b> लोहे पर जंग लगना, चाँदी का काला पड़ना और ताँबे पर हरी परत बनना।</p>
+
+<h3>(B) विकृतगंधिता (Rancidity)</h3>
+<p>तेल और वसा वाले खाद्य पदार्थों का ऑक्सीकरण होने से उनके स्वाद और गंध में खराबी आ जाती है। इसे विकृतगंधिता कहते हैं।</p>
+<p><b>बचाव:</b> वायुरोधी डिब्बे, ठंडा स्थान और उचित खाद्य पैकेजिंग।</p>
+</section>
+
+<section class="section" id="examples">
+<h2>9. महत्वपूर्ण हल किए उदाहरण</h2>
+
+<div class="example">
+<h3>उदाहरण 1: समीकरण संतुलित करें।</h3>
+Fe + O₂ → Fe₂O₃<br>
+संतुलित समीकरण:<br>
+<b>4Fe + 3O₂ → 2Fe₂O₃</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 2: समीकरण संतुलित करें।</h3>
+Al + O₂ → Al₂O₃<br>
+संतुलित समीकरण:<br>
+<b>4Al + 3O₂ → 2Al₂O₃</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 3: समीकरण संतुलित करें।</h3>
+Na + H₂O → NaOH + H₂<br>
+संतुलित समीकरण:<br>
+<b>2Na + 2H₂O → 2NaOH + H₂</b>
+</div>
+
+<div class="example">
+<h3>उदाहरण 4: समीकरण संतुलित करें।</h3>
+KClO₃ → KCl + O₂<br>
+संतुलित समीकरण:<br>
+<b>2KClO₃ → 2KCl + 3O₂</b>
+</div>
+</section>
+
+<section class="section" id="practice">
+<h2>10. परीक्षा उपयोगी अभ्यास प्रश्न</h2>
+<h3>अति लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>रासायनिक अभिक्रिया किसे कहते हैं?</li>
+<li>अभिकारक और उत्पाद में अंतर लिखें।</li>
+<li>संतुलित रासायनिक समीकरण क्या है?</li>
+<li>संक्षारण किसे कहते हैं?</li>
+<li>विकृतगंधिता क्या है?</li>
+</ol>
+<h3>लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>रासायनिक अभिक्रिया के चार प्रमुख लक्षण लिखें।</li>
+<li>संयोजन और वियोजन अभिक्रिया में अंतर लिखें।</li>
+<li>विस्थापन और द्विविस्थापन अभिक्रिया समझाएँ।</li>
+<li>ऑक्सीकरण और अपचयन में अंतर लिखें।</li>
+</ol>
+<h3>दीर्घ उत्तरीय प्रश्न</h3>
+<ol>
+<li>रासायनिक समीकरण संतुलित करना क्यों आवश्यक है? उदाहरण सहित समझाएँ।</li>
+<li>रासायनिक अभिक्रियाओं के विभिन्न प्रकार उदाहरण सहित समझाएँ।</li>
+<li>रेडॉक्स अभिक्रिया को उदाहरण सहित समझाएँ।</li>
+</ol>
+<h3>समीकरण संतुलित करें</h3>
+<ol>
+<li>H₂ + Cl₂ → HCl</li>
+<li>Mg + O₂ → MgO</li>
+<li>Al + HCl → AlCl₃ + H₂</li>
+<li>NaOH + H₂SO₄ → Na₂SO₄ + H₂O</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<h2>11. Online MCQ Test</h2>
+<p>सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+<form id="quizForm">
+
+<div class="quiz-question">
+<p>1. रासायनिक अभिक्रिया में नए पदार्थ क्या कहलाते हैं?</p>
+<label><input type="radio" name="q1" value="a"> अभिकारक</label>
+<label><input type="radio" name="q1" value="b"> उत्पाद</label>
+<label><input type="radio" name="q1" value="c"> मिश्रण</label>
+<label><input type="radio" name="q1" value="d"> विलायक</label>
+</div>
+
+<div class="quiz-question">
+<p>2. मैग्नीशियम ऑक्सीजन में जलकर क्या बनाता है?</p>
+<label><input type="radio" name="q2" value="a"> MgCl₂</label>
+<label><input type="radio" name="q2" value="b"> MgO</label>
+<label><input type="radio" name="q2" value="c"> MgCO₃</label>
+<label><input type="radio" name="q2" value="d"> MgSO₄</label>
+</div>
+
+<div class="quiz-question">
+<p>3. संतुलित समीकरण किस नियम पर आधारित है?</p>
+<label><input type="radio" name="q3" value="a"> ऊर्जा संरक्षण नियम</label>
+<label><input type="radio" name="q3" value="b"> द्रव्यमान संरक्षण नियम</label>
+<label><input type="radio" name="q3" value="c"> गुरुत्वाकर्षण नियम</label>
+<label><input type="radio" name="q3" value="d"> गति का नियम</label>
+</div>
+
+<div class="quiz-question">
+<p>4. CaO + H₂O → Ca(OH)₂ किस प्रकार की अभिक्रिया है?</p>
+<label><input type="radio" name="q4" value="a"> वियोजन</label>
+<label><input type="radio" name="q4" value="b"> संयोजन</label>
+<label><input type="radio" name="q4" value="c"> विस्थापन</label>
+<label><input type="radio" name="q4" value="d"> द्विविस्थापन</label>
+</div>
+
+<div class="quiz-question">
+<p>5. CaCO₃ को गर्म करने पर क्या बनता है?</p>
+<label><input type="radio" name="q5" value="a"> CaO + CO₂</label>
+<label><input type="radio" name="q5" value="b"> Ca + O₂</label>
+<label><input type="radio" name="q5" value="c"> CaCl₂</label>
+<label><input type="radio" name="q5" value="d"> CaH₂</label>
+</div>
+
+<div class="quiz-question">
+<p>6. लोहे पर जंग लगना किसका उदाहरण है?</p>
+<label><input type="radio" name="q6" value="a"> संक्षारण</label>
+<label><input type="radio" name="q6" value="b"> वियोजन</label>
+<label><input type="radio" name="q6" value="c"> उदासीनीकरण</label>
+<label><input type="radio" name="q6" value="d"> संघनन</label>
+</div>
+
+<div class="quiz-question">
+<p>7. तेल और वसा का खराब होना क्या कहलाता है?</p>
+<label><input type="radio" name="q7" value="a"> संक्षारण</label>
+<label><input type="radio" name="q7" value="b"> विकृतगंधिता</label>
+<label><input type="radio" name="q7" value="c"> वियोजन</label>
+<label><input type="radio" name="q7" value="d"> संयोजन</label>
+</div>
+
+<div class="quiz-question">
+<p>8. ऑक्सीकरण में सामान्यतः किसका जुड़ना होता है?</p>
+<label><input type="radio" name="q8" value="a"> ऑक्सीजन</label>
+<label><input type="radio" name="q8" value="b"> नाइट्रोजन</label>
+<label><input type="radio" name="q8" value="c"> हीलियम</label>
+<label><input type="radio" name="q8" value="d"> आर्गन</label>
+</div>
+
+<div class="quiz-question">
+<p>9. AgCl अवक्षेप का रंग क्या होता है?</p>
+<label><input type="radio" name="q9" value="a"> नीला</label>
+<label><input type="radio" name="q9" value="b"> लाल</label>
+<label><input type="radio" name="q9" value="c"> सफेद</label>
+<label><input type="radio" name="q9" value="d"> हरा</label>
+</div>
+
+<div class="quiz-question">
+<p>10. 2H₂ + O₂ → 2H₂O में H₂ का गुणांक क्या है?</p>
+<label><input type="radio" name="q10" value="a"> 1</label>
+<label><input type="radio" name="q10" value="b"> 2</label>
+<label><input type="radio" name="q10" value="c"> 3</label>
+<label><input type="radio" name="q10" value="d"> 4</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<div class="chapter-navigation">
+<a href="science10.html" class="preview-btn">⬅ Preview</a>
+<a href="science10.html" class="home-btn">🏠 All Chapters</a>
+<a href="science10-chapter-02.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("active");
+}
+document.querySelectorAll(".sidebar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.remove("active");
+ });
+});
+
+function checkQuiz(){
+ const answers={
+  q1:"b",q2:"b",q3:"b",q4:"b",q5:"a",
+  q6:"a",q7:"b",q8:"a",q9:"c",q10:"b"
+ };
+ let score=0,attempted=0;
+
+ document.querySelectorAll(".quiz-question").forEach(question=>{
+  question.querySelectorAll("label").forEach(label=>{
+   label.classList.remove("correct-answer","wrong-answer");
+  });
+ });
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const correct=document.querySelector('input[name="q'+i+'"][value="'+answers["q"+i]+'"]');
+  correct.parentElement.classList.add("correct-answer");
+  if(selected){
+   attempted++;
+   if(selected.value===answers["q"+i])score++;
+   else selected.parentElement.classList.add("wrong-answer");
+  }
+ }
+ document.getElementById("result").innerHTML=
+ "आपका स्कोर: "+score+"/10 | Attempted: "+attempted+"/10";
+}
+</script>
+</body>
+</html>

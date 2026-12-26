@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अलसकथा | Class 10 Sanskrit | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f7fb;
+    color:#263238;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{
+    font-size:28px;
+}
+header p{
+    margin-top:5px;
+    font-size:15px;
+}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:none;
+    background:#ffca28;
+    color:#222;
+    padding:10px 14px;
+    border-radius:6px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    overflow-y:auto;
+    background:#172554;
+    color:white;
+    padding:65px 15px 20px;
+    z-index:1000;
+    transition:0.3s;
+}
+.sidebar.active{
+    left:0;
+}
+.sidebar h3{
+    text-align:center;
+    color:#ffca28;
+    margin-bottom:15px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 10px;
+    margin:5px 0;
+    background:#263b70;
+    border-radius:5px;
+    font-size:14px;
+}
+.sidebar a:hover{
+    background:#ffca28;
+    color:#222;
+}
+.container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:15px;
+}
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;
+    padding:13px;
+    border-left:6px solid #ffca28;
+    border-radius:6px;
+    margin:25px 0 15px;
+    font-size:21px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:18px 0;
+    border-radius:9px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.yellow{
+    background:#ffecb3;
+    color:#6d4c00;
+    padding:9px 12px;
+    border-left:5px solid #ff9800;
+    border-radius:5px;
+    margin:15px 0 10px;
+    font-size:18px;
+}
+.green{
+    background:#c8e6c9;
+    color:#1b5e20;
+    padding:8px 12px;
+    border-left:5px solid #2e7d32;
+    border-radius:5px;
+    margin:13px 0 8px;
+    font-size:17px;
+}
+.note{
+    background:#fff8e1;
+    border-left:5px solid #ffb300;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.info{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.important{
+    background:#fce4ec;
+    border-left:5px solid #c2185b;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #bbb;
+    padding:9px;
+    text-align:left;
+}
+th{
+    background:#e8eaf6;
+}
+.question{
+    background:#f5f5f5;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+    border-left:4px solid #5e35b1;
+}
+.question p{
+    margin:5px 0;
+}
+.quiz-question{
+    background:#fafafa;
+    border:1px solid #ddd;
+    padding:13px;
+    margin:13px 0;
+    border-radius:7px;
+}
+.quiz-question label{
+    display:block;
+    padding:6px;
+    margin:4px 0;
+    border-radius:4px;
+    cursor:pointer;
+}
+.quiz-question input{
+    margin-right:7px;
+}
+.correct{
+    background:#c8e6c9 !important;
+    color:#1b5e20;
+}
+.wrong{
+    background:#ffcdd2 !important;
+    color:#b71c1c;
+}
+.submit-btn,.reset-btn,.nav-btn{
+    border:none;
+    padding:11px 18px;
+    margin:8px 5px 8px 0;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    text-decoration:none;
+    display:inline-block;
+}
+.submit-btn{
+    background:#2e7d32;
+    color:white;
+}
+.reset-btn{
+    background:#c62828;
+    color:white;
+}
+.nav-btn{
+    background:#1565c0;
+    color:white;
+}
+.result{
+    font-size:18px;
+    font-weight:bold;
+    margin:15px 0;
+}
+footer{
+    text-align:center;
+    background:#172554;
+    color:white;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    .module-title{font-size:19px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. मंत्री वीरेश्वर का परिचय</a>
+    <a href="#topic3" onclick="closeMenu()">3. आलसियों की सहायता</a>
+    <a href="#topic4" onclick="closeMenu()">4. धूर्त लोगों का आगमन</a>
+    <a href="#topic5" onclick="closeMenu()">5. आलसियों की परीक्षा</a>
+    <a href="#topic6" onclick="closeMenu()">6. चार वास्तविक आलसी</a>
+    <a href="#topic7" onclick="closeMenu()">7. मंत्री का निर्णय</a>
+    <a href="#topic8" onclick="closeMenu()">8. प्रमुख श्लोक एवं अर्थ</a>
+    <a href="#topic9" onclick="closeMenu()">9. शब्दार्थ</a>
+    <a href="#topic10" onclick="closeMenu()">10. व्याकरण</a>
+    <a href="#topic11" onclick="closeMenu()">11. अध्याय सारांश</a>
+    <a href="#topic12" onclick="closeMenu()">12. महत्वपूर्ण प्रश्न-उत्तर</a>
+    <a href="#topic13" onclick="closeMenu()">13. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>अलसकथा</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् भाग–2</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">पाठ 3 : अलसकथा (आलसियों की कहानी)</div>
+
+<div class="info">
+    <b>पाठ का मुख्य विचार:</b> आलस्य मनुष्य का बड़ा शत्रु है। जीवन में सफलता पाने के लिए परिश्रम, आत्मनिर्भरता और कर्मठता आवश्यक हैं।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय</h2>
+
+<p>
+‘अलसकथा’ बिहार बोर्ड कक्षा 10 की संस्कृत पुस्तक ‘पीयूषम् भाग–2’ का तृतीय पाठ है।
+यह पाठ प्रसिद्ध मैथिली कवि विद्यापति के कथाग्रंथ ‘पुरुषपरीक्षा’ से लिया गया है।
+</p>
+
+<p>
+इस कहानी में आलस्य की बुराइयों को व्यंग्य के माध्यम से समझाया गया है।
+कथा के द्वारा बताया गया है कि कुछ लोग वास्तव में परिश्रम नहीं करना चाहते,
+जबकि कुछ लोग दूसरों की सहायता का अनुचित लाभ उठाने का प्रयास करते हैं।
+</p>
+
+<div class="note">
+    <b>याद रखें:</b>
+    <ul>
+        <li>पाठ का नाम – अलसकथा</li>
+        <li>पाठ का स्रोत – पुरुषपरीक्षा</li>
+        <li>रचनाकार – विद्यापति</li>
+        <li>मुख्य विषय – आलस्य की बुराई और परिश्रम का महत्व</li>
+        <li>कथा का स्वरूप – व्यंग्यात्मक एवं शिक्षाप्रद</li>
+    </ul>
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. मंत्री वीरेश्वर का परिचय</h2>
+
+<p>
+मिथिला में वीरेश्वर नाम का एक मंत्री रहता था। वह स्वभाव से दयालु,
+दानशील और परोपकारी था। वह गरीबों, असहायों और अनाथ लोगों की सहायता करता था।
+</p>
+
+<p>
+मंत्री वीरेश्वर जरूरतमंद लोगों को भोजन और वस्त्र उपलब्ध कराता था।
+वह उन लोगों की भी सहायता करता था जिन्हें लोग आलसी समझते थे।
+उसका उद्देश्य जरूरतमंद लोगों को सहारा देना था।
+</p>
+
+<h3 class="green">मंत्री वीरेश्वर के प्रमुख गुण</h3>
+<ol>
+    <li>वह दयालु और उदार था।</li>
+    <li>वह गरीबों और अनाथों की सहायता करता था।</li>
+    <li>वह जरूरतमंदों को भोजन और वस्त्र देता था।</li>
+    <li>वह दूसरों के दुख को समझता था।</li>
+</ol>
+
+<div class="info">
+    <b>शिक्षा:</b> हमें भी अपनी क्षमता के अनुसार जरूरतमंद लोगों की सहायता करनी चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. आलसियों की सहायता</h2>
+
+<p>
+मंत्री वीरेश्वर की सहायता के कारण कुछ आलसी लोग भी उसके पास आने लगे।
+वे बिना परिश्रम किए भोजन और वस्त्र प्राप्त करने लगे।
+इस प्रकार आलसियों के लिए अलग व्यवस्था जैसी स्थिति बन गई।
+</p>
+
+<p>
+धीरे-धीरे यह बात दूर-दूर तक फैल गई कि वहाँ आलसी लोगों को भी भोजन और वस्त्र मिलते हैं।
+यह सुनकर अनेक लोग वहाँ आने लगे।
+</p>
+
+<h3 class="green">आलस्य का अर्थ</h3>
+<p>
+आलस्य का अर्थ है – काम करने की इच्छा न होना या आवश्यक काम को बिना कारण टालते रहना।
+आलसी व्यक्ति अपने कर्तव्यों को पूरा करने से बचता है।
+</p>
+
+<div class="important">
+    <b>महत्वपूर्ण बात:</b> किसी जरूरतमंद की सहायता करना अच्छी बात है,
+    लेकिन सहायता का गलत लाभ उठाना उचित नहीं है।
+</div>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. धूर्त लोगों का आगमन</h2>
+
+<p>
+जब कुछ चालाक लोगों ने देखा कि आलसियों को भी आसानी से भोजन और वस्त्र मिल रहे हैं,
+तो वे भी वहाँ पहुँच गए। वे वास्तव में आलसी नहीं थे, बल्कि लाभ पाने के लिए
+आलसी होने का दिखावा करने लगे।
+</p>
+
+<p>
+वे कृत्रिम आलस्य दिखाकर सहायता प्राप्त करने लगे। इससे आलसियों के लिए बनाई गई
+व्यवस्था पर अनावश्यक खर्च बढ़ने लगा।
+</p>
+
+<h3 class="green">धूर्त लोगों की विशेषताएँ</h3>
+<ul>
+    <li>वे दूसरों को धोखा देकर लाभ लेना चाहते थे।</li>
+    <li>वे झूठा आलस्य दिखाते थे।</li>
+    <li>वे सहायता के योग्य न होते हुए भी सहायता लेते थे।</li>
+</ul>
+
+<div class="note">
+    <b>सीख:</b> हमें कभी भी किसी की दयालुता और सहायता का गलत फायदा नहीं उठाना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. आलसियों की परीक्षा</h2>
+
+<p>
+जब मंत्री के कर्मचारियों ने देखा कि सहायता पाने वालों की संख्या बहुत बढ़ गई है,
+तो उन्होंने विचार किया कि कुछ लोग झूठा आलस्य दिखाकर सहायता प्राप्त कर रहे हैं।
+इसलिए वास्तविक आलसियों और दिखावा करने वालों में अंतर करना आवश्यक था।
+</p>
+
+<p>
+कर्मचारियों ने उनकी सच्चाई जानने के लिए एक परीक्षा की योजना बनाई।
+कथा में इसी परीक्षा के माध्यम से वास्तविक आलसियों और धूर्त लोगों का अंतर दिखाया गया है।
+</p>
+
+<div class="info">
+    <b>ध्यान दें:</b> कहानी में परीक्षा की घटना केवल कथा का हिस्सा है।
+    वास्तविक जीवन में किसी भी आपात स्थिति में सुरक्षा और जिम्मेदार लोगों की सहायता को प्राथमिकता देनी चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. चार वास्तविक आलसी</h2>
+
+<p>
+कथा के अनुसार परीक्षा के समय अधिकांश दिखावा करने वाले लोग वहाँ से चले गए।
+लेकिन चार व्यक्ति वहीं पड़े रहे। वे आपस में बातचीत तो कर रहे थे,
+पर स्वयं उठकर कोई काम करने को तैयार नहीं थे।
+</p>
+
+<p>
+उनकी बातचीत से उनका अत्यधिक आलसी स्वभाव स्पष्ट होता है।
+वे परिस्थिति को समझते हुए भी स्वयं कोई प्रयास नहीं करना चाहते थे।
+</p>
+
+<h3 class="green">चारों आलसियों की विशेषताएँ</h3>
+<ol>
+    <li>वे बहुत अधिक आलसी थे।</li>
+    <li>वे स्वयं कोई काम नहीं करना चाहते थे।</li>
+    <li>वे छोटी-छोटी बातों के लिए भी दूसरों पर निर्भर थे।</li>
+    <li>उनका व्यवहार आलस्य की सीमा को दिखाता था।</li>
+</ol>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. मंत्री का निर्णय</h2>
+
+<p>
+कर्मचारियों ने उन चारों वास्तविक आलसियों को वहाँ से बाहर निकाला और मंत्री को पूरी बात बताई।
+मंत्री वीरेश्वर ने उनकी स्थिति को समझा और उनके प्रति दया दिखाई।
+उसने उन चारों को पहले से भी अधिक सहायता देने का आदेश दिया।
+</p>
+
+<p>
+इस प्रकार कहानी का अंत मंत्री की दयालुता के साथ होता है।
+कथा यह भी बताती है कि दया और करुणा का गुण समाज में बहुत महत्वपूर्ण है।
+</p>
+
+<div class="important">
+    <b>मुख्य संदेश:</b> आलस्य अच्छी आदत नहीं है। मनुष्य को परिश्रम करना चाहिए,
+    लेकिन जरूरतमंद और असहाय लोगों के प्रति दया भी रखनी चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. प्रमुख श्लोक एवं अर्थ</h2>
+
+<h3 class="green">श्लोक 1</h3>
+<p><b>निर्गतीनां च सर्वेषामलसः प्रथमो मतः।<br>
+किञ्चित् श्रमते कर्तुं जाठराग्निरपि बहुना॥</b></p>
+
+<p><b>सरल भावार्थ:</b> इस कथन में आलसी व्यक्ति की स्थिति पर व्यंग्य किया गया है।
+वह अपनी भूख मिटाने के लिए भी आवश्यक परिश्रम नहीं करना चाहता।
+</p>
+
+<h3 class="green">श्लोक 2</h3>
+<p><b>स्थितिः सौकर्यमूला हि सर्वेषामपि संहते।<br>
+सजातीनां सुखं दृष्ट्वा के न धावन्ति जन्तवः॥</b></p>
+
+<p><b>सरल भावार्थ:</b> जब लोगों को किसी स्थान पर सुख-सुविधा मिलती दिखाई देती है,
+तो दूसरे लोग भी उसी सुविधा को पाने के लिए वहाँ पहुँचने लगते हैं।
+</p>
+
+<h3 class="green">श्लोक 3</h3>
+<p><b>आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः।<br>
+नास्त्युद्यमसमो बन्धुः कृत्वा यं नावसीदति॥</b></p>
+
+<p><b>सरल भावार्थ:</b> आलस्य मनुष्य का सबसे बड़ा शत्रु है और परिश्रम सबसे अच्छा मित्र है।
+परिश्रम करने वाला व्यक्ति जीवन में निराश नहीं होता।
+</p>
+
+<h3 class="green">श्लोक 4</h3>
+<p><b>षड् दोषाः पुरुषेणेह हातव्या भूतिमिच्छता।<br>
+निद्रा तन्द्रा भयं क्रोध आलस्यं दीर्घसूत्रता॥</b></p>
+
+<p><b>सरल भावार्थ:</b> उन्नति चाहने वाले मनुष्य को अधिक नींद, सुस्ती, भय, क्रोध,
+आलस्य और काम को टालने जैसी बुरी आदतों को छोड़ना चाहिए।
+</p>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr>
+    <th>संस्कृत शब्द</th>
+    <th>हिंदी अर्थ</th>
+</tr>
+<tr><td>अलसः</td><td>आलसी</td></tr>
+<tr><td>कथा</td><td>कहानी</td></tr>
+<tr><td>मिथिलायाम्</td><td>मिथिला में</td></tr>
+<tr><td>मन्त्री</td><td>मंत्री</td></tr>
+<tr><td>दानशीलः</td><td>दान देने वाला</td></tr>
+<tr><td>कारुणिकः</td><td>दयालु</td></tr>
+<tr><td>दुर्गतिभ्यः</td><td>गरीबों से / संकटग्रस्त लोगों से</td></tr>
+<tr><td>अनाथेभ्यः</td><td>अनाथों के लिए</td></tr>
+<tr><td>प्रत्यहम्</td><td>प्रतिदिन</td></tr>
+<tr><td>इच्छाभोजनम्</td><td>इच्छानुसार भोजन</td></tr>
+<tr><td>अन्नवस्त्रे</td><td>भोजन और वस्त्र</td></tr>
+<tr><td>धूर्ताः</td><td>चालाक / कपटी लोग</td></tr>
+<tr><td>कृत्रिमम्</td><td>बनावटी</td></tr>
+<tr><td>आलस्यम्</td><td>सुस्ती</td></tr>
+<tr><td>वह्निः</td><td>अग्नि</td></tr>
+<tr><td>कोलाहलः</td><td>शोरगुल</td></tr>
+<tr><td>नियोगिपुरुषाः</td><td>नियुक्त कर्मचारी</td></tr>
+<tr><td>उद्यमः</td><td>परिश्रम</td></tr>
+<tr><td>रिपुः</td><td>शत्रु</td></tr>
+<tr><td>बन्धुः</td><td>मित्र / सहायक</td></tr>
+<tr><td>दीर्घसूत्रता</td><td>काम को टालना</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. व्याकरण</h2>
+
+<h3 class="green">क. संधि-विच्छेद</h3>
+<table>
+<tr><th>संधि युक्त पद</th><th>संधि-विच्छेद</th></tr>
+<tr><td>तत्रैव</td><td>तत्र + एव</td></tr>
+<tr><td>कोऽपि</td><td>कः + अपि</td></tr>
+<tr><td>नास्ति</td><td>न + अस्ति</td></tr>
+<tr><td>तदनन्तरम्</td><td>तत् + अनन्तरम्</td></tr>
+<tr><td>कथमयम्</td><td>कथम् + अयम्</td></tr>
+</table>
+
+<h3 class="green">ख. शब्द रूप – राम (अकारान्त पुल्लिंग)</h3>
+<table>
+<tr><th>विभक्ति</th><th>एकवचन</th><th>द्विवचन</th><th>बहुवचन</th></tr>
+<tr><td>प्रथमा</td><td>रामः</td><td>रामौ</td><td>रामाः</td></tr>
+<tr><td>द्वितीया</td><td>रामम्</td><td>रामौ</td><td>रामान्</td></tr>
+<tr><td>तृतीया</td><td>रामेण</td><td>रामाभ्याम्</td><td>रामैः</td></tr>
+<tr><td>चतुर्थी</td><td>रामाय</td><td>रामाभ्याम्</td><td>रामेभ्यः</td></tr>
+<tr><td>पंचमी</td><td>रामात्</td><td>रामाभ्याम्</td><td>रामेभ्यः</td></tr>
+<tr><td>षष्ठी</td><td>रामस्य</td><td>रामयोः</td><td>रामाणाम्</td></tr>
+<tr><td>सप्तमी</td><td>रामे</td><td>रामयोः</td><td>रामेषु</td></tr>
+</table>
+
+<h3 class="green">ग. धातु रूप – पठ् (लट् लकार)</h3>
+<table>
+<tr><th>पुरुष</th><th>एकवचन</th><th>द्विवचन</th><th>बहुवचन</th></tr>
+<tr><td>प्रथम पुरुष</td><td>पठति</td><td>पठतः</td><td>पठन्ति</td></tr>
+<tr><td>मध्यम पुरुष</td><td>पठसि</td><td>पठथः</td><td>पठथ</td></tr>
+<tr><td>उत्तम पुरुष</td><td>पठामि</td><td>पठावः</td><td>पठामः</td></tr>
+</table>
+
+<div class="note">
+    <b>ध्यान दें:</b> ऊपर दिए गए व्याकरणिक उदाहरण अभ्यास के लिए हैं।
+    परीक्षा की तैयारी में पाठ्यपुस्तक के अभ्यास-प्रश्न भी जरूर हल करें।
+</div>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. अध्याय सारांश</h2>
+
+<p>
+‘अलसकथा’ में मिथिला के दयालु मंत्री वीरेश्वर की कहानी बताई गई है।
+वे गरीबों, अनाथों और जरूरतमंदों को भोजन तथा वस्त्र देते थे।
+उनकी दयालुता देखकर कुछ आलसी लोग भी सहायता लेने लगे।
+</p>
+
+<p>
+बाद में कुछ धूर्त लोग भी नकली आलस्य दिखाकर सहायता लेने लगे।
+मंत्री के कर्मचारियों ने वास्तविक आलसियों और दिखावा करने वालों में अंतर जानने का प्रयास किया।
+इस घटना में चार वास्तविक आलसी सामने आए। मंत्री ने उनके प्रति भी दया दिखाई।
+</p>
+
+<p>
+इस पाठ से हमें शिक्षा मिलती है कि आलस्य मनुष्य का शत्रु है।
+हमें परिश्रम करना चाहिए, काम को टालना नहीं चाहिए और दूसरों की सहायता का गलत लाभ नहीं उठाना चाहिए।
+</p>
+
+<div class="important">
+    <b>एक पंक्ति में शिक्षा:</b> आलस्य छोड़कर परिश्रम करना चाहिए तथा जरूरतमंदों के प्रति दयालु बने रहना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<p><b>प्रश्न 1.</b> ‘अलसकथा’ पाठ के रचनाकार कौन हैं?</p>
+<p><b>उत्तर:</b> ‘अलसकथा’ पाठ विद्यापति के कथाग्रंथ ‘पुरुषपरीक्षा’ से लिया गया है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 2.</b> ‘अलसकथा’ किस प्रकार की कथा है?</p>
+<p><b>उत्तर:</b> यह एक व्यंग्यात्मक एवं शिक्षाप्रद कथा है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 3.</b> मिथिला के मंत्री का नाम क्या था?</p>
+<p><b>उत्तर:</b> मिथिला के मंत्री का नाम वीरेश्वर था।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 4.</b> मंत्री वीरेश्वर का स्वभाव कैसा था?</p>
+<p><b>उत्तर:</b> मंत्री वीरेश्वर दयालु, दानशील और परोपकारी स्वभाव के थे।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 5.</b> मंत्री वीरेश्वर किन लोगों की सहायता करते थे?</p>
+<p><b>उत्तर:</b> वे गरीबों, अनाथों, असहायों और जरूरतमंद लोगों की सहायता करते थे।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 6.</b> धूर्त लोग आलसियों की शाला में क्यों आने लगे?</p>
+<p><b>उत्तर:</b> वे वहाँ मिलने वाले भोजन और वस्त्र का लाभ उठाना चाहते थे। इसलिए वे नकली आलस्य दिखाकर वहाँ आने लगे।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 7.</b> धूर्त लोग किस प्रकार सहायता प्राप्त करते थे?</p>
+<p><b>उत्तर:</b> वे कृत्रिम अर्थात बनावटी आलस्य दिखाकर भोजन और वस्त्र प्राप्त करते थे।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 8.</b> कर्मचारियों ने आलसियों की परीक्षा क्यों की?</p>
+<p><b>उत्तर:</b> क्योंकि कुछ धूर्त लोग भी आलसी होने का दिखावा करके सहायता ले रहे थे। कर्मचारी वास्तविक आलसियों की पहचान करना चाहते थे।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 9.</b> परीक्षा के समय कितने वास्तविक आलसी वहीं रह गए?</p>
+<p><b>उत्तर:</b> परीक्षा के समय चार वास्तविक आलसी वहीं रह गए।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 10.</b> मंत्री वीरेश्वर ने चारों आलसियों के लिए क्या किया?</p>
+<p><b>उत्तर:</b> मंत्री वीरेश्वर ने उन चारों के प्रति दया दिखाई और उन्हें पहले से अधिक सहायता देने का आदेश दिया।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 11.</b> आलस्य को मनुष्य का शत्रु क्यों कहा गया है?</p>
+<p><b>उत्तर:</b> आलस्य के कारण मनुष्य अपने आवश्यक कार्य समय पर नहीं कर पाता और उन्नति से पीछे रह जाता है। इसलिए इसे मनुष्य का शत्रु कहा गया है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 12.</b> ‘अलसकथा’ पाठ से हमें क्या शिक्षा मिलती है?</p>
+<p><b>उत्तर:</b> इस पाठ से हमें शिक्षा मिलती है कि आलस्य छोड़कर परिश्रम करना चाहिए और दूसरों की सहायता का गलत लाभ नहीं उठाना चाहिए।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 13.</b> ‘आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः’ का क्या अर्थ है?</p>
+<p><b>उत्तर:</b> इसका अर्थ है कि आलस्य मनुष्य के शरीर में रहने वाला सबसे बड़ा शत्रु है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 14.</b> मंत्री वीरेश्वर का चरित्र कैसा था?</p>
+<p><b>उत्तर:</b> मंत्री वीरेश्वर दयालु, उदार, दानशील और परोपकारी व्यक्ति थे। वे जरूरतमंद लोगों की सहायता करते थे।</p>
+</div>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. ‘अलसकथा’ किस पुस्तक का पाठ है?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) रामायण</label>
+<label><input type="radio" name="q1" value="b"> (B) पीयूषम् भाग–2</label>
+<label><input type="radio" name="q1" value="c"> (C) महाभारत</label>
+<label><input type="radio" name="q1" value="d"> (D) हितोपदेश</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>2. ‘अलसकथा’ किस ग्रंथ से ली गई है?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) रघुवंशम्</label>
+<label><input type="radio" name="q2" value="b"> (B) मेघदूतम्</label>
+<label><input type="radio" name="q2" value="c"> (C) पुरुषपरीक्षा</label>
+<label><input type="radio" name="q2" value="d"> (D) अभिज्ञानशाकुन्तलम्</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>3. ‘अलसकथा’ के रचनाकार किस प्रसिद्ध कवि की रचना से संबंधित हैं?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) विद्यापति</label>
+<label><input type="radio" name="q3" value="b"> (B) कालिदास</label>
+<label><input type="radio" name="q3" value="c"> (C) भवभूति</label>
+<label><input type="radio" name="q3" value="d"> (D) बाणभट्ट</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>4. मिथिला के मंत्री का नाम क्या था?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) चाणक्य</label>
+<label><input type="radio" name="q4" value="b"> (B) वीरेश्वर</label>
+<label><input type="radio" name="q4" value="c"> (C) अशोक</label>
+<label><input type="radio" name="q4" value="d"> (D) विक्रमादित्य</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>5. वीरेश्वर का स्वभाव कैसा था?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) क्रोधी</label>
+<label><input type="radio" name="q5" value="b"> (B) कंजूस</label>
+<label><input type="radio" name="q5" value="c"> (C) दयालु</label>
+<label><input type="radio" name="q5" value="d"> (D) घमंडी</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>6. धूर्त लोग क्या दिखाकर सहायता लेते थे?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) कृत्रिम आलस्य</label>
+<label><input type="radio" name="q6" value="b"> (B) परिश्रम</label>
+<label><input type="radio" name="q6" value="c"> (C) विद्वता</label>
+<label><input type="radio" name="q6" value="d"> (D) वीरता</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>7. परीक्षा के समय कितने वास्तविक आलसी वहीं रह गए?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) दो</label>
+<label><input type="radio" name="q7" value="b"> (B) तीन</label>
+<label><input type="radio" name="q7" value="c"> (C) पाँच</label>
+<label><input type="radio" name="q7" value="d"> (D) चार</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>8. ‘कारुणिकः’ शब्द का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) क्रोधी</label>
+<label><input type="radio" name="q8" value="b"> (B) दयालु</label>
+<label><input type="radio" name="q8" value="c"> (C) आलसी</label>
+<label><input type="radio" name="q8" value="d"> (D) चालाक</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>9. ‘रिपुः’ शब्द का हिंदी अर्थ क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) मित्र</label>
+<label><input type="radio" name="q9" value="b"> (B) सेवक</label>
+<label><input type="radio" name="q9" value="c"> (C) शत्रु</label>
+<label><input type="radio" name="q9" value="d"> (D) राजा</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>10. पाठ का मुख्य संदेश क्या है?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) आलस्य छोड़कर परिश्रम करना</label>
+<label><input type="radio" name="q10" value="b"> (B) काम को टालना</label>
+<label><input type="radio" name="q10" value="c"> (C) दूसरों को धोखा देना</label>
+<label><input type="radio" name="q10" value="d"> (D) सहायता का गलत लाभ उठाना</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="topic">
+<h2 class="yellow">अध्याय नेविगेशन</h2>
+
+<a href="sanskrit10-chapter-02.html" class="nav-btn">← Previous Chapter</a>
+<a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+<a href="sanskrit10-chapter-04.html" class="nav-btn">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    let questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function(question){
+        let correctAnswer = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label){
+            label.classList.remove("correct","wrong");
+            let input = label.querySelector("input");
+
+            if(input.value === correctAnswer){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            attempted++;
+
+            if(selected.value === correctAnswer){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        "<br>आपने " + attempted + " प्रश्न हल किए।";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(function(label){
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

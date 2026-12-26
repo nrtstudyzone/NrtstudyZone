@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 - मन्दाकिनीनदीवर्णनम् | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f4f6fb;
+    color:#222;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#34217b,#6941b5);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:0;
+    background:#ffca28;
+    color:#222;
+    padding:10px 15px;
+    border-radius:7px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100%;
+    background:#17233f;
+    color:white;
+    padding:65px 15px 20px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#ffca28;
+    text-align:center;
+    margin-top:0;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 12px;
+    margin:5px 0;
+    border-radius:6px;
+    background:#26385e;
+    font-size:14px;
+}
+.sidebar a:hover{background:#6c4bb5}
+.container{
+    width:92%;
+    max-width:1050px;
+    margin:22px auto;
+}
+.topic{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+    scroll-margin-top:15px;
+}
+.module-title{
+    background:linear-gradient(90deg,#3448a5,#7551c8);
+    color:white;
+    padding:12px;
+    border-left:6px solid #ffca28;
+    border-radius:6px;
+    margin:0 0 16px;
+}
+.yellow{
+    background:#fff0bd;
+    color:#704800;
+    padding:9px 12px;
+    border-left:5px solid #f2a900;
+    border-radius:5px;
+    margin-top:17px;
+}
+.green{
+    background:#dff5e5;
+    color:#176b35;
+    padding:8px 12px;
+    border-left:5px solid #28a451;
+    border-radius:5px;
+    margin-top:14px;
+}
+.note,.info,.important{
+    padding:12px 14px;
+    border-radius:6px;
+    margin:12px 0;
+}
+.note{background:#e9f3ff;border-left:5px solid #2684d9}
+.info{background:#f0eaff;border-left:5px solid #7952bd}
+.important{background:#fff0ef;border-left:5px solid #e65c52}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #d6d6d6;
+    padding:9px;
+    text-align:left;
+}
+th{background:#e9e5ff;color:#30206e}
+tr:nth-child(even){background:#fafafa}
+.question{
+    background:#f7f7ff;
+    padding:12px;
+    border-radius:6px;
+    margin:12px 0;
+    border-left:4px solid #7560bd;
+}
+.quiz-question{
+    background:#f8f8fc;
+    padding:13px;
+    border-radius:7px;
+    margin:14px 0;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:6px 9px;
+    margin:5px 0;
+    border-radius:5px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct{background:#d7f5df!important;color:#145c2b}
+.wrong{background:#ffe0e0!important;color:#a00000}
+.btn{
+    border:0;
+    padding:11px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    margin:6px 4px;
+}
+.submit-btn{background:#3157b7;color:white}
+.reset-btn{background:#e5e5e5;color:#222}
+.result{
+    font-weight:bold;
+    padding:12px;
+    margin-top:12px;
+    border-radius:6px;
+    background:#e9f3ff;
+}
+.navigation{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    margin:20px 0;
+}
+.navigation a{
+    text-decoration:none;
+    background:#34217b;
+    color:white;
+    padding:11px 16px;
+    border-radius:6px;
+}
+.completion{
+    background:linear-gradient(120deg,#e1f7e8,#fff4c9);
+    border:2px solid #45a66a;
+    text-align:center;
+    padding:22px;
+    border-radius:12px;
+}
+.completion h2{color:#176b35}
+.completion a{
+    display:inline-block;
+    text-decoration:none;
+    background:#267b49;
+    color:white;
+    padding:10px 15px;
+    border-radius:6px;
+    margin:6px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#202c49;
+    color:white;
+    margin-top:25px;
+}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .topic{padding:14px}
+    th,td{padding:6px;font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+    <h1>मन्दाकिनीनदीवर्णनम्</h1>
+    <p>कक्षा 10वीं | बिहार बोर्ड | संस्कृत</p>
+    <p>NRT Study Zone - Learn Today, Lead Tomorrow</p>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1" onclick="toggleMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="toggleMenu()">2. पाठ का प्रसंग</a>
+    <a href="#topic3" onclick="toggleMenu()">3. मन्दाकिनी नदी का सौन्दर्य</a>
+    <a href="#topic4" onclick="toggleMenu()">4. ऋषि-मुनियों का जीवन</a>
+    <a href="#topic5" onclick="toggleMenu()">5. प्रकृति का मनमोहक दृश्य</a>
+    <a href="#topic6" onclick="toggleMenu()">6. पाठ का संदेश</a>
+    <a href="#topic7" onclick="toggleMenu()">7. शब्दार्थ</a>
+    <a href="#topic8" onclick="toggleMenu()">8. सन्धि-विच्छेद</a>
+    <a href="#topic9" onclick="toggleMenu()">9. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic10" onclick="toggleMenu()">10. MCQ टेस्ट</a>
+</nav>
+
+<div class="container">
+
+<section class="topic" id="topic1">
+    <h2 class="module-title">1. पाठ परिचय (पाठ का परिचय)</h2>
+
+    <p><b>पाठ का नाम :</b> मन्दाकिनीनदीवर्णनम्</p>
+    <p><b>हिन्दी अर्थ :</b> मन्दाकिनी नदी का वर्णन</p>
+    <p><b>कक्षा :</b> दसवीं</p>
+    <p><b>पुस्तक :</b> पीयूषम् द्वितीयो भागः</p>
+    <p><b>मूल रचनाकार :</b> महर्षि वाल्मीकि</p>
+    <p><b>मूल ग्रन्थ :</b> वाल्मीकि रामायण</p>
+    <p><b>काण्ड :</b> अयोध्याकाण्ड</p>
+    <p><b>छन्द :</b> अनुष्टुप्</p>
+
+    <div class="note">
+        <b>सरल परिचय:</b> इस पाठ में मन्दाकिनी नदी के प्राकृतिक सौन्दर्य का वर्णन किया गया है। नदी के सुन्दर तट, फूलों से भरे वृक्ष, हंस-सारस पक्षी, ऋषि-मुनि और चित्रकूट पर्वत का मनमोहक दृश्य प्रस्तुत किया गया है।
+    </div>
+</section>
+
+<section class="topic" id="topic2">
+    <h2 class="module-title">2. पाठ का प्रसंग</h2>
+
+    <p>यह पाठ वाल्मीकि रामायण के अयोध्याकाण्ड के पञ्चनवतितम सर्ग से संकलित है। वनवास के समय श्रीराम, सीता और लक्ष्मण चित्रकूट पहुँचते हैं। वहाँ श्रीराम सीता को मन्दाकिनी नदी का सुन्दर दृश्य दिखाते हैं।</p>
+
+    <h3 class="yellow">पाठ में कौन-कौन हैं?</h3>
+    <ul>
+        <li><b>श्रीराम:</b> सीता को नदी का सौन्दर्य दिखाते हैं।</li>
+        <li><b>सीता:</b> श्रीराम द्वारा दिखाए गए प्राकृतिक दृश्य को देखती हैं।</li>
+        <li><b>लक्ष्मण:</b> वनवास के समय श्रीराम और सीता के साथ रहते हैं।</li>
+        <li><b>ऋषि-मुनि:</b> नदी में स्नान करते हैं और सूर्य की उपासना करते हैं।</li>
+    </ul>
+
+    <div class="important">
+        <b>परीक्षा के लिए याद रखें:</b> मन्दाकिनीनदीवर्णनम् का मूल स्रोत वाल्मीकि रामायण का अयोध्याकाण्ड है।
+    </div>
+</section>
+
+<section class="topic" id="topic3">
+    <h2 class="module-title">3. मन्दाकिनी नदी का सौन्दर्य</h2>
+
+    <p>श्रीराम सीता को बताते हैं कि मन्दाकिनी नदी अत्यन्त सुन्दर है। इसके किनारे अनेक प्रकार के रंग-बिरंगे तट हैं। नदी के आसपास फूलों और फलों से भरे वृक्ष हैं। हंस और सारस जैसे पक्षी इस नदी के किनारे दिखाई देते हैं।</p>
+
+    <h3 class="green">नदी की प्रमुख विशेषताएँ</h3>
+    <ol>
+        <li>नदी के तट रंग-बिरंगे और मनमोहक हैं।</li>
+        <li>नदी के जल में स्वच्छता और चमक दिखाई देती है।</li>
+        <li>नदी के किनारे फूलों और फलों वाले वृक्ष हैं।</li>
+        <li>हंस और सारस जैसे पक्षी नदी की शोभा बढ़ाते हैं।</li>
+        <li>नदी का दृश्य मन को प्रसन्न करता है।</li>
+    </ol>
+
+    <div class="info">
+        <b>सरल अर्थ:</b> कवि ने मन्दाकिनी नदी को प्राकृतिक सुन्दरता से भरपूर बताया है। नदी के आसपास का वातावरण बहुत आकर्षक है।
+    </div>
+</section>
+
+<section class="topic" id="topic4">
+    <h2 class="module-title">4. ऋषि-मुनियों का जीवन</h2>
+
+    <p>मन्दाकिनी नदी के किनारे अनेक ऋषि-मुनि रहते हैं। वे जटा रखते हैं, मृगचर्म और वृक्षों की छाल से बने वस्त्र धारण करते हैं। वे नदी में स्नान करते हैं और नियमपूर्वक सूर्य की उपासना करते हैं।</p>
+
+    <h3 class="green">ऋषि-मुनियों की दिनचर्या</h3>
+    <ul>
+        <li>वे सादा और तपस्वी जीवन जीते हैं।</li>
+        <li>नदी में स्नान करते हैं।</li>
+        <li>सूर्य की उपासना करते हैं।</li>
+        <li>धार्मिक नियमों का पालन करते हैं।</li>
+        <li>संयम और अनुशासन के साथ जीवन बिताते हैं।</li>
+    </ul>
+
+    <div class="note">
+        <b>याद रखें:</b> पाठ में ऋषि-मुनियों के शांत, अनुशासित और प्रकृति के निकट जीवन का चित्रण है।
+    </div>
+</section>
+
+<section class="topic" id="topic5">
+    <h2 class="module-title">5. प्रकृति का मनमोहक दृश्य</h2>
+
+    <p>मन्दाकिनी नदी के चारों ओर पर्वत और पेड़-पौधे हैं। हवा चलने पर पेड़ों की चोटियाँ हिलती हुई प्रतीत होती हैं। पेड़ों से फूल झड़कर नदी के जल में तैरने लगते हैं। नदी के किनारे पक्षियों की मधुर आवाजें सुनाई देती हैं।</p>
+
+    <h3 class="green">प्राकृतिक दृश्य की विशेषताएँ</h3>
+    <ol>
+        <li>चित्रकूट पर्वत का दृश्य अत्यन्त सुन्दर है।</li>
+        <li>हवा से पेड़-पौधे हिलते हुए दिखाई देते हैं।</li>
+        <li>पेड़ों से फूल गिरकर नदी में तैरते हैं।</li>
+        <li>पक्षियों की मधुर आवाज वातावरण को सुन्दर बनाती है।</li>
+        <li>नदी के किनारे का वातावरण शांत और मनोहारी है।</li>
+    </ol>
+
+    <div class="info">
+        <b>विशेष बात:</b> इस पाठ में प्रकृति का मानवीकरण भी दिखाई देता है। हवा से हिलते पेड़ ऐसे लगते हैं मानो पर्वत नृत्य कर रहा हो।
+    </div>
+</section>
+
+<section class="topic" id="topic6">
+    <h2 class="module-title">6. पाठ का संदेश</h2>
+
+    <p>इस पाठ से हमें प्रकृति के प्रति प्रेम और सम्मान की भावना सीखने को मिलती है। नदी, पर्वत, पेड़-पौधे और पशु-पक्षी हमारे पर्यावरण के महत्वपूर्ण अंग हैं। इनकी रक्षा करना हम सभी का कर्तव्य है।</p>
+
+    <h3 class="green">मुख्य शिक्षाएँ</h3>
+    <ul>
+        <li>प्रकृति हमारे जीवन को सुन्दर बनाती है।</li>
+        <li>नदियों और जलस्रोतों को स्वच्छ रखना चाहिए।</li>
+        <li>पेड़-पौधों और पशु-पक्षियों की रक्षा करनी चाहिए।</li>
+        <li>सादा और अनुशासित जीवन अपनाना चाहिए।</li>
+        <li>प्राकृतिक सौन्दर्य का सम्मान करना चाहिए।</li>
+    </ul>
+
+    <div class="important">
+        <b>अध्याय का मुख्य विचार:</b> प्राकृतिक सौन्दर्य का अनुभव करने के साथ-साथ पर्यावरण की रक्षा करना भी आवश्यक है।
+    </div>
+</section>
+
+<section class="topic" id="topic7">
+    <h2 class="module-title">7. महत्वपूर्ण शब्दार्थ</h2>
+
+    <table>
+        <tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+        <tr><td>मन्दाकिनी</td><td>एक नदी का नाम</td></tr>
+        <tr><td>विचित्रपुलिना</td><td>अनेक प्रकार के तटों वाली</td></tr>
+        <tr><td>रम्याम्</td><td>सुन्दर</td></tr>
+        <tr><td>हंस</td><td>हंस पक्षी</td></tr>
+        <tr><td>सारस</td><td>सारस पक्षी</td></tr>
+        <tr><td>कुसुमैः</td><td>फूलों से</td></tr>
+        <tr><td>द्रुमैः</td><td>वृक्षों से</td></tr>
+        <tr><td>राजतीम्</td><td>शोभा पाने वाली</td></tr>
+        <tr><td>नलिनीम्</td><td>तालाब को</td></tr>
+        <tr><td>जटाजिनधराः</td><td>जटा और मृगचर्म धारण करने वाले</td></tr>
+        <tr><td>वल्कल</td><td>वृक्ष की छाल</td></tr>
+        <tr><td>ऋषयः</td><td>ऋषि लोग</td></tr>
+        <tr><td>अवगाहन्ते</td><td>स्नान करते हैं</td></tr>
+        <tr><td>आदित्यम्</td><td>सूर्य को</td></tr>
+        <tr><td>ऊर्ध्वबाहवः</td><td>ऊपर उठी हुई भुजाओं वाले</td></tr>
+        <tr><td>मुनयः</td><td>मुनि लोग</td></tr>
+        <tr><td>विशालाक्षि</td><td>बड़ी आँखों वाली</td></tr>
+        <tr><td>निर्धूतान्</td><td>उड़ाए गए</td></tr>
+        <tr><td>विततान्</td><td>फैले हुए</td></tr>
+        <tr><td>द्विजाः</td><td>पक्षी</td></tr>
+        <tr><td>पुष्पसञ्चयान्</td><td>फूलों के समूह</td></tr>
+        <tr><td>राजराजस्य</td><td>कुबेर का</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic8">
+    <h2 class="module-title">8. सन्धि-विच्छेद</h2>
+
+    <table>
+        <tr><th>सन्धियुक्त शब्द</th><th>सन्धि-विच्छेद</th></tr>
+        <tr><td>कुसुमैरुपसम्पन्नाम्</td><td>कुसुमैः + उपसम्पन्नाम्</td></tr>
+        <tr><td>ऋषयस्तु</td><td>ऋषयः + तु</td></tr>
+        <tr><td>नियमादूर्ध्वबाहवः</td><td>नियमात् + ऊर्ध्वबाहवः</td></tr>
+        <tr><td>मन्दाकिन्याश्च</td><td>मन्दाकिन्याः + च</td></tr>
+        <tr><td>पुरवासाच्च</td><td>पुरवासात् + च</td></tr>
+    </table>
+
+    <h3 class="yellow">कुछ महत्वपूर्ण व्याकरण</h3>
+    <table>
+        <tr><th>शब्द</th><th>व्याकरणिक जानकारी</th></tr>
+        <tr><td>नदी</td><td>स्त्रीलिंग</td></tr>
+        <tr><td>मुनिः</td><td>पुल्लिंग</td></tr>
+        <tr><td>कुसुमम्</td><td>नपुंसकलिंग</td></tr>
+        <tr><td>रम्याम्</td><td>स्त्रीलिंग, द्वितीया एकवचन</td></tr>
+        <tr><td>ऋषयः</td><td>पुल्लिंग, प्रथमा बहुवचन</td></tr>
+    </table>
+
+    <div class="note">
+        व्याकरण के प्रश्नों में शब्द का सही रूप और सन्धि-विच्छेद ध्यान से याद करें।
+    </div>
+</section>
+
+<section class="topic" id="topic9">
+    <h2 class="module-title">9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+    <div class="question">
+        <b>प्रश्न 1. मन्दाकिनीनदीवर्णनम् पाठ के रचयिता कौन हैं?</b>
+        <p><b>उत्तर:</b> इस पाठ के मूल रचयिता महर्षि वाल्मीकि हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 2. यह पाठ किस ग्रन्थ से लिया गया है?</b>
+        <p><b>उत्तर:</b> यह पाठ वाल्मीकि रामायण के अयोध्याकाण्ड से लिया गया है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 3. मन्दाकिनी नदी कहाँ स्थित है?</b>
+        <p><b>उत्तर:</b> मन्दाकिनी नदी चित्रकूट क्षेत्र में बहती है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 4. श्रीराम मन्दाकिनी नदी किसे दिखाते हैं?</b>
+        <p><b>उत्तर:</b> श्रीराम मन्दाकिनी नदी का सुन्दर दृश्य सीता को दिखाते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 5. मन्दाकिनी नदी की दो विशेषताएँ लिखिए।</b>
+        <p><b>उत्तर:</b> इसके तट सुन्दर और रंग-बिरंगे हैं। इसके किनारे फूलों वाले वृक्ष तथा हंस-सारस जैसे पक्षी दिखाई देते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 6. मन्दाकिनी नदी के किनारे कौन रहते हैं?</b>
+        <p><b>उत्तर:</b> मन्दाकिनी नदी के किनारे अनेक ऋषि-मुनि रहते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 7. ऋषि-मुनि नदी में क्या करते हैं?</b>
+        <p><b>उत्तर:</b> ऋषि-मुनि मन्दाकिनी नदी में स्नान करते हैं और सूर्य की उपासना करते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 8. पाठ में किस पर्वत का वर्णन मिलता है?</b>
+        <p><b>उत्तर:</b> पाठ में चित्रकूट पर्वत का वर्णन मिलता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 9. पेड़ों से गिरने वाले फूल कहाँ दिखाई देते हैं?</b>
+        <p><b>उत्तर:</b> हवा से पेड़ों से गिरने वाले फूल नदी के जल में तैरते हुए दिखाई देते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 10. इस पाठ में किस छन्द का प्रयोग हुआ है?</b>
+        <p><b>उत्तर:</b> इस पाठ में अनुष्टुप् छन्द का प्रयोग हुआ है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 11. विशालाक्षि शब्द किसके लिए प्रयुक्त हुआ है?</b>
+        <p><b>उत्तर:</b> विशालाक्षि शब्द सीता के लिए सम्बोधन के रूप में प्रयुक्त हुआ है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 12. इस पाठ से हमें क्या शिक्षा मिलती है?</b>
+        <p><b>उत्तर:</b> इस पाठ से हमें प्रकृति से प्रेम करने, नदियों को स्वच्छ रखने और पर्यावरण की रक्षा करने की शिक्षा मिलती है।</p>
+    </div>
+</section>
+
+<section class="topic" id="topic10">
+    <h2 class="module-title">10. MCQ टेस्ट - अपनी तैयारी जाँचें</h2>
+    <p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+    <div id="quiz"></div>
+
+    <button class="btn submit-btn" onclick="checkQuiz()">Submit Test</button>
+    <button class="btn reset-btn" onclick="resetQuiz()">Reset Test</button>
+    <div class="result" id="result"></div>
+</section>
+
+<div class="completion">
+    <h2>🎉 बधाई हो! संस्कृत का यह पाठ पूरा हुआ।</h2>
+    <p>आपने पीयूषम् पुस्तक के Chapter 10 - मन्दाकिनीनदीवर्णनम् का अध्ययन पूरा कर लिया है। अब अगले पाठ की तैयारी करें।</p>
+    <a href="sanskrit10.html">Back to Topics</a>
+    <a href="sanskrit10-chapter-11.html">Continue to Chapter 11</a>
+</div>
+
+<div class="navigation">
+    <a href="sanskrit10-chapter-09.html">← Previous Chapter</a>
+    <a href="sanskrit10.html">All Chapters</a>
+    <a href="sanskrit10-chapter-11.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q:"मन्दाकिनीनदीवर्णनम् पाठ के मूल रचयिता कौन हैं?",
+        options:["कालिदास","महर्षि वाल्मीकि","भास","बाणभट्ट"],
+        answer:1
+    },
+    {
+        q:"यह पाठ किस ग्रन्थ से संकलित है?",
+        options:["महाभारत","रघुवंश","वाल्मीकि रामायण","मेघदूत"],
+        answer:2
+    },
+    {
+        q:"यह पाठ रामायण के किस काण्ड से लिया गया है?",
+        options:["अयोध्याकाण्ड","सुन्दरकाण्ड","किष्किन्धाकाण्ड","लंकाकाण्ड"],
+        answer:0
+    },
+    {
+        q:"श्रीराम मन्दाकिनी नदी किसे दिखाते हैं?",
+        options:["लक्ष्मण को","भरत को","सीता को","हनुमान को"],
+        answer:2
+    },
+    {
+        q:"मन्दाकिनी नदी किस क्षेत्र से संबंधित है?",
+        options:["मिथिला","चित्रकूट","अयोध्या नगर","काशी"],
+        answer:1
+    },
+    {
+        q:"मन्दाकिनी नदी के किनारे कौन से पक्षी दिखाई देते हैं?",
+        options:["कौआ और कबूतर","हंस और सारस","तोता और मैना","मोर और मुर्गा"],
+        answer:1
+    },
+    {
+        q:"ऋषि-मुनि नदी में क्या करते हैं?",
+        options:["खेलते हैं","व्यापार करते हैं","स्नान करते हैं","युद्ध करते हैं"],
+        answer:2
+    },
+    {
+        q:"ऋषि-मुनि किसकी उपासना करते हैं?",
+        options:["चन्द्रमा","आदित्य अर्थात सूर्य","समुद्र","पर्वत"],
+        answer:1
+    },
+    {
+        q:"पाठ में किस छन्द का प्रयोग हुआ है?",
+        options:["शार्दूलविक्रीडित","मन्दाक्रान्ता","अनुष्टुप्","वसन्ततिलका"],
+        answer:2
+    },
+    {
+        q:"'विशालाक्षि' शब्द किसके लिए प्रयुक्त हुआ है?",
+        options:["लक्ष्मण","सीता","उर्मिला","कौशल्या"],
+        answer:1
+    }
+];
+
+function loadQuiz(){
+    let html="";
+    questions.forEach((item,index)=>{
+        html+=`<div class="quiz-question" id="question${index}">
+            <b>${index+1}. ${item.q}</b>`;
+        item.options.forEach((option,i)=>{
+            html+=`<label id="label${index}_${i}">
+                <input type="radio" name="q${index}" value="${i}">
+                ${option}
+            </label>`;
+        });
+        html+="</div>";
+    });
+    document.getElementById("quiz").innerHTML=html;
+}
+
+function checkQuiz(){
+    let score=0;
+    questions.forEach((item,index)=>{
+        const selected=document.querySelector(`input[name="q${index}"]:checked`);
+
+        item.options.forEach((option,i)=>{
+            const label=document.getElementById(`label${index}_${i}`);
+            label.classList.remove("correct","wrong");
+
+            if(i===item.answer){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(Number(selected.value)===item.answer){
+                score++;
+            }else{
+                document.getElementById(
+                    `label${index}_${selected.value}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        `आपका परिणाम: ${score} / ${questions.length}<br>`+
+        (score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+        score>=5?"अच्छा प्रयास! एक बार फिर पाठ पढ़ें।":
+        "अभी और अभ्यास की आवश्यकता है। पाठ को दोबारा पढ़ें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

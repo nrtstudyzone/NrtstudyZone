@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>लोकतंत्र में प्रतिस्पर्धा एवं संघर्ष | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f1f5f9;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    text-align:center;
+    padding:32px 15px;
+    background:linear-gradient(135deg,#4338ca,#7c3aed,#db2777);
+    color:white;
+    border-bottom:6px solid #facc15;
+}
+header h1{margin:0;font-size:29px;color:white}
+header p{margin:7px 0 0;color:white}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    background:#4338ca;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:7px;
+    font-size:21px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    overflow-y:auto;
+    background:#172554;
+    color:white;
+    padding:65px 15px 20px;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;text-align:center}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:7px 0;
+    background:#263b75;
+    border-radius:7px;
+}
+.sidebar a:hover{background:#7c3aed}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:22px 0;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+}
+.module-title{
+    font-size:23px;
+    color:white;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    padding:13px 15px;
+    border-left:7px solid #facc15;
+    border-radius:7px;
+    margin:0 0 18px;
+}
+.yellow{
+    background:linear-gradient(90deg,#facc15,#fde68a);
+    color:#633c00;
+    padding:10px 14px;
+    font-size:19px;
+    font-weight:bold;
+    border-left:6px solid #e68a00;
+    border-radius:5px;
+    margin:15px 0 10px;
+}
+.green{
+    background:linear-gradient(90deg,#65c957,#b5ec8b);
+    color:#17451a;
+    padding:9px 13px;
+    font-size:17px;
+    font-weight:bold;
+    border-left:5px solid #238b35;
+    border-radius:5px;
+    margin:15px 0 9px;
+}
+.note{
+    background:#fff;
+    padding:10px 12px;
+    border-radius:7px;
+}
+.info{
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+}
+.important{
+    background:#fff7ed;
+    border-left:5px solid #f97316;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    background:white;
+}
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+th{background:#dbeafe}
+.question{
+    background:#f8fafc;
+    padding:12px;
+    margin:12px 0;
+    border-radius:7px;
+    border-left:4px solid #7c3aed;
+}
+.quiz-question{
+    background:#f8fafc;
+    padding:15px;
+    margin:15px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:8px;
+    margin:6px 0;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:6px;
+    cursor:pointer;
+}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.submit-btn,.reset-btn{
+    border:0;
+    padding:12px 20px;
+    border-radius:7px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin:8px 5px 8px 0;
+}
+.submit-btn{background:#16a34a}
+.reset-btn{background:#64748b}
+.result{
+    font-size:19px;
+    font-weight:bold;
+    margin-top:15px;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:145px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{
+    text-align:center;
+    padding:18px;
+    background:#172554;
+    color:white;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:23px}
+    .module-title{font-size:20px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+    table{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. लोकतंत्र का परिचय</a>
+    <a href="#topic2">2. लोकतंत्र में प्रतिस्पर्धा</a>
+    <a href="#topic3">3. राजनीतिक दलों की भूमिका</a>
+    <a href="#topic4">4. चुनाव और राजनीतिक प्रतिस्पर्धा</a>
+    <a href="#topic5">5. दबाव समूह</a>
+    <a href="#topic6">6. जन आंदोलन और संघर्ष</a>
+    <a href="#topic7">7. लोकतंत्र में संघर्ष का महत्व</a>
+    <a href="#topic8">8. महत्वपूर्ण प्रश्न-उत्तर</a>
+    <a href="#quiz">9. MCQ टेस्ट</a>
+</aside>
+
+<header>
+    <h1>लोकतंत्र में प्रतिस्पर्धा एवं संघर्ष</h1>
+    <p>Chapter 03 | Competition and Struggle in Democracy</p>
+    <p><b>NRT Study Zone – Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<section class="topic" id="topic1">
+<h2 class="module-title">📘 1. लोकतंत्र का परिचय</h2>
+
+<h3 class="yellow">लोकतंत्र क्या है?</h3>
+<div class="note">
+<p>लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनाव के माध्यम से चुनती है। चुने हुए प्रतिनिधि जनता के हित में सरकार चलाते हैं। लोकतंत्र में प्रत्येक नागरिक को अपनी राय रखने और सरकार के कार्यों पर सवाल उठाने का अधिकार होता है।</p>
+
+<div class="info">
+<b>सरल भाषा में:</b> जनता द्वारा चुनी गई सरकार और जनता की भागीदारी पर आधारित शासन व्यवस्था को लोकतंत्र कहते हैं।
+</div>
+</div>
+
+<h3 class="yellow">लोकतंत्र की मुख्य विशेषताएँ</h3>
+<div class="note">
+<ul>
+<li>जनता को सरकार चुनने का अधिकार होता है।</li>
+<li>नियमित समय पर स्वतंत्र और निष्पक्ष चुनाव होते हैं।</li>
+<li>सभी नागरिक कानून की नजर में समान होते हैं।</li>
+<li>नागरिकों को विचार और अभिव्यक्ति की स्वतंत्रता मिलती है।</li>
+<li>सरकार जनता के प्रति जवाबदेह होती है।</li>
+<li>लोग शांतिपूर्ण तरीके से अपनी माँग रख सकते हैं।</li>
+</ul>
+</div>
+
+<h3 class="yellow">लोकतंत्र में जनता की भूमिका</h3>
+<div class="note">
+<p>लोकतंत्र में जनता केवल वोट देने तक सीमित नहीं रहती। वह सरकार के कामों पर नजर रखती है, अपनी समस्याएँ उठाती है और सामाजिक तथा राजनीतिक गतिविधियों में भाग लेती है।</p>
+</div>
+</section>
+
+<section class="topic" id="topic2">
+<h2 class="module-title">📘 2. लोकतंत्र में प्रतिस्पर्धा</h2>
+
+<h3 class="yellow">प्रतिस्पर्धा का अर्थ</h3>
+<div class="note">
+<p>लोकतंत्र में अलग-अलग राजनीतिक दल और उम्मीदवार जनता का समर्थन प्राप्त करने के लिए चुनाव में भाग लेते हैं। जनता का विश्वास और वोट प्राप्त करने की इस प्रक्रिया को राजनीतिक प्रतिस्पर्धा कहते हैं।</p>
+
+<div class="info">
+<b>उदाहरण:</b> चुनाव के समय अलग-अलग दल अपने उम्मीदवार खड़े करते हैं और जनता के सामने अपनी नीतियाँ तथा योजनाएँ रखते हैं।
+</div>
+</div>
+
+<h3 class="green">प्रतिस्पर्धा क्यों आवश्यक है?</h3>
+<div class="note">
+<ul>
+<li>जनता को अलग-अलग उम्मीदवारों में से चुनाव करने का अवसर मिलता है।</li>
+<li>राजनीतिक दल जनता की समस्याओं पर ध्यान देते हैं।</li>
+<li>सरकार अपने कार्यों को बेहतर बनाने का प्रयास करती है।</li>
+<li>जनता के सामने अलग-अलग विचार और नीतियाँ आती हैं।</li>
+<li>सत्ता का परिवर्तन शांतिपूर्ण तरीके से संभव होता है।</li>
+</ul>
+</div>
+
+<h3 class="yellow">राजनीतिक प्रतिस्पर्धा के लाभ और सीमाएँ</h3>
+<table>
+<tr>
+<th>लाभ</th>
+<th>सीमाएँ</th>
+</tr>
+<tr>
+<td>जनता को विकल्प मिलता है।</td>
+<td>कभी-कभी दलों में अनावश्यक आरोप-प्रत्यारोप होते हैं।</td>
+</tr>
+<tr>
+<td>सरकार जनता के प्रति जवाबदेह रहती है।</td>
+<td>चुनाव में धन और प्रचार का अधिक उपयोग हो सकता है।</td>
+</tr>
+<tr>
+<td>नई नीतियों और विचारों को अवसर मिलता है।</td>
+<td>कभी-कभी जाति और धर्म के आधार पर वोट माँगे जाते हैं।</td>
+</tr>
+</table>
+
+<div class="important">
+<b>याद रखें:</b> स्वस्थ राजनीतिक प्रतिस्पर्धा लोकतंत्र को मजबूत बनाती है, लेकिन प्रतिस्पर्धा निष्पक्ष और नियमों के अनुसार होनी चाहिए।
+</div>
+</section>
+
+<section class="topic" id="topic3">
+<h2 class="module-title">📘 3. राजनीतिक दलों की भूमिका</h2>
+
+<h3 class="yellow">राजनीतिक दल क्या है?</h3>
+<div class="note">
+<p>राजनीतिक दल लोगों का ऐसा संगठित समूह होता है जो समान विचारों और नीतियों के आधार पर चुनाव लड़ता है तथा सरकार बनाकर देश या राज्य का शासन चलाना चाहता है।</p>
+
+<div class="info">
+<b>सरल भाषा में:</b> जो संगठन चुनाव लड़कर सरकार बनाने का प्रयास करता है, उसे राजनीतिक दल कहते हैं।
+</div>
+</div>
+
+<h3 class="green">राजनीतिक दलों के मुख्य कार्य</h3>
+<div class="note">
+<ol>
+<li><b>चुनाव लड़ना:</b> राजनीतिक दल चुनाव में अपने उम्मीदवार खड़े करते हैं।</li>
+<li><b>नीतियाँ बनाना:</b> देश और जनता के विकास के लिए योजनाएँ तथा नीतियाँ प्रस्तुत करते हैं।</li>
+<li><b>सरकार बनाना:</b> बहुमत मिलने पर सरकार बनाते हैं।</li>
+<li><b>विपक्ष की भूमिका:</b> सरकार में शामिल न होने वाले दल सरकारी कार्यों की समीक्षा करते हैं।</li>
+<li><b>जनता की समस्याएँ उठाना:</b> लोगों की समस्याओं को सरकार तक पहुँचाते हैं।</li>
+<li><b>जनमत तैयार करना:</b> जनता को विभिन्न मुद्दों और नीतियों के बारे में जानकारी देते हैं।</li>
+</ol>
+</div>
+
+<h3 class="yellow">सत्ताधारी दल और विपक्षी दल</h3>
+<table>
+<tr>
+<th>सत्ताधारी दल</th>
+<th>विपक्षी दल</th>
+</tr>
+<tr>
+<td>सरकार बनाता है।</td>
+<td>सरकार का हिस्सा नहीं होता।</td>
+</tr>
+<tr>
+<td>नीतियों और योजनाओं को लागू करता है।</td>
+<td>सरकारी नीतियों की समीक्षा करता है।</td>
+</tr>
+<tr>
+<td>शासन चलाने की जिम्मेदारी निभाता है।</td>
+<td>सरकार से सवाल पूछता है और जनता के मुद्दे उठाता है।</td>
+</tr>
+</table>
+
+<h3 class="yellow">राजनीतिक दलों का महत्व</h3>
+<div class="note">
+<p>राजनीतिक दल लोकतंत्र में जनता और सरकार के बीच एक महत्वपूर्ण कड़ी होते हैं। वे जनता की माँगों को सरकार तक पहुँचाते हैं और शासन व्यवस्था में भाग लेते हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="topic4">
+<h2 class="module-title">📘 4. चुनाव और राजनीतिक प्रतिस्पर्धा</h2>
+
+<h3 class="yellow">चुनाव का अर्थ</h3>
+<div class="note">
+<p>चुनाव वह प्रक्रिया है जिसके द्वारा जनता अपने प्रतिनिधियों को चुनती है। चुनाव लोकतंत्र का एक महत्वपूर्ण आधार है। इसके माध्यम से जनता सरकार बनाने और बदलने का अधिकार प्राप्त करती है।</p>
+</div>
+
+<h3 class="green">चुनाव का महत्व</h3>
+<div class="note">
+<ul>
+<li>जनता को अपने प्रतिनिधि चुनने का अवसर मिलता है।</li>
+<li>सरकार को जनता के प्रति जवाबदेह बनाया जा सकता है।</li>
+<li>शांतिपूर्ण तरीके से सत्ता परिवर्तन होता है।</li>
+<li>जनता अपनी पसंद की नीतियों और कार्यक्रमों का समर्थन कर सकती है।</li>
+</ul>
+</div>
+
+<h3 class="yellow">स्वतंत्र और निष्पक्ष चुनाव</h3>
+<div class="note">
+<p>स्वतंत्र और निष्पक्ष चुनाव का अर्थ है कि प्रत्येक मतदाता बिना डर, दबाव या अनुचित प्रभाव के अपनी पसंद के उम्मीदवार को वोट दे सके। चुनाव में सभी उम्मीदवारों को नियमों के अनुसार समान अवसर मिलना चाहिए।</p>
+
+<h3 class="green">निष्पक्ष चुनाव की आवश्यक शर्तें</h3>
+<ul>
+<li>सभी योग्य नागरिकों को मतदान का अधिकार मिले।</li>
+<li>मतदाता बिना दबाव के मतदान कर सकें।</li>
+<li>मतदान प्रक्रिया पारदर्शी हो।</li>
+<li>चुनाव में नियमों का पालन हो।</li>
+<li>चुनाव का संचालन निष्पक्ष संस्था द्वारा किया जाए।</li>
+</ul>
+</div>
+
+<h3 class="yellow">चुनाव आयोग की भूमिका</h3>
+<div class="note">
+<p>भारत में चुनाव आयोग एक स्वतंत्र संवैधानिक संस्था है। इसका मुख्य कार्य चुनाव प्रक्रिया का संचालन और निगरानी करना है। यह सुनिश्चित करने का प्रयास करता है कि चुनाव निर्धारित नियमों के अनुसार हों।</p>
+</div>
+</section>
+
+<section class="topic" id="topic5">
+<h2 class="module-title">📘 5. दबाव समूह (Pressure Groups)</h2>
+
+<h3 class="yellow">दबाव समूह क्या हैं?</h3>
+<div class="note">
+<p>दबाव समूह ऐसे संगठित समूह होते हैं जो अपने सदस्यों या किसी विशेष वर्ग के हितों की रक्षा के लिए सरकारी नीतियों और निर्णयों को प्रभावित करने का प्रयास करते हैं। वे स्वयं सामान्यतः चुनाव लड़कर सरकार बनाने का उद्देश्य नहीं रखते।</p>
+
+<div class="info">
+<b>सरल भाषा में:</b> जो समूह अपनी माँगों को सरकार तक पहुँचाकर सरकारी फैसलों को प्रभावित करने का प्रयास करते हैं, उन्हें दबाव समूह कहते हैं।
+</div>
+</div>
+
+<h3 class="green">दबाव समूहों के उदाहरण</h3>
+<div class="note">
+<ul>
+<li>व्यापारिक संगठन</li>
+<li>किसान संगठन</li>
+<li>मजदूर संगठन</li>
+<li>छात्र संगठन</li>
+<li>कर्मचारी संगठन</li>
+<li>उद्योग और व्यवसाय से जुड़े संगठन</li>
+</ul>
+</div>
+
+<h3 class="yellow">दबाव समूहों के कार्य</h3>
+<div class="note">
+<ol>
+<li>अपने सदस्यों के हितों की रक्षा करना।</li>
+<li>सरकार के सामने अपनी माँगें रखना।</li>
+<li>जनता को किसी मुद्दे के प्रति जागरूक करना।</li>
+<li>सरकारी नीतियों में सुधार की माँग करना।</li>
+<li>शांतिपूर्ण ज्ञापन और बातचीत के माध्यम से अपनी बात रखना।</li>
+</ol>
+</div>
+
+<h3 class="yellow">राजनीतिक दल और दबाव समूह में अंतर</h3>
+<table>
+<tr>
+<th>राजनीतिक दल</th>
+<th>दबाव समूह</th>
+</tr>
+<tr>
+<td>चुनाव लड़कर सरकार बनाना चाहते हैं।</td>
+<td>सरकारी नीतियों को प्रभावित करना चाहते हैं।</td>
+</tr>
+<tr>
+<td>व्यापक राजनीतिक मुद्दों पर काम करते हैं।</td>
+<td>अक्सर विशेष हितों या मुद्दों पर काम करते हैं।</td>
+</tr>
+<tr>
+<td>सरकार चलाने की जिम्मेदारी ले सकते हैं।</td>
+<td>सामान्यतः सरकार चलाने का उद्देश्य नहीं रखते।</td>
+</tr>
+</table>
+</section>
+
+<section class="topic" id="topic6">
+<h2 class="module-title">📘 6. जन आंदोलन और संघर्ष</h2>
+
+<h3 class="yellow">जन आंदोलन क्या है?</h3>
+<div class="note">
+<p>जब बड़ी संख्या में लोग किसी सामाजिक, आर्थिक, राजनीतिक या पर्यावरण संबंधी समस्या के समाधान के लिए संगठित होकर अपनी माँग उठाते हैं, तो उसे जन आंदोलन कहते हैं।</p>
+
+<div class="info">
+<b>उदाहरण:</b> शिक्षा, पर्यावरण, किसानों के हित और सामाजिक समानता से जुड़े मुद्दों पर चलाए जाने वाले शांतिपूर्ण जन अभियान।
+</div>
+</div>
+
+<h3 class="green">जन आंदोलनों के उद्देश्य</h3>
+<div class="note">
+<ul>
+<li>समाज में फैली समस्याओं को सामने लाना।</li>
+<li>लोगों के अधिकारों की रक्षा करना।</li>
+<li>सरकार से उचित बदलाव की माँग करना।</li>
+<li>सामाजिक जागरूकता बढ़ाना।</li>
+<li>अन्याय और भेदभाव के विरुद्ध आवाज उठाना।</li>
+</ul>
+</div>
+
+<h3 class="yellow">लोकतंत्र में संघर्ष का अर्थ</h3>
+<div class="note">
+<p>लोकतंत्र में अलग-अलग लोगों और समूहों के विचार तथा हित हमेशा एक जैसे नहीं होते। जब किसी नीति, निर्णय या अधिकार को लेकर मतभेद उत्पन्न होते हैं और लोग अपने विचार रखते हैं, तो इसे लोकतांत्रिक संघर्ष कहा जा सकता है।</p>
+</div>
+
+<h3 class="green">संघर्ष के शांतिपूर्ण तरीके</h3>
+<div class="note">
+<ul>
+<li>बैठक और बातचीत करना।</li>
+<li>ज्ञापन देकर माँग रखना।</li>
+<li>शांतिपूर्ण धरना और प्रदर्शन करना।</li>
+<li>जन-जागरूकता अभियान चलाना।</li>
+<li>कानूनी और संवैधानिक तरीकों से न्याय माँगना।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>महत्वपूर्ण बात:</b> लोकतंत्र में असहमति और विरोध का अधिकार महत्वपूर्ण है। अपनी माँगों को शांतिपूर्ण और संवैधानिक तरीके से रखना लोकतांत्रिक व्यवस्था को मजबूत करता है।
+</div>
+</section>
+
+<section class="topic" id="topic7">
+<h2 class="module-title">📘 7. लोकतंत्र में संघर्ष का महत्व</h2>
+
+<h3 class="yellow">लोकतंत्र में संघर्ष क्यों जरूरी है?</h3>
+<div class="note">
+<p>लोकतंत्र में सभी नागरिकों को अपनी बात रखने और गलत निर्णयों का विरोध करने का अधिकार होता है। शांतिपूर्ण संघर्ष के माध्यम से समाज की समस्याएँ सामने आती हैं और सरकार पर सुधार करने का दबाव बनता है।</p>
+</div>
+
+<h3 class="green">लोकतांत्रिक संघर्ष के लाभ</h3>
+<div class="note">
+<ol>
+<li><b>अधिकारों की रक्षा:</b> नागरिक अपने अधिकारों के लिए आवाज उठा सकते हैं।</li>
+<li><b>सरकार की जवाबदेही:</b> सरकार को जनता के सवालों का जवाब देना पड़ता है।</li>
+<li><b>सामाजिक सुधार:</b> समाज की बुराइयों और समस्याओं को दूर करने में मदद मिलती है।</li>
+<li><b>जन-जागरूकता:</b> लोगों को अपने अधिकारों और कर्तव्यों की जानकारी मिलती है।</li>
+<li><b>लोकतंत्र की मजबूती:</b> जनता की भागीदारी से लोकतांत्रिक व्यवस्था मजबूत होती है।</li>
+</ol>
+</div>
+
+<h3 class="yellow">लोकतंत्र में नागरिकों के अधिकार</h3>
+<div class="note">
+<ul>
+<li>विचार और अभिव्यक्ति की स्वतंत्रता।</li>
+<li>शांतिपूर्ण सभा करने का अधिकार।</li>
+<li>संगठन बनाने का अधिकार।</li>
+<li>सरकार से सवाल पूछने का अधिकार।</li>
+<li>संवैधानिक तरीके से अपनी माँग रखने का अधिकार।</li>
+</ul>
+</div>
+
+<div class="important">
+<b>परीक्षा के लिए याद रखें:</b> लोकतंत्र केवल चुनाव कराने का नाम नहीं है। इसमें जनता की निरंतर भागीदारी, अधिकारों की रक्षा और सरकार की जवाबदेही भी शामिल होती है।
+</div>
+</section>
+
+<section class="topic" id="topic8">
+<h2 class="module-title">📝 8. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. लोकतंत्र किसे कहते हैं?</b>
+<p>उत्तर: लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनाव के माध्यम से चुनती है और सरकार जनता के प्रति जवाबदेह होती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. राजनीतिक प्रतिस्पर्धा क्या है?</b>
+<p>उत्तर: चुनाव में अलग-अलग राजनीतिक दलों और उम्मीदवारों द्वारा जनता का समर्थन प्राप्त करने के प्रयास को राजनीतिक प्रतिस्पर्धा कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. लोकतंत्र में राजनीतिक प्रतिस्पर्धा क्यों आवश्यक है?</b>
+<p>उत्तर: इससे जनता को अलग-अलग उम्मीदवारों में से चुनाव करने का अवसर मिलता है और सरकार जनता के प्रति जवाबदेह रहती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. राजनीतिक दल किसे कहते हैं?</b>
+<p>उत्तर: समान विचारों और नीतियों वाले लोगों का वह संगठित समूह जो चुनाव लड़कर सरकार बनाना चाहता है, राजनीतिक दल कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. राजनीतिक दलों के कोई चार कार्य लिखिए।</b>
+<p>उत्तर: चुनाव लड़ना, नीतियाँ बनाना, सरकार बनाना तथा जनता की समस्याओं को उठाना राजनीतिक दलों के प्रमुख कार्य हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. विपक्षी दल किसे कहते हैं?</b>
+<p>उत्तर: जो राजनीतिक दल सरकार में शामिल नहीं होते और सरकार के कार्यों की समीक्षा करते हैं, उन्हें विपक्षी दल कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. दबाव समूह क्या है?</b>
+<p>उत्तर: ऐसा संगठित समूह जो अपने हितों की रक्षा के लिए सरकारी नीतियों और निर्णयों को प्रभावित करने का प्रयास करता है, दबाव समूह कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. जन आंदोलन किसे कहते हैं?</b>
+<p>उत्तर: जब बड़ी संख्या में लोग किसी समस्या के समाधान या अधिकारों की रक्षा के लिए संगठित होकर माँग उठाते हैं, तो उसे जन आंदोलन कहते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. लोकतंत्र में संघर्ष का क्या महत्व है?</b>
+<p>उत्तर: संघर्ष से जनता की समस्याएँ सामने आती हैं, अधिकारों की रक्षा होती है और सरकार को अपने निर्णयों में सुधार करने का अवसर मिलता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. स्वतंत्र और निष्पक्ष चुनाव का क्या अर्थ है?</b>
+<p>उत्तर: ऐसा चुनाव जिसमें मतदाता बिना डर, दबाव या अनुचित प्रभाव के अपनी पसंद के उम्मीदवार को वोट दे सकें, स्वतंत्र और निष्पक्ष चुनाव कहलाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. चुनाव आयोग का मुख्य कार्य क्या है?</b>
+<p>उत्तर: चुनाव आयोग का मुख्य कार्य भारत में चुनाव प्रक्रिया का संचालन करना और चुनावों को निर्धारित नियमों के अनुसार संपन्न कराने की निगरानी करना है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. लोकतंत्र में विपक्ष की भूमिका क्या है?</b>
+<p>उत्तर: विपक्षी दल सरकार के कार्यों पर नजर रखते हैं, गलत नीतियों की आलोचना करते हैं और जनता की समस्याओं को सामने लाते हैं।</p>
+</div>
+</section>
+
+<section class="topic" id="quiz">
+<h2 class="module-title">🎯 9. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p><b>निर्देश:</b> प्रत्येक प्रश्न का एक सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<div id="quiz-container"></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+    <a href="political-science10-chapter-02.html" class="preview-btn">⬅ Previous Chapter</a>
+    <a href="political-science10.html" class="home-btn">🏠 All Chapters</a>
+    <a href="political-science10-chapter-04.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions=[
+{
+q:"लोकतंत्र में सरकार का चुनाव कौन करता है?",
+o:["सेना","जनता","न्यायालय","व्यापारी"],
+a:1
+},
+{
+q:"राजनीतिक प्रतिस्पर्धा मुख्य रूप से किसके लिए होती है?",
+o:["जनता का समर्थन प्राप्त करने के लिए","व्यापार करने के लिए","न्याय देने के लिए","कानून समाप्त करने के लिए"],
+a:0
+},
+{
+q:"राजनीतिक दल का मुख्य उद्देश्य क्या होता है?",
+o:["केवल व्यापार करना","सरकार बनाना और नीतियाँ लागू करना","केवल न्याय देना","चुनाव रोकना"],
+a:1
+},
+{
+q:"सरकार में शामिल न होने वाले दलों को क्या कहते हैं?",
+o:["सत्ताधारी दल","विपक्षी दल","न्यायिक दल","प्रशासनिक दल"],
+a:1
+},
+{
+q:"दबाव समूह का मुख्य उद्देश्य क्या है?",
+o:["सरकार बनाना","सरकारी नीतियों को प्रभावित करना","न्यायालय चलाना","चुनाव समाप्त करना"],
+a:1
+},
+{
+q:"जन आंदोलन किससे संबंधित होता है?",
+o:["केवल व्यक्तिगत लाभ","सामूहिक माँग और समस्याएँ","केवल व्यापार","केवल मनोरंजन"],
+a:1
+},
+{
+q:"भारत में चुनाव प्रक्रिया की निगरानी कौन करता है?",
+o:["चुनाव आयोग","नगरपालिका","विद्यालय","बैंक"],
+a:0
+},
+{
+q:"लोकतंत्र में विपक्ष का प्रमुख कार्य क्या है?",
+o:["सरकार की आलोचना और समीक्षा करना","चुनाव रोकना","मतदान समाप्त करना","कानून लागू करना"],
+a:0
+},
+{
+q:"स्वतंत्र और निष्पक्ष चुनाव में मतदाता को क्या मिलना चाहिए?",
+o:["डर और दबाव","बिना दबाव मतदान करने की स्वतंत्रता","केवल एक उम्मीदवार","मतदान से रोक"],
+a:1
+},
+{
+q:"शांतिपूर्ण संघर्ष से क्या मजबूत होता है?",
+o:["तानाशाही","लोकतंत्र","भेदभाव","असमानता"],
+a:1
+}
+];
+
+function loadQuiz(){
+    const box=document.getElementById("quiz-container");
+    box.innerHTML="";
+    questions.forEach((item,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+        <b>प्रश्न ${i+1}. ${item.q}</b>`;
+        item.o.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+            <input type="radio" name="q${i}" value="${j}">
+            ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+        html+="</div>";
+        box.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+    questions.forEach((item,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+
+        item.o.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+
+            if(j===item.a){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(Number(selected.value)===item.a){
+                score++;
+            }else{
+                document.getElementById(`label${i}_${selected.value}`).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerText=
+    `आपका स्कोर: ${score} / ${questions.length}`;
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerText="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

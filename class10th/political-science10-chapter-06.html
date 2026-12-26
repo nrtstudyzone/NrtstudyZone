@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>लोकतंत्र की चुनौतियाँ | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#263238;line-height:1.7}
+header{text-align:center;padding:32px 15px;background:linear-gradient(135deg,#4338ca,#7c3aed,#db2777);color:white;border-bottom:6px solid #facc15}
+header h1{margin:0;font-size:29px;color:white}
+header p{margin:7px 0 0;color:white}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:1001;background:#4338ca;color:white;border:0;padding:10px 14px;border-radius:7px;font-size:21px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;overflow-y:auto;background:#172554;color:white;padding:65px 15px 20px;transition:.3s;z-index:1000}
+.sidebar.active{left:0}
+.sidebar h3{color:#facc15;text-align:center}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;margin:7px 0;background:#263b75;border-radius:7px}
+.sidebar a:hover{background:#7c3aed}
+.container{max-width:1000px;margin:25px auto;padding:0 15px}
+.topic{background:white;padding:18px;margin:22px 0;border-radius:10px;box-shadow:0 3px 12px #00000012}
+.module-title{font-size:23px;color:white;background:linear-gradient(90deg,#2563eb,#7c3aed);padding:13px 15px;border-left:7px solid #facc15;border-radius:7px;margin:0 0 18px}
+.yellow{background:linear-gradient(90deg,#facc15,#fde68a);color:#633c00;padding:10px 14px;font-size:19px;font-weight:bold;border-left:6px solid #e68a00;border-radius:5px;margin:15px 0 10px}
+.green{background:linear-gradient(90deg,#65c957,#b5ec8b);color:#17451a;padding:9px 13px;font-size:17px;font-weight:bold;border-left:5px solid #238b35;border-radius:5px;margin:15px 0 9px}
+.note{background:#fff;padding:10px 12px;border-radius:7px}
+.info{background:#eff6ff;border-left:5px solid #2563eb;padding:12px;margin:12px 0;border-radius:6px}
+.important{background:#fff7ed;border-left:5px solid #f97316;padding:12px;margin:12px 0;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f8fafc;padding:12px;margin:12px 0;border-radius:7px;border-left:4px solid #7c3aed}
+.quiz-question{background:#f8fafc;padding:15px;margin:15px 0;border-radius:8px;border:1px solid #ddd}
+.quiz-question label{display:block;padding:8px;margin:6px 0;background:#fff;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.submit-btn,.reset-btn{border:0;padding:12px 20px;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+.submit-btn{background:#16a34a}
+.reset-btn{background:#64748b}
+.result{font-size:19px;font-weight:bold;margin-top:15px}
+.chapter-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:145px;text-align:center;text-decoration:none;color:white;padding:12px;border-radius:8px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{text-align:center;padding:18px;background:#172554;color:white;margin-top:30px}
+@media(max-width:600px){header h1{font-size:23px}.module-title{font-size:20px}.chapter-navigation{flex-direction:column}.chapter-navigation a{width:100%}table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<aside class="sidebar" id="sidebar">
+<h3>📚 Chapter Topics</h3>
+<a href="#topic1">1. लोकतांत्रिक सुधार का अर्थ</a>
+<a href="#topic2">2. चुनाव सुधार</a>
+<a href="#topic3">3. राजनीतिक दलों में सुधार</a>
+<a href="#topic4">4. भ्रष्टाचार पर नियंत्रण</a>
+<a href="#topic5">5. पारदर्शिता और जवाबदेही</a>
+<a href="#topic6">6. जनता की भागीदारी</a>
+<a href="#topic7">7. लोकतंत्र में मीडिया और जागरूकता</a>
+<a href="#topic8">8. लोकतंत्र को मजबूत बनाने के उपाय</a>
+<a href="#topic9">9. महत्वपूर्ण प्रश्न-उत्तर</a>
+<a href="#quiz">10. MCQ टेस्ट</a>
+</aside>
+
+<header>
+<h1>लोकतंत्र की चुनौतियाँ</h1>
+<p>Chapter 06 | Challenges to Democracy</p>
+<p><b>NRT Study Zone – Learn Today, Lead Tomorrow</b></p>
+</header>
+
+<main class="container">
+
+<section class="topic" id="topic1">
+<h2 class="module-title">📘 1. लोकतांत्रिक सुधार का अर्थ</h2>
+<h3 class="yellow">लोकतांत्रिक सुधार क्या है?</h3>
+<div class="note">
+<p>लोकतांत्रिक व्यवस्था में मौजूद कमियों को दूर करने, संस्थाओं को बेहतर बनाने और नागरिकों के अधिकारों की रक्षा के लिए किए गए सकारात्मक बदलाव लोकतांत्रिक सुधार कहलाते हैं।</p>
+<div class="info"><b>सरल भाषा में:</b> लोकतंत्र को पहले से बेहतर और मजबूत बनाने के लिए किए गए बदलाव लोकतांत्रिक सुधार हैं।</div>
+</div>
+<h3 class="yellow">सुधार की आवश्यकता</h3>
+<div class="note">
+<ul>
+<li>सरकार को जनता के प्रति अधिक जवाबदेह बनाना।</li>
+<li>चुनाव प्रक्रिया को निष्पक्ष और पारदर्शी बनाना।</li>
+<li>भ्रष्टाचार तथा गलत कार्यों पर नियंत्रण रखना।</li>
+<li>सभी नागरिकों को समान अवसर देना।</li>
+<li>राजनीतिक संस्थाओं में जनता का विश्वास बढ़ाना।</li>
+</ul>
+</div>
+</section>
+
+<section class="topic" id="topic2">
+<h2 class="module-title">📘 2. चुनाव सुधार</h2>
+<h3 class="yellow">चुनाव सुधार का अर्थ</h3>
+<div class="note">
+<p>चुनाव प्रक्रिया को स्वतंत्र, निष्पक्ष और पारदर्शी बनाने के लिए किए गए बदलाव चुनाव सुधार कहलाते हैं। चुनाव लोकतंत्र का महत्वपूर्ण आधार है, इसलिए इसमें किसी भी प्रकार की अनुचित गतिविधि को रोकना आवश्यक है।</p>
+</div>
+<h3 class="green">चुनाव सुधार के प्रमुख उपाय</h3>
+<div class="note">
+<ol>
+<li>स्वतंत्र और निष्पक्ष चुनाव कराना।</li>
+<li>मतदाताओं को चुनाव संबंधी सही जानकारी देना।</li>
+<li>धनबल और बाहुबल के अनुचित प्रभाव को रोकना।</li>
+<li>चुनाव में नियमों का पालन सुनिश्चित करना।</li>
+<li>चुनाव संबंधी शिकायतों का उचित समाधान करना।</li>
+<li>मतदान प्रक्रिया को सुरक्षित और पारदर्शी बनाना।</li>
+</ol>
+</div>
+<h3 class="yellow">भारत निर्वाचन आयोग</h3>
+<div class="note">
+<p>भारत निर्वाचन आयोग एक स्वतंत्र संवैधानिक संस्था है। इसका प्रमुख कार्य देश में लोकसभा, राज्य विधानसभाओं, राष्ट्रपति और उपराष्ट्रपति के चुनावों का संचालन और निगरानी करना है।</p>
+<div class="important"><b>याद रखें:</b> निष्पक्ष चुनाव लोकतंत्र की विश्वसनीयता बनाए रखते हैं।</div>
+</div>
+</section>
+
+<section class="topic" id="topic3">
+<h2 class="module-title">📘 3. राजनीतिक दलों में सुधार</h2>
+<h3 class="yellow">राजनीतिक दलों में सुधार क्यों जरूरी है?</h3>
+<div class="note">
+<p>राजनीतिक दल लोकतंत्र में जनता और सरकार के बीच महत्वपूर्ण कड़ी होते हैं। इसलिए राजनीतिक दलों का जिम्मेदार, पारदर्शी और लोकतांत्रिक तरीके से काम करना आवश्यक है।</p>
+</div>
+<h3 class="green">राजनीतिक दलों में सुधार के उपाय</h3>
+<div class="note">
+<ul>
+<li>दल के अंदर नियमित और निष्पक्ष संगठनात्मक चुनाव कराना।</li>
+<li>पार्टी के निर्णयों में सदस्यों की भागीदारी बढ़ाना।</li>
+<li>उम्मीदवारों के चयन में योग्यता और जनसेवा को महत्व देना।</li>
+<li>पार्टी के आय-व्यय का सही हिसाब रखना।</li>
+<li>महिलाओं और कमजोर वर्गों को उचित प्रतिनिधित्व देना।</li>
+<li>दल-बदल और अवसरवादी राजनीति पर रोक लगाने वाले नियमों का पालन करना।</li>
+</ul>
+</div>
+<h3 class="yellow">राजनीतिक दलों की जिम्मेदारी</h3>
+<div class="note">
+<p>राजनीतिक दलों को जनता के सामने अपनी नीतियाँ स्पष्ट रखनी चाहिए, चुनावी वादों के प्रति जिम्मेदार रहना चाहिए और संविधान तथा लोकतांत्रिक मूल्यों का सम्मान करना चाहिए।</p>
+</div>
+</section>
+
+<section class="topic" id="topic4">
+<h2 class="module-title">📘 4. भ्रष्टाचार पर नियंत्रण</h2>
+<h3 class="yellow">भ्रष्टाचार का अर्थ</h3>
+<div class="note">
+<p>जब कोई व्यक्ति अपने पद, अधिकार या सरकारी जिम्मेदारी का गलत उपयोग निजी लाभ प्राप्त करने के लिए करता है, तो उसे भ्रष्टाचार कहते हैं।</p>
+</div>
+<h3 class="green">भ्रष्टाचार के दुष्परिणाम</h3>
+<div class="note">
+<ul>
+<li>सरकारी योजनाओं का लाभ सही लोगों तक नहीं पहुँच पाता।</li>
+<li>देश के विकास में बाधा उत्पन्न होती है।</li>
+<li>जनता का सरकारी संस्थाओं पर विश्वास कम होता है।</li>
+<li>गरीब और कमजोर वर्गों को अधिक परेशानी होती है।</li>
+<li>समानता और न्याय के सिद्धांत कमजोर होते हैं।</li>
+</ul>
+</div>
+<h3 class="yellow">भ्रष्टाचार रोकने के उपाय</h3>
+<div class="note">
+<ol>
+<li>सरकारी कार्यों में पारदर्शिता बढ़ाना।</li>
+<li>भ्रष्टाचार से संबंधित शिकायतों की निष्पक्ष जाँच करना।</li>
+<li>कानून का समान रूप से पालन कराना।</li>
+<li>सरकारी योजनाओं और खर्च का सामाजिक अंकेक्षण करना।</li>
+<li>नागरिकों को उनके अधिकारों के प्रति जागरूक बनाना।</li>
+</ol>
+</div>
+</section>
+
+<section class="topic" id="topic5">
+<h2 class="module-title">📘 5. पारदर्शिता और जवाबदेही</h2>
+<h3 class="yellow">पारदर्शिता क्या है?</h3>
+<div class="note">
+<p>सरकार के कार्यों, निर्णयों और खर्चों की जानकारी जनता के लिए उपलब्ध होना पारदर्शिता कहलाता है। इससे जनता सरकारी कामकाज को समझ और जाँच सकती है।</p>
+</div>
+<h3 class="yellow">जवाबदेही क्या है?</h3>
+<div class="note">
+<p>जब सरकार और सरकारी अधिकारी अपने कार्यों तथा निर्णयों के लिए जनता और कानून के प्रति जिम्मेदार होते हैं, तो इसे जवाबदेही कहते हैं।</p>
+</div>
+<h3 class="green">पारदर्शिता और जवाबदेही का महत्व</h3>
+<div class="note">
+<ul>
+<li>सरकारी कार्यों में ईमानदारी बढ़ती है।</li>
+<li>भ्रष्टाचार की संभावना कम होती है।</li>
+<li>जनता को सरकारी योजनाओं की जानकारी मिलती है।</li>
+<li>सरकार पर जनता का विश्वास बढ़ता है।</li>
+<li>गलत निर्णयों और लापरवाही पर सवाल उठाए जा सकते हैं।</li>
+</ul>
+</div>
+<h3 class="yellow">सूचना का अधिकार (RTI)</h3>
+<div class="note">
+<p>सूचना का अधिकार अधिनियम, 2005 नागरिकों को निर्धारित प्रक्रिया के अनुसार सरकारी विभागों से जानकारी प्राप्त करने का अधिकार देता है। इससे प्रशासन में पारदर्शिता और जवाबदेही बढ़ाने में सहायता मिलती है।</p>
+<div class="info"><b>उदाहरण:</b> कोई नागरिक किसी सरकारी योजना पर खर्च की गई राशि की जानकारी संबंधित विभाग से माँग सकता है।</div>
+</div>
+</section>
+
+<section class="topic" id="topic6">
+<h2 class="module-title">📘 6. जनता की भागीदारी</h2>
+<h3 class="yellow">जनभागीदारी का अर्थ</h3>
+<div class="note">
+<p>सरकार और सार्वजनिक निर्णयों से संबंधित गतिविधियों में नागरिकों की सक्रिय भागीदारी को जनभागीदारी कहते हैं। लोकतंत्र में जनता केवल मतदान ही नहीं करती, बल्कि सरकार के कार्यों पर नजर भी रखती है।</p>
+</div>
+<h3 class="green">जनभागीदारी के तरीके</h3>
+<div class="note">
+<ul>
+<li>चुनाव में मतदान करना।</li>
+<li>ग्राम सभा और स्थानीय बैठकों में भाग लेना।</li>
+<li>अपनी समस्याएँ जनप्रतिनिधियों तक पहुँचाना।</li>
+<li>कानूनी और शांतिपूर्ण तरीके से अपनी माँग रखना।</li>
+<li>सार्वजनिक योजनाओं की जानकारी प्राप्त करना।</li>
+<li>समाज के विकास कार्यों में सहयोग करना।</li>
+</ul>
+</div>
+<h3 class="yellow">जनभागीदारी का महत्व</h3>
+<div class="note">
+<p>जनता की भागीदारी से सरकार को वास्तविक समस्याओं की जानकारी मिलती है। इससे योजनाएँ अधिक उपयोगी बनती हैं और शासन जनता के प्रति जवाबदेह रहता है।</p>
+</div>
+</section>
+
+<section class="topic" id="topic7">
+<h2 class="module-title">📘 7. लोकतंत्र में मीडिया और जागरूकता</h2>
+<h3 class="yellow">मीडिया की भूमिका</h3>
+<div class="note">
+<p>मीडिया समाचार, सूचना और विचारों को जनता तक पहुँचाने का माध्यम है। समाचार पत्र, रेडियो, टेलीविजन और डिजिटल माध्यम जनता को देश-दुनिया की घटनाओं से परिचित कराते हैं।</p>
+</div>
+<h3 class="green">लोकतंत्र में मीडिया का महत्व</h3>
+<div class="note">
+<ul>
+<li>जनता को सरकारी नीतियों की जानकारी देना।</li>
+<li>सामाजिक समस्याओं को सामने लाना।</li>
+<li>जनता को जागरूक बनाना।</li>
+<li>सार्वजनिक मुद्दों पर चर्चा का अवसर देना।</li>
+<li>सरकारी कार्यों पर निगरानी रखने में सहायता करना।</li>
+</ul>
+</div>
+<h3 class="yellow">जिम्मेदार नागरिक जागरूकता</h3>
+<div class="note">
+<p>नागरिकों को किसी भी समाचार पर विश्वास करने से पहले उसकी सत्यता जाँचनी चाहिए। अफवाहों और गलत सूचनाओं को फैलाने से बचना चाहिए तथा सही जानकारी के आधार पर अपनी राय बनानी चाहिए।</p>
+</div>
+</section>
+
+<section class="topic" id="topic8">
+<h2 class="module-title">📘 8. लोकतंत्र को मजबूत बनाने के उपाय</h2>
+<h3 class="yellow">लोकतंत्र को मजबूत कैसे बनाया जा सकता है?</h3>
+<div class="note">
+<ol>
+<li><b>शिक्षा का प्रसार:</b> नागरिकों को अधिकारों और कर्तव्यों की जानकारी देना।</li>
+<li><b>निष्पक्ष चुनाव:</b> चुनाव प्रक्रिया को स्वतंत्र और पारदर्शी रखना।</li>
+<li><b>भ्रष्टाचार पर नियंत्रण:</b> कानून का सही ढंग से पालन कराना।</li>
+<li><b>समानता:</b> सभी नागरिकों को समान अवसर और अधिकार देना।</li>
+<li><b>जनभागीदारी:</b> जनता को निर्णय प्रक्रिया में शामिल करना।</li>
+<li><b>स्वतंत्र संस्थाएँ:</b> न्यायपालिका और निर्वाचन आयोग जैसी संस्थाओं की स्वतंत्रता बनाए रखना।</li>
+<li><b>जिम्मेदार राजनीतिक दल:</b> दलों को लोकतांत्रिक मूल्यों के अनुसार कार्य करना।</li>
+</ol>
+</div>
+<h3 class="yellow">अच्छे लोकतंत्र की पहचान</h3>
+<div class="note">
+<ul>
+<li>स्वतंत्र और निष्पक्ष चुनाव।</li>
+<li>कानून के सामने सभी की समानता।</li>
+<li>नागरिकों के अधिकारों की रक्षा।</li>
+<li>सरकार की जवाबदेही और पारदर्शिता।</li>
+<li>सभी वर्गों की भागीदारी और सम्मान।</li>
+</ul>
+</div>
+<div class="important"><b>निष्कर्ष:</b> लोकतंत्र को मजबूत बनाने के लिए सरकार, राजनीतिक दलों, संस्थाओं और नागरिकों सभी को अपनी जिम्मेदारी निभानी चाहिए।</div>
+</section>
+
+<section class="topic" id="topic9">
+<h2 class="module-title">📝 9. महत्वपूर्ण प्रश्न-उत्तर</h2>
+<div class="question"><b>प्रश्न 1. लोकतांत्रिक सुधार क्या है?</b><p>उत्तर: लोकतंत्र की कमियों को दूर करके शासन व्यवस्था को बेहतर बनाने के लिए किए गए बदलाव लोकतांत्रिक सुधार कहलाते हैं।</p></div>
+<div class="question"><b>प्रश्न 2. चुनाव सुधार का क्या अर्थ है?</b><p>उत्तर: चुनाव प्रक्रिया को स्वतंत्र, निष्पक्ष और पारदर्शी बनाने के लिए किए गए बदलाव चुनाव सुधार कहलाते हैं।</p></div>
+<div class="question"><b>प्रश्न 3. भारत निर्वाचन आयोग का मुख्य कार्य क्या है?</b><p>उत्तर: भारत निर्वाचन आयोग का मुख्य कार्य लोकसभा, राज्य विधानसभाओं तथा राष्ट्रपति और उपराष्ट्रपति के चुनावों का संचालन और निगरानी करना है।</p></div>
+<div class="question"><b>प्रश्न 4. राजनीतिक दलों में सुधार क्यों आवश्यक है?</b><p>उत्तर: राजनीतिक दलों को पारदर्शी, जिम्मेदार और लोकतांत्रिक बनाने तथा जनता का विश्वास बनाए रखने के लिए सुधार आवश्यक हैं।</p></div>
+<div class="question"><b>प्रश्न 5. भ्रष्टाचार किसे कहते हैं?</b><p>उत्तर: पद या अधिकार का निजी लाभ के लिए गलत उपयोग करना भ्रष्टाचार कहलाता है।</p></div>
+<div class="question"><b>प्रश्न 6. पारदर्शिता का अर्थ क्या है?</b><p>उत्तर: सरकारी कार्यों, निर्णयों और खर्चों की जानकारी जनता के लिए उपलब्ध होना पारदर्शिता कहलाता है।</p></div>
+<div class="question"><b>प्रश्न 7. जवाबदेही क्या है?</b><p>उत्तर: सरकार और अधिकारियों का अपने कार्यों तथा निर्णयों के लिए जनता और कानून के प्रति जिम्मेदार होना जवाबदेही कहलाता है।</p></div>
+<div class="question"><b>प्रश्न 8. सूचना का अधिकार अधिनियम कब लागू हुआ?</b><p>उत्तर: सूचना का अधिकार अधिनियम वर्ष 2005 में लागू हुआ।</p></div>
+<div class="question"><b>प्रश्न 9. जनभागीदारी का क्या अर्थ है?</b><p>उत्तर: सार्वजनिक निर्णयों और शासन से जुड़ी गतिविधियों में नागरिकों की सक्रिय भागीदारी जनभागीदारी कहलाती है।</p></div>
+<div class="question"><b>प्रश्न 10. लोकतंत्र में मीडिया की दो भूमिकाएँ लिखिए।</b><p>उत्तर: मीडिया जनता को समाचार और सरकारी नीतियों की जानकारी देता है तथा सामाजिक समस्याओं को सामने लाने में सहायता करता है।</p></div>
+<div class="question"><b>प्रश्न 11. लोकतंत्र को मजबूत बनाने के चार उपाय लिखिए।</b><p>उत्तर: निष्पक्ष चुनाव, भ्रष्टाचार पर नियंत्रण, शिक्षा का प्रसार और जनता की भागीदारी बढ़ाना लोकतंत्र को मजबूत बनाने के प्रमुख उपाय हैं।</p></div>
+<div class="question"><b>प्रश्न 12. जागरूक नागरिक लोकतंत्र के लिए क्यों जरूरी हैं?</b><p>उत्तर: जागरूक नागरिक अपने अधिकारों और कर्तव्यों को समझते हैं, सही प्रतिनिधि चुनते हैं और सरकार के कार्यों पर नजर रखते हैं। इससे लोकतंत्र मजबूत होता है।</p></div>
+</section>
+
+<section class="topic" id="quiz">
+<h2 class="module-title">🎯 10. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+<p><b>निर्देश:</b> प्रत्येक प्रश्न का एक सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+<div id="quiz-container"></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+<div class="result" id="result"></div>
+</section>
+
+<div class="chapter-navigation">
+<a href="political-science10-chapter-05.html" class="preview-btn">⬅ Previous Chapter</a>
+<a href="political-science10.html" class="home-btn">🏠 All Chapters</a>
+<a href="political-science10.html" class="next-btn">All Chapters ➜</a>
+</div>
+</main>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("active")}
+
+const questions=[
+{q:"लोकतांत्रिक सुधार का उद्देश्य क्या है?",o:["लोकतंत्र को बेहतर बनाना","चुनाव समाप्त करना","अधिकार कम करना","जनता को हटाना"],a:0},
+{q:"चुनाव सुधार का मुख्य उद्देश्य क्या है?",o:["अनुचित प्रभाव बढ़ाना","निष्पक्ष चुनाव कराना","मतदान रोकना","दल समाप्त करना"],a:1},
+{q:"भारत में चुनावों का संचालन कौन करता है?",o:["सर्वोच्च न्यायालय","निर्वाचन आयोग","नगरपालिका","मंत्रिमंडल"],a:1},
+{q:"राजनीतिक दलों में किस प्रकार के चुनाव होने चाहिए?",o:["नियमित और निष्पक्ष संगठनात्मक चुनाव","गुप्त नियुक्तियाँ","वंश के आधार पर चयन","कोई चुनाव नहीं"],a:0},
+{q:"भ्रष्टाचार का परिणाम क्या होता है?",o:["विश्वास बढ़ता है","विकास में बाधा आती है","समानता बढ़ती है","समस्याएँ समाप्त होती हैं"],a:1},
+{q:"पारदर्शिता का अर्थ क्या है?",o:["जानकारी छिपाना","सरकारी जानकारी उपलब्ध कराना","चुनाव रोकना","नियम हटाना"],a:1},
+{q:"सूचना का अधिकार अधिनियम किस वर्ष का है?",o:["1991","2000","2005","2015"],a:2},
+{q:"जनभागीदारी का अर्थ क्या है?",o:["जनता की सक्रिय भागीदारी","जनता को दूर रखना","केवल अधिकारियों का निर्णय","चुनाव समाप्त करना"],a:0},
+{q:"मीडिया का एक प्रमुख कार्य क्या है?",o:["अफवाह फैलाना","जनता को जानकारी देना","मतदान रोकना","कानून बनाना"],a:1},
+{q:"लोकतंत्र को मजबूत बनाने के लिए क्या जरूरी है?",o:["भ्रष्टाचार","अशिक्षा","जागरूक नागरिक","भेदभाव"],a:2}
+];
+
+function loadQuiz(){
+const box=document.getElementById("quiz-container");box.innerHTML="";
+questions.forEach((item,i)=>{
+let html=`<div class="quiz-question" id="question${i}"><b>प्रश्न ${i+1}. ${item.q}</b>`;
+item.o.forEach((option,j)=>{
+html+=`<label id="label${i}_${j}"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+});
+html+="</div>";box.innerHTML+=html;
+});
+}
+function checkQuiz(){
+let score=0;
+questions.forEach((item,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+item.o.forEach((option,j)=>{
+const label=document.getElementById(`label${i}_${j}`);
+label.classList.remove("correct","wrong");
+if(j===item.a)label.classList.add("correct");
+});
+if(selected){
+if(Number(selected.value)===item.a)score++;
+else document.getElementById(`label${i}_${selected.value}`).classList.add("wrong");
+}
+});
+document.getElementById("result").innerText=`आपका स्कोर: ${score} / ${questions.length}`;
+}
+function resetQuiz(){
+document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+document.querySelectorAll(".quiz-question label").forEach(label=>label.classList.remove("correct","wrong"));
+document.getElementById("result").innerText="";
+}
+loadQuiz();
+</script>
+</body>
+</html>

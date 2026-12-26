@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 05 - Periodic Classification of Elements | NRT Study Zone</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+:root{
+    --primary:#7c3aed;
+    --secondary:#db2777;
+    --light:#f5f3ff;
+    --dark:#4c1d95;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:#f8f7ff;
+    color:#25213a;
+    line-height:1.7;
+}
+.chapter-header{
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+    color:white;
+    padding:30px 18px;
+    text-align:center;
+    border-radius:0 0 25px 25px;
+}
+.chapter-header h1{margin:0 0 8px}
+.container{
+    max-width:1000px;
+    margin:22px auto;
+    padding:0 15px;
+}
+.note-card{
+    background:white;
+    border-radius:14px;
+    padding:20px;
+    margin:18px 0;
+    box-shadow:0 4px 14px #00000012;
+    border-left:5px solid var(--primary);
+}
+.note-card h2{
+    color:var(--dark);
+    margin-top:0;
+}
+.definition{
+    background:#f3e8ff;
+    border-left:4px solid #9333ea;
+    padding:13px;
+    border-radius:8px;
+}
+.example{
+    background:#ecfdf5;
+    border-left:4px solid #10b981;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.formula{
+    background:#fff7ed;
+    padding:13px;
+    border-radius:8px;
+    text-align:center;
+    font-weight:bold;
+    color:#9a3412;
+}
+.topic-menu{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1000;
+}
+.menu-button{
+    background:#4c1d95;
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:260px;
+    height:100%;
+    overflow-y:auto;
+    background:#2e1065;
+    color:white;
+    padding:65px 15px 20px;
+    z-index:999;
+    transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#f0abfc}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:5px 0;
+    background:#ffffff18;
+    border-radius:7px;
+}
+.sidebar a:hover{background:#9333ea}
+.quiz-question{
+    background:#faf5ff;
+    border:1px solid #e9d5ff;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px;
+    margin:5px 0;
+    border-radius:6px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn{
+    background:#7c3aed;
+    color:white;
+    border:0;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.result{
+    margin-top:15px;
+    padding:14px;
+    border-radius:9px;
+    font-weight:bold;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px;
+    border-radius:10px;
+    font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+.completion{
+    background:linear-gradient(135deg,#ede9fe,#fce7f3);
+    border:2px solid #a855f7;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    margin:30px 0;
+}
+.completion h2{color:#6b21a8}
+@media(max-width:600px){
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:auto}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topic-menu">
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. आवर्त वर्गीकरण</a>
+    <a href="#need">2. वर्गीकरण की आवश्यकता</a>
+    <a href="#dobereiner">3. डोबेरेनर के त्रिक</a>
+    <a href="#newlands">4. न्यूलैंड का अष्टक नियम</a>
+    <a href="#mendeleev">5. मेंडलीफ की आवर्त सारणी</a>
+    <a href="#modern">6. आधुनिक आवर्त सारणी</a>
+    <a href="#trends">7. आवर्त गुण</a>
+    <a href="#questions">8. महत्वपूर्ण प्रश्न</a>
+    <a href="#quiz">9. MCQ Test</a>
+</nav>
+
+<header class="chapter-header">
+    <h1>Chapter 05: Periodic Classification of Elements</h1>
+    <h2>तत्वों का आवर्त वर्गीकरण</h2>
+    <p>NRT Study Zone | Basic to Advanced Notes</p>
+</header>
+
+<main class="container">
+
+<section class="note-card" id="intro">
+<h2>1. आवर्त वर्गीकरण क्या है?</h2>
+<div class="definition">
+<strong>परिभाषा:</strong> तत्वों को उनके समान गुणों और परमाणु संरचना के आधार पर व्यवस्थित समूहों में रखने की प्रक्रिया को तत्वों का आवर्त वर्गीकरण कहते हैं।
+</div>
+<p>प्रकृति में अनेक प्रकार के तत्व पाए जाते हैं। प्रत्येक तत्व के गुण अलग-अलग होते हैं। वैज्ञानिकों ने इन तत्वों को व्यवस्थित करने के लिए आवर्त सारणी बनाई।</p>
+<div class="example">
+<strong>उदाहरण:</strong> लिथियम (Li), सोडियम (Na) और पोटैशियम (K) के रासायनिक गुण मिलते-जुलते हैं। इसलिए इन्हें एक ही समूह में रखा गया है।
+</div>
+</section>
+
+<section class="note-card" id="need">
+<h2>2. तत्वों के वर्गीकरण की आवश्यकता</h2>
+<ul>
+<li>तत्वों का अध्ययन आसान बनाने के लिए।</li>
+<li>समान गुणों वाले तत्वों को एक साथ रखने के लिए।</li>
+<li>तत्वों के गुणों की तुलना करने के लिए।</li>
+<li>अज्ञात तत्वों के गुणों का अनुमान लगाने के लिए।</li>
+<li>तत्वों के व्यवहार को समझने के लिए।</li>
+</ul>
+</section>
+
+<section class="note-card" id="dobereiner">
+<h2>3. डोबेरेनर के त्रिक (Dobereiner's Triads)</h2>
+<p>जर्मन वैज्ञानिक डोबेरेनर ने समान गुणों वाले तीन-तीन तत्वों के समूह बनाए। इन्हें त्रिक कहा गया।</p>
+<div class="definition">
+<strong>त्रिक नियम:</strong> किसी त्रिक में बीच वाले तत्व का परमाणु द्रव्यमान लगभग पहले और तीसरे तत्व के परमाणु द्रव्यमानों के औसत के बराबर होता है।
+</div>
+<div class="formula">
+मध्य तत्व का द्रव्यमान ≈ (पहले + तीसरे तत्व का द्रव्यमान) ÷ 2
+</div>
+<div class="example">
+<strong>उदाहरण: Li, Na, K</strong><br>
+Li = 7, Na = 23, K = 39<br>
+औसत = (7 + 39) ÷ 2 = 23<br>
+इसलिए Na बीच का तत्व है।
+</div>
+<p><strong>सीमा:</strong> सभी ज्ञात तत्वों को त्रिक के रूप में व्यवस्थित नहीं किया जा सका।</p>
+</section>
+
+<section class="note-card" id="newlands">
+<h2>4. न्यूलैंड का अष्टक नियम (Newlands' Law of Octaves)</h2>
+<p>वैज्ञानिक जॉन न्यूलैंड ने तत्वों को बढ़ते हुए परमाणु द्रव्यमान के क्रम में रखा। उन्होंने पाया कि प्रत्येक आठवें तत्व के गुण पहले तत्व के समान होते हैं।</p>
+<div class="definition">
+<strong>अष्टक नियम:</strong> जब तत्वों को बढ़ते परमाणु द्रव्यमान के क्रम में रखा जाता है, तो प्रत्येक आठवें तत्व के गुण पहले तत्व के समान दिखाई देते हैं।
+</div>
+<p><strong>सीमाएँ:</strong></p>
+<ul>
+<li>यह नियम केवल हल्के तत्वों तक ठीक से लागू हुआ।</li>
+<li>नए तत्वों की खोज के बाद इसकी व्यवस्था सही नहीं रही।</li>
+<li>कुछ असमान गुणों वाले तत्वों को एक साथ रखना पड़ा।</li>
+</ul>
+</section>
+
+<section class="note-card" id="mendeleev">
+<h2>5. मेंडलीफ की आवर्त सारणी (Mendeleev's Periodic Table)</h2>
+<p>रूसी वैज्ञानिक दिमित्री मेंडलीफ ने तत्वों को उनके परमाणु द्रव्यमान और रासायनिक गुणों के आधार पर व्यवस्थित किया।</p>
+<div class="definition">
+<strong>मेंडलीफ का आवर्त नियम:</strong> तत्वों के भौतिक और रासायनिक गुण उनके परमाणु द्रव्यमानों के आवर्ती फलन होते हैं।
+</div>
+<h3>मेंडलीफ की उपलब्धियाँ</h3>
+<ul>
+<li>समान गुणों वाले तत्वों को एक समूह में रखा।</li>
+<li>कुछ अज्ञात तत्वों के लिए खाली स्थान छोड़े।</li>
+<li>अज्ञात तत्वों के गुणों का अनुमान लगाया।</li>
+<li>बाद में खोजे गए तत्वों को सारणी में स्थान मिला।</li>
+</ul>
+<h3>मेंडलीफ की सारणी की सीमाएँ</h3>
+<ul>
+<li>हाइड्रोजन का निश्चित स्थान तय करना कठिन था।</li>
+<li>समस्थानिकों के लिए अलग स्थान स्पष्ट नहीं था।</li>
+<li>कुछ तत्व परमाणु द्रव्यमान के क्रम से अलग रखे गए।</li>
+</ul>
+</section>
+
+<section class="note-card" id="modern">
+<h2>6. आधुनिक आवर्त सारणी (Modern Periodic Table)</h2>
+<p>आधुनिक आवर्त सारणी में तत्वों को उनके बढ़ते हुए परमाणु क्रमांक के आधार पर रखा जाता है।</p>
+<div class="definition">
+<strong>आधुनिक आवर्त नियम:</strong> तत्वों के भौतिक और रासायनिक गुण उनके परमाणु क्रमांक के आवर्ती फलन होते हैं।
+</div>
+<h3>आधुनिक आवर्त सारणी की रचना</h3>
+<ul>
+<li><strong>7 आवर्त (Periods):</strong> क्षैतिज पंक्तियाँ।</li>
+<li><strong>18 समूह (Groups):</strong> ऊर्ध्वाधर स्तंभ।</li>
+<li>बाईं ओर मुख्यतः धातुएँ होती हैं।</li>
+<li>दाईं ओर मुख्यतः अधातुएँ होती हैं।</li>
+<li>बीच में संक्रमण तत्व पाए जाते हैं।</li>
+</ul>
+<div class="example">
+<strong>उदाहरण:</strong> सोडियम (Na) का परमाणु क्रमांक 11 है। यह समूह 1 और आवर्त 3 में स्थित है।
+</div>
+</section>
+
+<section class="note-card" id="trends">
+<h2>7. आवर्त सारणी में गुणों की प्रवृत्तियाँ</h2>
+
+<h3>(A) संयोजकता (Valency)</h3>
+<p>किसी तत्व के परमाणु की संयोजन क्षमता को संयोजकता कहते हैं। मुख्य समूहों में एक आवर्त में बाएँ से दाएँ जाने पर संयोजकता सामान्यतः 1 से 4 तक बढ़ती है और फिर 4 से 0 तक घटती है।</p>
+
+<h3>(B) परमाणु आकार (Atomic Size)</h3>
+<ul>
+<li>एक आवर्त में बाएँ से दाएँ जाने पर परमाणु आकार सामान्यतः घटता है।</li>
+<li>एक समूह में ऊपर से नीचे जाने पर परमाणु आकार बढ़ता है।</li>
+</ul>
+
+<h3>(C) धात्विक गुण (Metallic Character)</h3>
+<ul>
+<li>एक आवर्त में बाएँ से दाएँ धात्विक गुण सामान्यतः घटता है।</li>
+<li>एक समूह में ऊपर से नीचे धात्विक गुण सामान्यतः बढ़ता है।</li>
+</ul>
+
+<h3>(D) अधात्विक गुण (Non-metallic Character)</h3>
+<ul>
+<li>एक आवर्त में बाएँ से दाएँ अधात्विक गुण सामान्यतः बढ़ता है।</li>
+<li>एक समूह में ऊपर से नीचे अधात्विक गुण सामान्यतः घटता है।</li>
+</ul>
+</section>
+
+<section class="note-card">
+<h2>8. महत्वपूर्ण अंतर</h2>
+<h3>मेंडलीफ और आधुनिक आवर्त सारणी</h3>
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>मेंडलीफ की सारणी</th><th>आधुनिक आवर्त सारणी</th></tr>
+<tr><td>परमाणु द्रव्यमान पर आधारित</td><td>परमाणु क्रमांक पर आधारित</td></tr>
+<tr><td>समस्थानिकों का स्थान स्पष्ट नहीं</td><td>समस्थानिकों को एक ही स्थान मिलता है</td></tr>
+<tr><td>समूहों और आवर्तों की पुरानी व्यवस्था</td><td>18 समूह और 7 आवर्त</td></tr>
+</table>
+</section>
+
+<section class="note-card" id="questions">
+<h2>9. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+<p><strong>प्रश्न 1:</strong> डोबेरेनर के त्रिक क्या हैं?</p>
+<p><strong>उत्तर:</strong> समान गुणों वाले तीन तत्वों के समूह को डोबेरेनर के त्रिक कहते हैं।</p>
+
+<p><strong>प्रश्न 2:</strong> न्यूलैंड का अष्टक नियम क्या है?</p>
+<p><strong>उत्तर:</strong> प्रत्येक आठवें तत्व के गुण पहले तत्व के समान होने की प्रवृत्ति को अष्टक नियम कहते हैं।</p>
+
+<p><strong>प्रश्न 3:</strong> आधुनिक आवर्त नियम किस पर आधारित है?</p>
+<p><strong>उत्तर:</strong> परमाणु क्रमांक पर।</p>
+
+<p><strong>प्रश्न 4:</strong> आधुनिक आवर्त सारणी में कितने समूह और आवर्त हैं?</p>
+<p><strong>उत्तर:</strong> 18 समूह और 7 आवर्त।</p>
+
+<p><strong>प्रश्न 5:</strong> एक समूह में ऊपर से नीचे परमाणु आकार पर क्या प्रभाव पड़ता है?</p>
+<p><strong>उत्तर:</strong> परमाणु आकार सामान्यतः बढ़ता है।</p>
+</section>
+
+<section class="note-card" id="quiz">
+<h2>10. अपना ज्ञान जाँचें – MCQ Test</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<strong>1. डोबेरेनर ने कितने तत्वों के समूह बनाए?</strong>
+<label><input type="radio" name="q1" value="a"> दो</label>
+<label><input type="radio" name="q1" value="b"> तीन</label>
+<label><input type="radio" name="q1" value="c"> चार</label>
+<label><input type="radio" name="q1" value="d"> पाँच</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<strong>2. न्यूलैंड का नियम किस नाम से जाना जाता है?</strong>
+<label><input type="radio" name="q2" value="a"> त्रिक नियम</label>
+<label><input type="radio" name="q2" value="b"> आधुनिक नियम</label>
+<label><input type="radio" name="q2" value="c"> अष्टक नियम</label>
+<label><input type="radio" name="q2" value="d"> द्रव्यमान नियम</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>3. मेंडलीफ ने तत्वों को मुख्यतः किस आधार पर रखा?</strong>
+<label><input type="radio" name="q3" value="a"> परमाणु द्रव्यमान</label>
+<label><input type="radio" name="q3" value="b"> रंग</label>
+<label><input type="radio" name="q3" value="c"> घनत्व मात्र</label>
+<label><input type="radio" name="q3" value="d"> अवस्था</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<strong>4. आधुनिक आवर्त सारणी किस पर आधारित है?</strong>
+<label><input type="radio" name="q4" value="a"> परमाणु द्रव्यमान</label>
+<label><input type="radio" name="q4" value="b"> परमाणु क्रमांक</label>
+<label><input type="radio" name="q4" value="c"> रंग</label>
+<label><input type="radio" name="q4" value="d"> घनत्व</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<strong>5. आधुनिक आवर्त सारणी में कितने समूह हैं?</strong>
+<label><input type="radio" name="q5" value="a"> 7</label>
+<label><input type="radio" name="q5" value="b"> 8</label>
+<label><input type="radio" name="q5" value="c"> 18</label>
+<label><input type="radio" name="q5" value="d"> 10</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>6. आधुनिक आवर्त सारणी में कितने आवर्त हैं?</strong>
+<label><input type="radio" name="q6" value="a"> 7</label>
+<label><input type="radio" name="q6" value="b"> 18</label>
+<label><input type="radio" name="q6" value="c"> 9</label>
+<label><input type="radio" name="q6" value="d"> 5</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<strong>7. एक समूह में ऊपर से नीचे परमाणु आकार सामान्यतः क्या होता है?</strong>
+<label><input type="radio" name="q7" value="a"> घटता है</label>
+<label><input type="radio" name="q7" value="b"> समान रहता है</label>
+<label><input type="radio" name="q7" value="c"> शून्य हो जाता है</label>
+<label><input type="radio" name="q7" value="d"> बढ़ता है</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<strong>8. सोडियम (Na) किस समूह में है?</strong>
+<label><input type="radio" name="q8" value="a"> समूह 2</label>
+<label><input type="radio" name="q8" value="b"> समूह 1</label>
+<label><input type="radio" name="q8" value="c"> समूह 17</label>
+<label><input type="radio" name="q8" value="d"> समूह 18</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<strong>9. एक आवर्त में बाएँ से दाएँ धात्विक गुण सामान्यतः क्या होता है?</strong>
+<label><input type="radio" name="q9" value="a"> बढ़ता है</label>
+<label><input type="radio" name="q9" value="b"> समान रहता है</label>
+<label><input type="radio" name="q9" value="c"> घटता है</label>
+<label><input type="radio" name="q9" value="d"> दोगुना होता है</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<strong>10. Li, Na और K किस वैज्ञानिक के त्रिक का उदाहरण हैं?</strong>
+<label><input type="radio" name="q10" value="a"> डोबेरेनर</label>
+<label><input type="radio" name="q10" value="b"> न्यूलैंड</label>
+<label><input type="radio" name="q10" value="c"> मेंडलीफ</label>
+<label><input type="radio" name="q10" value="d"> रदरफोर्ड</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#64748b">Reset</button>
+<div id="result" class="result"></div>
+</form>
+</section>
+
+<div class="completion">
+    <h2>🎉 बधाई हो! Chapter 05 पूरा हुआ।</h2>
+    <p>आपने तत्वों के आवर्त वर्गीकरण के सभी मुख्य विषय पढ़ लिए हैं। अब अगले विषय की तैयारी करें।</p>
+    <div class="chapter-navigation">
+        <a href="science10.html" class="home-btn">📚 Back to Science Topics</a>
+        <a href="science10.html" class="next-btn">➡ Continue to Science Topics</a>
+    </div>
+</div>
+
+</main>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function checkQuiz(){
+    let questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+
+    questions.forEach((question)=>{
+        let correct=question.dataset.answer;
+        let selected=question.querySelector("input:checked");
+        let labels=question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            let input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+            if(selected && input===selected && input.value!==correct){
+                label.classList.add("wrong-answer");
+            }
+        });
+
+        if(selected && selected.value===correct){
+            score++;
+        }
+    });
+
+    let result=document.getElementById("result");
+    result.innerHTML="आपका स्कोर: "+score+"/10";
+
+    if(score>=8){
+        result.style.background="#dcfce7";
+        result.style.color="#166534";
+        result.innerHTML+=" — शानदार! बहुत अच्छा प्रदर्शन।";
+    }else if(score>=5){
+        result.style.background="#fef3c7";
+        result.style.color="#92400e";
+        result.innerHTML+=" — अच्छा प्रयास! एक बार फिर Notes पढ़ें।";
+    }else{
+        result.style.background="#fee2e2";
+        result.style.color="#991b1b";
+        result.innerHTML+=" — अभ्यास जारी रखें। आप बेहतर कर सकते हैं।";
+    }
+}
+
+function resetQuiz(){
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    let result=document.getElementById("result");
+    result.innerHTML="";
+}
+</script>
+
+</body>
+</html>

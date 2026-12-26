@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शब्दरूप | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #302b63, #24243e);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #e5e5e5;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.chapter-info {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ff9800;
+}
+
+.section-title {
+    background: #ffb52e;
+    color: #222;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin: 25px 0 12px;
+    font-size: 20px;
+}
+
+.sub-title {
+    background: #d8f3dc;
+    color: #176b37;
+    padding: 8px 12px;
+    border-left: 4px solid #28a745;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.note {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 7px #00000010;
+}
+
+.note p {
+    margin: 7px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin: 12px 0 20px;
+    text-align: center;
+}
+
+th {
+    background: #2878c8;
+    color: white;
+    padding: 10px 5px;
+}
+
+td {
+    border: 1px solid #ddd;
+    padding: 9px 5px;
+}
+
+tr:nth-child(even) {
+    background: #f0f6ff;
+}
+
+.example {
+    background: #fff8df;
+    border-left: 4px solid #f0ad24;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #00000010;
+}
+
+.question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.question label {
+    display: block;
+    padding: 5px;
+    border-radius: 4px;
+    margin: 3px 0;
+    cursor: pointer;
+}
+
+.question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #126b2b;
+}
+
+.wrong {
+    background: #ffd6d6 !important;
+    color: #b00020;
+}
+
+.submit-btn, .reset-btn, .nav-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px 8px 0;
+}
+
+.submit-btn {
+    background: #198754;
+    color: white;
+}
+
+.reset-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.nav-btn {
+    background: #302b63;
+    color: white;
+    text-decoration: none;
+}
+
+footer {
+    background: #24243e;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td, th {
+        padding: 7px 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>संस्कृत व्याकरण</h1>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+    <h2 style="margin-top:12px;">Chapter 01 : शब्दरूप</h2>
+</header>
+
+<div class="container">
+
+<div class="chapter-info">
+    <b>विषय :</b> संस्कृत व्याकरण<br>
+    <b>अध्याय :</b> शब्दरूप<br>
+    <b>अध्ययन का उद्देश्य :</b> संस्कृत शब्दों के लिंग, वचन और विभक्ति के अनुसार रूप बनाना सीखना।
+</div>
+
+<h2 class="section-title">1. शब्दरूप क्या होते हैं?</h2>
+
+<div class="note">
+    <p>संस्कृत भाषा में किसी संज्ञा या सर्वनाम शब्द का वाक्य में प्रयोग करते समय उसके लिंग, वचन और विभक्ति के अनुसार जो रूप बदलता है, उसे <b>शब्दरूप</b> कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण :</b><br>
+        रामः पठति। – राम पढ़ता है।<br>
+        रामम् पश्यति। – राम को देखता है।<br><br>
+        यहाँ 'राम' शब्द के रूप बदल गए हैं।
+    </div>
+</div>
+
+<h2 class="section-title">2. लिंग के प्रकार</h2>
+
+<div class="note">
+    संस्कृत में तीन लिंग होते हैं:
+    <ol>
+        <li><b>पुल्लिंग :</b> रामः, बालकः, देवः</li>
+        <li><b>स्त्रीलिंग :</b> लता, बालिका, नदी</li>
+        <li><b>नपुंसकलिंग :</b> फलम्, जलम्, पुस्तकम्</li>
+    </ol>
+</div>
+
+<h2 class="section-title">3. वचन के प्रकार</h2>
+
+<table>
+    <tr>
+        <th>वचन</th>
+        <th>अर्थ</th>
+        <th>उदाहरण</th>
+    </tr>
+    <tr>
+        <td>एकवचन</td>
+        <td>एक के लिए</td>
+        <td>रामः</td>
+    </tr>
+    <tr>
+        <td>द्विवचन</td>
+        <td>दो के लिए</td>
+        <td>रामौ</td>
+    </tr>
+    <tr>
+        <td>बहुवचन</td>
+        <td>दो से अधिक के लिए</td>
+        <td>रामाः</td>
+    </tr>
+</table>
+
+<h2 class="section-title">4. विभक्ति के प्रकार</h2>
+
+<div class="note">
+    संस्कृत में मुख्य रूप से सात विभक्तियाँ और एक संबोधन रूप पढ़ाया जाता है।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>कारक / प्रयोग</th>
+        <th>पहचान</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>कर्ता</td><td>कौन?</td></tr>
+    <tr><td>द्वितीया</td><td>कर्म</td><td>किसको? क्या?</td></tr>
+    <tr><td>तृतीया</td><td>करण</td><td>किससे? किसके द्वारा?</td></tr>
+    <tr><td>चतुर्थी</td><td>सम्प्रदान</td><td>किसके लिए? किसको?</td></tr>
+    <tr><td>पञ्चमी</td><td>अपादान</td><td>किससे अलग?</td></tr>
+    <tr><td>षष्ठी</td><td>सम्बन्ध</td><td>किसका? किसकी?</td></tr>
+    <tr><td>सप्तमी</td><td>अधिकरण</td><td>कहाँ? किसमें?</td></tr>
+    <tr><td>सम्बोधन</td><td>पुकारना</td><td>हे!</td></tr>
+</table>
+
+<h2 class="section-title">5. शब्दरूप के उदाहरण</h2>
+
+<h3 class="sub-title">A. राम शब्द (अकारान्त पुल्लिंग)</h3>
+
+<div class="note">
+    राम शब्द का अन्त 'अ' से होता है। यह पुल्लिंग शब्द है।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>एकवचन</th>
+        <th>द्विवचन</th>
+        <th>बहुवचन</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>रामः</td><td>रामौ</td><td>रामाः</td></tr>
+    <tr><td>द्वितीया</td><td>रामम्</td><td>रामौ</td><td>रामान्</td></tr>
+    <tr><td>तृतीया</td><td>रामेण</td><td>रामाभ्याम्</td><td>रामैः</td></tr>
+    <tr><td>चतुर्थी</td><td>रामाय</td><td>रामाभ्याम्</td><td>रामेभ्यः</td></tr>
+    <tr><td>पञ्चमी</td><td>रामात्</td><td>रामाभ्याम्</td><td>रामेभ्यः</td></tr>
+    <tr><td>षष्ठी</td><td>रामस्य</td><td>रामयोः</td><td>रामाणाम्</td></tr>
+    <tr><td>सप्तमी</td><td>रामे</td><td>रामयोः</td><td>रामेषु</td></tr>
+    <tr><td>सम्बोधन</td><td>हे राम!</td><td>हे रामौ!</td><td>हे रामाः!</td></tr>
+</table>
+
+<h3 class="sub-title">B. लता शब्द (आकारान्त स्त्रीलिंग)</h3>
+
+<div class="note">
+    लता शब्द का अन्त 'आ' से होता है। यह स्त्रीलिंग शब्द है।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>एकवचन</th>
+        <th>द्विवचन</th>
+        <th>बहुवचन</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>लता</td><td>लते</td><td>लताः</td></tr>
+    <tr><td>द्वितीया</td><td>लताम्</td><td>लते</td><td>लताः</td></tr>
+    <tr><td>तृतीया</td><td>लतया</td><td>लताभ्याम्</td><td>लताभिः</td></tr>
+    <tr><td>चतुर्थी</td><td>लतायै</td><td>लताभ्याम्</td><td>लताभ्यः</td></tr>
+    <tr><td>पञ्चमी</td><td>लतायाः</td><td>लताभ्याम्</td><td>लताभ्यः</td></tr>
+    <tr><td>षष्ठी</td><td>लतायाः</td><td>लतयोः</td><td>लतानाम्</td></tr>
+    <tr><td>सप्तमी</td><td>लतायाम्</td><td>लतयोः</td><td>लतासु</td></tr>
+    <tr><td>सम्बोधन</td><td>हे लते!</td><td>हे लते!</td><td>हे लताः!</td></tr>
+</table>
+
+<h3 class="sub-title">C. फल शब्द (अकारान्त नपुंसकलिंग)</h3>
+
+<div class="note">
+    फल शब्द का अन्त 'अ' से होता है। यह नपुंसकलिंग शब्द है। नपुंसकलिंग में प्रथमा और द्वितीया विभक्ति के रूप समान होते हैं।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>एकवचन</th>
+        <th>द्विवचन</th>
+        <th>बहुवचन</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>फलम्</td><td>फले</td><td>फलानि</td></tr>
+    <tr><td>द्वितीया</td><td>फलम्</td><td>फले</td><td>फलानि</td></tr>
+    <tr><td>तृतीया</td><td>फलेन</td><td>फलाभ्याम्</td><td>फलैः</td></tr>
+    <tr><td>चतुर्थी</td><td>फलाय</td><td>फलाभ्याम्</td><td>फलेभ्यः</td></tr>
+    <tr><td>पञ्चमी</td><td>फलात्</td><td>फलाभ्याम्</td><td>फलेभ्यः</td></tr>
+    <tr><td>षष्ठी</td><td>फलस्य</td><td>फलयोः</td><td>फलानाम्</td></tr>
+    <tr><td>सप्तमी</td><td>फले</td><td>फलयोः</td><td>फलेषु</td></tr>
+    <tr><td>सम्बोधन</td><td>हे फल!</td><td>हे फले!</td><td>हे फलानि!</td></tr>
+</table>
+
+<h3 class="sub-title">D. हरि शब्द (इकारान्त पुल्लिंग)</h3>
+
+<div class="note">
+    हरि शब्द का अन्त 'इ' से होता है। यह पुल्लिंग शब्द है।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>एकवचन</th>
+        <th>द्विवचन</th>
+        <th>बहुवचन</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>हरिः</td><td>हरी</td><td>हरयः</td></tr>
+    <tr><td>द्वितीया</td><td>हरिम्</td><td>हरी</td><td>हरीन्</td></tr>
+    <tr><td>तृतीया</td><td>हरिणा</td><td>हरिभ्याम्</td><td>हरिभिः</td></tr>
+    <tr><td>चतुर्थी</td><td>हरये</td><td>हरिभ्याम्</td><td>हरिभ्यः</td></tr>
+    <tr><td>पञ्चमी</td><td>हरेः</td><td>हरिभ्याम्</td><td>हरिभ्यः</td></tr>
+    <tr><td>षष्ठी</td><td>हरेः</td><td>हर्योः</td><td>हरीणाम्</td></tr>
+    <tr><td>सप्तमी</td><td>हरौ</td><td>हर्योः</td><td>हरिषु</td></tr>
+    <tr><td>सम्बोधन</td><td>हे हरे!</td><td>हे हरी!</td><td>हे हरयः!</td></tr>
+</table>
+
+<h3 class="sub-title">E. नदी शब्द (ईकारान्त स्त्रीलिंग)</h3>
+
+<div class="note">
+    नदी शब्द का अन्त 'ई' से होता है। यह स्त्रीलिंग शब्द है।
+</div>
+
+<table>
+    <tr>
+        <th>विभक्ति</th>
+        <th>एकवचन</th>
+        <th>द्विवचन</th>
+        <th>बहुवचन</th>
+    </tr>
+    <tr><td>प्रथमा</td><td>नदी</td><td>नद्यौ</td><td>नद्यः</td></tr>
+    <tr><td>द्वितीया</td><td>नदीम्</td><td>नद्यौ</td><td>नदीः</td></tr>
+    <tr><td>तृतीया</td><td>नद्या</td><td>नदीभ्याम्</td><td>नदीभिः</td></tr>
+    <tr><td>चतुर्थी</td><td>नद्यै</td><td>नदीभ्याम्</td><td>नदीभ्यः</td></tr>
+    <tr><td>पञ्चमी</td><td>नद्याः</td><td>नदीभ्याम्</td><td>नदीभ्यः</td></tr>
+    <tr><td>षष्ठी</td><td>नद्याः</td><td>नद्योः</td><td>नदीनाम्</td></tr>
+    <tr><td>सप्तमी</td><td>नद्याम्</td><td>नद्योः</td><td>नदीषु</td></tr>
+    <tr><td>सम्बोधन</td><td>हे नदि!</td><td>हे नद्यौ!</td><td>हे नद्यः!</td></tr>
+</table>
+
+<h2 class="section-title">6. शब्दरूप याद रखने की आसान विधि</h2>
+
+<div class="note">
+    <ol>
+        <li>सबसे पहले शब्द का लिंग पहचानें।</li>
+        <li>शब्द के अन्तिम वर्ण को पहचानें, जैसे अ, आ, इ या ई।</li>
+        <li>तीनों वचन – एकवचन, द्विवचन और बहुवचन याद करें।</li>
+        <li>सातों विभक्तियों और सम्बोधन के रूपों का अभ्यास करें।</li>
+        <li>प्रतिदिन एक शब्द के रूप लिखकर याद करें।</li>
+    </ol>
+</div>
+
+<h2 class="section-title">7. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="note">
+    <p><b>प्रश्न 1.</b> शब्दरूप किसे कहते हैं?</p>
+    <p><b>उत्तर:</b> लिंग, वचन और विभक्ति के अनुसार शब्दों के बदलने वाले रूपों को शब्दरूप कहते हैं।</p>
+
+    <p><b>प्रश्न 2.</b> संस्कृत में कितने वचन होते हैं?</p>
+    <p><b>उत्तर:</b> तीन – एकवचन, द्विवचन और बहुवचन।</p>
+
+    <p><b>प्रश्न 3.</b> संस्कृत में कितनी विभक्तियाँ होती हैं?</p>
+    <p><b>उत्तर:</b> सात विभक्तियाँ तथा सम्बोधन का प्रयोग होता है।</p>
+
+    <p><b>प्रश्न 4.</b> फल शब्द किस लिंग का है?</p>
+    <p><b>उत्तर:</b> नपुंसकलिंग।</p>
+
+    <p><b>प्रश्न 5.</b> राम शब्द का तृतीया एकवचन क्या है?</p>
+    <p><b>उत्तर:</b> रामेण।</p>
+
+    <p><b>प्रश्न 6.</b> लता शब्द का षष्ठी एकवचन क्या है?</p>
+    <p><b>उत्तर:</b> लतायाः।</p>
+
+    <p><b>प्रश्न 7.</b> नदी शब्द का प्रथमा बहुवचन क्या है?</p>
+    <p><b>उत्तर:</b> नद्यः।</p>
+</div>
+
+<h2 class="section-title">8. अभ्यास प्रश्न (MCQ Test)</h2>
+
+<div class="question" data-answer="b">
+    <p>1. संस्कृत में कितने वचन होते हैं?</p>
+    <label><input type="radio" name="q1" value="a"> दो</label>
+    <label><input type="radio" name="q1" value="b"> तीन</label>
+    <label><input type="radio" name="q1" value="c"> चार</label>
+    <label><input type="radio" name="q1" value="d"> पाँच</label>
+</div>
+
+<div class="question" data-answer="c">
+    <p>2. 'रामेण' किस विभक्ति का रूप है?</p>
+    <label><input type="radio" name="q2" value="a"> प्रथमा</label>
+    <label><input type="radio" name="q2" value="b"> द्वितीया</label>
+    <label><input type="radio" name="q2" value="c"> तृतीया</label>
+    <label><input type="radio" name="q2" value="d"> षष्ठी</label>
+</div>
+
+<div class="question" data-answer="a">
+    <p>3. 'फलानि' किस वचन का रूप है?</p>
+    <label><input type="radio" name="q3" value="a"> बहुवचन</label>
+    <label><input type="radio" name="q3" value="b"> एकवचन</label>
+    <label><input type="radio" name="q3" value="c"> द्विवचन</label>
+    <label><input type="radio" name="q3" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="d">
+    <p>4. 'लतायाः' किस विभक्ति का एकवचन रूप है?</p>
+    <label><input type="radio" name="q4" value="a"> प्रथमा</label>
+    <label><input type="radio" name="q4" value="b"> द्वितीया</label>
+    <label><input type="radio" name="q4" value="c"> तृतीया</label>
+    <label><input type="radio" name="q4" value="d"> पञ्चमी और षष्ठी</label>
+</div>
+
+<div class="question" data-answer="b">
+    <p>5. 'नदी' शब्द किस लिंग का है?</p>
+    <label><input type="radio" name="q5" value="a"> पुल्लिंग</label>
+    <label><input type="radio" name="q5" value="b"> स्त्रीलिंग</label>
+    <label><input type="radio" name="q5" value="c"> नपुंसकलिंग</label>
+    <label><input type="radio" name="q5" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="a">
+    <p>6. 'हरिः' किस शब्द का प्रथमा एकवचन है?</p>
+    <label><input type="radio" name="q6" value="a"> हरि</label>
+    <label><input type="radio" name="q6" value="b"> राम</label>
+    <label><input type="radio" name="q6" value="c"> फल</label>
+    <label><input type="radio" name="q6" value="d"> लता</label>
+</div>
+
+<div class="question" data-answer="c">
+    <p>7. 'रामस्य' किस विभक्ति का रूप है?</p>
+    <label><input type="radio" name="q7" value="a"> तृतीया</label>
+    <label><input type="radio" name="q7" value="b"> चतुर्थी</label>
+    <label><input type="radio" name="q7" value="c"> षष्ठी</label>
+    <label><input type="radio" name="q7" value="d"> सप्तमी</label>
+</div>
+
+<div class="question" data-answer="d">
+    <p>8. 'लताभिः' किस विभक्ति का बहुवचन है?</p>
+    <label><input type="radio" name="q8" value="a"> प्रथमा</label>
+    <label><input type="radio" name="q8" value="b"> द्वितीया</label>
+    <label><input type="radio" name="q8" value="c"> चतुर्थी</label>
+    <label><input type="radio" name="q8" value="d"> तृतीया</label>
+</div>
+
+<div class="question" data-answer="a">
+    <p>9. 'फलम्' किस लिंग का शब्द है?</p>
+    <label><input type="radio" name="q9" value="a"> नपुंसकलिंग</label>
+    <label><input type="radio" name="q9" value="b"> पुल्लिंग</label>
+    <label><input type="radio" name="q9" value="c"> स्त्रीलिंग</label>
+    <label><input type="radio" name="q9" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question" data-answer="b">
+    <p>10. 'रामौ' किस वचन का रूप है?</p>
+    <label><input type="radio" name="q10" value="a"> एकवचन</label>
+    <label><input type="radio" name="q10" value="b"> द्विवचन</label>
+    <label><input type="radio" name="q10" value="c"> बहुवचन</label>
+    <label><input type="radio" name="q10" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<button class="submit-btn" onclick="checkAnswers()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result" class="result"></div>
+
+<div class="navigation">
+    <a class="nav-btn" href="sanskrit-vyakaran.html">← Back to Topics</a>
+    <a class="nav-btn" href="sanskrit-vyakaran.html">All Chapters</a>
+    <a class="nav-btn" href="sanskrit-vyakaran-chapter-02.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function checkAnswers() {
+    let questions = document.querySelectorAll(".question");
+    let score = 0;
+
+    questions.forEach(function(question) {
+        let correct = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label) {
+            label.classList.remove("correct", "wrong");
+            let input = label.querySelector("input");
+
+            if (input.value === correct) {
+                label.classList.add("correct");
+            }
+
+            if (selected && input === selected && input.value !== correct) {
+                label.classList.add("wrong");
+            }
+        });
+
+        if (selected && selected.value === correct) {
+            score++;
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        "<br>" + (score >= 7 ? "बहुत अच्छा! आपका अभ्यास अच्छा है।" : "अच्छा प्रयास! सही उत्तरों को दोबारा पढ़ें।");
+}
+
+function resetQuiz() {
+    document.querySelectorAll(".question").forEach(function(question) {
+        question.querySelectorAll("input").forEach(function(input) {
+            input.checked = false;
+        });
+
+        question.querySelectorAll("label").forEach(function(label) {
+            label.classList.remove("correct", "wrong");
+        });
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

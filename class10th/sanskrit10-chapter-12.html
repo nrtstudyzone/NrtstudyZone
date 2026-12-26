@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 12 - कर्णस्य दानवीरता | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f4f6fb;
+    color:#222;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#34217b,#6941b5);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:0;
+    background:#ffca28;
+    color:#222;
+    padding:10px 15px;
+    border-radius:7px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100%;
+    background:#17233f;
+    color:white;
+    padding:65px 15px 20px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#ffca28;
+    text-align:center;
+    margin-top:0;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 12px;
+    margin:5px 0;
+    border-radius:6px;
+    background:#26385e;
+    font-size:14px;
+}
+.sidebar a:hover{background:#6c4bb5}
+.container{
+    width:92%;
+    max-width:1050px;
+    margin:22px auto;
+}
+.topic{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+    scroll-margin-top:15px;
+}
+.module-title{
+    background:linear-gradient(90deg,#3448a5,#7551c8);
+    color:white;
+    padding:12px;
+    border-left:6px solid #ffca28;
+    border-radius:6px;
+    margin:0 0 16px;
+}
+.yellow{
+    background:#fff0bd;
+    color:#704800;
+    padding:9px 12px;
+    border-left:5px solid #f2a900;
+    border-radius:5px;
+    margin-top:17px;
+}
+.green{
+    background:#dff5e5;
+    color:#176b35;
+    padding:8px 12px;
+    border-left:5px solid #28a451;
+    border-radius:5px;
+    margin-top:14px;
+}
+.note,.info,.important{
+    padding:12px 14px;
+    border-radius:6px;
+    margin:12px 0;
+}
+.note{background:#e9f3ff;border-left:5px solid #2684d9}
+.info{background:#f0eaff;border-left:5px solid #7952bd}
+.important{background:#fff0ef;border-left:5px solid #e65c52}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #d6d6d6;
+    padding:9px;
+    text-align:left;
+}
+th{background:#e9e5ff;color:#30206e}
+tr:nth-child(even){background:#fafafa}
+.question{
+    background:#f7f7ff;
+    padding:12px;
+    border-radius:6px;
+    margin:12px 0;
+    border-left:4px solid #7560bd;
+}
+.quiz-question{
+    background:#f8f8fc;
+    padding:13px;
+    border-radius:7px;
+    margin:14px 0;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:6px 9px;
+    margin:5px 0;
+    border-radius:5px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct{background:#d7f5df!important;color:#145c2b}
+.wrong{background:#ffe0e0!important;color:#a00000}
+.btn{
+    border:0;
+    padding:11px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    margin:6px 4px;
+}
+.submit-btn{background:#3157b7;color:white}
+.reset-btn{background:#e5e5e5;color:#222}
+.result{
+    font-weight:bold;
+    padding:12px;
+    margin-top:12px;
+    border-radius:6px;
+    background:#e9f3ff;
+}
+.navigation{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    margin:20px 0;
+}
+.navigation a{
+    text-decoration:none;
+    background:#34217b;
+    color:white;
+    padding:11px 16px;
+    border-radius:6px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#202c49;
+    color:white;
+    margin-top:25px;
+}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .topic{padding:14px}
+    th,td{padding:6px;font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+    <h1>कर्णस्य दानवीरता</h1>
+    <p>कक्षा 10वीं | बिहार बोर्ड | संस्कृत</p>
+    <p>NRT Study Zone - Learn Today, Lead Tomorrow</p>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1" onclick="toggleMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="toggleMenu()">2. महाभारत का प्रसंग</a>
+    <a href="#topic3" onclick="toggleMenu()">3. ब्राह्मण रूप में इन्द्र</a>
+    <a href="#topic4" onclick="toggleMenu()">4. कर्ण की दानशीलता</a>
+    <a href="#topic5" onclick="toggleMenu()">5. कवच और कुण्डल की माँग</a>
+    <a href="#topic6" onclick="toggleMenu()">6. शल्य की सलाह</a>
+    <a href="#topic7" onclick="toggleMenu()">7. दान की महिमा</a>
+    <a href="#topic8" onclick="toggleMenu()">8. शब्दार्थ</a>
+    <a href="#topic9" onclick="toggleMenu()">9. व्याकरण</a>
+    <a href="#topic10" onclick="toggleMenu()">10. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic11" onclick="toggleMenu()">11. MCQ टेस्ट</a>
+</nav>
+
+<div class="container">
+
+<section class="topic" id="topic1">
+    <h2 class="module-title">1. पाठ परिचय</h2>
+
+    <p><b>पाठ का नाम :</b> कर्णस्य दानवीरता</p>
+    <p><b>हिन्दी अर्थ :</b> कर्ण की दानशीलता</p>
+    <p><b>कक्षा :</b> दसवीं</p>
+    <p><b>पुस्तक :</b> पीयूषम् द्वितीयो भागः</p>
+    <p><b>मूल रचनाकार :</b> महाकवि भास</p>
+    <p><b>मूल नाटक :</b> कर्णभारम्</p>
+    <p><b>कथा का आधार :</b> महाभारत</p>
+    <p><b>मुख्य पात्र :</b> कर्ण, इन्द्र और शल्य</p>
+
+    <div class="note">
+        <b>सरल परिचय:</b> इस पाठ में कर्ण की महान दानशीलता का वर्णन है। इन्द्र ब्राह्मण का रूप धारण करके कर्ण से उनके शरीर से जुड़े कवच और कुण्डल माँगते हैं। कर्ण अपनी दानशीलता के कारण उन्हें भी देने के लिए तैयार हो जाते हैं।
+    </div>
+
+    <h3 class="yellow">मुख्य पात्रों का परिचय</h3>
+    <ul>
+        <li><b>कर्ण:</b> कुन्तीपुत्र और महान दानवीर योद्धा।</li>
+        <li><b>इन्द्र (शक्र):</b> देवताओं के राजा, जो ब्राह्मण का रूप धारण करते हैं।</li>
+        <li><b>शल्य:</b> कर्ण को कवच-कुण्डल दान न करने की सलाह देते हैं।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic2">
+    <h2 class="module-title">2. महाभारत का प्रसंग</h2>
+
+    <p>महाभारत युद्ध में कर्ण कौरवों की ओर से युद्ध कर रहे थे। कर्ण के जन्म के समय से ही उनके शरीर पर दिव्य कवच और कुण्डल थे। ये कवच और कुण्डल उनकी रक्षा करते थे। जब तक वे उनके शरीर पर रहते, तब तक उन्हें पराजित करना बहुत कठिन था।</p>
+
+    <h3 class="green">इन्द्र की योजना</h3>
+    <p>इन्द्र चाहते थे कि अर्जुन युद्ध में सुरक्षित रहें। इसलिए वे जानते थे कि यदि कर्ण के कवच और कुण्डल प्राप्त कर लिए जाएँ, तो कर्ण की सुरक्षा कम हो जाएगी। इसी उद्देश्य से इन्द्र ब्राह्मण का वेश धारण करके कर्ण के पास पहुँचे।</p>
+
+    <div class="info">
+        <b>याद रखें:</b> कर्ण कुन्ती के पुत्र थे और महाभारत युद्ध में कौरव पक्ष की ओर से लड़े थे।
+    </div>
+</section>
+
+<section class="topic" id="topic3">
+    <h2 class="module-title">3. ब्राह्मण रूप में इन्द्र</h2>
+
+    <p>नाटक में इन्द्र ब्राह्मण का रूप धारण करके कर्ण के पास आते हैं। वे कर्ण से बड़ी भिक्षा माँगते हैं। कर्ण उनका सम्मान करते हैं और प्रसन्न होकर कहते हैं कि वे जो चाहें माँग सकते हैं।</p>
+
+    <h3 class="yellow">मुख्य संस्कृत वाक्य</h3>
+    <p><b>शक्रः - भोः कर्ण! महत्तरां भिक्षां याचे।</b></p>
+    <p><b>हिन्दी अर्थ:</b> हे कर्ण! मैं आपसे बहुत बड़ी भिक्षा माँगता हूँ।</p>
+
+    <p><b>कर्णः - दृढं प्रीतोऽस्मि भगवन्! कर्णो भवतामहमेष नमस्करोमि।</b></p>
+    <p><b>हिन्दी अर्थ:</b> हे भगवन्! मैं बहुत प्रसन्न हूँ। मैं कर्ण आपको प्रणाम करता हूँ।</p>
+
+    <div class="note">
+        <b>समझिए:</b> कर्ण अतिथि का सम्मान करते हैं और बिना संकोच दान देने की इच्छा प्रकट करते हैं।
+    </div>
+</section>
+
+<section class="topic" id="topic4">
+    <h2 class="module-title">4. कर्ण की दानशीलता</h2>
+
+    <p>कर्ण इन्द्र से पूछते हैं कि उन्हें क्या चाहिए। वे एक के बाद एक अनेक मूल्यवान वस्तुएँ देने का प्रस्ताव रखते हैं। लेकिन इन्द्र उन वस्तुओं को स्वीकार नहीं करते।</p>
+
+    <h3 class="green">कर्ण किन वस्तुओं को देने के लिए तैयार थे?</h3>
+    <table>
+        <tr><th>क्रम</th><th>दान की वस्तु</th></tr>
+        <tr><td>1</td><td>हजारों गायें</td></tr>
+        <tr><td>2</td><td>अनेक घोड़े</td></tr>
+        <tr><td>3</td><td>हाथियों के समूह</td></tr>
+        <tr><td>4</td><td>बहुत सारा सोना</td></tr>
+        <tr><td>5</td><td>जीती हुई पृथ्वी</td></tr>
+        <tr><td>6</td><td>अग्निष्टोम यज्ञ का फल</td></tr>
+        <tr><td>7</td><td>अपना सिर तक</td></tr>
+    </table>
+
+    <div class="important">
+        <b>मुख्य बात:</b> कर्ण की उदारता इतनी महान थी कि वे माँगने वाले को अपनी प्रिय और मूल्यवान वस्तुएँ भी देने के लिए तैयार थे।
+    </div>
+</section>
+
+<section class="topic" id="topic5">
+    <h2 class="module-title">5. कवच और कुण्डल की माँग</h2>
+
+    <p>जब इन्द्र अन्य वस्तुओं को स्वीकार नहीं करते, तब कर्ण समझ जाते हैं कि ब्राह्मण को उनके कवच और कुण्डल चाहिए। ये दोनों वस्तुएँ उनके शरीर से जुड़ी हुई थीं और उनकी रक्षा करती थीं।</p>
+
+    <h3 class="yellow">कर्ण का निर्णय</h3>
+    <p>कर्ण जानते थे कि कवच और कुण्डल देने से उनकी सुरक्षा कम हो जाएगी। फिर भी वे दान से पीछे नहीं हटते। वे कहते हैं कि यदि इन्द्र को यही प्रिय है, तो वे प्रसन्नतापूर्वक इन्हें दे देंगे।</p>
+
+    <h3 class="green">कर्ण का भाव</h3>
+    <p>कर्ण के लिए दान और वचन का पालन बहुत महत्वपूर्ण था। वे अपने वचन से पीछे नहीं हटना चाहते थे।</p>
+
+    <div class="info">
+        <b>सरल अर्थ:</b> कर्ण ने अपनी सुरक्षा से भी अधिक महत्व दानशीलता और वचनपालन को दिया।
+    </div>
+</section>
+
+<section class="topic" id="topic6">
+    <h2 class="module-title">6. शल्य की सलाह</h2>
+
+    <p>जब शल्य को पता चलता है कि कर्ण अपने कवच और कुण्डल दान करने जा रहे हैं, तो वे उन्हें रोकने का प्रयास करते हैं। वे समझाते हैं कि इनसे कर्ण की रक्षा होती है, इसलिए इन्हें दान नहीं करना चाहिए।</p>
+
+    <h3 class="yellow">शल्य का कथन</h3>
+    <p><b>शल्यः - अङ्गराज! न दातव्यं न दातव्यम्।</b></p>
+    <p><b>हिन्दी अर्थ:</b> हे अंगराज! इन्हें दान नहीं करना चाहिए, इन्हें दान नहीं करना चाहिए।</p>
+
+    <h3 class="green">कर्ण का उत्तर</h3>
+    <p>कर्ण शल्य को रोकने से मना करते हैं। वे बताते हैं कि समय के साथ शिक्षा का प्रभाव कम हो सकता है, बड़े वृक्ष गिर सकते हैं और जल सूख सकता है; लेकिन किया हुआ दान और यज्ञ की आहुति स्थायी रहती है।</p>
+
+    <div class="note">
+        <b>याद रखें:</b> शल्य कर्ण को दान करने से रोकते हैं, लेकिन कर्ण अपने निर्णय पर दृढ़ रहते हैं।
+    </div>
+</section>
+
+<section class="topic" id="topic7">
+    <h2 class="module-title">7. दान की महिमा</h2>
+
+    <p>इस पाठ का सबसे महत्वपूर्ण विचार दान की महिमा है। कर्ण बताते हैं कि संसार की अनेक वस्तुएँ समय के साथ नष्ट हो जाती हैं, लेकिन अच्छे कार्य और दान का पुण्य बना रहता है।</p>
+
+    <h3 class="yellow">महत्वपूर्ण श्लोक</h3>
+    <div class="info">
+        <b>
+        शिक्षा क्षयं गच्छति कालपर्ययात्।<br>
+        सुबद्धमूला निपतन्ति पादपाः।<br>
+        जलं जलस्थानगतं च शुष्यति।<br>
+        हुतं च दत्तं च तथैव तिष्ठति॥
+        </b>
+    </div>
+
+    <h3 class="green">श्लोक का सरल हिन्दी अर्थ</h3>
+    <ol>
+        <li>समय बीतने पर शिक्षा का प्रभाव कम हो सकता है।</li>
+        <li>मजबूत जड़ों वाले वृक्ष भी कभी-कभी गिर जाते हैं।</li>
+        <li>जलाशयों में भरा पानी भी सूख जाता है।</li>
+        <li>लेकिन यज्ञ में दी गई आहुति और किया गया दान स्थायी पुण्य के रूप में बना रहता है।</li>
+    </ol>
+
+    <div class="important">
+        <b>पाठ का मुख्य संदेश:</b> दान, त्याग और अच्छे कर्म मनुष्य के जीवन को महान बनाते हैं।
+    </div>
+</section>
+
+<section class="topic" id="topic8">
+    <h2 class="module-title">8. महत्वपूर्ण शब्दार्थ</h2>
+
+    <table>
+        <tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+        <tr><td>शक्रः</td><td>इन्द्र</td></tr>
+        <tr><td>भिक्षा</td><td>दान में माँगी गई वस्तु</td></tr>
+        <tr><td>कर्णः</td><td>महाभारत के वीर योद्धा</td></tr>
+        <tr><td>महत्तराम्</td><td>बहुत बड़ी</td></tr>
+        <tr><td>वाजिनः</td><td>घोड़े</td></tr>
+        <tr><td>अश्वः</td><td>घोड़ा</td></tr>
+        <tr><td>वारणः</td><td>हाथी</td></tr>
+        <tr><td>वृन्दम्</td><td>समूह</td></tr>
+        <tr><td>कनकम्</td><td>सोना</td></tr>
+        <tr><td>पृथिवी</td><td>पृथ्वी</td></tr>
+        <tr><td>अग्निष्टोमः</td><td>एक प्रकार का यज्ञ</td></tr>
+        <tr><td>मच्छिरः</td><td>मेरा सिर</td></tr>
+        <tr><td>कवचम्</td><td>शरीर की रक्षा करने वाला आवरण</td></tr>
+        <tr><td>कुण्डलम्</td><td>कान का आभूषण</td></tr>
+        <tr><td>दानवीरः</td><td>दान करने में वीर</td></tr>
+        <tr><td>सहर्षम्</td><td>प्रसन्नतापूर्वक</td></tr>
+        <tr><td>दातव्यम्</td><td>देना चाहिए</td></tr>
+        <tr><td>वारयितुम्</td><td>रोकने के लिए</td></tr>
+        <tr><td>क्षयः</td><td>नाश</td></tr>
+        <tr><td>पादपाः</td><td>वृक्ष</td></tr>
+        <tr><td>शुष्यति</td><td>सूख जाता है</td></tr>
+        <tr><td>हुतम्</td><td>यज्ञ में दी गई आहुति</td></tr>
+        <tr><td>दत्तम्</td><td>दिया हुआ</td></tr>
+        <tr><td>तिष्ठति</td><td>बना रहता है</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic9">
+    <h2 class="module-title">9. महत्वपूर्ण व्याकरण</h2>
+
+    <h3 class="yellow">पर्यायवाची शब्द</h3>
+    <table>
+        <tr><th>शब्द</th><th>पर्यायवाची</th></tr>
+        <tr><td>मूढः</td><td>मूर्खः</td></tr>
+        <tr><td>वाजिन्</td><td>अश्वः</td></tr>
+        <tr><td>वारणः</td><td>गजः</td></tr>
+        <tr><td>क्षीरम्</td><td>दुग्धम्</td></tr>
+        <tr><td>भुजङ्गः</td><td>सर्पः</td></tr>
+        <tr><td>कनकम्</td><td>स्वर्णम्</td></tr>
+    </table>
+
+    <h3 class="yellow">विलोम शब्द</h3>
+    <table>
+        <tr><th>शब्द</th><th>विलोम</th></tr>
+        <tr><td>दीर्घायुः</td><td>अल्पायुः</td></tr>
+        <tr><td>प्रीतः</td><td>कुपितः</td></tr>
+        <tr><td>दत्त्वा</td><td>गृहीत्वा</td></tr>
+    </table>
+
+    <h3 class="yellow">प्रकृति-प्रत्यय</h3>
+    <table>
+        <tr><th>शब्द</th><th>प्रकृति</th><th>प्रत्यय</th></tr>
+        <tr><td>वक्तव्यम्</td><td>वच्</td><td>तव्यत्</td></tr>
+        <tr><td>उपागम्य</td><td>उप + आ + गम्</td><td>ल्यप्</td></tr>
+        <tr><td>गृहीत्वा</td><td>ग्रह्</td><td>क्त्वा</td></tr>
+        <tr><td>दातव्यम्</td><td>दा</td><td>तव्यत्</td></tr>
+        <tr><td>जित्वा</td><td>जि</td><td>क्त्वा</td></tr>
+        <tr><td>परिहृत्य</td><td>परि + हृ</td><td>ल्यप्</td></tr>
+    </table>
+
+    <h3 class="yellow">कुछ महत्वपूर्ण शब्द-रूप</h3>
+    <table>
+        <tr><th>शब्द</th><th>लिंग</th><th>विभक्ति / वचन</th></tr>
+        <tr><td>कर्णः</td><td>पुल्लिंग</td><td>प्रथमा एकवचन</td></tr>
+        <tr><td>गावः</td><td>स्त्रीलिंग</td><td>प्रथमा बहुवचन</td></tr>
+        <tr><td>अश्वम्</td><td>पुल्लिंग</td><td>द्वितीया एकवचन</td></tr>
+        <tr><td>कवचम्</td><td>नपुंसकलिंग</td><td>प्रथमा / द्वितीया एकवचन</td></tr>
+    </table>
+
+    <div class="note">
+        व्याकरण के अभ्यास में शब्दों के रूप और प्रत्यय को पाठ्यपुस्तक के अभ्यास से मिलाकर याद करें।
+    </div>
+</section>
+
+<section class="topic" id="topic10">
+    <h2 class="module-title">10. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+    <div class="question">
+        <b>प्रश्न 1. कर्णस्य दानवीरता पाठ किस नाटक का अंश है?</b>
+        <p><b>उत्तर:</b> यह पाठ महाकवि भास द्वारा रचित कर्णभारम् नाटक का अंश है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 2. कर्णभारम् नाटक का कथानक किस ग्रन्थ से लिया गया है?</b>
+        <p><b>उत्तर:</b> कर्णभारम् नाटक का कथानक महाभारत से लिया गया है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 3. कर्ण किस पक्ष की ओर से युद्ध कर रहे थे?</b>
+        <p><b>उत्तर:</b> कर्ण महाभारत युद्ध में कौरव पक्ष की ओर से युद्ध कर रहे थे।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 4. कर्ण के शरीर पर कौन-सी वस्तुएँ थीं?</b>
+        <p><b>उत्तर:</b> कर्ण के शरीर पर दिव्य कवच और कुण्डल थे, जो उनकी रक्षा करते थे।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 5. इन्द्र ने किसका रूप धारण किया था?</b>
+        <p><b>उत्तर:</b> इन्द्र ने ब्राह्मण का रूप धारण किया था।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 6. इन्द्र कर्ण के पास क्यों आए थे?</b>
+        <p><b>उत्तर:</b> इन्द्र अर्जुन की सहायता के उद्देश्य से कर्ण के कवच और कुण्डल प्राप्त करने आए थे।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 7. कर्ण ने इन्द्र को कौन-कौन सी वस्तुएँ देने का प्रस्ताव रखा?</b>
+        <p><b>उत्तर:</b> कर्ण ने गायें, घोड़े, हाथी, सोना, पृथ्वी, अग्निष्टोम यज्ञ का फल और अपना सिर तक देने का प्रस्ताव रखा।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 8. इन्द्र को अंत में क्या चाहिए था?</b>
+        <p><b>उत्तर:</b> इन्द्र को कर्ण के शरीर से जुड़े कवच और कुण्डल चाहिए थे।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 9. शल्य ने कर्ण को क्या सलाह दी?</b>
+        <p><b>उत्तर:</b> शल्य ने कर्ण को कवच और कुण्डल दान न करने की सलाह दी, क्योंकि वे उनकी रक्षा करते थे।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 10. कर्ण ने शल्य की बात क्यों नहीं मानी?</b>
+        <p><b>उत्तर:</b> कर्ण दानशीलता और वचनपालन को बहुत महत्व देते थे। इसलिए उन्होंने अपना निर्णय नहीं बदला।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 11. कर्ण के अनुसार कौन-सी वस्तु स्थायी रहती है?</b>
+        <p><b>उत्तर:</b> कर्ण के अनुसार यज्ञ में दी गई आहुति और किया गया दान स्थायी रहता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 12. कर्ण को दानवीर क्यों कहा जाता है?</b>
+        <p><b>उत्तर:</b> कर्ण अपनी प्रिय और मूल्यवान वस्तुओं को भी दान करने से पीछे नहीं हटते थे। इसी कारण उन्हें दानवीर कहा जाता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 13. इस पाठ से हमें क्या शिक्षा मिलती है?</b>
+        <p><b>उत्तर:</b> इस पाठ से दानशीलता, उदारता, त्याग और वचनपालन की शिक्षा मिलती है। साथ ही यह भी सीख मिलती है कि दान करते समय विवेक और परिस्थिति का ध्यान रखना चाहिए।</p>
+    </div>
+</section>
+
+<section class="topic" id="topic11">
+    <h2 class="module-title">11. MCQ टेस्ट - अपनी तैयारी जाँचें</h2>
+    <p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+    <div id="quiz"></div>
+
+    <button class="btn submit-btn" onclick="checkQuiz()">Submit Test</button>
+    <button class="btn reset-btn" onclick="resetQuiz()">Reset Test</button>
+    <div class="result" id="result"></div>
+</section>
+
+<div class="navigation">
+    <a href="sanskrit10-chapter-11.html">← Previous Chapter</a>
+    <a href="sanskrit10.html">All Chapters</a>
+    <a href="sanskrit10-chapter-13.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q:"कर्णस्य दानवीरता पाठ किस नाटक का अंश है?",
+        options:["अभिज्ञानशाकुन्तलम्","कर्णभारम्","मृच्छकटिकम्","स्वप्नवासवदत्तम्"],
+        answer:1
+    },
+    {
+        q:"कर्णभारम् के रचयिता कौन हैं?",
+        options:["कालिदास","भास","भवभूति","बाणभट्ट"],
+        answer:1
+    },
+    {
+        q:"कर्णभारम् का कथानक किस ग्रन्थ से लिया गया है?",
+        options:["रामायण","हितोपदेश","महाभारत","पंचतंत्र"],
+        answer:2
+    },
+    {
+        q:"कर्ण किस पक्ष की ओर से युद्ध कर रहे थे?",
+        options:["पाण्डव पक्ष","कौरव पक्ष","यादव पक्ष","निष्पक्ष"],
+        answer:1
+    },
+    {
+        q:"इन्द्र ने कर्ण के पास किसका रूप धारण करके प्रवेश किया?",
+        options:["राजा","सैनिक","ब्राह्मण","व्यापारी"],
+        answer:2
+    },
+    {
+        q:"कर्ण के शरीर की रक्षा कौन करता था?",
+        options:["धनुष और बाण","कवच और कुण्डल","मुकुट और तलवार","ढाल और भाला"],
+        answer:1
+    },
+    {
+        q:"इन्द्र कर्ण से क्या माँगने आए थे?",
+        options:["घोड़े","सोना","कवच और कुण्डल","हाथी"],
+        answer:2
+    },
+    {
+        q:"कर्ण को दान न देने की सलाह किसने दी?",
+        options:["शल्य","अर्जुन","भीष्म","दुर्योधन"],
+        answer:0
+    },
+    {
+        q:"'वाजिनः' शब्द का अर्थ क्या है?",
+        options:["हाथी","घोड़े","गायें","पक्षी"],
+        answer:1
+    },
+    {
+        q:"कर्ण के अनुसार क्या स्थायी रहता है?",
+        options:["धन और सम्पत्ति","शरीर और बल","हुत और दत्त अर्थात आहुति और दान","राज्य और सेना"],
+        answer:2
+    }
+];
+
+function loadQuiz(){
+    let html="";
+    questions.forEach((item,index)=>{
+        html+=`<div class="quiz-question" id="question${index}">
+            <b>${index+1}. ${item.q}</b>`;
+        item.options.forEach((option,i)=>{
+            html+=`<label id="label${index}_${i}">
+                <input type="radio" name="q${index}" value="${i}">
+                ${option}
+            </label>`;
+        });
+        html+="</div>";
+    });
+    document.getElementById("quiz").innerHTML=html;
+}
+
+function checkQuiz(){
+    let score=0;
+
+    questions.forEach((item,index)=>{
+        const selected=document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        item.options.forEach((option,i)=>{
+            const label=document.getElementById(`label${index}_${i}`);
+            label.classList.remove("correct","wrong");
+
+            if(i===item.answer){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(Number(selected.value)===item.answer){
+                score++;
+            }else{
+                document.getElementById(
+                    `label${index}_${selected.value}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        `आपका परिणाम: ${score} / ${questions.length}<br>`+
+        (score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+        score>=5?"अच्छा प्रयास! एक बार फिर पाठ पढ़ें।":
+        "अभी और अभ्यास की आवश्यकता है। पाठ को दोबारा पढ़ें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

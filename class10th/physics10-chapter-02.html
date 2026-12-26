@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 - The Human Eye and the Colourful World | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#fff7ed;color:#292524;line-height:1.8}
+header{background:linear-gradient(120deg,#ea580c,#db2777,#7c3aed);color:white;text-align:center;padding:30px 15px}
+header h1{font-size:25px;margin:0}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#7c2d12;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:22px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#431407;color:white;z-index:20;padding:65px 15px 20px;overflow-y:auto;transition:.3s}
+.sidebar.active{left:0}
+.sidebar h3{color:#fdba74}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;margin:5px 0;background:#ffffff18;border-radius:7px}
+.sidebar a:hover{background:#ea580c}
+.close-btn{position:absolute;right:15px;top:12px;background:#db2777;color:white;border:0;padding:7px 12px;border-radius:6px;cursor:pointer}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;padding:22px;margin:20px 0;border-radius:15px;border-left:6px solid #ea580c;box-shadow:0 4px 15px #00000012}
+h2{color:#c2410c;border-bottom:2px solid #fed7aa;padding-bottom:7px}
+h3{color:#9d174d}
+.highlight{background:#fff7ed;border:1px solid #fdba74;padding:14px;border-radius:10px;margin:12px 0}
+.example{background:#fdf2f8;padding:14px;border-radius:10px;border-left:4px solid #db2777;margin:12px 0}
+.formula{background:#ffedd5;padding:14px;border-radius:10px;text-align:center;font-size:19px;font-weight:bold;color:#9a3412;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #fed7aa;padding:10px;text-align:left}
+th{background:#ffedd5}
+.question{background:#fff7ed;padding:15px;border-radius:10px;margin:14px 0}
+.question label{display:block;padding:6px;border-radius:6px;cursor:pointer}
+.correct{background:#bbf7d0!important;color:#14532d}
+.wrong{background:#fecaca!important;color:#991b1b}
+.submit-btn{background:linear-gradient(120deg,#ea580c,#db2777);color:white;border:0;padding:12px 22px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
+.result{font-weight:bold;margin-top:15px;font-size:18px}
+.chapter-navigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{text-align:center;padding:20px;background:#431407;color:white}
+@media(max-width:600px){header h1{font-size:21px}.container{padding:12px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="openMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<button class="close-btn" onclick="closeMenu()">✕</button>
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. मानव नेत्र का परिचय</a>
+<a href="#structure">2. आँख की संरचना</a>
+<a href="#working">3. आँख कैसे देखती है?</a>
+<a href="#accommodation">4. समंजन क्षमता</a>
+<a href="#defects">5. दृष्टि के दोष</a>
+<a href="#myopia">6. निकट दृष्टि दोष</a>
+<a href="#hyper">7. दूर दृष्टि दोष</a>
+<a href="#presbyopia">8. जरा-दूरदृष्टिता</a>
+<a href="#prism">9. प्रिज्म एवं वर्ण-विक्षेपण</a>
+<a href="#rainbow">10. इंद्रधनुष</a>
+<a href="#atmosphere">11. वायुमंडलीय अपवर्तन</a>
+<a href="#scattering">12. प्रकाश का प्रकीर्णन</a>
+<a href="#questions">13. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">14. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 02 : The Human Eye and the Colourful World</h1>
+<p>मानव नेत्र तथा रंगबिरंगा संसार | Class 10 Physics</p>
+<p>📘 NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>1. मानव नेत्र का परिचय</h2>
+<p>मानव नेत्र एक महत्वपूर्ण ज्ञानेंद्रिय है। इसकी सहायता से हम वस्तुओं का आकार, रंग, दूरी और गति देख सकते हैं। यह एक प्राकृतिक प्रकाशीय यंत्र की तरह कार्य करता है।</p>
+
+<div class="highlight">
+<b>आँख का मुख्य कार्य:</b> वस्तु से आने वाले प्रकाश को आँख के अंदर पहुँचाना और रेटिना पर उसका प्रतिबिंब बनाना।
+</div>
+
+<p>मानव नेत्र में एक उत्तल लेंस होता है, जो वस्तु का वास्तविक और उल्टा प्रतिबिंब रेटिना पर बनाता है। हमारा मस्तिष्क इस दृश्य को समझने योग्य बनाता है।</p>
+</div>
+
+<div class="card" id="structure">
+<h2>2. मानव नेत्र की संरचना</h2>
+<p>मानव नेत्र के प्रमुख भाग निम्नलिखित हैं:</p>
+
+<h3>1. कॉर्निया (Cornea)</h3>
+<p>यह आँख के सामने का पारदर्शी और उभरा हुआ भाग है। प्रकाश सबसे पहले कॉर्निया से होकर आँख में प्रवेश करता है। आँख में प्रकाश का अधिकांश अपवर्तन कॉर्निया पर होता है।</p>
+
+<h3>2. परितारिका (Iris)</h3>
+<p>यह आँख का रंगीन भाग होता है। यह पुतली के आकार को नियंत्रित करके आँख में प्रवेश करने वाले प्रकाश की मात्रा नियंत्रित करता है।</p>
+
+<h3>3. पुतली (Pupil)</h3>
+<p>यह परितारिका के बीच में स्थित छोटा छिद्र है। इसी रास्ते से प्रकाश आँख के अंदर प्रवेश करता है।</p>
+
+<h3>4. नेत्र लेंस (Eye Lens)</h3>
+<p>यह पारदर्शी उत्तल लेंस होता है। यह प्रकाश को अपवर्तित करके रेटिना पर प्रतिबिंब बनाने में सहायता करता है।</p>
+
+<h3>5. सिलियरी मांसपेशियाँ (Ciliary Muscles)</h3>
+<p>ये मांसपेशियाँ नेत्र लेंस की वक्रता और फोकस दूरी बदलने में सहायता करती हैं।</p>
+
+<h3>6. रेटिना (Retina)</h3>
+<p>यह आँख की प्रकाश-संवेदनशील परत है। इसी पर वस्तु का वास्तविक और उल्टा प्रतिबिंब बनता है।</p>
+
+<h3>7. दृष्टि तंत्रिका (Optic Nerve)</h3>
+<p>यह रेटिना से संदेश मस्तिष्क तक पहुँचाती है।</p>
+
+<table>
+<tr><th>भाग</th><th>मुख्य कार्य</th></tr>
+<tr><td>कॉर्निया</td><td>प्रकाश का प्रवेश और अपवर्तन</td></tr>
+<tr><td>परितारिका</td><td>पुतली के आकार का नियंत्रण</td></tr>
+<tr><td>पुतली</td><td>प्रकाश को आँख में प्रवेश देना</td></tr>
+<tr><td>नेत्र लेंस</td><td>रेटिना पर प्रतिबिंब बनाने में सहायता</td></tr>
+<tr><td>सिलियरी मांसपेशियाँ</td><td>लेंस की फोकस दूरी बदलना</td></tr>
+<tr><td>रेटिना</td><td>प्रकाश-संवेदनशील पर्दा</td></tr>
+<tr><td>दृष्टि तंत्रिका</td><td>संदेश मस्तिष्क तक पहुँचाना</td></tr>
+</table>
+</div>
+
+<div class="card" id="working">
+<h2>3. आँख कैसे देखती है?</h2>
+<ol>
+<li>वस्तु से आने वाली प्रकाश किरणें कॉर्निया से होकर आँख में प्रवेश करती हैं।</li>
+<li>प्रकाश पुतली से होकर नेत्र लेंस तक पहुँचता है।</li>
+<li>नेत्र लेंस किरणों को अपवर्तित करता है।</li>
+<li>रेटिना पर वस्तु का वास्तविक और उल्टा प्रतिबिंब बनता है।</li>
+<li>दृष्टि तंत्रिका संकेत मस्तिष्क तक पहुँचाती है।</li>
+<li>मस्तिष्क इन संकेतों को समझकर हमें वस्तु देखने का अनुभव कराता है।</li>
+</ol>
+
+<div class="highlight">
+<b>याद रखें:</b> आँख के रेटिना पर बनने वाला प्रतिबिंब वास्तविक, उल्टा और सामान्यतः छोटा होता है।
+</div>
+</div>
+
+<div class="card" id="accommodation">
+<h2>4. नेत्र की समंजन क्षमता (Power of Accommodation)</h2>
+<p>नेत्र लेंस की वह क्षमता जिसके द्वारा वह अपनी फोकस दूरी बदलकर अलग-अलग दूरी पर रखी वस्तुओं को स्पष्ट देख सकता है, समंजन क्षमता कहलाती है।</p>
+
+<h3>यह कैसे काम करती है?</h3>
+<ul>
+<li><b>पास की वस्तु देखने पर:</b> सिलियरी मांसपेशियाँ सिकुड़ती हैं, लेंस अधिक मोटा और अधिक वक्र हो जाता है। उसकी फोकस दूरी घटती है।</li>
+<li><b>दूर की वस्तु देखने पर:</b> सिलियरी मांसपेशियाँ शिथिल होती हैं, लेंस पतला हो जाता है। उसकी फोकस दूरी बढ़ती है।</li>
+</ul>
+
+<h3>मानव नेत्र की निकट एवं दूर बिंदु</h3>
+<table>
+<tr><th>बिंदु</th><th>अर्थ</th></tr>
+<tr><td>निकट बिंदु</td><td>वह न्यूनतम दूरी जहाँ वस्तु स्पष्ट दिखाई देती है। सामान्य स्वस्थ युवा आँख के लिए लगभग 25 cm।</td></tr>
+<tr><td>दूर बिंदु</td><td>वह अधिकतम दूरी जहाँ वस्तु स्पष्ट दिखाई देती है। सामान्य आँख के लिए अनंत।</td></tr>
+</table>
+
+<div class="formula">सामान्य नेत्र की स्पष्ट दृष्टि की न्यूनतम दूरी = 25 cm</div>
+</div>
+
+<div class="card" id="defects">
+<h2>5. दृष्टि के दोष (Defects of Vision)</h2>
+<p>जब आँख किसी वस्तु का स्पष्ट प्रतिबिंब रेटिना पर नहीं बना पाती, तो उसे दृष्टि दोष कहते हैं। प्रमुख दृष्टि दोष हैं:</p>
+<ul>
+<li>निकट दृष्टि दोष (Myopia)</li>
+<li>दूर दृष्टि दोष (Hypermetropia)</li>
+<li>जरा-दूरदृष्टिता (Presbyopia)</li>
+</ul>
+</div>
+
+<div class="card" id="myopia">
+<h2>6. निकट दृष्टि दोष (Myopia)</h2>
+<p>इस दोष में व्यक्ति पास की वस्तुओं को स्पष्ट देख सकता है, लेकिन दूर की वस्तुएँ धुंधली दिखाई देती हैं।</p>
+
+<h3>प्रतिबिंब कहाँ बनता है?</h3>
+<p>दूर की वस्तु से आने वाली किरणों का प्रतिबिंब रेटिना के आगे बन जाता है।</p>
+
+<h3>मुख्य कारण</h3>
+<ul>
+<li>नेत्र गोलक का सामान्य से अधिक लंबा हो जाना।</li>
+<li>नेत्र लेंस की अभिसारी क्षमता अधिक होना।</li>
+</ul>
+
+<h3>निवारण</h3>
+<p>निकट दृष्टि दोष को उचित क्षमता वाले <b>अवतल लेंस (Concave Lens)</b> से ठीक किया जाता है। यह प्रकाश किरणों को फैलाकर प्रतिबिंब को रेटिना पर बनाने में सहायता करता है।</p>
+
+<div class="highlight">
+<b>याद रखने की ट्रिक:</b><br>
+Myopia = दूर की वस्तु धुंधली = अवतल लेंस।
+</div>
+</div>
+
+<div class="card" id="hyper">
+<h2>7. दूर दृष्टि दोष (Hypermetropia)</h2>
+<p>इस दोष में व्यक्ति दूर की वस्तुओं को स्पष्ट देख सकता है, लेकिन पास की वस्तुएँ धुंधली दिखाई देती हैं।</p>
+
+<h3>प्रतिबिंब कहाँ बनता है?</h3>
+<p>पास की वस्तु से आने वाली किरणों का प्रतिबिंब रेटिना के पीछे बनता है।</p>
+
+<h3>मुख्य कारण</h3>
+<ul>
+<li>नेत्र गोलक का सामान्य से छोटा होना।</li>
+<li>नेत्र लेंस की अभिसारी क्षमता कम होना।</li>
+</ul>
+
+<h3>निवारण</h3>
+<p>दूर दृष्टि दोष को उचित क्षमता वाले <b>उत्तल लेंस (Convex Lens)</b> से ठीक किया जाता है। यह किरणों को अभिसारित करने में सहायता करता है।</p>
+
+<div class="highlight">
+<b>याद रखने की ट्रिक:</b><br>
+Hypermetropia = पास की वस्तु धुंधली = उत्तल लेंस।
+</div>
+</div>
+
+<div class="card" id="presbyopia">
+<h2>8. जरा-दूरदृष्टिता (Presbyopia)</h2>
+<p>बढ़ती उम्र के साथ आँख की समंजन क्षमता कम हो जाती है। इसके कारण पास की वस्तुओं को स्पष्ट देखने में कठिनाई होती है। इस दोष को जरा-दूरदृष्टिता कहते हैं।</p>
+
+<h3>कारण</h3>
+<ul>
+<li>सिलियरी मांसपेशियों का कमजोर होना।</li>
+<li>नेत्र लेंस का लचीलापन कम होना।</li>
+</ul>
+
+<h3>निवारण</h3>
+<p>आवश्यकतानुसार उचित क्षमता वाले उत्तल लेंस का उपयोग किया जाता है। यदि किसी व्यक्ति को निकट दृष्टि दोष और दूर दृष्टि दोष दोनों हों, तो द्विफोकसी (Bifocal) या अन्य उपयुक्त चश्मे दिए जा सकते हैं।</p>
+
+<h3>द्विफोकसी लेंस (Bifocal Lens)</h3>
+<p>इसमें सामान्यतः ऊपर का भाग दूर देखने और नीचे का भाग पास देखने के लिए बनाया जाता है।</p>
+</div>
+
+<div class="card" id="prism">
+<h2>9. प्रिज्म एवं वर्ण-विक्षेपण</h2>
+
+<h3>प्रिज्म (Prism)</h3>
+<p>प्रिज्म एक पारदर्शी अपवर्तक माध्यम है, जो सामान्यतः दो त्रिभुजाकार आधारों और तीन आयताकार सतहों वाला होता है। इससे गुजरने पर प्रकाश का अपवर्तन होता है।</p>
+
+<h3>वर्ण-विक्षेपण (Dispersion of Light)</h3>
+<p>जब श्वेत प्रकाश प्रिज्म से गुजरकर सात रंगों में विभाजित हो जाता है, तो इस घटना को वर्ण-विक्षेपण कहते हैं।</p>
+
+<div class="formula">VIBGYOR</div>
+<table>
+<tr><th>अक्षर</th><th>रंग</th></tr>
+<tr><td>V</td><td>बैंगनी (Violet)</td></tr>
+<tr><td>I</td><td>जामुनी (Indigo)</td></tr>
+<tr><td>B</td><td>नीला (Blue)</td></tr>
+<tr><td>G</td><td>हरा (Green)</td></tr>
+<tr><td>Y</td><td>पीला (Yellow)</td></tr>
+<tr><td>O</td><td>नारंगी (Orange)</td></tr>
+<tr><td>R</td><td>लाल (Red)</td></tr>
+</table>
+
+<div class="highlight">
+<b>महत्वपूर्ण तथ्य:</b> बैंगनी रंग का विचलन सबसे अधिक और लाल रंग का विचलन सबसे कम होता है।
+</div>
+</div>
+
+<div class="card" id="rainbow">
+<h2>10. इंद्रधनुष (Rainbow)</h2>
+<p>वर्षा के बाद आकाश में दिखाई देने वाला रंगीन चाप इंद्रधनुष कहलाता है। यह सूर्य के प्रकाश के जल की छोटी-छोटी बूंदों में अपवर्तन, वर्ण-विक्षेपण और आंतरिक परावर्तन के कारण बनता है।</p>
+
+<h3>इंद्रधनुष बनने की प्रक्रिया</h3>
+<ol>
+<li>सूर्य का श्वेत प्रकाश जल की बूंद में प्रवेश करता है।</li>
+<li>प्रकाश का अपवर्तन और वर्ण-विक्षेपण होता है।</li>
+<li>बूंद के अंदर प्रकाश का आंतरिक परावर्तन होता है।</li>
+<li>बाहर निकलते समय फिर अपवर्तन होता है।</li>
+<li>अलग-अलग रंगों का प्रकाश अलग-अलग दिशाओं में आँख तक पहुँचता है।</li>
+</ol>
+
+<div class="highlight">
+<b>प्राथमिक इंद्रधनुष:</b> इसमें सामान्यतः बाहरी किनारे पर लाल और भीतरी किनारे पर बैंगनी रंग दिखाई देता है।
+</div>
+</div>
+
+<div class="card" id="atmosphere">
+<h2>11. वायुमंडलीय अपवर्तन (Atmospheric Refraction)</h2>
+<p>पृथ्वी के वायुमंडल की अलग-अलग परतों का घनत्व अलग होता है। जब प्रकाश इन परतों से गुजरता है, तो उसका बार-बार अपवर्तन होता है। इसे वायुमंडलीय अपवर्तन कहते हैं।</p>
+
+<h3>1. तारों का टिमटिमाना</h3>
+<p>तारे बहुत दूर होने के कारण लगभग बिंदु स्रोत दिखाई देते हैं। वायुमंडल की बदलती परतों से आने वाले प्रकाश का अपवर्तन बदलता रहता है। इससे तारे की आभासी स्थिति और चमक में बदलाव दिखाई देता है। इसी कारण तारे टिमटिमाते हुए प्रतीत होते हैं।</p>
+
+<h3>2. सूर्योदय से पहले और सूर्यास्त के बाद सूर्य दिखाई देना</h3>
+<p>वायुमंडलीय अपवर्तन के कारण सूर्य अपनी वास्तविक स्थिति से थोड़ा ऊपर दिखाई देता है। इसलिए सूर्य वास्तविक सूर्योदय से कुछ समय पहले दिखाई देने लगता है और वास्तविक सूर्यास्त के कुछ समय बाद तक दिखाई देता है।</p>
+
+<div class="example">
+<b>महत्वपूर्ण:</b> ग्रह सामान्यतः तारों की तरह स्पष्ट रूप से टिमटिमाते नहीं हैं, क्योंकि वे हमें विस्तृत स्रोत की तरह दिखाई देते हैं।
+</div>
+</div>
+
+<div class="card" id="scattering">
+<h2>12. प्रकाश का प्रकीर्णन (Scattering of Light)</h2>
+<p>जब प्रकाश किसी माध्यम के सूक्ष्म कणों से टकराकर अलग-अलग दिशाओं में फैलता है, तो इस घटना को प्रकाश का प्रकीर्णन कहते हैं।</p>
+
+<h3>1. आकाश नीला क्यों दिखाई देता है?</h3>
+<p>वायुमंडल के सूक्ष्म कण छोटी तरंगदैर्ध्य वाले प्रकाश का अधिक प्रकीर्णन करते हैं। नीले प्रकाश का प्रकीर्णन लाल प्रकाश की तुलना में अधिक होता है। इसलिए आकाश हमें नीला दिखाई देता है।</p>
+
+<h3>2. सूर्योदय और सूर्यास्त के समय सूर्य लाल क्यों दिखाई देता है?</h3>
+<p>सूर्योदय और सूर्यास्त के समय सूर्य का प्रकाश वायुमंडल में लंबा रास्ता तय करता है। नीले और अन्य छोटी तरंगदैर्ध्य वाले रंग अधिक प्रकीर्णित हो जाते हैं। लाल रंग का प्रकीर्णन अपेक्षाकृत कम होता है, इसलिए लाल प्रकाश हमारी आँख तक अधिक पहुँचता है।</p>
+
+<h3>3. खतरे के संकेत लाल रंग के क्यों होते हैं?</h3>
+<p>लाल प्रकाश की तरंगदैर्ध्य दृश्य प्रकाश में सबसे अधिक होती है और सामान्य परिस्थितियों में इसका प्रकीर्णन कम होता है। इसलिए इसे अपेक्षाकृत अधिक दूरी से देखा जा सकता है।</p>
+
+<h3>4. टिंडल प्रभाव (Tyndall Effect)</h3>
+<p>जब प्रकाश की किरण किसी कोलॉइडी विलयन या सूक्ष्म कणों वाले माध्यम से गुजरती है, तो प्रकाश का मार्ग दिखाई देने लगता है। इसे टिंडल प्रभाव कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b> धूल भरे कमरे में खिड़की से आती सूर्य की किरण का रास्ता दिखाई देना।
+</div>
+
+<h3>तरंगदैर्ध्य और प्रकीर्णन</h3>
+<div class="highlight">
+छोटी तरंगदैर्ध्य वाले प्रकाश का प्रकीर्णन सामान्यतः अधिक होता है। नीले प्रकाश का प्रकीर्णन लाल प्रकाश से अधिक होता है।
+</div>
+</div>
+
+<div class="card" id="questions">
+<h2>13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. मानव नेत्र में प्रतिबिंब कहाँ बनता है?</h3>
+<p><b>उत्तर:</b> रेटिना पर।</p>
+
+<h3>प्रश्न 2. पुतली का क्या कार्य है?</h3>
+<p><b>उत्तर:</b> पुतली आँख में प्रवेश करने वाले प्रकाश की मात्रा नियंत्रित करने का मार्ग है। इसका आकार परितारिका नियंत्रित करती है।</p>
+
+<h3>प्रश्न 3. समंजन क्षमता क्या है?</h3>
+<p><b>उत्तर:</b> नेत्र लेंस की वह क्षमता जिसके द्वारा वह अलग-अलग दूरी की वस्तुओं को स्पष्ट देखने के लिए अपनी फोकस दूरी बदलता है।</p>
+
+<h3>प्रश्न 4. निकट दृष्टि दोष किस लेंस से ठीक होता है?</h3>
+<p><b>उत्तर:</b> अवतल लेंस से।</p>
+
+<h3>प्रश्न 5. दूर दृष्टि दोष किस लेंस से ठीक होता है?</h3>
+<p><b>उत्तर:</b> उत्तल लेंस से।</p>
+
+<h3>प्रश्न 6. जरा-दूरदृष्टिता का मुख्य कारण क्या है?</h3>
+<p><b>उत्तर:</b> बढ़ती उम्र के कारण नेत्र लेंस का लचीलापन और सिलियरी मांसपेशियों की कार्यक्षमता कम होना।</p>
+
+<h3>प्रश्न 7. वर्ण-विक्षेपण क्या है?</h3>
+<p><b>उत्तर:</b> श्वेत प्रकाश का सात रंगों में विभाजित होना वर्ण-विक्षेपण कहलाता है।</p>
+
+<h3>प्रश्न 8. इंद्रधनुष कैसे बनता है?</h3>
+<p><b>उत्तर:</b> जल की बूंदों में सूर्य के प्रकाश के अपवर्तन, वर्ण-विक्षेपण और आंतरिक परावर्तन के कारण।</p>
+
+<h3>प्रश्न 9. आकाश नीला क्यों दिखाई देता है?</h3>
+<p><b>उत्तर:</b> वायुमंडल के कण नीले प्रकाश का अधिक प्रकीर्णन करते हैं।</p>
+
+<h3>प्रश्न 10. तारे क्यों टिमटिमाते हैं?</h3>
+<p><b>उत्तर:</b> वायुमंडलीय अपवर्तन में लगातार बदलाव के कारण तारों की आभासी चमक और स्थिति बदलती प्रतीत होती है।</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>14. Chapter Test – MCQ Quiz</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p><b>1. मानव नेत्र में प्रतिबिंब कहाँ बनता है?</b></p>
+<label><input type="radio" name="q1" value="a"> कॉर्निया</label>
+<label><input type="radio" name="q1" value="b"> रेटिना</label>
+<label><input type="radio" name="q1" value="c"> पुतली</label>
+<label><input type="radio" name="q1" value="d"> परितारिका</label>
+</div>
+
+<div class="question">
+<p><b>2. आँख में प्रवेश करने वाले प्रकाश की मात्रा कौन नियंत्रित करता है?</b></p>
+<label><input type="radio" name="q2" value="a"> रेटिना</label>
+<label><input type="radio" name="q2" value="b"> दृष्टि तंत्रिका</label>
+<label><input type="radio" name="q2" value="c"> परितारिका</label>
+<label><input type="radio" name="q2" value="d"> नेत्र लेंस</label>
+</div>
+
+<div class="question">
+<p><b>3. सामान्य आँख की स्पष्ट दृष्टि की न्यूनतम दूरी कितनी होती है?</b></p>
+<label><input type="radio" name="q3" value="a"> 10 cm</label>
+<label><input type="radio" name="q3" value="b"> 15 cm</label>
+<label><input type="radio" name="q3" value="c"> 25 cm</label>
+<label><input type="radio" name="q3" value="d"> 50 cm</label>
+</div>
+
+<div class="question">
+<p><b>4. निकट दृष्टि दोष को किस लेंस से ठीक किया जाता है?</b></p>
+<label><input type="radio" name="q4" value="a"> उत्तल</label>
+<label><input type="radio" name="q4" value="b"> अवतल</label>
+<label><input type="radio" name="q4" value="c"> समतल</label>
+<label><input type="radio" name="q4" value="d"> बेलनाकार</label>
+</div>
+
+<div class="question">
+<p><b>5. दूर दृष्टि दोष को किस लेंस से ठीक किया जाता है?</b></p>
+<label><input type="radio" name="q5" value="a"> अवतल</label>
+<label><input type="radio" name="q5" value="b"> उत्तल</label>
+<label><input type="radio" name="q5" value="c"> समतल</label>
+<label><input type="radio" name="q5" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question">
+<p><b>6. श्वेत प्रकाश का सात रंगों में विभाजित होना क्या कहलाता है?</b></p>
+<label><input type="radio" name="q6" value="a"> परावर्तन</label>
+<label><input type="radio" name="q6" value="b"> अपवर्तन</label>
+<label><input type="radio" name="q6" value="c"> वर्ण-विक्षेपण</label>
+<label><input type="radio" name="q6" value="d"> अवशोषण</label>
+</div>
+
+<div class="question">
+<p><b>7. प्रिज्म से गुजरने पर किस रंग का विचलन सबसे अधिक होता है?</b></p>
+<label><input type="radio" name="q7" value="a"> लाल</label>
+<label><input type="radio" name="q7" value="b"> पीला</label>
+<label><input type="radio" name="q7" value="c"> हरा</label>
+<label><input type="radio" name="q7" value="d"> बैंगनी</label>
+</div>
+
+<div class="question">
+<p><b>8. आकाश सामान्यतः किस रंग का दिखाई देता है?</b></p>
+<label><input type="radio" name="q8" value="a"> लाल</label>
+<label><input type="radio" name="q8" value="b"> नीला</label>
+<label><input type="radio" name="q8" value="c"> पीला</label>
+<label><input type="radio" name="q8" value="d"> हरा</label>
+</div>
+
+<div class="question">
+<p><b>9. सूर्योदय और सूर्यास्त के समय सूर्य लाल क्यों दिखाई देता है?</b></p>
+<label><input type="radio" name="q9" value="a"> परावर्तन के कारण</label>
+<label><input type="radio" name="q9" value="b"> लाल प्रकाश के कम प्रकीर्णन के कारण</label>
+<label><input type="radio" name="q9" value="c"> ध्वनि के कारण</label>
+<label><input type="radio" name="q9" value="d"> चुंबकत्व के कारण</label>
+</div>
+
+<div class="question">
+<p><b>10. तारों के टिमटिमाने का मुख्य कारण क्या है?</b></p>
+<label><input type="radio" name="q10" value="a"> प्रकाश का परावर्तन</label>
+<label><input type="radio" name="q10" value="b"> वायुमंडलीय अपवर्तन</label>
+<label><input type="radio" name="q10" value="c"> ध्वनि का अपवर्तन</label>
+<label><input type="radio" name="q10" value="d"> प्रकाश का अवशोषण</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#57534e">Reset</button>
+</form>
+<div class="result" id="result"></div>
+</div>
+
+<div class="chapter-navigation">
+<a href="physics10-chapter-01.html" class="preview-btn">⬅ Preview</a>
+<a href="physics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="physics10-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function openMenu(){
+document.getElementById("sidebar").classList.add("active");
+}
+function closeMenu(){
+document.getElementById("sidebar").classList.remove("active");
+}
+
+const answers={
+q1:"b",q2:"c",q3:"c",q4:"b",q5:"b",
+q6:"c",q7:"d",q8:"b",q9:"b",q10:"b"
+};
+
+function checkQuiz(){
+let score=0;
+let total=Object.keys(answers).length;
+
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+
+for(let key in answers){
+let selected=document.querySelector('input[name="'+key+'"]:checked');
+let correct=document.querySelector('input[name="'+key+'"][value="'+answers[key]+'"]');
+
+correct.parentElement.classList.add("correct");
+
+if(selected){
+if(selected.value===answers[key]){
+score++;
+}else{
+selected.parentElement.classList.add("wrong");
+}
+}
+}
+
+document.getElementById("result").innerHTML=
+"आपका स्कोर: "+score+" / "+total+
+(score>=8?" 🎉 बहुत शानदार!":
+score>=5?" 👍 अच्छा प्रयास!":" 📚 नोट्स दोबारा पढ़कर प्रयास करें।");
+}
+
+function resetQuiz(){
+document.getElementById("result").innerHTML="";
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+}
+</script>
+
+</body>
+</html>

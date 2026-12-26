@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 - Acids, Bases and Salts | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f0f9ff;
+    color:#243047;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(135deg,#0891b2,#2563eb,#7c3aed);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+}
+header h1{font-size:27px}
+header p{margin-top:6px}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    background:#172554;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:20px;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:270px;
+    height:100%;
+    background:#172554;
+    color:white;
+    padding:65px 18px 20px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.3s;
+}
+.sidebar.active{left:0}
+.sidebar h3{margin-bottom:15px;color:#67e8f9}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:6px 0;
+    background:#1e3a8a;
+    border-radius:7px;
+}
+.sidebar a:hover{background:#0891b2}
+.container{
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    padding:22px;
+    margin:20px 0;
+    border-radius:14px;
+    box-shadow:0 4px 15px #00000012;
+    border-left:5px solid #0891b2;
+}
+h2{
+    color:#075985;
+    margin-bottom:12px;
+    border-bottom:2px solid #bae6fd;
+    padding-bottom:7px;
+}
+h3{color:#7c3aed;margin:15px 0 8px}
+p{margin:8px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+li{margin:5px 0}
+.formula{
+    background:#ecfeff;
+    border:1px dashed #0891b2;
+    padding:12px;
+    margin:12px 0;
+    border-radius:8px;
+    font-weight:bold;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+.example{
+    background:#f0fdf4;
+    padding:13px;
+    border-left:4px solid #16a34a;
+    margin:12px 0;
+    border-radius:7px;
+}
+.warning{
+    background:#fff7ed;
+    border-left:4px solid #f97316;
+    padding:13px;
+    border-radius:7px;
+    margin:12px 0;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+th{background:#e0f2fe;color:#075985}
+.quiz-question{
+    background:#f8fafc;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #dbeafe;
+}
+.quiz-question label{
+    display:block;
+    padding:8px;
+    margin:6px 0;
+    border-radius:6px;
+    cursor:pointer;
+    background:white;
+}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#dcfce7!important;color:#166534}
+.wrong-answer{background:#fee2e2!important;color:#991b1b}
+.submit-btn{
+    background:linear-gradient(135deg,#0891b2,#2563eb);
+    color:white;
+    border:0;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px;
+    border-radius:10px;
+    font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{
+    background:#172554;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .card{padding:16px}
+    .chapter-navigation{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro" onclick="closeMenu()">1. परिचय</a>
+    <a href="#acid" onclick="closeMenu()">2. अम्ल (Acids)</a>
+    <a href="#base" onclick="closeMenu()">3. क्षारक (Bases)</a>
+    <a href="#indicator" onclick="closeMenu()">4. Indicators</a>
+    <a href="#reaction" onclick="closeMenu()">5. रासायनिक अभिक्रियाएँ</a>
+    <a href="#ph" onclick="closeMenu()">6. pH Scale</a>
+    <a href="#daily" onclick="closeMenu()">7. दैनिक जीवन में pH</a>
+    <a href="#salt" onclick="closeMenu()">8. लवण (Salts)</a>
+    <a href="#baking" onclick="closeMenu()">9. Baking Soda</a>
+    <a href="#washing" onclick="closeMenu()">10. Washing Soda</a>
+    <a href="#bleaching" onclick="closeMenu()">11. Bleaching Powder</a>
+    <a href="#pop" onclick="closeMenu()">12. Plaster of Paris</a>
+    <a href="#water" onclick="closeMenu()">13. जलयोजन का जल</a>
+    <a href="#practice" onclick="closeMenu()">14. अभ्यास प्रश्न</a>
+    <a href="#quiz" onclick="closeMenu()">15. Online Test</a>
+</nav>
+
+<header>
+    <h1>Chapter 02: Acids, Bases and Salts</h1>
+    <p>अम्ल, क्षारक एवं लवण</p>
+    <p>Class 10th Science | Bihar Board</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>🌟 1. परिचय (Introduction)</h2>
+<p>हमारे दैनिक जीवन में नींबू, सिरका, इमली, साबुन और खाने का सोडा जैसी अनेक चीजें मिलती हैं। इनमें कुछ पदार्थ अम्लीय होते हैं, कुछ क्षारीय और कुछ उदासीन।</p>
+<p>इस अध्याय में हम अम्ल, क्षारक, सूचक, pH मान और महत्वपूर्ण लवणों के बारे में पढ़ेंगे।</p>
+
+<div class="example">
+<b>उदाहरण:</b>
+<ul>
+<li>नींबू का रस – अम्लीय</li>
+<li>सिरका – अम्लीय</li>
+<li>साबुन का घोल – क्षारीय</li>
+<li>शुद्ध जल – लगभग उदासीन</li>
+</ul>
+</div>
+</section>
+
+<section class="card" id="acid">
+<h2>🍋 2. अम्ल (Acids)</h2>
+<p>वे पदार्थ जो जलीय विलयन में हाइड्रोजन आयन (H⁺) उत्पन्न करते हैं, अम्ल कहलाते हैं। पानी में ये आयन वास्तव में जल के अणुओं से जुड़कर H₃O⁺ (हाइड्रोनियम आयन) बनाते हैं।</p>
+
+<h3>अम्ल के उदाहरण</h3>
+<table>
+<tr><th>अम्ल</th><th>कहाँ पाया जाता है</th></tr>
+<tr><td>साइट्रिक अम्ल</td><td>नींबू और संतरा</td></tr>
+<tr><td>एसिटिक अम्ल</td><td>सिरका</td></tr>
+<tr><td>लैक्टिक अम्ल</td><td>दही</td></tr>
+<tr><td>टार्टरिक अम्ल</td><td>इमली</td></tr>
+<tr><td>हाइड्रोक्लोरिक अम्ल (HCl)</td><td>आमाशय में</td></tr>
+<tr><td>सल्फ्यूरिक अम्ल (H₂SO₄)</td><td>बैटरी में उपयोग</td></tr>
+</table>
+
+<h3>अम्ल के गुण</h3>
+<ul>
+<li>अम्ल का स्वाद सामान्यतः खट्टा होता है।</li>
+<li>नीले लिटमस को लाल कर देते हैं।</li>
+<li>जलीय विलयन विद्युत का संचालन कर सकता है।</li>
+<li>धातुओं से अभिक्रिया करके कई बार हाइड्रोजन गैस बनाते हैं।</li>
+<li>क्षारक से अभिक्रिया करके लवण और जल बनाते हैं।</li>
+</ul>
+
+<div class="warning">
+<b>सावधानी:</b> किसी भी प्रयोगशाला रसायन को चखना या सीधे छूना नहीं चाहिए। अम्ल त्वचा को नुकसान पहुँचा सकते हैं।
+</div>
+</section>
+
+<section class="card" id="base">
+<h2>🧼 3. क्षारक (Bases)</h2>
+<p>वे पदार्थ जो जलीय विलयन में हाइड्रॉक्साइड आयन (OH⁻) उत्पन्न करते हैं, क्षारक कहलाते हैं।</p>
+
+<h3>क्षारक के उदाहरण</h3>
+<table>
+<tr><th>क्षारक</th><th>रासायनिक सूत्र</th></tr>
+<tr><td>सोडियम हाइड्रॉक्साइड</td><td>NaOH</td></tr>
+<tr><td>पोटैशियम हाइड्रॉक्साइड</td><td>KOH</td></tr>
+<tr><td>कैल्शियम हाइड्रॉक्साइड</td><td>Ca(OH)₂</td></tr>
+<tr><td>मैग्नीशियम हाइड्रॉक्साइड</td><td>Mg(OH)₂</td></tr>
+</table>
+
+<h3>क्षारक के गुण</h3>
+<ul>
+<li>कई क्षारक कड़वे होते हैं।</li>
+<li>लाल लिटमस को नीला कर देते हैं।</li>
+<li>जलीय विलयन विद्युत का संचालन कर सकता है।</li>
+<li>अम्ल से अभिक्रिया करके लवण और जल बनाते हैं।</li>
+</ul>
+
+<div class="warning">
+<b>महत्वपूर्ण:</b> सभी क्षारक पानी में घुलनशील नहीं होते। पानी में घुलनशील क्षारकों को क्षार (Alkali) कहते हैं।
+</div>
+</section>
+
+<section class="card" id="indicator">
+<h2>🎨 4. सूचक (Indicators)</h2>
+<p>सूचक ऐसे पदार्थ हैं जिनकी सहायता से पता लगाया जाता है कि कोई विलयन अम्लीय है या क्षारीय।</p>
+
+<table>
+<tr><th>सूचक</th><th>अम्ल में</th><th>क्षार में</th></tr>
+<tr><td>नीला लिटमस</td><td>लाल</td><td>नीला ही रहता है</td></tr>
+<tr><td>लाल लिटमस</td><td>लाल ही रहता है</td><td>नीला</td></tr>
+<tr><td>हल्दी</td><td>पीली</td><td>लाल-भूरी</td></tr>
+<tr><td>फिनॉल्फ्थेलीन</td><td>रंगहीन</td><td>गुलाबी</td></tr>
+<tr><td>मेथिल ऑरेंज</td><td>लाल</td><td>पीला</td></tr>
+</table>
+
+<h3>प्राकृतिक सूचक</h3>
+<p>लिटमस, हल्दी और लाल पत्तागोभी का रस प्राकृतिक सूचक के उदाहरण हैं।</p>
+
+<h3>सार्वत्रिक सूचक (Universal Indicator)</h3>
+<p>यह अलग-अलग pH मान पर अलग-अलग रंग दिखाता है और किसी विलयन की अम्लीय या क्षारीय प्रकृति का अनुमान लगाने में मदद करता है।</p>
+</section>
+
+<section class="card" id="reaction">
+<h2>⚗️ 5. अम्ल और क्षारक की रासायनिक अभिक्रियाएँ</h2>
+
+<h3>(A) अम्ल + धातु</h3>
+<p>अम्ल कुछ धातुओं से अभिक्रिया करके लवण और हाइड्रोजन गैस बनाते हैं।</p>
+<div class="formula">धातु + अम्ल → लवण + हाइड्रोजन गैस</div>
+<div class="example">
+<b>उदाहरण:</b><br>
+Zn + 2HCl → ZnCl₂ + H₂↑
+</div>
+
+<h3>(B) अम्ल + धातु कार्बोनेट</h3>
+<p>अम्ल धातु कार्बोनेट से अभिक्रिया करके लवण, जल और कार्बन डाइऑक्साइड बनाते हैं।</p>
+<div class="formula">अम्ल + धातु कार्बोनेट → लवण + जल + CO₂</div>
+<div class="example">
+Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂
+</div>
+
+<h3>(C) अम्ल + धातु हाइड्रोजन कार्बोनेट</h3>
+<div class="example">
+NaHCO₃ + HCl → NaCl + H₂O + CO₂
+</div>
+
+<h3>(D) अम्ल + क्षारक (उदासीनीकरण)</h3>
+<p>अम्ल और क्षारक की अभिक्रिया से लवण तथा जल बनते हैं। इसे उदासीनीकरण अभिक्रिया कहते हैं।</p>
+<div class="formula">अम्ल + क्षारक → लवण + जल</div>
+<div class="example">
+HCl + NaOH → NaCl + H₂O
+</div>
+
+<h3>(E) धातु ऑक्साइड + अम्ल</h3>
+<p>अधिकांश धातु ऑक्साइड क्षारीय प्रकृति के होते हैं। ये अम्ल से अभिक्रिया करके लवण और जल बनाते हैं।</p>
+<div class="example">
+CuO + 2HCl → CuCl₂ + H₂O
+</div>
+
+<h3>(F) अधातु ऑक्साइड + क्षारक</h3>
+<p>कई अधातु ऑक्साइड अम्लीय प्रकृति के होते हैं और क्षारक से अभिक्रिया करते हैं।</p>
+<div class="example">
+CO₂ + 2NaOH → Na₂CO₃ + H₂O
+</div>
+</section>
+
+<section class="card" id="ph">
+<h2>📊 6. pH Scale (पीएच स्केल)</h2>
+<p>pH स्केल से किसी विलयन की अम्लीय या क्षारीय प्रकृति का पता चलता है। सामान्यतः इसका मान 0 से 14 तक होता है।</p>
+
+<div class="formula">
+pH = -log₁₀[H⁺]
+</div>
+
+<table>
+<tr><th>pH मान</th><th>प्रकृति</th></tr>
+<tr><td>7 से कम</td><td>अम्लीय</td></tr>
+<tr><td>7</td><td>उदासीन</td></tr>
+<tr><td>7 से अधिक</td><td>क्षारीय</td></tr>
+</table>
+
+<div class="example">
+<b>उदाहरण:</b>
+<ul>
+<li>pH = 2 → अम्लीय</li>
+<li>pH = 7 → उदासीन</li>
+<li>pH = 10 → क्षारीय</li>
+</ul>
+</div>
+
+<p>सामान्यतः pH जितना कम होगा, विलयन उतना अधिक अम्लीय होगा। pH जितना अधिक होगा, विलयन उतना अधिक क्षारीय होगा।</p>
+</section>
+
+<section class="card" id="daily">
+<h2>🌱 7. दैनिक जीवन में pH का महत्व</h2>
+
+<h3>1. पाचन तंत्र में</h3>
+<p>हमारे आमाशय में हाइड्रोक्लोरिक अम्ल भोजन के पाचन में मदद करता है। अधिक अम्ल बनने पर एंटासिड जैसी दवाएँ अतिरिक्त अम्ल को कम करने में मदद करती हैं।</p>
+
+<h3>2. दाँतों की सुरक्षा</h3>
+<p>मुँह का pH बहुत कम होने पर दाँतों का इनेमल प्रभावित हो सकता है। इसलिए दाँतों की सफाई जरूरी है।</p>
+
+<h3>3. मिट्टी का pH</h3>
+<p>पौधों की अच्छी वृद्धि के लिए मिट्टी का उचित pH जरूरी है। किसान मिट्टी की जाँच के आधार पर आवश्यक सुधार करते हैं।</p>
+
+<h3>4. चींटी का डंक</h3>
+<p>चींटी के डंक में फॉर्मिक अम्ल होता है। इसके प्रभाव को कम करने के लिए उचित प्राथमिक उपचार और जरूरत पड़ने पर चिकित्सकीय सलाह ली जाती है।</p>
+</section>
+
+<section class="card" id="salt">
+<h2>🧂 8. लवण (Salts)</h2>
+<p>अम्ल और क्षारक की अभिक्रिया से बनने वाले आयनिक यौगिकों को सामान्यतः लवण कहते हैं।</p>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+HCl + NaOH → NaCl + H₂O<br>
+यहाँ NaCl (सोडियम क्लोराइड) एक लवण है।
+</div>
+
+<h3>लवण के प्रकार</h3>
+<ul>
+<li><b>अम्लीय लवण:</b> जलीय विलयन का pH सामान्यतः 7 से कम होता है।</li>
+<li><b>क्षारीय लवण:</b> जलीय विलयन का pH सामान्यतः 7 से अधिक होता है।</li>
+<li><b>उदासीन लवण:</b> जलीय विलयन का pH लगभग 7 होता है।</li>
+</ul>
+
+<p>उदाहरण के लिए, प्रबल अम्ल और प्रबल क्षारक से बना NaCl का जलीय विलयन लगभग उदासीन होता है।</p>
+</section>
+
+<section class="card" id="baking">
+<h2>🥨 9. बेकिंग सोडा (Baking Soda)</h2>
+<p>बेकिंग सोडा का रासायनिक नाम सोडियम हाइड्रोजन कार्बोनेट है।</p>
+<div class="formula">रासायनिक सूत्र: NaHCO₃</div>
+
+<h3>बेकिंग सोडा के उपयोग</h3>
+<ul>
+<li>केक और ब्रेड को मुलायम तथा फुलाने में।</li>
+<li>कुछ एंटासिड में।</li>
+<li>कुछ अग्निशामक यंत्रों में।</li>
+</ul>
+
+<h3>गर्म करने पर अभिक्रिया</h3>
+<div class="example">
+2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O
+</div>
+<p>इस अभिक्रिया में कार्बन डाइऑक्साइड गैस निकलती है।</p>
+</section>
+
+<section class="card" id="washing">
+<h2>🧺 10. वाशिंग सोडा (Washing Soda)</h2>
+<p>वाशिंग सोडा का रासायनिक नाम सोडियम कार्बोनेट डेकाहाइड्रेट है।</p>
+<div class="formula">रासायनिक सूत्र: Na₂CO₃·10H₂O</div>
+
+<h3>वाशिंग सोडा के उपयोग</h3>
+<ul>
+<li>कपड़े धोने में।</li>
+<li>पानी की स्थायी कठोरता दूर करने में।</li>
+<li>काँच, साबुन और कागज उद्योग में।</li>
+</ul>
+
+<h3>बनने की प्रक्रिया</h3>
+<p>बेकिंग सोडा को गर्म करने पर सोडियम कार्बोनेट बनता है। इसे पुनः क्रिस्टलीकरण करके जलयोजित सोडियम कार्बोनेट प्राप्त किया जा सकता है।</p>
+<div class="example">
+2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O
+</div>
+</section>
+
+<section class="card" id="bleaching">
+<h2>🧴 11. विरंजक चूर्ण (Bleaching Powder)</h2>
+<p>विरंजक चूर्ण का सामान्य रासायनिक सूत्र CaOCl₂ लिखा जाता है। इसका उपयोग कपड़ों और कागज की लुगदी को विरंजित करने तथा जल के कीटाणुशोधन में किया जाता है।</p>
+
+<h3>बनाने की अभिक्रिया</h3>
+<div class="example">
+Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O
+</div>
+
+<h3>उपयोग</h3>
+<ul>
+<li>कपड़ों को सफेद करने में।</li>
+<li>कागज उद्योग में।</li>
+<li>पीने के पानी के कीटाणुशोधन में।</li>
+</ul>
+</section>
+
+<section class="card" id="pop">
+<h2>🏗️ 12. प्लास्टर ऑफ पेरिस (Plaster of Paris)</h2>
+<p>प्लास्टर ऑफ पेरिस का रासायनिक नाम कैल्शियम सल्फेट हेमीहाइड्रेट है।</p>
+<div class="formula">सूत्र: CaSO₄·½H₂O</div>
+
+<h3>बनाने की प्रक्रिया</h3>
+<p>जिप्सम को लगभग 373 K पर गर्म करने से प्लास्टर ऑफ पेरिस बनता है।</p>
+<div class="example">
+CaSO₄·2H₂O → CaSO₄·½H₂O + 1½H₂O
+</div>
+
+<h3>उपयोग</h3>
+<ul>
+<li>टूटी हड्डियों पर सहायक प्लास्टर बनाने में।</li>
+<li>खिलौने और सजावटी वस्तुएँ बनाने में।</li>
+<li>दीवारों और छतों की सजावट में।</li>
+</ul>
+
+<h3>पानी मिलाने पर</h3>
+<p>प्लास्टर ऑफ पेरिस पानी से अभिक्रिया करके फिर जिप्सम बनाता है और कठोर हो जाता है।</p>
+<div class="example">
+CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O
+</div>
+</section>
+
+<section class="card" id="water">
+<h2>💧 13. जलयोजन का जल (Water of Crystallisation)</h2>
+<p>किसी लवण के एक सूत्र इकाई में निश्चित संख्या में उपस्थित जल के अणुओं को जलयोजन का जल कहते हैं।</p>
+
+<h3>उदाहरण</h3>
+<ul>
+<li>कॉपर सल्फेट पेंटाहाइड्रेट – CuSO₄·5H₂O</li>
+<li>वाशिंग सोडा – Na₂CO₃·10H₂O</li>
+<li>जिप्सम – CaSO₄·2H₂O</li>
+</ul>
+
+<h3>कॉपर सल्फेट का उदाहरण</h3>
+<p>नीले रंग का कॉपर सल्फेट पेंटाहाइड्रेट गर्म करने पर जलयोजन का जल खो देता है और सफेद निर्जल कॉपर सल्फेट बनता है। पानी मिलाने पर फिर नीला रंग दिखाई देता है।</p>
+<div class="example">
+CuSO₄·5H₂O → CuSO₄ + 5H₂O
+</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 14. महत्वपूर्ण अभ्यास प्रश्न</h2>
+
+<h3>अति लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>अम्ल किसे कहते हैं?</li>
+<li>क्षारक किसे कहते हैं?</li>
+<li>pH का मान उदासीन विलयन के लिए कितना होता है?</li>
+<li>बेकिंग सोडा का रासायनिक सूत्र लिखिए।</li>
+<li>वाशिंग सोडा का रासायनिक सूत्र लिखिए।</li>
+</ol>
+
+<h3>लघु उत्तरीय प्रश्न</h3>
+<ol>
+<li>प्राकृतिक और कृत्रिम सूचक में अंतर बताइए।</li>
+<li>उदासीनीकरण अभिक्रिया क्या है? उदाहरण दीजिए।</li>
+<li>दैनिक जीवन में pH का महत्व समझाइए।</li>
+<li>जलयोजन का जल क्या होता है?</li>
+<li>प्लास्टर ऑफ पेरिस के दो उपयोग लिखिए।</li>
+</ol>
+
+<h3>दीर्घ उत्तरीय प्रश्न</h3>
+<ol>
+<li>अम्ल और क्षारक के प्रमुख गुणों का वर्णन कीजिए।</li>
+<li>बेकिंग सोडा, वाशिंग सोडा और विरंजक चूर्ण के उपयोग लिखिए।</li>
+<li>pH स्केल क्या है? इसके महत्व को समझाइए।</li>
+</ol>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 15. Online Test – 10 MCQ</h2>
+<p>सभी प्रश्नों के सही उत्तर चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. नींबू में कौन-सा अम्ल पाया जाता है?</b></p>
+<label><input type="radio" name="q1" value="a"> लैक्टिक अम्ल</label>
+<label><input type="radio" name="q1" value="b"> साइट्रिक अम्ल</label>
+<label><input type="radio" name="q1" value="c"> एसिटिक अम्ल</label>
+<label><input type="radio" name="q1" value="d"> टार्टरिक अम्ल</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>2. अम्ल नीले लिटमस को किस रंग में बदलता है?</b></p>
+<label><input type="radio" name="q2" value="a"> नीला</label>
+<label><input type="radio" name="q2" value="b"> हरा</label>
+<label><input type="radio" name="q2" value="c"> लाल</label>
+<label><input type="radio" name="q2" value="d"> पीला</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>3. उदासीन विलयन का pH मान कितना होता है?</b></p>
+<label><input type="radio" name="q3" value="a"> 7</label>
+<label><input type="radio" name="q3" value="b"> 2</label>
+<label><input type="radio" name="q3" value="c"> 12</label>
+<label><input type="radio" name="q3" value="d"> 5</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>4. बेकिंग सोडा का सूत्र क्या है?</b></p>
+<label><input type="radio" name="q4" value="a"> NaCl</label>
+<label><input type="radio" name="q4" value="b"> NaOH</label>
+<label><input type="radio" name="q4" value="c"> Na₂CO₃</label>
+<label><input type="radio" name="q4" value="d"> NaHCO₃</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>5. वाशिंग सोडा का सूत्र क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> NaHCO₃</label>
+<label><input type="radio" name="q5" value="b"> Na₂CO₃·10H₂O</label>
+<label><input type="radio" name="q5" value="c"> CaOCl₂</label>
+<label><input type="radio" name="q5" value="d"> CaSO₄</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>6. अम्ल और क्षारक की अभिक्रिया से क्या बनता है?</b></p>
+<label><input type="radio" name="q6" value="a"> केवल गैस</label>
+<label><input type="radio" name="q6" value="b"> केवल धातु</label>
+<label><input type="radio" name="q6" value="c"> लवण और जल</label>
+<label><input type="radio" name="q6" value="d"> केवल ऑक्सीजन</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>7. प्लास्टर ऑफ पेरिस का सूत्र क्या है?</b></p>
+<label><input type="radio" name="q7" value="a"> CaSO₄·½H₂O</label>
+<label><input type="radio" name="q7" value="b"> CaCO₃</label>
+<label><input type="radio" name="q7" value="c"> Na₂CO₃</label>
+<label><input type="radio" name="q7" value="d"> Ca(OH)₂</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>8. फिनॉल्फ्थेलीन क्षारीय विलयन में किस रंग की होती है?</b></p>
+<label><input type="radio" name="q8" value="a"> पीली</label>
+<label><input type="radio" name="q8" value="b"> नीली</label>
+<label><input type="radio" name="q8" value="c"> लाल</label>
+<label><input type="radio" name="q8" value="d"> गुलाबी</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>9. विरंजक चूर्ण का सामान्य सूत्र क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> NaCl</label>
+<label><input type="radio" name="q9" value="b"> CaOCl₂</label>
+<label><input type="radio" name="q9" value="c"> NaOH</label>
+<label><input type="radio" name="q9" value="d"> HCl</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>10. जिप्सम का रासायनिक सूत्र क्या है?</b></p>
+<label><input type="radio" name="q10" value="a"> CaCO₃</label>
+<label><input type="radio" name="q10" value="b"> CaO</label>
+<label><input type="radio" name="q10" value="c"> CaSO₄·2H₂O</label>
+<label><input type="radio" name="q10" value="d"> Na₂CO₃</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#64748b">Try Again</button>
+<div class="result" id="result"></div>
+
+</form>
+</section>
+
+<div class="chapter-navigation">
+    <a href="science10-chapter-01.html" class="preview-btn">⬅ Preview Chapter</a>
+    <a href="science10.html" class="home-btn">🏠 All Chapters</a>
+    <a href="science10-chapter-03.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <h3 style="color:white">NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Keep Learning, Keep Growing! 🌟</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+
+    questions.forEach((question)=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका Score: "+score+" / 10"+
+        (score>=8 ? " 🌟 बहुत शानदार!" :
+        score>=5 ? " 👍 अच्छा प्रयास! दोबारा अभ्यास करें।" :
+        " 📚 फिर से नोट्स पढ़कर प्रयास करें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

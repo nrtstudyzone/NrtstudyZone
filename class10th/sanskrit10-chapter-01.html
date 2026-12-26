@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>महत्त्वम् | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover {
+    background: #283593;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. पाठ परिचय</a>
+    <a href="#topic2">2. महत्त्वम् शब्द का अर्थ</a>
+    <a href="#topic3">3. संस्कृत पाठ का भावार्थ</a>
+    <a href="#topic4">4. प्रमुख संस्कृत शब्दार्थ</a>
+    <a href="#topic5">5. पाठ से मिलने वाली शिक्षा</a>
+    <a href="#topic6">6. महत्वपूर्ण संस्कृत वाक्य</a>
+    <a href="#topic7">7. अध्याय सारांश</a>
+    <a href="#topic8">8. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic9">9. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>महत्त्वम्</h1>
+    <p>Class 10th | Sanskrit – पीयूषम् द्वितीयो भागः | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. पाठ परिचय (पाठ का परिचय)</h2>
+
+        <h3 class="yellow">महत्त्वम् शब्द का परिचय</h3>
+        <p>‘महत्त्वम्’ संस्कृत भाषा का शब्द है। इसका हिंदी अर्थ है – महत्त्व, विशेषता, उपयोगिता या किसी वस्तु का मूल्य।</p>
+
+        <p>इस पाठ का मुख्य उद्देश्य जीवन में महत्त्वपूर्ण बातों, गुणों और मूल्यों के प्रति जागरूकता उत्पन्न करना है। किसी भी विषय का महत्त्व उसकी उपयोगिता और हमारे जीवन में उसके योगदान से समझा जाता है।</p>
+
+        <div class="note">
+            <b>सरल भाषा में:</b> जो वस्तु, व्यक्ति, गुण या कार्य हमारे जीवन के लिए उपयोगी और आवश्यक होता है, उसका अपना विशेष महत्त्व होता है।
+        </div>
+
+        <h3 class="yellow">पाठ का उद्देश्य</h3>
+        <ul>
+            <li>महत्त्व और उपयोगिता के अर्थ को समझना।</li>
+            <li>जीवन में अच्छे गुणों का सम्मान करना।</li>
+            <li>ज्ञान, शिक्षा और सदाचार का महत्त्व समझना।</li>
+            <li>संस्कृत भाषा के शब्दों और वाक्यों का ज्ञान प्राप्त करना।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. महत्त्वम् शब्द का अर्थ</h2>
+
+        <h3 class="yellow">शब्द का अर्थ एवं प्रयोग</h3>
+
+        <table>
+            <tr>
+                <th>संस्कृत शब्द</th>
+                <th>हिंदी अर्थ</th>
+            </tr>
+            <tr>
+                <td>महत्त्वम्</td>
+                <td>महत्त्व या विशेषता</td>
+            </tr>
+            <tr>
+                <td>विद्या</td>
+                <td>ज्ञान या शिक्षा</td>
+            </tr>
+            <tr>
+                <td>ज्ञानम्</td>
+                <td>ज्ञान</td>
+            </tr>
+            <tr>
+                <td>जीवनम्</td>
+                <td>जीवन</td>
+            </tr>
+            <tr>
+                <td>मानवः</td>
+                <td>मनुष्य</td>
+            </tr>
+            <tr>
+                <td>प्रकृतिः</td>
+                <td>प्रकृति</td>
+            </tr>
+            <tr>
+                <td>समाजः</td>
+                <td>समाज</td>
+            </tr>
+            <tr>
+                <td>सत्यम्</td>
+                <td>सत्य</td>
+            </tr>
+            <tr>
+                <td>धर्मः</td>
+                <td>धर्म या कर्तव्य</td>
+            </tr>
+            <tr>
+                <td>सदाचारः</td>
+                <td>अच्छा आचरण</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">महत्त्वम् शब्द का वाक्य में प्रयोग</h3>
+
+        <div class="question">
+            <p><b>संस्कृत:</b> विद्यायाः महत्त्वं सर्वे जानन्ति।</p>
+            <p><b>हिंदी:</b> विद्या का महत्त्व सभी जानते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>संस्कृत:</b> जीवनस्य महत्त्वं बहु अस्ति।</p>
+            <p><b>हिंदी:</b> जीवन का बहुत महत्त्व है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>संस्कृत:</b> सत्यम् अत्यन्तं महत्त्वपूर्णम् अस्ति।</p>
+            <p><b>हिंदी:</b> सत्य अत्यंत महत्त्वपूर्ण है।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. संस्कृत पाठ का भावार्थ</h2>
+
+        <h3 class="yellow">भावार्थ</h3>
+
+        <p>महत्त्व का अर्थ किसी वस्तु या विषय की उपयोगिता और विशेषता से है। संसार में प्रत्येक वस्तु का अपना अलग महत्त्व होता है। मनुष्य के जीवन में शिक्षा, ज्ञान, सत्य, सदाचार और परिश्रम का विशेष स्थान है।</p>
+
+        <p>शिक्षा मनुष्य को ज्ञानवान बनाती है। ज्ञान से व्यक्ति सही और गलत में अंतर समझ पाता है। सत्य और सदाचार से समाज में विश्वास तथा सम्मान बढ़ता है। परिश्रम से मनुष्य अपने लक्ष्य को प्राप्त कर सकता है।</p>
+
+        <p>प्रकृति भी हमारे जीवन में बहुत महत्त्वपूर्ण है। जल, वायु, पेड़-पौधे और भूमि के बिना जीवन की कल्पना नहीं की जा सकती। इसलिए हमें सभी उपयोगी वस्तुओं और अच्छे गुणों का सम्मान करना चाहिए।</p>
+
+        <div class="info">
+            <b>मुख्य भाव:</b> जीवन में उपयोगी वस्तुओं, शिक्षा, ज्ञान, सत्य, सदाचार और परिश्रम का विशेष महत्त्व है। हमें इनका सम्मान करना चाहिए।
+        </div>
+
+        <h3 class="yellow">भावार्थ से सीख</h3>
+        <ol>
+            <li>शिक्षा मनुष्य के विकास का आधार है।</li>
+            <li>ज्ञान से सही निर्णय लेने की क्षमता बढ़ती है।</li>
+            <li>सत्य और सदाचार अच्छे जीवन के आधार हैं।</li>
+            <li>परिश्रम सफलता प्राप्त करने में सहायता करता है।</li>
+            <li>प्रकृति का संरक्षण करना हमारा कर्तव्य है।</li>
+        </ol>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. प्रमुख संस्कृत शब्दार्थ</h2>
+
+        <table>
+            <tr>
+                <th>क्रम</th>
+                <th>संस्कृत शब्द</th>
+                <th>हिंदी अर्थ</th>
+            </tr>
+            <tr><td>1</td><td>महत्त्वम्</td><td>महत्त्व</td></tr>
+            <tr><td>2</td><td>उपयोगिता</td><td>उपयोगी होने का गुण</td></tr>
+            <tr><td>3</td><td>शिक्षा</td><td>विद्या</td></tr>
+            <tr><td>4</td><td>परिश्रमः</td><td>मेहनत</td></tr>
+            <tr><td>5</td><td>सदाचारः</td><td>अच्छा आचरण</td></tr>
+            <tr><td>6</td><td>सत्यं</td><td>सच</td></tr>
+            <tr><td>7</td><td>ज्ञानम्</td><td>ज्ञान</td></tr>
+            <tr><td>8</td><td>प्रकृतिः</td><td>प्रकृति</td></tr>
+            <tr><td>9</td><td>मानवः</td><td>मनुष्य</td></tr>
+            <tr><td>10</td><td>समाजः</td><td>समाज</td></tr>
+            <tr><td>11</td><td>जीवनम्</td><td>जीवन</td></tr>
+            <tr><td>12</td><td>कर्तव्यम्</td><td>कर्तव्य</td></tr>
+            <tr><td>13</td><td>सम्मानः</td><td>आदर</td></tr>
+            <tr><td>14</td><td>सहयोगः</td><td>सहायता</td></tr>
+            <tr><td>15</td><td>विकासः</td><td>उन्नति</td></tr>
+        </table>
+
+        <div class="note">
+            <b>परीक्षा उपयोगी:</b> संस्कृत गद्यांश को समझने के लिए शब्दार्थ का अभ्यास करना बहुत आवश्यक है।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. पाठ से मिलने वाली शिक्षा</h2>
+
+        <h3 class="yellow">जीवन के महत्त्वपूर्ण मूल्य</h3>
+
+        <ol>
+            <li><b>विद्या का महत्त्व:</b> विद्या मनुष्य को ज्ञान और समझ प्रदान करती है।</li>
+            <li><b>सत्य का महत्त्व:</b> सत्य बोलने से विश्वास और सम्मान प्राप्त होता है।</li>
+            <li><b>परिश्रम का महत्त्व:</b> मेहनत से सफलता प्राप्त करने में सहायता मिलती है।</li>
+            <li><b>अनुशासन का महत्त्व:</b> अनुशासन से जीवन व्यवस्थित रहता है।</li>
+            <li><b>प्रकृति का महत्त्व:</b> प्रकृति जीवन के लिए आवश्यक संसाधन प्रदान करती है।</li>
+            <li><b>सदाचार का महत्त्व:</b> अच्छे आचरण से व्यक्ति का चरित्र श्रेष्ठ बनता है।</li>
+        </ol>
+
+        <h3 class="yellow">हमारे जीवन में उपयोगिता</h3>
+        <p>हमें अपने जीवन में ज्ञान, शिक्षा, समय, स्वास्थ्य और अच्छे व्यवहार का महत्त्व समझना चाहिए। इनका सही उपयोग करने से व्यक्ति और समाज दोनों का विकास होता है।</p>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. महत्वपूर्ण संस्कृत वाक्य</h2>
+
+        <div class="question">
+            <p><b>1. विद्या मनुष्यस्य भूषणम् अस्ति।</b></p>
+            <p>हिंदी अर्थ: विद्या मनुष्य का आभूषण है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>2. सत्यं वद।</b></p>
+            <p>हिंदी अर्थ: सत्य बोलो।</p>
+        </div>
+
+        <div class="question">
+            <p><b>3. परिश्रमः सफलतायाः मूलम् अस्ति।</b></p>
+            <p>हिंदी अर्थ: परिश्रम सफलता का आधार है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>4. प्रकृतिः अस्माकं जीवनस्य आधारः अस्ति।</b></p>
+            <p>हिंदी अर्थ: प्रकृति हमारे जीवन का आधार है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>5. सदाचारः सर्वेषां कृते आवश्यकः अस्ति।</b></p>
+            <p>हिंदी अर्थ: सदाचार सभी के लिए आवश्यक है।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. अध्याय सारांश</h2>
+
+        <ul>
+            <li>महत्त्वम् का अर्थ महत्त्व या विशेषता है।</li>
+            <li>प्रत्येक वस्तु और गुण की अपनी उपयोगिता होती है।</li>
+            <li>विद्या मनुष्य को ज्ञानवान बनाती है।</li>
+            <li>सत्य और सदाचार से व्यक्ति का चरित्र अच्छा बनता है।</li>
+            <li>परिश्रम सफलता प्राप्त करने का साधन है।</li>
+            <li>प्रकृति हमारे जीवन का आधार है।</li>
+            <li>हमें शिक्षा, ज्ञान और अच्छे गुणों का सम्मान करना चाहिए।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> जीवन में अच्छी शिक्षा, ज्ञान, सत्य, परिश्रम और सदाचार का विशेष महत्त्व है।
+        </div>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. महत्त्वम् शब्द का हिंदी अर्थ क्या है?</b></p>
+            <p><b>उत्तर:</b> महत्त्वम् शब्द का हिंदी अर्थ महत्त्व, विशेषता या उपयोगिता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. विद्या का क्या महत्त्व है?</b></p>
+            <p><b>उत्तर:</b> विद्या मनुष्य को ज्ञानवान बनाती है और सही-गलत में अंतर समझने की क्षमता देती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. परिश्रम का क्या महत्त्व है?</b></p>
+            <p><b>उत्तर:</b> परिश्रम से मनुष्य अपने लक्ष्य को प्राप्त कर सकता है और जीवन में सफलता प्राप्त करने का प्रयास करता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. सदाचार किसे कहते हैं?</b></p>
+            <p><b>उत्तर:</b> अच्छे व्यवहार, नैतिकता और उचित आचरण को सदाचार कहते हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. सत्य का क्या महत्त्व है?</b></p>
+            <p><b>उत्तर:</b> सत्य से मनुष्य के जीवन में विश्वास, सम्मान और ईमानदारी का विकास होता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. प्रकृति हमारे लिए क्यों महत्त्वपूर्ण है?</b></p>
+            <p><b>उत्तर:</b> प्रकृति हमें जल, वायु, भोजन और अन्य आवश्यक संसाधन प्रदान करती है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. अच्छे आचरण से क्या लाभ होता है?</b></p>
+            <p><b>उत्तर:</b> अच्छे आचरण से व्यक्ति का चरित्र श्रेष्ठ बनता है और समाज में सम्मान मिलता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. जीवन में ज्ञान क्यों आवश्यक है?</b></p>
+            <p><b>उत्तर:</b> ज्ञान से मनुष्य सही निर्णय लेता है और अपने जीवन को बेहतर बनाने में सक्षम होता है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. हमें किन गुणों को अपनाना चाहिए?</b></p>
+            <p><b>उत्तर:</b> हमें सत्य, परिश्रम, अनुशासन, ईमानदारी और सदाचार जैसे गुणों को अपनाना चाहिए।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. इस पाठ से हमें क्या शिक्षा मिलती है?</b></p>
+            <p><b>उत्तर:</b> इस पाठ से हमें शिक्षा, ज्ञान, सत्य, परिश्रम और अच्छे आचरण के महत्त्व को समझने की शिक्षा मिलती है।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>सभी प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <div class="navigation">
+        <a href="sanskrit10.html">⬅ All Chapters</a>
+        <a href="sanskrit10-chapter-02.html">Next Chapter ➜</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "महत्त्वम् शब्द का हिंदी अर्थ क्या है?",
+        options: ["महत्त्व", "दुःख", "क्रोध", "भय"],
+        answer: 0
+    },
+    {
+        q: "विद्या मनुष्य को क्या प्रदान करती है?",
+        options: ["आलस्य", "ज्ञान", "अज्ञान", "दुःख"],
+        answer: 1
+    },
+    {
+        q: "सत्यं वद का हिंदी अर्थ क्या है?",
+        options: ["झूठ बोलो", "सत्य बोलो", "चुप रहो", "खेलो"],
+        answer: 1
+    },
+    {
+        q: "सफलता प्राप्त करने में कौन सहायक है?",
+        options: ["आलस्य", "परिश्रम", "लापरवाही", "अज्ञान"],
+        answer: 1
+    },
+    {
+        q: "सदाचार का अर्थ क्या है?",
+        options: ["बुरा व्यवहार", "अच्छा आचरण", "क्रोध", "आलस्य"],
+        answer: 1
+    },
+    {
+        q: "प्रकृति हमें क्या प्रदान करती है?",
+        options: ["केवल धन", "जल और वायु", "केवल पुस्तक", "केवल वस्त्र"],
+        answer: 1
+    },
+    {
+        q: "ज्ञान से मनुष्य में क्या बढ़ता है?",
+        options: ["समझ", "आलस्य", "अहंकार", "भय"],
+        answer: 0
+    },
+    {
+        q: "विद्या मनुष्यस्य भूषणम् अस्ति का अर्थ क्या है?",
+        options: [
+            "विद्या मनुष्य का आभूषण है",
+            "धन मनुष्य का आभूषण है",
+            "घर मनुष्य का आभूषण है",
+            "खेल मनुष्य का आभूषण है"
+        ],
+        answer: 0
+    },
+    {
+        q: "प्रकृति का संरक्षण करना क्या है?",
+        options: ["बुरी आदत", "हमारा कर्तव्य", "समय की बर्बादी", "अनावश्यक कार्य"],
+        answer: 1
+    },
+    {
+        q: "इस पाठ का मुख्य संदेश क्या है?",
+        options: [
+            "आलस्य करना",
+            "अच्छे गुणों और ज्ञान का महत्त्व समझना",
+            "प्रकृति को नष्ट करना",
+            "असत्य बोलना"
+        ],
+        answer: 1
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

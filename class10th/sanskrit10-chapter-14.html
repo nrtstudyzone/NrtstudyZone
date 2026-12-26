@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शास्त्रकाराः | Class 10 Sanskrit | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f4f6fb;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#4527a0,#7b1fa2);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+    border-bottom:5px solid #ffca28;
+}
+header h1{font-size:27px;margin-bottom:5px;}
+header p{font-size:14px;}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:none;
+    background:#ffca28;
+    color:#222;
+    font-size:22px;
+    padding:7px 13px;
+    border-radius:7px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100%;
+    background:#172554;
+    color:white;
+    z-index:1000;
+    overflow-y:auto;
+    padding:65px 15px 25px;
+    transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{
+    color:#ffca28;
+    margin:0 0 15px;
+    border-bottom:1px solid #64748b;
+    padding-bottom:10px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 10px;
+    margin:5px 0;
+    border-radius:6px;
+    background:#263b70;
+    font-size:14px;
+}
+.sidebar a:hover{background:#7c3aed;}
+.container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:0 14px;
+}
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#673ab7);
+    color:white;
+    padding:14px;
+    text-align:center;
+    border:3px solid #ffca28;
+    border-radius:10px;
+    margin:20px 0;
+    font-size:21px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:17px 0;
+    border-radius:10px;
+    box-shadow:0 2px 9px #00000012;
+    border-left:5px solid #673ab7;
+}
+.yellow{
+    background:#ffca28;
+    color:#222;
+    padding:9px 12px;
+    border-radius:6px;
+    margin:12px 0;
+    font-size:18px;
+}
+.green{
+    background:#dcedc8;
+    color:#245b20;
+    padding:8px 11px;
+    border-left:4px solid #43a047;
+    border-radius:5px;
+    margin:12px 0 7px;
+    font-size:16px;
+}
+.note{
+    background:#fff8e1;
+    border-left:4px solid #ffb300;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.info{
+    background:#e3f2fd;
+    border-left:4px solid #1976d2;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.important{
+    background:#f3e5f5;
+    border-left:4px solid #8e24aa;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.topic p{margin:8px 0;}
+.topic ul,.topic ol{padding-left:25px;margin:8px 0;}
+.topic li{margin:5px 0;}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #bbb;
+    padding:9px;
+    text-align:left;
+}
+th{background:#e8eaf6;}
+.question{
+    background:#f5f5f5;
+    padding:12px;
+    margin:10px 0;
+    border-radius:7px;
+    border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;
+    padding:14px;
+    margin:13px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px;
+    margin:5px 0;
+    border-radius:5px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px;}
+.correct{
+    background:#c8e6c9!important;
+    color:#1b5e20;
+}
+.wrong{
+    background:#ffcdd2!important;
+    color:#b71c1c;
+}
+.submit-btn,.reset-btn,.nav-btn{
+    border:none;
+    padding:11px 18px;
+    border-radius:7px;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    margin:6px 4px;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.result{
+    font-weight:bold;
+    font-size:18px;
+    margin:12px 0;
+}
+.completion{
+    background:linear-gradient(120deg,#e8f5e9,#e3f2fd);
+    border:2px solid #43a047;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    margin:25px 0;
+}
+.completion h2{color:#2e7d32;margin-bottom:8px;}
+.completion p{margin:8px 0;}
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+.nav-btn{
+    background:#3949ab;
+    text-decoration:none;
+    display:inline-block;
+}
+.nav-btn:hover{background:#283593;}
+.completion .nav-btn{background:#2e7d32;}
+footer{
+    text-align:center;
+    background:#172554;
+    color:white;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .module-title{font-size:18px;}
+    .topic{padding:13px;}
+    th,td{padding:6px;font-size:13px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1" onclick="toggleMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="toggleMenu()">2. शास्त्र का अर्थ और महत्व</a>
+    <a href="#topic3" onclick="toggleMenu()">3. छह वेदांग</a>
+    <a href="#topic4" onclick="toggleMenu()">4. वेदांगों के रचयिता</a>
+    <a href="#topic5" onclick="toggleMenu()">5. छह दर्शन और उनके प्रवर्तक</a>
+    <a href="#topic6" onclick="toggleMenu()">6. वैज्ञानिक शास्त्र</a>
+    <a href="#topic7" onclick="toggleMenu()">7. प्रमुख ग्रंथ और रचनाकार</a>
+    <a href="#topic8" onclick="toggleMenu()">8. पाठ का सारांश</a>
+    <a href="#topic9" onclick="toggleMenu()">9. शब्दार्थ</a>
+    <a href="#topic10" onclick="toggleMenu()">10. व्याकरण</a>
+    <a href="#topic11" onclick="toggleMenu()">11. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic12" onclick="toggleMenu()">12. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>📚 शास्त्रकाराः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 14 : शास्त्रकाराः
+</div>
+
+<section class="topic" id="topic1">
+    <h2 class="yellow">1. पाठ परिचय</h2>
+
+    <p><b>शास्त्रकाराः</b> का अर्थ है – शास्त्रों की रचना करने वाले विद्वान या ऋषि। इस पाठ में प्राचीन भारत की समृद्ध शास्त्रीय परंपरा का परिचय दिया गया है।</p>
+
+    <p>यह पाठ शिक्षक और विद्यार्थियों के बीच संवाद के रूप में लिखा गया है। शिक्षक विद्यार्थियों को संस्कृत के विभिन्न शास्त्रों, वेदांगों, दर्शनों तथा उनके रचयिताओं के बारे में बताते हैं।</p>
+
+    <div class="info">
+        <b>पाठ का मुख्य उद्देश्य:</b> भारत की प्राचीन ज्ञान-परंपरा और विभिन्न शास्त्रों के रचयिताओं के योगदान को समझना।
+    </div>
+
+    <h3 class="green">पाठ की मुख्य बातें</h3>
+    <ul>
+        <li>शास्त्र मनुष्य को कर्तव्य और अकर्तव्य का ज्ञान कराते हैं।</li>
+        <li>वेदों के छह अंग होते हैं, जिन्हें वेदांग कहते हैं।</li>
+        <li>भारतीय दर्शन के छह प्रमुख प्रकार हैं।</li>
+        <li>प्राचीन भारत में चिकित्सा, गणित, खगोल और कृषि जैसे विषयों पर भी ग्रंथ लिखे गए।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic2">
+    <h2 class="yellow">2. शास्त्र का अर्थ और महत्व</h2>
+
+    <p>शास्त्र ज्ञान का ऐसा स्रोत है जो मनुष्य को सही और गलत, कर्तव्य और अकर्तव्य का बोध कराता है। शास्त्र के माध्यम से मनुष्य अपने जीवन को उचित दिशा दे सकता है।</p>
+
+    <h3 class="green">शास्त्र की परिभाषा</h3>
+    <p style="text-align:center;font-weight:bold;">
+        प्रवृत्तिर्वा निवृत्तिर्वा नित्येन कृतकेन वा।<br>
+        पुंसां येनोपदिश्येत तच्छास्त्रमभिधीयते॥
+    </p>
+
+    <h3 class="green">सरल हिंदी अर्थ</h3>
+    <p>जिसके द्वारा मनुष्यों को किसी कार्य को करने या न करने का उपदेश दिया जाता है, उसे शास्त्र कहते हैं।</p>
+
+    <h3 class="green">शास्त्र का महत्व</h3>
+    <ol>
+        <li>शास्त्र मनुष्य को ज्ञान प्रदान करता है।</li>
+        <li>यह उचित और अनुचित का अंतर समझाता है।</li>
+        <li>यह जीवन में अनुशासन और नैतिकता सिखाता है।</li>
+        <li>यह समाज और संस्कृति की ज्ञान-परंपरा को सुरक्षित रखता है।</li>
+    </ol>
+
+    <div class="note">
+        <b>याद रखें:</b> शास्त्र को आधुनिक भाषा में अध्ययन का विषय (Subject) तथा पाश्चात्य देशों में Discipline भी कहा जाता है।
+    </div>
+</section>
+
+<section class="topic" id="topic3">
+    <h2 class="yellow">3. छह वेदांग</h2>
+
+    <p>वेदों को समझने और उनके सही अध्ययन के लिए छह वेदांग बताए गए हैं। इन्हें वेद के छह अंग भी कहा जाता है।</p>
+
+    <table>
+        <tr>
+            <th>क्रम</th>
+            <th>वेदांग</th>
+            <th>मुख्य कार्य</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>शिक्षा</td>
+            <td>शुद्ध उच्चारण की प्रक्रिया बताती है।</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>कल्प</td>
+            <td>कर्मकाण्ड और धार्मिक विधियों का ज्ञान देता है।</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>व्याकरण</td>
+            <td>भाषा के नियमों का ज्ञान कराता है।</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>निरुक्त</td>
+            <td>वैदिक शब्दों के अर्थ समझाता है।</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>छन्द</td>
+            <td>मंत्रों और पद्यों की छन्द-रचना बताता है।</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>ज्योतिष</td>
+            <td>समय, गणना और खगोलीय विषयों का ज्ञान देता है।</td>
+        </tr>
+    </table>
+
+    <div class="important">
+        <b>परीक्षा के लिए महत्वपूर्ण:</b> वेदांगों की कुल संख्या छह है – शिक्षा, कल्प, व्याकरण, निरुक्त, छन्द और ज्योतिष।
+    </div>
+</section>
+
+<section class="topic" id="topic4">
+    <h2 class="yellow">4. वेदांगों के रचयिता</h2>
+
+    <p>पाठ में विभिन्न वेदांगों से संबंधित प्रसिद्ध आचार्यों और ग्रंथों का उल्लेख किया गया है।</p>
+
+    <table>
+        <tr>
+            <th>वेदांग / विषय</th>
+            <th>प्रमुख आचार्य या ग्रंथ</th>
+        </tr>
+        <tr>
+            <td>शिक्षा</td>
+            <td>पाणिनीय शिक्षा प्रसिद्ध ग्रंथ है।</td>
+        </tr>
+        <tr>
+            <td>कल्प</td>
+            <td>बौधायन, भारद्वाज, गौतम और वसिष्ठ आदि ऋषि।</td>
+        </tr>
+        <tr>
+            <td>व्याकरण</td>
+            <td>पाणिनि</td>
+        </tr>
+        <tr>
+            <td>निरुक्त</td>
+            <td>यास्क</td>
+        </tr>
+        <tr>
+            <td>छन्द</td>
+            <td>पिंगल</td>
+        </tr>
+        <tr>
+            <td>ज्योतिष</td>
+            <td>लगध</td>
+        </tr>
+    </table>
+
+    <h3 class="green">कुछ महत्वपूर्ण बातें</h3>
+    <ul>
+        <li><b>शिक्षा:</b> उच्चारण प्रक्रिया का ज्ञान कराती है।</li>
+        <li><b>व्याकरण:</b> भाषा को शुद्ध रूप से बोलने और लिखने के नियम बताता है।</li>
+        <li><b>निरुक्त:</b> वैदिक शब्दों के अर्थ समझने में सहायता करता है।</li>
+        <li><b>छन्द:</b> पद्य और मंत्रों की लय तथा रचना से संबंधित है।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic5">
+    <h2 class="yellow">5. छह दर्शन और उनके प्रवर्तक</h2>
+
+    <p>भारतीय दर्शन की छह प्रमुख शाखाएँ हैं। इनके प्रवर्तकों ने जीवन, ज्ञान और संसार से जुड़े विभिन्न विषयों की व्याख्या की।</p>
+
+    <table>
+        <tr>
+            <th>क्रम</th>
+            <th>दर्शन</th>
+            <th>प्रवर्तक</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>सांख्य दर्शन</td>
+            <td>कपिल</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>योग दर्शन</td>
+            <td>पतंजलि</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>न्याय दर्शन</td>
+            <td>गौतम</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>वैशेषिक दर्शन</td>
+            <td>कणाद</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>मीमांसा दर्शन</td>
+            <td>जैमिनि</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>वेदान्त दर्शन</td>
+            <td>बादरायण</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <b>याद करने की ट्रिक:</b><br>
+        सांख्य – कपिल | योग – पतंजलि | न्याय – गौतम | वैशेषिक – कणाद | मीमांसा – जैमिनि | वेदान्त – बादरायण।
+    </div>
+</section>
+
+<section class="topic" id="topic6">
+    <h2 class="yellow">6. वैज्ञानिक शास्त्र</h2>
+
+    <p>प्राचीन भारत में केवल दर्शन और धार्मिक विषयों का ही अध्ययन नहीं होता था, बल्कि विज्ञान की विभिन्न शाखाओं पर भी महत्वपूर्ण ग्रंथ लिखे गए थे।</p>
+
+    <h3 class="green">प्रमुख वैज्ञानिक विषय</h3>
+    <ol>
+        <li><b>आयुर्वेद:</b> स्वास्थ्य, चिकित्सा और रोगों के उपचार से संबंधित ज्ञान।</li>
+        <li><b>रसायन विज्ञान:</b> पदार्थों और उनके गुणों का अध्ययन।</li>
+        <li><b>भौतिक विज्ञान:</b> प्रकृति और पदार्थों से संबंधित अध्ययन।</li>
+        <li><b>खगोल विज्ञान:</b> आकाशीय पिंडों और उनकी गति का अध्ययन।</li>
+        <li><b>गणित:</b> संख्या, गणना और मापन का ज्ञान।</li>
+        <li><b>कृषि विज्ञान:</b> खेती और कृषि से संबंधित ज्ञान।</li>
+        <li><b>वास्तुशास्त्र:</b> भवन और निर्माण की योजना से संबंधित ज्ञान।</li>
+    </ol>
+
+    <div class="info">
+        <b>महत्वपूर्ण:</b> पाठ में बताया गया है कि प्राचीन भारत में विज्ञान की विभिन्न शाखाओं के लिए अलग-अलग शास्त्र और ग्रंथ प्रचलित थे।
+    </div>
+</section>
+
+<section class="topic" id="topic7">
+    <h2 class="yellow">7. प्रमुख ग्रंथ और रचनाकार</h2>
+
+    <table>
+        <tr>
+            <th>ग्रंथ / विषय</th>
+            <th>रचनाकार / संबंधित विद्वान</th>
+        </tr>
+        <tr>
+            <td>चरकसंहिता</td>
+            <td>चरक</td>
+        </tr>
+        <tr>
+            <td>सुश्रुतसंहिता</td>
+            <td>सुश्रुत</td>
+        </tr>
+        <tr>
+            <td>आर्यभटीय</td>
+            <td>आर्यभट</td>
+        </tr>
+        <tr>
+            <td>बृहत्संहिता</td>
+            <td>वराहमिहिर</td>
+        </tr>
+        <tr>
+            <td>कृषि विज्ञान से संबंधित ग्रंथ</td>
+            <td>पराशर</td>
+        </tr>
+    </table>
+
+    <h3 class="green">इन विद्वानों का योगदान</h3>
+
+    <p><b>1. चरक:</b> आयुर्वेद और चिकित्सा परंपरा में चरकसंहिता प्रसिद्ध ग्रंथ है।</p>
+
+    <p><b>2. सुश्रुत:</b> सुश्रुतसंहिता चिकित्सा और शल्य चिकित्सा की परंपरा से संबंधित महत्वपूर्ण ग्रंथ है।</p>
+
+    <p><b>3. आर्यभट:</b> आर्यभट का प्रसिद्ध ग्रंथ आर्यभटीय है।</p>
+
+    <p><b>4. वराहमिहिर:</b> इनका प्रसिद्ध ग्रंथ बृहत्संहिता है, जिसमें अनेक विषयों का वर्णन मिलता है।</p>
+
+    <p><b>5. पराशर:</b> पाठ में कृषि विज्ञान से संबंधित रचना का श्रेय पराशर को दिया गया है।</p>
+
+    <div class="important">
+        <b>पाठ का विशेष संदेश:</b> भारत में शास्त्रकारों और विद्वानों की परंपरा बहुत विस्तृत रही है। अलग-अलग विषयों में अनेक विद्वानों ने महत्वपूर्ण योगदान दिया।
+    </div>
+</section>
+
+<section class="topic" id="topic8">
+    <h2 class="yellow">8. पाठ का सारांश</h2>
+
+    <p>इस पाठ में शिक्षक विद्यार्थियों को भारतीय शास्त्रों की महान परंपरा के बारे में बताते हैं। शास्त्र मनुष्य को कर्तव्य और अकर्तव्य का ज्ञान कराते हैं। वेदों के छह अंग हैं – शिक्षा, कल्प, व्याकरण, निरुक्त, छन्द और ज्योतिष।</p>
+
+    <p>इसके बाद शिक्षक छह दर्शनों और उनके प्रवर्तकों का परिचय देते हैं। सांख्य के कपिल, योग के पतंजलि, न्याय के गौतम, वैशेषिक के कणाद, मीमांसा के जैमिनि और वेदान्त के बादरायण प्रमुख हैं।</p>
+
+    <p>पाठ में चरक, सुश्रुत, आर्यभट, वराहमिहिर और पराशर जैसे विद्वानों के योगदान का भी उल्लेख है। इससे पता चलता है कि प्राचीन भारत में चिकित्सा, गणित, खगोल, कृषि और अन्य विज्ञानों का भी विकास हुआ था।</p>
+
+    <div class="info">
+        <b>एक वाक्य में सार:</b> भारत की प्राचीन शास्त्रीय परंपरा विभिन्न विषयों के ज्ञान, विद्वानों और उनके महत्वपूर्ण ग्रंथों से समृद्ध रही है।
+    </div>
+</section>
+
+<section class="topic" id="topic9">
+    <h2 class="yellow">9. महत्वपूर्ण शब्दार्थ</h2>
+
+    <table>
+        <tr>
+            <th>संस्कृत शब्द</th>
+            <th>हिंदी अर्थ</th>
+        </tr>
+        <tr><td>शास्त्रम्</td><td>ज्ञान देने वाला ग्रंथ</td></tr>
+        <tr><td>प्रमाणभूतानि</td><td>प्रमाण स्वरूप</td></tr>
+        <tr><td>समस्तज्ञानस्य</td><td>संपूर्ण ज्ञान का</td></tr>
+        <tr><td>स्रोतः</td><td>स्रोत</td></tr>
+        <tr><td>प्रविशति</td><td>प्रवेश करता है</td></tr>
+        <tr><td>सादरम्</td><td>आदर सहित</td></tr>
+        <tr><td>अभिवादनम्</td><td>नमस्कार</td></tr>
+        <tr><td>उपविशन्तु</td><td>बैठें</td></tr>
+        <tr><td>कर्तव्यम्</td><td>करने योग्य कार्य</td></tr>
+        <tr><td>अकर्तव्यम्</td><td>न करने योग्य कार्य</td></tr>
+        <tr><td>प्रवर्तकः</td><td>प्रारंभ करने वाला</td></tr>
+        <tr><td>उच्चारणम्</td><td>बोलने की प्रक्रिया</td></tr>
+        <tr><td>व्युत्पत्तिः</td><td>शब्द की उत्पत्ति</td></tr>
+        <tr><td>विज्ञानम्</td><td>विशेष ज्ञान</td></tr>
+        <tr><td>अल्पा</td><td>कम</td></tr>
+        <tr><td>महती</td><td>बहुत बड़ी</td></tr>
+        <tr><td>निष्क्रामति</td><td>बाहर निकलता है</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic10">
+    <h2 class="yellow">10. व्याकरण</h2>
+
+    <h3 class="green">संधि-विच्छेद</h3>
+    <table>
+        <tr><th>शब्द</th><th>विच्छेद</th></tr>
+        <tr><td>वेदार्थबोधः</td><td>वेद + अर्थबोधः</td></tr>
+        <tr><td>प्रश्नोत्तरम्</td><td>प्रश्न + उत्तरम्</td></tr>
+        <tr><td>व्युत्पत्तिः</td><td>वि + उत्पत्तिः</td></tr>
+        <tr><td>उच्चारणम्</td><td>उत् + चारणम्</td></tr>
+    </table>
+
+    <h3 class="green">समास-विग्रह</h3>
+    <table>
+        <tr><th>समस्त पद</th><th>विग्रह</th></tr>
+        <tr><td>ज्योतिषशास्त्रम्</td><td>ज्योतिषस्य शास्त्रम्</td></tr>
+        <tr><td>न्यायदर्शनम्</td><td>न्यायस्य दर्शनम्</td></tr>
+        <tr><td>पाणिनिकृतम्</td><td>पाणिनिना कृतम्</td></tr>
+        <tr><td>प्रश्नोत्तरम्</td><td>प्रश्नः च उत्तरम् च</td></tr>
+    </table>
+
+    <h3 class="green">विपरीतार्थक शब्द</h3>
+    <table>
+        <tr><th>शब्द</th><th>विपरीतार्थक शब्द</th></tr>
+        <tr><td>उत्थाय</td><td>उपविश्य</td></tr>
+        <tr><td>शासकम्</td><td>शासितम्</td></tr>
+        <tr><td>कर्तव्यम्</td><td>अकर्तव्यम्</td></tr>
+        <tr><td>अस्ति</td><td>नास्ति</td></tr>
+        <tr><td>उच्चैः</td><td>नीचैः</td></tr>
+        <tr><td>गमनम्</td><td>आगमनम्</td></tr>
+    </table>
+
+    <div class="note">
+        <b>नोट:</b> व्याकरण के अभ्यास में दिए गए शब्दों को पुस्तक के प्रश्नों के अनुसार भी दोहराएँ।
+    </div>
+</section>
+
+<section class="topic" id="topic11">
+    <h2 class="yellow">11. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+    <div class="question">
+        <b>प्रश्न 1. कक्षा में कौन प्रवेश करता है?</b>
+        <p><b>उत्तर:</b> कक्षा में शिक्षक प्रवेश करते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 2. शास्त्र किसे कहते हैं?</b>
+        <p><b>उत्तर:</b> जिसके द्वारा मनुष्यों को कर्तव्य और अकर्तव्य का उपदेश दिया जाता है, उसे शास्त्र कहते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 3. वेदांग कितने हैं?</b>
+        <p><b>उत्तर:</b> वेदांग छह हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 4. छह वेदांगों के नाम लिखिए।</b>
+        <p><b>उत्तर:</b> शिक्षा, कल्प, व्याकरण, निरुक्त, छन्द और ज्योतिष छह वेदांग हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 5. शिक्षा वेदांग क्या बताता है?</b>
+        <p><b>उत्तर:</b> शिक्षा वेदांग उच्चारण प्रक्रिया का ज्ञान कराता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 6. व्याकरण शास्त्र के रचयिता कौन हैं?</b>
+        <p><b>उत्तर:</b> पाणिनि व्याकरण शास्त्र के प्रसिद्ध रचयिता हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 7. निरुक्त के रचयिता कौन हैं?</b>
+        <p><b>उत्तर:</b> यास्क निरुक्त के रचयिता हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 8. सांख्य दर्शन के प्रवर्तक कौन हैं?</b>
+        <p><b>उत्तर:</b> कपिल सांख्य दर्शन के प्रवर्तक हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 9. योग दर्शन के प्रवर्तक कौन हैं?</b>
+        <p><b>उत्तर:</b> पतंजलि योग दर्शन के प्रवर्तक हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 10. न्याय दर्शन के प्रवर्तक कौन हैं?</b>
+        <p><b>उत्तर:</b> गौतम न्याय दर्शन के प्रवर्तक हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 11. वैशेषिक दर्शन के प्रवर्तक कौन हैं?</b>
+        <p><b>उत्तर:</b> कणाद वैशेषिक दर्शन के प्रवर्तक हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 12. मीमांसा और वेदान्त दर्शन के प्रवर्तक कौन हैं?</b>
+        <p><b>उत्तर:</b> मीमांसा दर्शन के प्रवर्तक जैमिनि और वेदान्त दर्शन के प्रवर्तक बादरायण हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 13. आर्यभट का प्रसिद्ध ग्रंथ कौन-सा है?</b>
+        <p><b>उत्तर:</b> आर्यभट का प्रसिद्ध ग्रंथ आर्यभटीय है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 14. वराहमिहिर का प्रसिद्ध ग्रंथ कौन-सा है?</b>
+        <p><b>उत्तर:</b> वराहमिहिर का प्रसिद्ध ग्रंथ बृहत्संहिता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 15. कृषि विज्ञान से संबंधित रचना का श्रेय किसे दिया गया है?</b>
+        <p><b>उत्तर:</b> पाठ में कृषि विज्ञान से संबंधित रचना का श्रेय पराशर को दिया गया है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 16. इस पाठ से हमें क्या शिक्षा मिलती है?</b>
+        <p><b>उत्तर:</b> इस पाठ से हमें भारतीय ज्ञान-परंपरा, विद्वानों के योगदान और विभिन्न शास्त्रों के महत्व को समझने की शिक्षा मिलती है।</p>
+    </div>
+</section>
+
+<section class="topic" id="topic12">
+    <h2 class="yellow">12. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+    <p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+    <div id="quiz"></div>
+
+    <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+    <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+    <div class="result" id="result"></div>
+</section>
+
+<!-- अंतिम अध्याय का Completion Section -->
+<section class="completion">
+    <h2>🎉 संस्कृत विषय के सभी अध्याय पूरे हुए!</h2>
+    <p><b>बधाई हो!</b> आपने पीयूषम् द्वितीयो भागः के सभी 14 अध्यायों के नोट्स पूरे कर लिए हैं।</p>
+    <p>अब सभी अध्यायों का दोहराव करें और MCQ टेस्ट देकर अपनी तैयारी जाँचें।</p>
+
+    <a class="nav-btn" href="sanskrit10.html">📚 Back to Sanskrit Topics</a>
+    <a class="nav-btn" href="NEXT_TOPIC_PAGE.html">➡ Continue to Next Topic</a>
+    <p style="font-size:13px;margin-top:12px;">
+        नोट: Next Topic बटन में NEXT_TOPIC_PAGE.html की जगह अगले विषय के वास्तविक पेज का नाम लिखें।
+    </p>
+</section>
+
+<div class="navigation">
+    <a class="nav-btn" href="sanskrit10-chapter-13.html">⬅ Previous Chapter</a>
+    <a class="nav-btn" href="sanskrit10.html">📚 All Chapters</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Sanskrit – Chapter 14</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+{
+ q:"शास्त्रकाराः पाठ किस शैली में लिखा गया है?",
+ options:["कथात्मक शैली","प्रश्नोत्तर शैली","नाटकीय शैली","पत्र शैली"],
+ ans:1
+},
+{
+ q:"शास्त्र मनुष्य को किसका ज्ञान कराता है?",
+ options:["केवल धन का","कर्तव्य और अकर्तव्य का","केवल मनोरंजन का","केवल खेल का"],
+ ans:1
+},
+{
+ q:"वेदांगों की संख्या कितनी है?",
+ options:["चार","पाँच","छह","आठ"],
+ ans:2
+},
+{
+ q:"उच्चारण प्रक्रिया का ज्ञान किस वेदांग से मिलता है?",
+ options:["कल्प","शिक्षा","निरुक्त","ज्योतिष"],
+ ans:1
+},
+{
+ q:"व्याकरण के प्रसिद्ध रचयिता कौन हैं?",
+ options:["पाणिनि","यास्क","पिंगल","लगध"],
+ ans:0
+},
+{
+ q:"निरुक्त के रचयिता कौन हैं?",
+ options:["कपिल","यास्क","गौतम","कणाद"],
+ ans:1
+},
+{
+ q:"सांख्य दर्शन के प्रवर्तक कौन हैं?",
+ options:["पतंजलि","जैमिनि","कपिल","बादरायण"],
+ ans:2
+},
+{
+ q:"न्याय दर्शन के प्रवर्तक कौन हैं?",
+ options:["गौतम","कणाद","कपिल","पिंगल"],
+ ans:0
+},
+{
+ q:"योग दर्शन के प्रवर्तक कौन हैं?",
+ options:["यास्क","पतंजलि","आर्यभट","पराशर"],
+ ans:1
+},
+{
+ q:"वैशेषिक दर्शन के प्रवर्तक कौन हैं?",
+ options:["जैमिनि","बादरायण","कणाद","गौतम"],
+ ans:2
+},
+{
+ q:"आर्यभट का प्रसिद्ध ग्रंथ कौन-सा है?",
+ options:["बृहत्संहिता","आर्यभटीय","चरकसंहिता","सुश्रुतसंहिता"],
+ ans:1
+},
+{
+ q:"बृहत्संहिता के रचयिता कौन हैं?",
+ options:["वराहमिहिर","आर्यभट","चरक","सुश्रुत"],
+ ans:0
+},
+{
+ q:"मीमांसा दर्शन के प्रवर्तक कौन हैं?",
+ options:["कपिल","जैमिनि","पतंजलि","कणाद"],
+ ans:1
+},
+{
+ q:"वेदान्त दर्शन के प्रवर्तक कौन हैं?",
+ options:["गौतम","बादरायण","यास्क","पिंगल"],
+ ans:1
+},
+{
+ q:"कृषि विज्ञान से संबंधित रचना का श्रेय किसे दिया गया है?",
+ options:["पराशर","पाणिनि","पतंजलि","आर्यभट"],
+ ans:0
+}
+];
+
+function loadQuiz(){
+    const quiz=document.getElementById("quiz");
+    quiz.innerHTML="";
+
+    questions.forEach((q,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+            <b>प्रश्न ${i+1}. ${q.q}</b>`;
+
+        q.options.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+                <input type="radio" name="q${i}" value="${j}">
+                ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+
+        html+="</div>";
+        quiz.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+
+    questions.forEach((q,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+
+        q.options.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+
+            if(j===q.ans){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            const answer=Number(selected.value);
+
+            if(answer===q.ans){
+                score++;
+            }else{
+                document.getElementById(`label${i}_${answer}`).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        `आपका स्कोर: ${score} / ${questions.length}<br>`+
+        (score>=12?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+        score>=8?"अच्छा प्रयास! एक बार फिर अभ्यास करें।":
+        "अध्याय को दोबारा पढ़ें और फिर टेस्ट दें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

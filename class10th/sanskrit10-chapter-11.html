@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 - व्याघ्रपथिककथा | NRT Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f4f6fb;
+    color:#222;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#34217b,#6941b5);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:0;
+    background:#ffca28;
+    color:#222;
+    padding:10px 15px;
+    border-radius:7px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100%;
+    background:#17233f;
+    color:white;
+    padding:65px 15px 20px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{
+    color:#ffca28;
+    text-align:center;
+    margin-top:0;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 12px;
+    margin:5px 0;
+    border-radius:6px;
+    background:#26385e;
+    font-size:14px;
+}
+.sidebar a:hover{background:#6c4bb5}
+.container{
+    width:92%;
+    max-width:1050px;
+    margin:22px auto;
+}
+.topic{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+    scroll-margin-top:15px;
+}
+.module-title{
+    background:linear-gradient(90deg,#3448a5,#7551c8);
+    color:white;
+    padding:12px;
+    border-left:6px solid #ffca28;
+    border-radius:6px;
+    margin:0 0 16px;
+}
+.yellow{
+    background:#fff0bd;
+    color:#704800;
+    padding:9px 12px;
+    border-left:5px solid #f2a900;
+    border-radius:5px;
+    margin-top:17px;
+}
+.green{
+    background:#dff5e5;
+    color:#176b35;
+    padding:8px 12px;
+    border-left:5px solid #28a451;
+    border-radius:5px;
+    margin-top:14px;
+}
+.note,.info,.important{
+    padding:12px 14px;
+    border-radius:6px;
+    margin:12px 0;
+}
+.note{background:#e9f3ff;border-left:5px solid #2684d9}
+.info{background:#f0eaff;border-left:5px solid #7952bd}
+.important{background:#fff0ef;border-left:5px solid #e65c52}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #d6d6d6;
+    padding:9px;
+    text-align:left;
+}
+th{background:#e9e5ff;color:#30206e}
+tr:nth-child(even){background:#fafafa}
+.question{
+    background:#f7f7ff;
+    padding:12px;
+    border-radius:6px;
+    margin:12px 0;
+    border-left:4px solid #7560bd;
+}
+.quiz-question{
+    background:#f8f8fc;
+    padding:13px;
+    border-radius:7px;
+    margin:14px 0;
+    border:1px solid #ddd;
+}
+.quiz-question label{
+    display:block;
+    padding:6px 9px;
+    margin:5px 0;
+    border-radius:5px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px}
+.correct{background:#d7f5df!important;color:#145c2b}
+.wrong{background:#ffe0e0!important;color:#a00000}
+.btn{
+    border:0;
+    padding:11px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    margin:6px 4px;
+}
+.submit-btn{background:#3157b7;color:white}
+.reset-btn{background:#e5e5e5;color:#222}
+.result{
+    font-weight:bold;
+    padding:12px;
+    margin-top:12px;
+    border-radius:6px;
+    background:#e9f3ff;
+}
+.navigation{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    margin:20px 0;
+}
+.navigation a{
+    text-decoration:none;
+    background:#34217b;
+    color:white;
+    padding:11px 16px;
+    border-radius:6px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#202c49;
+    color:white;
+    margin-top:25px;
+}
+@media(max-width:600px){
+    header h1{font-size:21px}
+    .topic{padding:14px}
+    th,td{padding:6px;font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+    <h1>व्याघ्रपथिककथा</h1>
+    <p>कक्षा 10वीं | बिहार बोर्ड | संस्कृत</p>
+    <p>NRT Study Zone - Learn Today, Lead Tomorrow</p>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1" onclick="toggleMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="toggleMenu()">2. कथा का आरम्भ</a>
+    <a href="#topic3" onclick="toggleMenu()">3. बाघ और पथिक का संवाद</a>
+    <a href="#topic4" onclick="toggleMenu()">4. बाघ की चालाकी</a>
+    <a href="#topic5" onclick="toggleMenu()">5. पथिक का लालच</a>
+    <a href="#topic6" onclick="toggleMenu()">6. कथा का परिणाम</a>
+    <a href="#topic7" onclick="toggleMenu()">7. कथा की शिक्षा</a>
+    <a href="#topic8" onclick="toggleMenu()">8. शब्दार्थ</a>
+    <a href="#topic9" onclick="toggleMenu()">9. सन्धि-विच्छेद</a>
+    <a href="#topic10" onclick="toggleMenu()">10. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic11" onclick="toggleMenu()">11. MCQ टेस्ट</a>
+</nav>
+
+<div class="container">
+
+<section class="topic" id="topic1">
+    <h2 class="module-title">1. पाठ परिचय</h2>
+
+    <p><b>पाठ का नाम :</b> व्याघ्रपथिककथा</p>
+    <p><b>हिन्दी अर्थ :</b> बाघ और पथिक की कहानी</p>
+    <p><b>कक्षा :</b> दसवीं</p>
+    <p><b>पुस्तक :</b> पीयूषम् द्वितीयो भागः</p>
+    <p><b>मूल रचनाकार :</b> नारायण पण्डित</p>
+    <p><b>मूल ग्रन्थ :</b> हितोपदेश</p>
+    <p><b>खण्ड :</b> मित्रलाभ</p>
+    <p><b>कथा का प्रकार :</b> नीतिकथा</p>
+
+    <div class="note">
+        <b>सरल परिचय:</b> इस कहानी में एक बूढ़ा बाघ सोने का कंगन देने का लालच देकर एक पथिक को अपने जाल में फँसाता है। पथिक लालच में आकर अपनी बुद्धि से काम नहीं लेता और कठिन परिस्थिति में फँस जाता है।
+    </div>
+
+    <h3 class="yellow">पाठ के मुख्य पात्र</h3>
+    <ul>
+        <li><b>वृद्धव्याघ्र:</b> बूढ़ा बाघ, जो सोने के कंगन का लालच देता है।</li>
+        <li><b>पथिक:</b> यात्रा करने वाला व्यक्ति, जो कंगन के लालच में आ जाता है।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic2">
+    <h2 class="module-title">2. कथा का आरम्भ</h2>
+
+    <p>किसी सरोवर के किनारे एक बूढ़ा बाघ रहता था। वह स्नान करके हाथ में कुश लेकर बैठा था। वह आने-जाने वाले यात्रियों को आवाज लगाकर कहता था कि मेरे पास सोने का कंगन है, इसे ले जाओ।</p>
+
+    <h3 class="green">बाघ की घोषणा</h3>
+    <p><b>संस्कृत वाक्य:</b> भो भोः पान्थाः! इदं सुवर्णकङ्कणं गृह्यताम्।</p>
+    <p><b>हिन्दी अर्थ:</b> हे यात्रियो! आओ, यह सोने का कंगन ले जाओ।</p>
+
+    <div class="info">
+        <b>समझिए:</b> बाघ जानता था कि सोने का कंगन देखकर कोई लालची व्यक्ति अवश्य उसकी बातों में आ सकता है।
+    </div>
+</section>
+
+<section class="topic" id="topic3">
+    <h2 class="module-title">3. बाघ और पथिक का संवाद</h2>
+
+    <p>बाघ की बात सुनकर एक पथिक के मन में सोने का कंगन पाने की इच्छा हुई। लेकिन उसने बाघ की बात पर तुरंत विश्वास नहीं किया। उसने बाघ से पूछा कि तुम हिंसक पशु हो, फिर तुम पर विश्वास कैसे किया जा सकता है?</p>
+
+    <h3 class="green">पथिक का संदेह</h3>
+    <p><b>हिन्दी अर्थ:</b> पथिक ने सोचा कि बाघ एक हिंसक पशु है। उस पर विश्वास करना उचित नहीं है।</p>
+
+    <h3 class="yellow">बाघ का उत्तर</h3>
+    <p>बाघ ने कहा कि पहले युवावस्था में वह बहुत बुरे स्वभाव का था। उसने अनेक गायों और मनुष्यों को मारा था। इस कारण उसके पुत्र और पत्नी भी नहीं रहे और वह वंशहीन हो गया।</p>
+
+    <p>बाघ ने आगे कहा कि एक धार्मिक व्यक्ति ने उसे दान और धर्म करने का उपदेश दिया। अब वह बूढ़ा हो चुका है, उसके नाखून और दाँत भी कमजोर हो गए हैं तथा वह धर्मशास्त्रों का अध्ययन करता है।</p>
+
+    <div class="note">
+        <b>सरल अर्थ:</b> बाघ ने स्वयं को बदला हुआ और धर्मात्मा बताकर पथिक का विश्वास जीतने की कोशिश की।
+    </div>
+</section>
+
+<section class="topic" id="topic4">
+    <h2 class="module-title">4. बाघ की चालाकी</h2>
+
+    <p>बाघ ने पथिक को विश्वास दिलाने के लिए धर्म से जुड़ी बातें कहीं। उसने दान और धर्म का महत्व बताया। उसने यह भी कहा कि वह अब किसी को नुकसान नहीं पहुँचाता और धर्मशास्त्रों का अध्ययन करता है।</p>
+
+    <h3 class="green">बाघ की बातों का उद्देश्य</h3>
+    <ol>
+        <li>अपने पुराने बुरे व्यवहार का उल्लेख करना।</li>
+        <li>अपने बदल जाने का विश्वास दिलाना।</li>
+        <li>धर्म और दान की बातें करके अच्छा व्यक्ति दिखना।</li>
+        <li>पथिक को सोने के कंगन के लालच में फँसाना।</li>
+    </ol>
+
+    <div class="important">
+        <b>ध्यान दें:</b> केवल मीठी बातें सुनकर किसी अनजान व्यक्ति पर विश्वास नहीं करना चाहिए। उसके व्यवहार और परिस्थिति को भी समझना चाहिए।
+    </div>
+</section>
+
+<section class="topic" id="topic5">
+    <h2 class="module-title">5. पथिक का लालच</h2>
+
+    <p>बाघ की बातें सुनकर पथिक का संदेह कम होने लगा। सोने का कंगन पाने के लालच में उसने बाघ की बात मानने का निर्णय लिया। बाघ ने उसे सरोवर में स्नान करके कंगन लेने के लिए कहा।</p>
+
+    <p>पथिक कंगन पाने की इच्छा से सरोवर में प्रवेश कर गया। वहाँ वह गहरे कीचड़ में फँस गया और बाहर निकलने में असमर्थ हो गया।</p>
+
+    <h3 class="green">इस घटना से क्या समझते हैं?</h3>
+    <ul>
+        <li>लालच मनुष्य की सोचने-समझने की शक्ति को कमजोर कर सकता है।</li>
+        <li>बिना जाँच-पड़ताल के किसी की बात नहीं माननी चाहिए।</li>
+        <li>किसी भी आकर्षक प्रस्ताव के पीछे छिपे खतरे को समझना चाहिए।</li>
+    </ul>
+
+    <div class="note">
+        <b>सरल अर्थ:</b> सोने का कंगन पाने की इच्छा में पथिक ने सावधानी छोड़ दी और कीचड़ में फँस गया।
+    </div>
+</section>
+
+<section class="topic" id="topic6">
+    <h2 class="module-title">6. कथा का परिणाम</h2>
+
+    <p>पथिक को कीचड़ में फँसा देखकर बाघ ने कहा कि मैं तुम्हें बाहर निकाल देता हूँ। ऐसा कहकर वह धीरे-धीरे पथिक के पास पहुँचा और उसे पकड़ लिया। पथिक को अपनी गलती का एहसास हुआ, लेकिन तब तक बहुत देर हो चुकी थी।</p>
+
+    <h3 class="yellow">पथिक को अपनी गलती का एहसास</h3>
+    <p>पथिक ने सोचा कि जिस व्यक्ति का मन और इन्द्रियाँ उसके वश में नहीं हैं, उसकी सारी क्रियाएँ व्यर्थ हो जाती हैं। केवल ज्ञान होना पर्याप्त नहीं है, उस ज्ञान के अनुसार आचरण करना भी आवश्यक है।</p>
+
+    <div class="important">
+        <b>कथा का परिणाम:</b> पथिक लालच के कारण बाघ के छल में फँस गया। कहानी बताती है कि विवेक और सावधानी के बिना लिया गया निर्णय हानिकारक हो सकता है।
+    </div>
+</section>
+
+<section class="topic" id="topic7">
+    <h2 class="module-title">7. कथा की शिक्षा</h2>
+
+    <h3 class="green">मुख्य शिक्षाएँ</h3>
+    <ol>
+        <li>लोभ मनुष्य को गलत निर्णय लेने के लिए प्रेरित कर सकता है।</li>
+        <li>बिना सोचे-समझे किसी पर विश्वास नहीं करना चाहिए।</li>
+        <li>किसी के मीठे शब्दों से प्रभावित होकर अपनी बुद्धि नहीं खोनी चाहिए।</li>
+        <li>किसी भी काम को करने से पहले उसके परिणाम पर विचार करना चाहिए।</li>
+        <li>ज्ञान के साथ सही आचरण भी आवश्यक है।</li>
+    </ol>
+
+    <div class="info">
+        <b>कहानी का मुख्य संदेश:</b> लोभ बुरी बला है। मनुष्य को लालच से बचकर विवेक, सावधानी और समझदारी से काम लेना चाहिए।
+    </div>
+</section>
+
+<section class="topic" id="topic8">
+    <h2 class="module-title">8. महत्वपूर्ण शब्दार्थ</h2>
+
+    <table>
+        <tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+        <tr><td>व्याघ्रः</td><td>बाघ</td></tr>
+        <tr><td>पथिकः</td><td>यात्री</td></tr>
+        <tr><td>वृद्धः</td><td>बूढ़ा</td></tr>
+        <tr><td>स्नातः</td><td>स्नान किया हुआ</td></tr>
+        <tr><td>कुशहस्तः</td><td>हाथ में कुश धारण करने वाला</td></tr>
+        <tr><td>सरस्तीरे</td><td>तालाब के किनारे</td></tr>
+        <tr><td>सुवर्णम्</td><td>सोना</td></tr>
+        <tr><td>कङ्कणम्</td><td>कंगन</td></tr>
+        <tr><td>गृह्यताम्</td><td>ग्रहण किया जाए</td></tr>
+        <tr><td>लोभाकृष्टः</td><td>लालच से आकर्षित</td></tr>
+        <tr><td>दुर्वृत्तः</td><td>बुरे आचरण वाला</td></tr>
+        <tr><td>वधेन</td><td>मारने से</td></tr>
+        <tr><td>वंशहीनः</td><td>वंश रहित</td></tr>
+        <tr><td>धार्मिकः</td><td>धर्म का पालन करने वाला</td></tr>
+        <tr><td>दानधर्मः</td><td>दान और धर्म</td></tr>
+        <tr><td>उपदेशः</td><td>शिक्षा या सलाह</td></tr>
+        <tr><td>धर्मशास्त्रम्</td><td>धर्म से संबंधित शास्त्र</td></tr>
+        <tr><td>पङ्कः</td><td>कीचड़</td></tr>
+        <tr><td>निमग्नः</td><td>डूबा हुआ या फँसा हुआ</td></tr>
+        <tr><td>पलायितुम्</td><td>भागने के लिए</td></tr>
+        <tr><td>उद्धरामि</td><td>मैं बाहर निकालता हूँ</td></tr>
+        <tr><td>अवशेन्द्रियः</td><td>इन्द्रियों को वश में न रखने वाला</td></tr>
+        <tr><td>ज्ञानम्</td><td>ज्ञान</td></tr>
+        <tr><td>क्रिया</td><td>कार्य या कर्म</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic9">
+    <h2 class="module-title">9. सन्धि-विच्छेद</h2>
+
+    <table>
+        <tr><th>सन्धियुक्त शब्द</th><th>सन्धि-विच्छेद</th></tr>
+        <tr><td>सरस्तीरे</td><td>सरः + तीरे</td></tr>
+        <tr><td>भाग्येनैतत्</td><td>भाग्येन + एतत्</td></tr>
+        <tr><td>पान्थोऽवदत्</td><td>पान्थः + अवदत्</td></tr>
+        <tr><td>दाराश्च</td><td>दाराः + च</td></tr>
+        <tr><td>वंशहीनश्चाहम्</td><td>वंशहीनः + च + अहम्</td></tr>
+        <tr><td>तदुपदेशात्</td><td>तत् + उपदेशात्</td></tr>
+        <tr><td>धर्मशास्त्राण्यधीतानि</td><td>धर्मशास्त्राणि + अधीतानि</td></tr>
+        <tr><td>प्रयच्छेश्वरे</td><td>प्रयच्छ + ईश्वरे</td></tr>
+        <tr><td>तदपि</td><td>तत् + अपि</td></tr>
+    </table>
+
+    <h3 class="yellow">प्रकृति-प्रत्यय</h3>
+    <table>
+        <tr><th>शब्द</th><th>प्रकृति</th><th>प्रत्यय</th></tr>
+        <tr><td>स्नात्वा</td><td>स्ना</td><td>क्त्वा</td></tr>
+        <tr><td>स्नातुम्</td><td>स्ना</td><td>तुमुन्</td></tr>
+        <tr><td>प्रसार्य</td><td>प्र + सृ</td><td>ल्यप्</td></tr>
+        <tr><td>उपगम्य</td><td>उप + गम्</td><td>ल्यप्</td></tr>
+        <tr><td>धृतः</td><td>धृ</td><td>क्त</td></tr>
+    </table>
+
+    <div class="note">
+        व्याकरण के अभ्यास में पाठ के मूल शब्दों और उनके सही रूपों को ध्यान से पढ़ें।
+    </div>
+</section>
+
+<section class="topic" id="topic10">
+    <h2 class="module-title">10. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+    <div class="question">
+        <b>प्रश्न 1. व्याघ्रपथिककथा के रचयिता कौन हैं?</b>
+        <p><b>उत्तर:</b> इस कथा के मूल रचयिता नारायण पण्डित हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 2. यह कथा किस ग्रन्थ से ली गई है?</b>
+        <p><b>उत्तर:</b> यह कथा हितोपदेश ग्रन्थ के मित्रलाभ खण्ड से ली गई है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 3. वृद्ध व्याघ्र कहाँ रहता था?</b>
+        <p><b>उत्तर:</b> वृद्ध व्याघ्र एक सरोवर के किनारे रहता था।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 4. वृद्ध व्याघ्र यात्रियों को क्या देने की बात कहता था?</b>
+        <p><b>उत्तर:</b> वह यात्रियों को सोने का कंगन देने की बात कहता था।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 5. पथिक बाघ की बात सुनकर क्यों आकर्षित हुआ?</b>
+        <p><b>उत्तर:</b> पथिक सोने का कंगन पाने के लालच में बाघ की बात से आकर्षित हुआ।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 6. पथिक ने बाघ पर संदेह क्यों किया?</b>
+        <p><b>उत्तर:</b> क्योंकि बाघ एक हिंसक पशु था। इसलिए पथिक ने उसकी बात पर विश्वास नहीं किया।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 7. बाघ ने अपने पुराने जीवन के बारे में क्या बताया?</b>
+        <p><b>उत्तर:</b> बाघ ने बताया कि युवावस्था में वह दुराचारी था और उसने अनेक गायों तथा मनुष्यों को मारा था।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 8. बाघ को किसने दान और धर्म का उपदेश दिया था?</b>
+        <p><b>उत्तर:</b> एक धार्मिक व्यक्ति ने बाघ को दान और धर्म का उपदेश दिया था।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 9. बाघ ने पथिक को किसका लालच दिया?</b>
+        <p><b>उत्तर:</b> बाघ ने पथिक को सोने के कंगन का लालच दिया।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 10. पथिक सरोवर में क्यों गया?</b>
+        <p><b>उत्तर:</b> पथिक सोने का कंगन पाने के लालच में सरोवर में गया।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 11. पथिक सरोवर में किस कारण फँस गया?</b>
+        <p><b>उत्तर:</b> पथिक सरोवर के गहरे कीचड़ में फँस गया और बाहर निकलने में असमर्थ हो गया।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 12. इस कहानी से हमें क्या शिक्षा मिलती है?</b>
+        <p><b>उत्तर:</b> इस कहानी से हमें शिक्षा मिलती है कि लोभ नहीं करना चाहिए और बिना सोचे-समझे किसी पर विश्वास नहीं करना चाहिए।</p>
+    </div>
+</section>
+
+<section class="topic" id="topic11">
+    <h2 class="module-title">11. MCQ टेस्ट - अपनी तैयारी जाँचें</h2>
+    <p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+    <div id="quiz"></div>
+
+    <button class="btn submit-btn" onclick="checkQuiz()">Submit Test</button>
+    <button class="btn reset-btn" onclick="resetQuiz()">Reset Test</button>
+    <div class="result" id="result"></div>
+</section>
+
+<div class="navigation">
+    <a href="sanskrit10-chapter-10.html">← Previous Chapter</a>
+    <a href="sanskrit10.html">All Chapters</a>
+    <a href="sanskrit10-chapter-12.html">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q:"व्याघ्रपथिककथा के रचयिता कौन हैं?",
+        options:["कालिदास","नारायण पण्डित","भास","बाणभट्ट"],
+        answer:1
+    },
+    {
+        q:"यह कथा किस ग्रन्थ से ली गई है?",
+        options:["रामायण","महाभारत","हितोपदेश","रघुवंश"],
+        answer:2
+    },
+    {
+        q:"यह कथा हितोपदेश के किस खण्ड से ली गई है?",
+        options:["मित्रलाभ","सुहृद्भेद","विग्रह","सन्धि"],
+        answer:0
+    },
+    {
+        q:"वृद्ध व्याघ्र कहाँ बैठा था?",
+        options:["वन के बीच","सरोवर के किनारे","गाँव में","पर्वत पर"],
+        answer:1
+    },
+    {
+        q:"व्याघ्र यात्रियों को क्या देने की बात कहता था?",
+        options:["चाँदी का सिक्का","सोने का कंगन","फल","वस्त्र"],
+        answer:1
+    },
+    {
+        q:"पथिक किसके लालच में आया?",
+        options:["भोजन","धन","सोने के कंगन","घर"],
+        answer:2
+    },
+    {
+        q:"बाघ ने किस प्रकार का जीवन अपनाने का दावा किया?",
+        options:["व्यापारी का","धार्मिक और दानी का","राजा का","किसान का"],
+        answer:1
+    },
+    {
+        q:"बाघ ने पथिक को किसमें प्रवेश करने के लिए कहा?",
+        options:["गुफा में","जंगल में","सरोवर में","घर में"],
+        answer:2
+    },
+    {
+        q:"पथिक सरोवर में किसमें फँस गया?",
+        options:["जाल में","गहरे कीचड़ में","पेड़ों में","पत्थरों में"],
+        answer:1
+    },
+    {
+        q:"इस कथा का मुख्य संदेश क्या है?",
+        options:["लोभ करना चाहिए","बिना सोचे विश्वास करना चाहिए","लोभ से बचना चाहिए","समय नष्ट करना चाहिए"],
+        answer:2
+    }
+];
+
+function loadQuiz(){
+    let html="";
+    questions.forEach((item,index)=>{
+        html+=`<div class="quiz-question" id="question${index}">
+            <b>${index+1}. ${item.q}</b>`;
+        item.options.forEach((option,i)=>{
+            html+=`<label id="label${index}_${i}">
+                <input type="radio" name="q${index}" value="${i}">
+                ${option}
+            </label>`;
+        });
+        html+="</div>";
+    });
+    document.getElementById("quiz").innerHTML=html;
+}
+
+function checkQuiz(){
+    let score=0;
+
+    questions.forEach((item,index)=>{
+        const selected=document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        item.options.forEach((option,i)=>{
+            const label=document.getElementById(`label${index}_${i}`);
+            label.classList.remove("correct","wrong");
+
+            if(i===item.answer){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(Number(selected.value)===item.answer){
+                score++;
+            }else{
+                document.getElementById(
+                    `label${index}_${selected.value}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        `आपका परिणाम: ${score} / ${questions.length}<br>`+
+        (score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+        score>=5?"अच्छा प्रयास! एक बार फिर पाठ पढ़ें।":
+        "अभी और अभ्यास की आवश्यकता है। पाठ को दोबारा पढ़ें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

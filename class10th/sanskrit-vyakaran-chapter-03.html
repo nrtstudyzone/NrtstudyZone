@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>संधि | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #302b63, #24243e);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.chapter-info {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ff9800;
+}
+
+.section-title {
+    background: #ffb52e;
+    color: #222;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin: 25px 0 12px;
+    font-size: 20px;
+}
+
+.sub-title {
+    background: #d8f3dc;
+    color: #176b37;
+    padding: 8px 12px;
+    border-left: 4px solid #28a745;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.note {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 7px #00000010;
+}
+
+.note p {
+    margin: 7px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin: 12px 0 20px;
+    text-align: center;
+}
+
+th {
+    background: #2878c8;
+    color: white;
+    padding: 10px 5px;
+}
+
+td {
+    border: 1px solid #ddd;
+    padding: 9px 5px;
+}
+
+tr:nth-child(even) {
+    background: #f0f6ff;
+}
+
+.example {
+    background: #fff8df;
+    border-left: 4px solid #f0ad24;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #00000010;
+}
+
+.question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.question label {
+    display: block;
+    padding: 5px;
+    border-radius: 4px;
+    margin: 3px 0;
+    cursor: pointer;
+}
+
+.question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #126b2b;
+}
+
+.wrong {
+    background: #ffd6d6 !important;
+    color: #b00020;
+}
+
+.submit-btn, .reset-btn, .nav-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px 8px 0;
+}
+
+.submit-btn {
+    background: #198754;
+    color: white;
+}
+
+.reset-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.nav-btn {
+    background: #302b63;
+    color: white;
+    text-decoration: none;
+}
+
+footer {
+    background: #24243e;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td, th {
+        padding: 7px 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>संस्कृत व्याकरण</h1>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+    <h2 style="margin-top:12px;">Chapter 03 : संधि</h2>
+</header>
+
+<div class="container">
+
+<div class="chapter-info">
+    <b>विषय :</b> संस्कृत व्याकरण<br>
+    <b>अध्याय :</b> संधि – स्वर, व्यंजन एवं विसर्ग<br>
+    <b>अध्ययन का उद्देश्य :</b> संधि की परिभाषा, उसके प्रकार और प्रमुख नियमों को समझना।
+</div>
+
+<h2 class="section-title">1. संधि क्या है?</h2>
+
+<div class="note">
+    <p>दो वर्णों के पास-पास आने पर उनके मेल से जो ध्वनि परिवर्तन होता है, उसे <b>संधि</b> कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण:</b><br>
+        विद्या + आलयः = विद्यालयः<br>
+        देव + इन्द्रः = देवेन्द्रः
+    </div>
+
+    <p>संधि करने की प्रक्रिया को संधि और संधि को अलग-अलग करने की प्रक्रिया को संधि-विच्छेद कहते हैं।</p>
+</div>
+
+<h2 class="section-title">2. संधि के मुख्य प्रकार</h2>
+
+<table>
+    <tr>
+        <th>क्रम</th>
+        <th>संधि का प्रकार</th>
+        <th>आधार</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>स्वर संधि</td>
+        <td>स्वरों के मेल से</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>व्यंजन संधि</td>
+        <td>व्यंजन के मेल या परिवर्तन से</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>विसर्ग संधि</td>
+        <td>विसर्ग (ः) के परिवर्तन से</td>
+    </tr>
+</table>
+
+<h2 class="section-title">3. स्वर संधि</h2>
+
+<div class="note">
+    <p>जब दो स्वरों के मिलने से कोई नया स्वर या ध्वनि परिवर्तन होता है, तो उसे <b>स्वर संधि</b> कहते हैं।</p>
+    <p>स्वर संधि के प्रमुख पाँच भेद हैं:</p>
+</div>
+
+<h3 class="sub-title">A. दीर्घ संधि</h3>
+
+<div class="note">
+    <p>जब समान या सवर्ण स्वर मिलकर दीर्घ स्वर बनाते हैं, तो दीर्घ संधि होती है।</p>
+
+    <div class="example">
+        अ/आ + अ/आ = आ<br>
+        इ/ई + इ/ई = ई<br>
+        उ/ऊ + उ/ऊ = ऊ
+    </div>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>विद्या + आलयः = विद्यालयः</li>
+        <li>हिम + आलयः = हिमालयः</li>
+        <li>गिरि + ईशः = गिरीशः</li>
+        <li>सु + उक्तिः = सूक्तिः</li>
+    </ul>
+</div>
+
+<h3 class="sub-title">B. गुण संधि</h3>
+
+<div class="note">
+    <p>अथवा आ के बाद इ/ई, उ/ऊ या ऋ आने पर क्रमशः ए, ओ और अर् हो जाता है। इसे गुण संधि कहते हैं।</p>
+
+    <table>
+        <tr><th>नियम</th><th>परिणाम</th></tr>
+        <tr><td>अ/आ + इ/ई</td><td>ए</td></tr>
+        <tr><td>अ/आ + उ/ऊ</td><td>ओ</td></tr>
+        <tr><td>अ/आ + ऋ</td><td>अर्</td></tr>
+    </table>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>देव + इन्द्रः = देवेन्द्रः</li>
+        <li>महा + उत्सवः = महोत्सवः</li>
+        <li>महा + ऋषिः = महर्षिः</li>
+        <li>नर + इन्द्रः = नरेन्द्रः</li>
+    </ul>
+</div>
+
+<h3 class="sub-title">C. वृद्धि संधि</h3>
+
+<div class="note">
+    <p>अ/आ के बाद ए/ऐ आने पर ऐ तथा ओ/औ आने पर औ हो जाता है। इसे वृद्धि संधि कहते हैं।</p>
+
+    <table>
+        <tr><th>नियम</th><th>परिणाम</th></tr>
+        <tr><td>अ/आ + ए/ऐ</td><td>ऐ</td></tr>
+        <tr><td>अ/आ + ओ/औ</td><td>औ</td></tr>
+    </table>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>एक + एकः = एकैकः</li>
+        <li>तव + एव = तवैव</li>
+        <li>वन + औषधिः = वनौषधिः</li>
+    </ul>
+</div>
+
+<h3 class="sub-title">D. यण् संधि</h3>
+
+<div class="note">
+    <p>इ/ई के बाद भिन्न स्वर आने पर इ/ई के स्थान पर य्, उ/ऊ के स्थान पर व् तथा ऋ के स्थान पर र् हो जाता है। इसे यण् संधि कहते हैं।</p>
+
+    <table>
+        <tr><th>स्वर</th><th>परिवर्तन</th></tr>
+        <tr><td>इ/ई</td><td>य्</td></tr>
+        <tr><td>उ/ऊ</td><td>व्</td></tr>
+        <tr><td>ऋ</td><td>र्</td></tr>
+    </table>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>इति + आदि = इत्यादि</li>
+        <li>अति + आचारः = अत्याचारः</li>
+        <li>सु + आगतम् = स्वागतम्</li>
+    </ul>
+</div>
+
+<h3 class="sub-title">E. अयादि संधि</h3>
+
+<div class="note">
+    <p>ए, ऐ, ओ और औ के बाद कोई भिन्न स्वर आने पर इनके स्थान पर क्रमशः अय्, आय्, अव् और आव् हो जाता है। इसे अयादि संधि कहते हैं।</p>
+
+    <table>
+        <tr><th>स्वर</th><th>परिवर्तन</th></tr>
+        <tr><td>ए</td><td>अय्</td></tr>
+        <tr><td>ऐ</td><td>आय्</td></tr>
+        <tr><td>ओ</td><td>अव्</td></tr>
+        <tr><td>औ</td><td>आव्</td></tr>
+    </table>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>ने + अनम् = नयनम्</li>
+        <li>गै + अकः = गायकः</li>
+        <li>पो + अनः = पवनः</li>
+        <li>नौ + इकः = नाविकः</li>
+    </ul>
+</div>
+
+<h2 class="section-title">4. व्यंजन संधि</h2>
+
+<div class="note">
+    <p>जब किसी व्यंजन के बाद स्वर या व्यंजन आने पर उस व्यंजन में परिवर्तन होता है, तो उसे <b>व्यंजन संधि</b> कहते हैं।</p>
+</div>
+
+<h3 class="sub-title">व्यंजन संधि के प्रमुख नियम</h3>
+
+<div class="note">
+    <b>नियम 1 – वर्ग के प्रथम वर्ण का तृतीय वर्ण में परिवर्तन</b>
+    <p>यदि किसी वर्ग के प्रथम वर्ण (क्, च्, ट्, त्, प्) के बाद स्वर या किसी वर्ग का तीसरा, चौथा या पाँचवाँ वर्ण आए, तो पहले वर्ण के स्थान पर उसी वर्ग का तीसरा वर्ण हो जाता है।</p>
+
+    <div class="example">
+        दिक् + गजः = दिग्गजः<br>
+        सत् + गुणः = सद्गुणः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 2 – त् के बाद च् या छ्</b>
+    <p>त् के बाद च् या छ् आने पर त् का परिवर्तन च् में हो सकता है।</p>
+
+    <div class="example">
+        सत् + चरित्रम् = सच्चरित्रम्
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 3 – त् के बाद ज्</b>
+    <p>त् के बाद ज् आने पर त् का परिवर्तन ज् में हो जाता है।</p>
+
+    <div class="example">
+        सत् + जनः = सज्जनः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 4 – त् के बाद ल्</b>
+    <p>त् के बाद ल् आने पर त् का परिवर्तन ल् में हो जाता है।</p>
+
+    <div class="example">
+        उत् + लेखः = उल्लेखः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 5 – म् के बाद व्यंजन</b>
+    <p>म् के बाद व्यंजन आने पर म् के स्थान पर अनुस्वार (ं) का प्रयोग किया जा सकता है।</p>
+
+    <div class="example">
+        सम् + कल्पः = संकल्पः<br>
+        सम् + गमः = संगमः
+    </div>
+</div>
+
+<h2 class="section-title">5. विसर्ग संधि</h2>
+
+<div class="note">
+    <p>जब विसर्ग (ः) के बाद स्वर या व्यंजन आने पर विसर्ग में परिवर्तन होता है, तो उसे <b>विसर्ग संधि</b> कहते हैं।</p>
+</div>
+
+<h3 class="sub-title">विसर्ग संधि के प्रमुख नियम</h3>
+
+<div class="note">
+    <b>नियम 1 – विसर्ग के बाद च् या छ्</b>
+    <p>विसर्ग के बाद च् या छ् आने पर विसर्ग का परिवर्तन प्रायः श् में होता है।</p>
+
+    <div class="example">
+        निः + चलः = निश्चलः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 2 – विसर्ग के बाद ट् या ठ्</b>
+    <p>विसर्ग के बाद ट् या ठ् आने पर विसर्ग का परिवर्तन ष् में होता है।</p>
+
+    <div class="example">
+        धनुः + टंकारः = धनुष्टंकारः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 3 – विसर्ग के बाद त् या थ्</b>
+    <p>विसर्ग के बाद त् या थ् आने पर विसर्ग का परिवर्तन स् में होता है।</p>
+
+    <div class="example">
+        नमः + ते = नमस्ते<br>
+        निः + तेजः = निस्तेजः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 4 – विसर्ग के बाद श्</b>
+    <p>विसर्ग के बाद श् आने पर विसर्ग का परिवर्तन श् में हो जाता है।</p>
+
+    <div class="example">
+        निः + शब्दः = निश्शब्दः
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 5 – अः के बाद स्वर या घोष वर्ण</b>
+    <p>अः के बाद स्वर या घोष वर्ण आने पर विसर्ग का परिवर्तन प्रायः ओ में होता है।</p>
+
+    <div class="example">
+        मनः + रथः = मनोरथः<br>
+        तपः + वनम् = तपोवनम्
+    </div>
+</div>
+
+<div class="note">
+    <b>नियम 6 – इः / उः के बाद घोष वर्ण</b>
+    <p>इः या उः के बाद घोष वर्ण आने पर विसर्ग का परिवर्तन प्रायः र् में होता है।</p>
+
+    <div class="example">
+        निः + धनः = निर्धनः<br>
+        दुः + जनः = दुर्जनः
+    </div>
+</div>
+
+<h2 class="section-title">6. संधि और संधि-विच्छेद</h2>
+
+<table>
+    <tr>
+        <th>संधि शब्द</th>
+        <th>संधि-विच्छेद</th>
+    </tr>
+    <tr><td>विद्यालयः</td><td>विद्या + आलयः</td></tr>
+    <tr><td>देवेन्द्रः</td><td>देव + इन्द्रः</td></tr>
+    <tr><td>महोत्सवः</td><td>महा + उत्सवः</td></tr>
+    <tr><td>महर्षिः</td><td>महा + ऋषिः</td></tr>
+    <tr><td>इत्यादि</td><td>इति + आदि</td></tr>
+    <tr><td>सज्जनः</td><td>सत् + जनः</td></tr>
+    <tr><td>नमस्ते</td><td>नमः + ते</td></tr>
+    <tr><td>मनोरथः</td><td>मनः + रथः</td></tr>
+    <tr><td>निश्चलः</td><td>निः + चलः</td></tr>
+</table>
+
+<h2 class="section-title">7. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="note">
+    <p><b>प्रश्न 1.</b> संधि किसे कहते हैं?</p>
+    <p><b>उत्तर:</b> दो वर्णों के मेल से होने वाले ध्वनि परिवर्तन को संधि कहते हैं।</p>
+
+    <p><b>प्रश्न 2.</b> संधि के कितने मुख्य प्रकार हैं?</p>
+    <p><b>उत्तर:</b> तीन – स्वर संधि, व्यंजन संधि और विसर्ग संधि।</p>
+
+    <p><b>प्रश्न 3.</b> स्वर संधि के कितने प्रमुख भेद हैं?</p>
+    <p><b>उत्तर:</b> पाँच – दीर्घ, गुण, वृद्धि, यण् और अयादि।</p>
+
+    <p><b>प्रश्न 4.</b> संधि-विच्छेद किसे कहते हैं?</p>
+    <p><b>उत्तर:</b> संधि से बने शब्द को उसके मूल शब्दों में अलग करना संधि-विच्छेद कहलाता है।</p>
+
+    <p><b>प्रश्न 5.</b> 'देवेन्द्रः' में कौन-सी संधि है?</p>
+    <p><b>उत्तर:</b> गुण संधि।</p>
+
+    <p><b>प्रश्न 6.</b> 'इत्यादि' में कौन-सी संधि है?</p>
+    <p><b>उत्तर:</b> यण् संधि।</p>
+
+    <p><b>प्रश्न 7.</b> 'नमस्ते' का संधि-विच्छेद क्या है?</p>
+    <p><b>उत्तर:</b> नमः + ते।</p>
+
+    <p><b>प्रश्न 8.</b> 'सज्जनः' में कौन-सी संधि है?</p>
+    <p><b>उत्तर:</b> व्यंजन संधि।</p>
+</div>
+
+<h2 class="section-title">8. अभ्यास प्रश्न (MCQ Test)</h2>
+
+<div class="question" data-answer="b">
+    <p>1. संधि के मुख्यतः कितने प्रकार होते हैं?</p>
+    <label><input type="radio" name="q1" value="a"> दो</label>
+    <label><input type="radio" name="q1" value="b"> तीन</label>
+    <label><input type="radio" name="q1" value="c"> चार</label>
+    <label><input type="radio" name="q1" value="d"> पाँच</label>
+</div>
+
+<div class="question" data-answer="c">
+    <p>2. स्वर संधि के कितने प्रमुख भेद हैं?</p>
+    <label><input type="radio" name="q2" value="a"> तीन</label>
+    <label><input type="radio" name="q2" value="b"> चार</label>
+    <label><input type="radio" name="q2" value="c"> पाँच</label>
+    <label><input type="radio" name="q2" value="d"> सात</label>
+</div>
+
+<div class="question" data-answer="a">
+    <p>3. 'देवेन्द्रः' में कौन-सी संधि है?</p>
+    <label><input type="radio" name="q3" value="a"> गुण संधि</label>
+    <label><input type="radio" name="q3" value="b"> दीर्घ संधि</label>
+    <label><input type="radio" name="q3" value="c"> वृद्धि संधि</label>
+    <label><input type="radio" name="q3" value="d"> विसर्ग संधि</label>
+</div>
+
+<div class="question" data-answer="d">
+    <p>4. 'इत्यादि' में कौन-सी संधि है?</p>
+    <label><input type="radio" name="q4" value="a"> दीर्घ</label>
+    <label><input type="radio" name="q4" value="b"> गुण</label>
+    <label><input type="radio" name="q4" value="c"> वृद्धि</label>
+    <label><input type="radio" name="q4" value="d"> यण्</label>
+</div>
+
+<div class="question" data-answer="b">
+    <p>5. 'विद्यालयः' का सही संधि-विच्छेद क्या है?</p>
+    <label><input type="radio" name="q5" value="a"> विद्या + लयः</label>
+    <label><input type="radio" name="q5" value="b"> विद्या + आलयः</label>
+    <label><input type="radio" name="q5" value="c"> विद् + आलयः</label>
+    <label><input type="radio" name="q5" value="d"> विद्या + अलयः</label>
+</div>
+
+<div class="question" data-answer="c">
+    <p>6. 'नमस्ते' का सही संधि-विच्छेद क्या है?</p>
+    <label><input type="radio" name="q6" value="a"> नम + स्ते</label>
+    <label><input type="radio" name="q6" value="b"> नमस् + ते</label>
+    <label><input type="radio" name="q6" value="c"> नमः + ते</label>
+    <label><input type="radio" name="q6" value="d"> नम + ते</label>
+</div>
+
+<div class="question" data-answer="a">
+    <p>7. 'महोत्सवः' में कौन-सी संधि है?</p>
+    <label><input type="radio" name="q7" value="a"> गुण संधि</label>
+    <label><input type="radio" name="q7" value="b"> वृद्धि संधि</label>
+    <label><input type="radio" name="q7" value="c"> यण् संधि</label>
+    <label><input type="radio" name="q7" value="d"> व्यंजन संधि</label>
+</div>
+
+<div class="question" data-answer="d">
+    <p>8. 'सज्जनः' में कौन-सी संधि है?</p>
+    <label><input type="radio" name="q8" value="a"> स्वर संधि</label>
+    <label><input type="radio" name="q8" value="b"> विसर्ग संधि</label>
+    <label><input type="radio" name="q8" value="c"> गुण संधि</label>
+    <label><input type="radio" name="q8" value="d"> व्यंजन संधि</label>
+</div>
+
+<div class="question" data-answer="b">
+    <p>9. विसर्ग का च् या छ् से पहले सामान्य परिवर्तन किसमें होता है?</p>
+    <label><input type="radio" name="q9" value="a"> स्</label>
+    <label><input type="radio" name="q9" value="b"> श्</label>
+    <label><input type="radio" name="q9" value="c"> र्</label>
+    <label><input type="radio" name="q9" value="d"> ओ</label>
+</div>
+
+<div class="question" data-answer="c">
+    <p>10. 'महर्षिः' का संधि-विच्छेद क्या है?</p>
+    <label><input type="radio" name="q10" value="a"> मह + ऋषिः</label>
+    <label><input type="radio" name="q10" value="b"> महर् + षिः</label>
+    <label><input type="radio" name="q10" value="c"> महा + ऋषिः</label>
+    <label><input type="radio" name="q10" value="d"> महा + रिषिः</label>
+</div>
+
+<button class="submit-btn" onclick="checkAnswers()">Submit Test</button>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result" class="result"></div>
+
+<div class="navigation">
+    <a class="nav-btn" href="sanskrit-vyakaran-chapter-02.html">
+        ← Previous Chapter
+    </a>
+
+    <a class="nav-btn" href="sanskrit-vyakaran.html">
+        All Chapters
+    </a>
+
+    <a class="nav-btn" href="sanskrit-vyakaran-chapter-04.html">
+        Next Chapter →
+    </a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function checkAnswers() {
+    let questions = document.querySelectorAll(".question");
+    let score = 0;
+
+    questions.forEach(function(question) {
+        let correct = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label) {
+            label.classList.remove("correct", "wrong");
+            let input = label.querySelector("input");
+
+            if (input.value === correct) {
+                label.classList.add("correct");
+            }
+
+            if (selected && input === selected && input.value !== correct) {
+                label.classList.add("wrong");
+            }
+        });
+
+        if (selected && selected.value === correct) {
+            score++;
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        "<br>" + (score >= 7
+        ? "बहुत अच्छा! आपका अभ्यास अच्छा है।"
+        : "अच्छा प्रयास! सही उत्तरों को दोबारा पढ़ें।");
+}
+
+function resetQuiz() {
+    document.querySelectorAll(".question").forEach(function(question) {
+        question.querySelectorAll("input").forEach(function(input) {
+            input.checked = false;
+        });
+
+        question.querySelectorAll("label").forEach(function(label) {
+            label.classList.remove("correct", "wrong");
+        });
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

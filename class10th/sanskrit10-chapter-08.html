@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कर्मवीरकथा | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#263238;line-height:1.8;}
+
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px;margin-bottom:5px;}
+
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:1001;
+    background:#ffca28;color:#222;border:none;
+    padding:10px 15px;border-radius:6px;
+    font-size:20px;cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    overflow-y:auto;background:#172554;color:white;
+    padding:65px 15px 20px;z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{color:#ffca28;margin-bottom:15px;}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:9px 10px;margin:5px 0;
+    background:#263b70;border-radius:5px;font-size:14px;
+}
+.sidebar a:hover{background:#5e35b1;}
+
+.container{max-width:1000px;margin:20px auto;padding:15px;}
+
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;padding:13px;border-left:6px solid #ffca28;
+    border-radius:6px;margin:20px 0;font-size:21px;
+}
+
+.topic{
+    background:white;padding:18px;margin:18px 0;
+    border-radius:9px;box-shadow:0 2px 8px #00000012;
+}
+.yellow{
+    background:#ffecb3;color:#6d4c00;padding:9px 12px;
+    border-left:5px solid #ff9800;margin:15px 0 10px;
+    border-radius:4px;
+}
+.green{
+    background:#c8e6c9;color:#1b5e20;padding:8px 12px;
+    border-left:5px solid #2e7d32;margin:12px 0 8px;
+    border-radius:4px;
+}
+.note{
+    background:#fff8e1;border-left:5px solid #ffb300;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.info{
+    background:#e3f2fd;border-left:5px solid #1976d2;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.important{
+    background:#fce4ec;border-left:5px solid #c2185b;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+ul,ol{padding-left:25px;margin:8px 0;}
+li{margin:5px 0;}
+
+.story-box{
+    background:#f3e5f5;border-left:5px solid #7b1fa2;
+    padding:14px;margin:12px 0;border-radius:6px;
+}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;}
+th,td{border:1px solid #bbb;padding:9px;text-align:left;}
+th{background:#e8eaf6;}
+
+.question{
+    background:#f5f5f5;padding:12px;margin:12px 0;
+    border-radius:6px;border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;border:1px solid #ddd;
+    padding:13px;margin:13px 0;border-radius:7px;
+}
+.quiz-question label{
+    display:block;padding:7px;margin:5px 0;
+    border-radius:4px;cursor:pointer;
+}
+.correct{background:#c8e6c9!important;color:#1b5e20;}
+.wrong{background:#ffcdd2!important;color:#b71c1c;}
+
+.submit-btn,.reset-btn,.nav-btn{
+    padding:10px 17px;border:none;border-radius:5px;
+    color:white;cursor:pointer;margin:7px 4px;
+    font-size:15px;text-decoration:none;display:inline-block;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.nav-btn{background:#1565c0;}
+.nav-buttons{text-align:center;margin:25px 0;}
+#result{font-weight:bold;margin:15px 0;font-size:18px;}
+
+footer{
+    background:#172554;color:white;text-align:center;
+    padding:18px;margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. कहानी का प्रारंभ</a>
+    <a href="#topic3" onclick="closeMenu()">3. शिक्षक का योगदान</a>
+    <a href="#topic4" onclick="closeMenu()">4. रामप्रवेश की शिक्षा</a>
+    <a href="#topic5" onclick="closeMenu()">5. महाविद्यालय का जीवन</a>
+    <a href="#topic6" onclick="closeMenu()">6. प्रतियोगी परीक्षा में सफलता</a>
+    <a href="#topic7" onclick="closeMenu()">7. प्रशासनिक जीवन</a>
+    <a href="#topic8" onclick="closeMenu()">8. कहानी का संदेश</a>
+    <a href="#topic9" onclick="closeMenu()">9. महत्वपूर्ण शब्दार्थ</a>
+    <a href="#topic10" onclick="closeMenu()">10. संधि-विच्छेद</a>
+    <a href="#topic11" onclick="closeMenu()">11. समास एवं प्रकृति-प्रत्यय</a>
+    <a href="#topic12" onclick="closeMenu()">12. अध्याय सारांश</a>
+    <a href="#topic13" onclick="closeMenu()">13. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic14" onclick="closeMenu()">14. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>कर्मवीरकथा</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 08 : कर्मवीरकथा (कर्मवीर की कहानी)
+</div>
+
+<div class="info">
+    <b>इस पाठ में हम सीखेंगे:</b>
+    रामप्रवेश राम के संघर्षपूर्ण जीवन, शिक्षा के प्रति लगन,
+    शिक्षक के योगदान, परिश्रम की शक्ति और सफलता के महत्व को समझेंगे।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय</h2>
+
+<p>
+कर्मवीरकथा बिहार बोर्ड की संस्कृत पुस्तक पीयूषम् का आठवाँ पाठ है।
+इसमें एक ऐसे बालक की कहानी बताई गई है जो निर्धन परिवार में
+जन्म लेने के बावजूद अपनी मेहनत और लगन से जीवन में ऊँचा स्थान
+प्राप्त करता है।
+</p>
+
+<p>
+इस बालक का नाम रामप्रवेश राम है। उसके जीवन में कठिनाइयाँ थीं,
+लेकिन उसने शिक्षा को अपना सबसे बड़ा सहारा बनाया।
+एक अच्छे शिक्षक के मार्गदर्शन और अपने निरंतर परिश्रम से
+उसने सफलता प्राप्त की।
+</p>
+
+<div class="note">
+<b>सरल शब्दों में:</b> यह कहानी बताती है कि गरीबी या कठिन परिस्थिति
+सफलता के रास्ते में अंतिम बाधा नहीं होती। मेहनत, शिक्षा और
+आत्मविश्वास से मनुष्य आगे बढ़ सकता है।
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. कहानी का प्रारंभ</h2>
+
+<h3 class="green">भीखनटोला गाँव</h3>
+
+<p>
+बिहार राज्य के एक दुर्गम क्षेत्र में भीखनटोला नाम का गाँव था।
+इस गाँव में बहुत से गरीब और अशिक्षित लोग रहते थे।
+उनका जीवन अनेक कठिनाइयों से भरा हुआ था।
+</p>
+
+<p>
+इसी गाँव में एक गरीब परिवार रहता था। परिवार में माता-पिता,
+एक बेटा और एक छोटी बेटी थी। उनका घर गाँव से बाहर एक
+छोटी और जर्जर कुटिया में था।
+</p>
+
+<h3 class="green">परिवार की स्थिति</h3>
+<ul>
+    <li>परिवार बहुत गरीब था।</li>
+    <li>घर की स्थिति अच्छी नहीं थी।</li>
+    <li>परिवार के पास पर्याप्त सुविधाएँ नहीं थीं।</li>
+    <li>परिवार में एक बेटा और एक छोटी बेटी थी।</li>
+</ul>
+
+<div class="story-box">
+<b>कहानी की मुख्य बात:</b>
+रामप्रवेश का जन्म ऐसे परिवार में हुआ जहाँ शिक्षा और आर्थिक
+सुविधाओं की कमी थी। फिर भी उसने आगे बढ़ने का संकल्प लिया।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. शिक्षक का योगदान</h2>
+
+<p>
+भीखनटोला गाँव से लगभग एक किलोमीटर की दूरी पर एक प्राथमिक
+विद्यालय था। वहाँ एक नए विचारों वाले और सामाजिक समस्याओं
+में रुचि रखने वाले शिक्षक आए।
+</p>
+
+<p>
+एक दिन शिक्षक ने गाँव में खेलते हुए रामप्रवेश नाम के बालक को
+देखा। वे उसके स्वभाव और प्रतिभा से प्रभावित हुए।
+उन्होंने उस बालक को अपने विद्यालय में लाकर पढ़ाना शुरू किया।
+</p>
+
+<h3 class="green">शिक्षक की विशेषताएँ</h3>
+<ol>
+    <li>वे नए विचारों वाले शिक्षक थे।</li>
+    <li>उन्हें सामाजिक समस्याओं की समझ थी।</li>
+    <li>वे प्रतिभाशाली बच्चों को आगे बढ़ाना चाहते थे।</li>
+    <li>उन्होंने रामप्रवेश को स्वयं पढ़ाया।</li>
+    <li>उन्होंने शिक्षा के प्रति बालक में उत्साह पैदा किया।</li>
+</ol>
+
+<div class="important">
+<b>शिक्षा:</b> एक अच्छा शिक्षक किसी विद्यार्थी के जीवन को
+सही दिशा दे सकता है।
+</div>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. रामप्रवेश की शिक्षा</h2>
+
+<p>
+शिक्षक की पढ़ाने की शैली से रामप्रवेश बहुत प्रभावित हुआ।
+उसने समझ लिया कि शिक्षा ही उसके जीवन को बेहतर बनाने का
+महत्वपूर्ण साधन है।
+</p>
+
+<p>
+वह नियमित रूप से पढ़ाई करने लगा। अपनी मेहनत और शिक्षक के
+मार्गदर्शन से उसने धीरे-धीरे उच्च विद्यालय में भी अच्छी प्रगति की।
+</p>
+
+<h3 class="green">रामप्रवेश की पढ़ाई की विशेषताएँ</h3>
+<ul>
+    <li>वह पढ़ाई में लगातार मेहनत करता था।</li>
+    <li>वह अपने शिक्षक की बातों का पालन करता था।</li>
+    <li>वह समय का सही उपयोग करता था।</li>
+    <li>वह शिक्षा को जीवन की उन्नति का साधन मानता था।</li>
+    <li>वह कठिनाइयों के बावजूद पढ़ाई जारी रखता था।</li>
+</ul>
+
+<div class="note">
+<b>महत्वपूर्ण शिक्षा:</b> विद्यार्थी का सबसे बड़ा कर्तव्य अध्ययन करना है।
+नियमित अभ्यास और मेहनत से ज्ञान प्राप्त होता है।
+</div>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. महाविद्यालय का जीवन</h2>
+
+<p>
+रामप्रवेश के माता-पिता के पास उसे आगे पढ़ाने के लिए पर्याप्त
+धन नहीं था। लेकिन उसने अपनी पढ़ाई नहीं छोड़ी।
+उसे छात्रवृत्ति मिली और उसने छोटे विद्यार्थियों को पढ़ाकर भी
+कुछ धन प्राप्त किया।
+</p>
+
+<p>
+इन साधनों की सहायता से उसने नगर के महाविद्यालय में प्रवेश लिया।
+वहाँ भी वह नियमित रूप से पुस्तकालय में पढ़ता था और अपने
+अध्ययन में पूरी लगन रखता था।
+</p>
+
+<h3 class="green">महाविद्यालय में उसकी उपलब्धियाँ</h3>
+<ol>
+    <li>वह शिक्षकों का प्रिय विद्यार्थी बना।</li>
+    <li>वह नियमित रूप से पुस्तकालय जाता था।</li>
+    <li>वह अलग-अलग विषयों की पुस्तकें पढ़ता था।</li>
+    <li>उसने स्नातक परीक्षा में विश्वविद्यालय में प्रथम स्थान प्राप्त किया।</li>
+    <li>उसने अपने महाविद्यालय की प्रतिष्ठा बढ़ाई।</li>
+</ol>
+
+<div class="info">
+<b>याद रखें:</b> रामप्रवेश ने छात्रवृत्ति और छोटे विद्यार्थियों को
+पढ़ाकर प्राप्त धन की सहायता से अपनी उच्च शिक्षा जारी रखी।
+</div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. प्रतियोगी परीक्षा में सफलता</h2>
+
+<p>
+स्नातक परीक्षा में सफलता प्राप्त करने के बाद रामप्रवेश ने
+अपनी पढ़ाई और तैयारी जारी रखी।
+उसने व्यापक विषय-ज्ञान और लगातार मेहनत के बल पर
+केंद्रीय लोक सेवा परीक्षा में भी अच्छा स्थान प्राप्त किया।
+</p>
+
+<h3 class="green">साक्षात्कार में सफलता</h3>
+
+<p>
+साक्षात्कार के समय समिति के सदस्य उसके व्यापक ज्ञान से प्रभावित हुए।
+उसकी पारिवारिक परिस्थितियों के बावजूद की गई मेहनत और
+अध्ययन के प्रति लगन ने भी उन्हें प्रभावित किया।
+</p>
+
+<h3 class="green">सफलता के प्रमुख कारण</h3>
+<ul>
+    <li>निरंतर अध्ययन।</li>
+    <li>व्यापक विषय-ज्ञान।</li>
+    <li>समय का सही उपयोग।</li>
+    <li>कठिन परिश्रम।</li>
+    <li>आत्मविश्वास और धैर्य।</li>
+</ul>
+
+<div class="important">
+<b>मुख्य बात:</b> रामप्रवेश ने अपनी सफलता किसी विशेष सुविधा के
+कारण नहीं, बल्कि मेहनत, ज्ञान और निरंतर अभ्यास के बल पर प्राप्त की।
+</div>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. प्रशासनिक जीवन</h2>
+
+<p>
+रामप्रवेश राम ने अपनी योग्यता और मेहनत से प्रशासनिक क्षेत्र में
+प्रतिष्ठा प्राप्त की। उसके गाँव और प्रशासनिक क्षेत्र में उसका सम्मान
+बढ़ने लगा।
+</p>
+
+<p>
+उसकी प्रशासनिक क्षमता और कठिन परिस्थितियों में उचित निर्णय
+लेने की योग्यता की प्रशंसा की जाती थी।
+इस प्रकार उसने अपने संघर्षपूर्ण जीवन को सफलता में बदल दिया।
+</p>
+
+<h3 class="green">प्रशासनिक जीवन की विशेषताएँ</h3>
+<ol>
+    <li>उसकी प्रशासनिक क्षमता अच्छी थी।</li>
+    <li>वह संकट के समय उचित निर्णय ले सकता था।</li>
+    <li>उसकी प्रतिष्ठा अपने गाँव में बढ़ी।</li>
+    <li>उसने अपनी मेहनत से समाज में सम्मान प्राप्त किया।</li>
+</ol>
+
+<div class="note">
+पाठ में परिश्रम की सफलता समझाने के लिए यह नीति-विचार दिया गया है
+कि मेहनती और कर्मठ व्यक्ति को ही उन्नति तथा समृद्धि प्राप्त होती है।
+</div>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. कहानी का संदेश</h2>
+
+<p>
+कर्मवीरकथा केवल रामप्रवेश की सफलता की कहानी नहीं है,
+बल्कि यह प्रत्येक विद्यार्थी को मेहनत और शिक्षा का महत्व समझाती है।
+</p>
+
+<h3 class="green">इस कहानी से मिलने वाली शिक्षाएँ</h3>
+<ol>
+    <li>कठिन परिस्थितियों में कभी निराश नहीं होना चाहिए।</li>
+    <li>शिक्षा जीवन में आगे बढ़ने का महत्वपूर्ण साधन है।</li>
+    <li>मेहनत और लगन से सफलता प्राप्त की जा सकती है।</li>
+    <li>समय का सदुपयोग करना चाहिए।</li>
+    <li>अच्छे शिक्षक का मार्गदर्शन बहुत महत्वपूर्ण है।</li>
+    <li>छात्रवृत्ति जैसी सुविधाओं का सदुपयोग करना चाहिए।</li>
+    <li>आत्मविश्वास और निरंतर अभ्यास बनाए रखना चाहिए।</li>
+    <li>सफलता के बाद भी विनम्र और जिम्मेदार रहना चाहिए।</li>
+</ol>
+
+<div class="important">
+<b>पाठ का मुख्य संदेश:</b>
+निराश न होकर उत्साह और परिश्रम से प्रयास करते रहना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+<tr><td>कर्मवीरः</td><td>परिश्रमी और कर्मठ व्यक्ति</td></tr>
+<tr><td>निजोत्साहेन</td><td>अपने उत्साह से</td></tr>
+<tr><td>दुर्गमप्रायः</td><td>कठिनाई से पहुँचा जाने वाला</td></tr>
+<tr><td>भीखनटोला</td><td>एक गाँव का नाम</td></tr>
+<tr><td>अतिनिर्धनाः</td><td>बहुत गरीब</td></tr>
+<tr><td>शिक्षाविहीनाः</td><td>शिक्षा से वंचित</td></tr>
+<tr><td>क्लिष्टजीवनाः</td><td>कठिन जीवन जीने वाले</td></tr>
+<tr><td>कुटी</td><td>झोपड़ी</td></tr>
+<tr><td>जीर्णप्रायत्वात्</td><td>लगभग जर्जर होने के कारण</td></tr>
+<tr><td>कनीयसी</td><td>छोटी</td></tr>
+<tr><td>नवीनदृष्टिसम्पन्नः</td><td>नए विचारों वाला</td></tr>
+<tr><td>खेलनरतः</td><td>खेलने में लगा हुआ</td></tr>
+<tr><td>अभिभूतः</td><td>प्रभावित</td></tr>
+<tr><td>शिक्षणशैली</td><td>पढ़ाने का तरीका</td></tr>
+<tr><td>आकृष्टः</td><td>आकर्षित</td></tr>
+<tr><td>निरन्तरम्</td><td>लगातार</td></tr>
+<tr><td>अध्यवसायः</td><td>लगातार परिश्रम</td></tr>
+<tr><td>विद्याधिगमः</td><td>विद्या प्राप्त करना</td></tr>
+<tr><td>छात्रवृत्तिः</td><td>छात्रवृत्ति</td></tr>
+<tr><td>महाविद्यालयः</td><td>कॉलेज</td></tr>
+<tr><td>पुस्तकागारः</td><td>पुस्तकालय</td></tr>
+<tr><td>स्वाध्यायः</td><td>स्वयं अध्ययन करना</td></tr>
+<tr><td>स्नातकपरीक्षा</td><td>ग्रेजुएशन की परीक्षा</td></tr>
+<tr><td>ख्यातिः</td><td>प्रसिद्धि</td></tr>
+<tr><td>साक्षात्कारः</td><td>इंटरव्यू</td></tr>
+<tr><td>प्रशासनक्षमता</td><td>प्रशासन चलाने की योग्यता</td></tr>
+<tr><td>संकटकालः</td><td>कठिन समय</td></tr>
+<tr><td>उद्योगिनः</td><td>परिश्रमी व्यक्ति</td></tr>
+<tr><td>प्रभूतम्</td><td>बहुत अधिक</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. संधि-विच्छेद</h2>
+
+<table>
+<tr><th>संधियुक्त पद</th><th>संधि-विच्छेद</th></tr>
+<tr><td>पाठेऽस्मिन्</td><td>पाठे + अस्मिन्</td></tr>
+<tr><td>निजोत्साहेन</td><td>निज + उत्साहेन</td></tr>
+<tr><td>तत्रातिनिर्धनाः</td><td>तत्र + अतिनिर्धनाः</td></tr>
+<tr><td>तयोरेकः</td><td>तयोः + एकः</td></tr>
+<tr><td>तत्रैकः</td><td>तत्र + एकः</td></tr>
+<tr><td>स्वभावेनाभिभूतः</td><td>स्वभावेन + अभिभूतः</td></tr>
+<tr><td>बालकोऽपि</td><td>बालकः + अपि</td></tr>
+<tr><td>गतिरिति</td><td>गतिः + इति</td></tr>
+<tr><td>निरतोऽभवत्</td><td>निरतः + अभवत्</td></tr>
+<tr><td>पुस्तकागारे</td><td>पुस्तक + आगारे</td></tr>
+<tr><td>वर्षान्तरेऽसौ</td><td>वर्षान्तरे + असौ</td></tr>
+<tr><td>समितिसदस्यास्तस्य</td><td>समितिसदस्याः + तस्य</td></tr>
+</table>
+
+<div class="note">
+<b>ध्यान दें:</b> संधि-विच्छेद में शब्दों को उनके मूल रूप में अलग किया जाता है।
+</div>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. समास एवं प्रकृति-प्रत्यय</h2>
+
+<h3 class="green">क. समास</h3>
+
+<table>
+<tr>
+    <th>समस्त पद</th>
+    <th>विग्रह</th>
+    <th>समास</th>
+</tr>
+<tr>
+    <td>कर्मवीरः</td>
+    <td>कर्मणि वीरः</td>
+    <td>सप्तमी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>परिवारजनाः</td>
+    <td>परिवारस्य जनाः</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>अर्थाभावे</td>
+    <td>अर्थस्य अभावे</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>दलितबालकम्</td>
+    <td>दलितः च असौ बालकः</td>
+    <td>कर्मधारय</td>
+</tr>
+<tr>
+    <td>विद्याधिगमाय</td>
+    <td>विद्यायाः अधिगमाय</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>विश्वविद्यालयपरिसरे</td>
+    <td>विश्वविद्यालयस्य परिसरे</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>पुस्तकागारम्</td>
+    <td>पुस्तकानाम् आगारम्</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>अकृतकालक्षेपः</td>
+    <td>न कृतः कालस्य क्षेपः येन सः</td>
+    <td>बहुव्रीहि</td>
+</tr>
+</table>
+
+<h3 class="green">ख. प्रकृति-प्रत्यय</h3>
+
+<table>
+<tr><th>पद</th><th>प्रकृति</th><th>प्रत्यय</th></tr>
+<tr><td>निरतः</td><td>नि + रम्</td><td>क्त</td></tr>
+<tr><td>अध्यापनम्</td><td>अधि + इङ् + णिच्</td><td>ल्युट्</td></tr>
+<tr><td>लब्धम्</td><td>लभ्</td><td>क्त</td></tr>
+<tr><td>ख्यातिम्</td><td>ख्या</td><td>क्तिन्</td></tr>
+<tr><td>कृतवान्</td><td>कृ</td><td>क्तवत्</td></tr>
+<tr><td>उपदिष्टः</td><td>उप + दिश्</td><td>क्त</td></tr>
+<tr><td>अभिभूतः</td><td>अभि + भू</td><td>क्त</td></tr>
+<tr><td>आकृष्टः</td><td>आङ् + कृष्</td><td>क्त</td></tr>
+<tr><td>प्रीतः</td><td>प्री</td><td>क्त</td></tr>
+<tr><td>सञ्जातः</td><td>सम् + जन्</td><td>क्त</td></tr>
+<tr><td>व्यतीत्य</td><td>वि + अति + इण्</td><td>ल्यप्</td></tr>
+</table>
+
+<div class="important">
+<b>परीक्षा टिप:</b> समास और प्रकृति-प्रत्यय के प्रश्नों में पद का
+विग्रह और प्रत्यय पहचानने का अभ्यास अवश्य करें।
+</div>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. अध्याय सारांश</h2>
+
+<ul>
+    <li>कर्मवीरकथा में रामप्रवेश राम के जीवन का वर्णन है।</li>
+    <li>वे बिहार के भीखनटोला गाँव के रहने वाले थे।</li>
+    <li>उनका परिवार बहुत गरीब था।</li>
+    <li>एक शिक्षक ने उनकी प्रतिभा को पहचाना और पढ़ाना शुरू किया।</li>
+    <li>रामप्रवेश ने लगातार मेहनत से शिक्षा प्राप्त की।</li>
+    <li>उन्होंने छात्रवृत्ति और पढ़ाकर मिले धन से आगे की पढ़ाई जारी रखी।</li>
+    <li>उन्होंने स्नातक परीक्षा में विश्वविद्यालय में प्रथम स्थान प्राप्त किया।</li>
+    <li>इसके बाद केंद्रीय लोक सेवा परीक्षा में भी सफलता पाई।</li>
+    <li>वे एक सफल और सम्मानित प्रशासक बने।</li>
+    <li>यह कहानी परिश्रम, शिक्षा और आत्मविश्वास का महत्व बताती है।</li>
+</ul>
+
+<div class="info">
+<b>एक पंक्ति में पूरा अध्याय:</b>
+निरंतर परिश्रम, शिक्षा और दृढ़ इच्छाशक्ति से मनुष्य कठिन परिस्थितियों
+को पार करके सफलता प्राप्त कर सकता है।
+</div>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. कर्मवीरः कः अस्ति?</b>
+<p><b>उत्तर:</b> कर्मवीरः रामप्रवेशरामः अस्ति।</p>
+<p>हिन्दी: कर्मवीर रामप्रवेश राम हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. भीखनटोला ग्रामः कुत्र अस्ति?</b>
+<p><b>उत्तर:</b> भीखनटोला ग्रामः बिहारराज्यस्य दुर्गमप्राये प्रान्ते अस्ति।</p>
+<p>हिन्दी: भीखनटोला गाँव बिहार राज्य के दुर्गम क्षेत्र में है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. रामप्रवेशस्य ग्रामस्य नाम किम् आसीत्?</b>
+<p><b>उत्तर:</b> रामप्रवेशस्य ग्रामस्य नाम भीखनटोला आसीत्।</p>
+<p>हिन्दी: रामप्रवेश के गाँव का नाम भीखनटोला था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. प्राथमिकविद्यालये कीदृशः शिक्षकः समागतः?</b>
+<p><b>उत्तर:</b> प्राथमिकविद्यालये नवीनदृष्टिसम्पन्नः सामाजिकसमस्यासु रसिकः शिक्षकः समागतः।</p>
+<p>हिन्दी: प्राथमिक विद्यालय में नए विचारों वाला और सामाजिक समस्याओं में रुचि रखने वाला शिक्षक आया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. शिक्षकः कं शिक्षितुमारभत?</b>
+<p><b>उत्तर:</b> शिक्षकः बालकं रामप्रवेशं शिक्षितुमारभत।</p>
+<p>हिन्दी: शिक्षक ने रामप्रवेश नाम के बालक को पढ़ाना शुरू किया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. बालकः कस्य शिक्षणशैल्याकृष्टः?</b>
+<p><b>उत्तर:</b> बालकः स्वशिक्षकस्य शिक्षणशैल्याकृष्टः।</p>
+<p>हिन्दी: बालक अपने शिक्षक की पढ़ाने की शैली से प्रभावित हुआ।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. रामप्रवेशः कथं महाविद्यालये प्रवेशमलभत?</b>
+<p><b>उत्तर:</b> रामप्रवेशः छात्रवृत्त्या तथा कनीयसहायानां शिक्षणेन लब्धेन धनेन महाविद्यालये प्रवेशमलभत।</p>
+<p>हिन्दी: रामप्रवेश ने छात्रवृत्ति और छोटे विद्यार्थियों को पढ़ाकर मिले धन से महाविद्यालय में प्रवेश लिया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. स्नातकपरीक्षायां रामप्रवेशः किं स्थानम् अवाप?</b>
+<p><b>उत्तर:</b> रामप्रवेशः स्नातकपरीक्षायां विश्वविद्यालये प्रथमस्थानम् अवाप।</p>
+<p>हिन्दी: रामप्रवेश ने स्नातक परीक्षा में विश्वविद्यालय में प्रथम स्थान प्राप्त किया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. रामप्रवेशः कस्मिन् परीक्षायाम् उन्नतं स्थानम् अवाप?</b>
+<p><b>उत्तर:</b> रामप्रवेशः केन्द्रीयलोकसेवापरीक्षायाम् उन्नतं स्थानम् अवाप।</p>
+<p>हिन्दी: रामप्रवेश ने केंद्रीय लोक सेवा परीक्षा में अच्छा स्थान प्राप्त किया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. साक्षात्कारसमितिसदस्याः किमर्थं प्रीताः अभवन्?</b>
+<p><b>उत्तर:</b> ते रामप्रवेशस्य व्यापकज्ञानेन, श्रमेण अभ्यासेन च प्रीताः अभवन्।</p>
+<p>हिन्दी: समिति के सदस्य रामप्रवेश के व्यापक ज्ञान, मेहनत और अभ्यास से प्रभावित हुए।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. रामप्रवेशस्य प्रशासनक्षमता कीदृशी आसीत्?</b>
+<p><b>उत्तर:</b> रामप्रवेशस्य प्रशासनक्षमता प्रशंसनीया आसीत्।</p>
+<p>हिन्दी: रामप्रवेश की प्रशासनिक क्षमता प्रशंसनीय थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. कर्मवीरकथायाः मुख्यः सन्देशः कः?</b>
+<p><b>उत्तर:</b> निराशः न भवेत्, उत्साहेन परिश्रमेण च सर्वं कर्तुं शक्यते।</p>
+<p>हिन्दी: निराश नहीं होना चाहिए। उत्साह और परिश्रम से सब कुछ संभव है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. रामप्रवेशः कस्यां परीक्षायां प्रथमस्थानम् अवाप?</b>
+<p><b>उत्तर:</b> रामप्रवेशः स्नातकपरीक्षायां विश्वविद्यालये प्रथमस्थानम् अवाप।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. रामप्रवेशः पुस्तकालये किं करोति स्म?</b>
+<p><b>उत्तर:</b> रामप्रवेशः पुस्तकालये विविधविषयाणां पुस्तकानि पठति स्म।</p>
+<p>हिन्दी: रामप्रवेश पुस्तकालय में अलग-अलग विषयों की पुस्तकें पढ़ता था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 15. उद्योगिनं पुरुषसिंहमुपैति का?</b>
+<p><b>उत्तर:</b> उद्योगिनं पुरुषसिंहम् लक्ष्मीः उपैति।</p>
+<p>हिन्दी: परिश्रमी और कर्मठ व्यक्ति को समृद्धि प्राप्त होती है।</p>
+</div>
+
+</div>
+
+<!-- TOPIC 14 -->
+<div class="topic" id="topic14">
+<h2 class="yellow">14. MCQ टेस्ट – अपना ज्ञान जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. कर्मवीरकथा का मुख्य पात्र कौन है?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) विदुर</label>
+<label><input type="radio" name="q1" value="b"> (B) रामप्रवेश राम</label>
+<label><input type="radio" name="q1" value="c"> (C) धृतराष्ट्र</label>
+<label><input type="radio" name="q1" value="d"> (D) अर्जुन</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>2. रामप्रवेश का गाँव कौन-सा था?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) भीखनटोला</label>
+<label><input type="radio" name="q2" value="b"> (B) पटना</label>
+<label><input type="radio" name="q2" value="c"> (C) गया</label>
+<label><input type="radio" name="q2" value="d"> (D) मुजफ्फरपुर</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>3. रामप्रवेश को किसने पढ़ाना शुरू किया?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) उसके पिता ने</label>
+<label><input type="radio" name="q3" value="b"> (B) उसके भाई ने</label>
+<label><input type="radio" name="q3" value="c"> (C) एक शिक्षक ने</label>
+<label><input type="radio" name="q3" value="d"> (D) उसके मित्र ने</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>4. रामप्रवेश ने महाविद्यालय में प्रवेश किसकी सहायता से लिया?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) केवल परिवार के धन से</label>
+<label><input type="radio" name="q4" value="b"> (B) छात्रवृत्ति और पढ़ाकर मिले धन से</label>
+<label><input type="radio" name="q4" value="c"> (C) व्यापार से</label>
+<label><input type="radio" name="q4" value="d"> (D) मित्रों के उपहार से</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>5. रामप्रवेश ने स्नातक परीक्षा में कौन-सा स्थान प्राप्त किया?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) प्रथम स्थान</label>
+<label><input type="radio" name="q5" value="b"> (B) द्वितीय स्थान</label>
+<label><input type="radio" name="q5" value="c"> (C) तृतीय स्थान</label>
+<label><input type="radio" name="q5" value="d"> (D) कोई स्थान नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>6. रामप्रवेश ने किस परीक्षा में सफलता प्राप्त की?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) रेलवे परीक्षा</label>
+<label><input type="radio" name="q6" value="b"> (B) बैंक परीक्षा</label>
+<label><input type="radio" name="q6" value="c"> (C) केंद्रीय लोक सेवा परीक्षा</label>
+<label><input type="radio" name="q6" value="d"> (D) केवल विद्यालय परीक्षा</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>7. रामप्रवेश की सफलता का मुख्य आधार क्या था?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) भाग्य</label>
+<label><input type="radio" name="q7" value="b"> (B) धन</label>
+<label><input type="radio" name="q7" value="c"> (C) आराम</label>
+<label><input type="radio" name="q7" value="d"> (D) परिश्रम और शिक्षा</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>8. रामप्रवेश पुस्तकालय में क्या करता था?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) खेलता था</label>
+<label><input type="radio" name="q8" value="b"> (B) पुस्तकों का अध्ययन करता था</label>
+<label><input type="radio" name="q8" value="c"> (C) सोता था</label>
+<label><input type="radio" name="q8" value="d"> (D) घूमता था</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>9. 'कर्मवीरः' शब्द का अर्थ क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) कर्मठ और परिश्रमी व्यक्ति</label>
+<label><input type="radio" name="q9" value="b"> (B) आलसी व्यक्ति</label>
+<label><input type="radio" name="q9" value="c"> (C) क्रोधित व्यक्ति</label>
+<label><input type="radio" name="q9" value="d"> (D) डरपोक व्यक्ति</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>10. 'छात्रवृत्तिः' का हिन्दी अर्थ क्या है?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) विद्यालय</label>
+<label><input type="radio" name="q10" value="b"> (B) पुस्तकालय</label>
+<label><input type="radio" name="q10" value="c"> (C) छात्रवृत्ति</label>
+<label><input type="radio" name="q10" value="d"> (D) परीक्षा</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+
+</form>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+    <a href="sanskrit10-chapter-07.html" class="nav-btn">⬅ Previous Chapter</a>
+    <a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+    <a href="sanskrit10-chapter-09.html" class="nav-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach((question)=>{
+        const correct = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const labels = question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct","wrong");
+            const input = label.querySelector("input");
+
+            if(input.value === correct){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(selected.value === correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        " अंक (" + Math.round(score/questions.length*100) + "%)";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach((label)=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

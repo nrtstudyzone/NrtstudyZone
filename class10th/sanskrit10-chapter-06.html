@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भारतीयसंस्काराः | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#263238;line-height:1.8;}
+
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px;margin-bottom:5px;}
+
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:1001;
+    background:#ffca28;color:#222;border:none;
+    padding:10px 15px;border-radius:6px;
+    font-size:20px;cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    overflow-y:auto;background:#172554;color:white;
+    padding:65px 15px 20px;z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{color:#ffca28;margin-bottom:15px;}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:9px 10px;margin:5px 0;
+    background:#263b70;border-radius:5px;font-size:14px;
+}
+.sidebar a:hover{background:#5e35b1;}
+
+.container{max-width:1000px;margin:20px auto;padding:15px;}
+
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;padding:13px;border-left:6px solid #ffca28;
+    border-radius:6px;margin:20px 0;font-size:21px;
+}
+
+.topic{
+    background:white;padding:18px;margin:18px 0;
+    border-radius:9px;box-shadow:0 2px 8px #00000012;
+}
+.yellow{
+    background:#ffecb3;color:#6d4c00;padding:9px 12px;
+    border-left:5px solid #ff9800;margin:15px 0 10px;
+    border-radius:4px;
+}
+.green{
+    background:#c8e6c9;color:#1b5e20;padding:8px 12px;
+    border-left:5px solid #2e7d32;margin:12px 0 8px;
+    border-radius:4px;
+}
+.note{
+    background:#fff8e1;border-left:5px solid #ffb300;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.info{
+    background:#e3f2fd;border-left:5px solid #1976d2;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.important{
+    background:#fce4ec;border-left:5px solid #c2185b;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+ul,ol{padding-left:25px;margin:8px 0;}
+li{margin:5px 0;}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;}
+th,td{border:1px solid #bbb;padding:9px;text-align:left;}
+th{background:#e8eaf6;}
+
+.question{
+    background:#f5f5f5;padding:12px;margin:12px 0;
+    border-radius:6px;border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;border:1px solid #ddd;
+    padding:13px;margin:13px 0;border-radius:7px;
+}
+.quiz-question label{
+    display:block;padding:7px;margin:5px 0;
+    border-radius:4px;cursor:pointer;
+}
+.correct{background:#c8e6c9!important;color:#1b5e20;}
+.wrong{background:#ffcdd2!important;color:#b71c1c;}
+
+.submit-btn,.reset-btn,.nav-btn{
+    padding:10px 17px;border:none;border-radius:5px;
+    color:white;cursor:pointer;margin:7px 4px;
+    font-size:15px;text-decoration:none;display:inline-block;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.nav-btn{background:#1565c0;}
+.nav-buttons{text-align:center;margin:25px 0;}
+#result{font-weight:bold;margin:15px 0;font-size:18px;}
+
+footer{
+    background:#172554;color:white;text-align:center;
+    padding:18px;margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. संस्कार का अर्थ</a>
+    <a href="#topic3" onclick="closeMenu()">3. संस्कारों का महत्व</a>
+    <a href="#topic4" onclick="closeMenu()">4. संस्कारों के प्रकार</a>
+    <a href="#topic5" onclick="closeMenu()">5. जन्मपूर्व संस्कार</a>
+    <a href="#topic6" onclick="closeMenu()">6. शैशव संस्कार</a>
+    <a href="#topic7" onclick="closeMenu()">7. शैक्षणिक संस्कार</a>
+    <a href="#topic8" onclick="closeMenu()">8. विवाह संस्कार</a>
+    <a href="#topic9" onclick="closeMenu()">9. अन्त्येष्टि संस्कार</a>
+    <a href="#topic10" onclick="closeMenu()">10. संस्कारों का उद्देश्य</a>
+    <a href="#topic11" onclick="closeMenu()">11. महत्वपूर्ण शब्दार्थ</a>
+    <a href="#topic12" onclick="closeMenu()">12. अध्याय सारांश</a>
+    <a href="#topic13" onclick="closeMenu()">13. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic14" onclick="closeMenu()">14. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>भारतीयसंस्काराः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 06 : भारतीयसंस्काराः (भारतीय संस्कार)
+</div>
+
+<div class="info">
+    <b>इस पाठ में हम सीखेंगे:</b>
+    भारतीय संस्कारों का अर्थ, उनका महत्व, सोलह संस्कारों के प्रकार
+    तथा जन्म से लेकर जीवन के अंतिम संस्कार तक की परंपराओं का परिचय।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय (पाठ का परिचय)</h2>
+
+<p>
+भारतीय संस्कृति की एक विशेष पहचान यहाँ के संस्कार हैं।
+भारतीय जीवन में अलग-अलग अवसरों पर संस्कारों का आयोजन किया जाता है।
+इन संस्कारों का उद्देश्य मनुष्य के जीवन को अच्छा, अनुशासित और गुणवान बनाना है।
+</p>
+
+<p>
+इस पाठ में भारतीय संस्कारों का संक्षिप्त परिचय दिया गया है।
+इसमें जन्म से पहले, बचपन में, शिक्षा के समय, विवाह तथा मृत्यु के बाद
+किए जाने वाले संस्कारों का वर्णन मिलता है।
+</p>
+
+<div class="note">
+<b>सरल शब्दों में:</b> संस्कार हमारे जीवन को सही दिशा देने वाली
+परंपराएँ और अच्छे गुण विकसित करने के तरीके हैं।
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. संस्कार का अर्थ</h2>
+
+<h3 class="green">संस्कार किसे कहते हैं?</h3>
+
+<p>
+संस्कार का सामान्य अर्थ है – शुद्ध करना, सुधारना, परिष्कार करना
+और अच्छे गुणों का विकास करना।
+संस्कार मनुष्य के व्यवहार और व्यक्तित्व को बेहतर बनाने में सहायता करते हैं।
+</p>
+
+<h3 class="green">संस्कार के मुख्य अर्थ</h3>
+<ul>
+    <li>परिष्कार – किसी चीज को बेहतर बनाना।</li>
+    <li>शुद्धिकरण – दोषों को दूर करना।</li>
+    <li>गुणाधान – अच्छे गुणों को अपनाना।</li>
+    <li>व्यक्तित्व निर्माण – अच्छे आचरण का विकास करना।</li>
+</ul>
+
+<div class="important">
+<b>याद रखें:</b> संस्कार का मौलिक अर्थ केवल रीति-रिवाज नहीं,
+बल्कि मनुष्य के दोषों को दूर करके उसमें अच्छे गुणों का विकास करना भी है।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. भारतीय संस्कारों का महत्व</h2>
+
+<p>
+प्राचीन भारतीय जीवन में संस्कारों को विशेष महत्व दिया जाता था।
+जीवन के महत्वपूर्ण अवसरों पर परिवार के सदस्य एकत्र होते थे।
+इन अवसरों पर आशीर्वाद, प्रार्थना, हवन और अन्य परंपराएँ निभाई जाती थीं।
+</p>
+
+<h3 class="green">संस्कारों के प्रमुख महत्व</h3>
+<ol>
+    <li>मनुष्य में अच्छे गुणों का विकास करना।</li>
+    <li>जीवन में अनुशासन और जिम्मेदारी की भावना बढ़ाना।</li>
+    <li>परिवार और समाज के बीच संबंध मजबूत करना।</li>
+    <li>बड़ों का सम्मान और आशीर्वाद प्राप्त करना।</li>
+    <li>भारतीय संस्कृति और परंपराओं का परिचय देना।</li>
+    <li>जीवन के अलग-अलग चरणों को विशेष महत्व देना।</li>
+</ol>
+
+<div class="info">
+संस्कार व्यक्ति को अपने कर्तव्यों, परिवार और समाज के प्रति
+जिम्मेदार बनने की प्रेरणा देते हैं।
+</div>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. संस्कारों के प्रकार</h2>
+
+<p>
+इस पाठ के अनुसार संस्कार मुख्य रूप से पाँच वर्गों में बाँटे गए हैं।
+इनकी कुल संख्या सोलह मानी गई है।
+</p>
+
+<table>
+<tr>
+    <th>संस्कारों का वर्ग</th>
+    <th>संख्या</th>
+    <th>उदाहरण</th>
+</tr>
+<tr>
+    <td>जन्मपूर्व संस्कार</td>
+    <td>3</td>
+    <td>गर्भाधान, पुंसवन, सीमन्तोन्नयन</td>
+</tr>
+<tr>
+    <td>शैशव संस्कार</td>
+    <td>6</td>
+    <td>जातकर्म, नामकरण आदि</td>
+</tr>
+<tr>
+    <td>शैक्षणिक संस्कार</td>
+    <td>5</td>
+    <td>अक्षरारम्भ, उपनयन आदि</td>
+</tr>
+<tr>
+    <td>गृहस्थ संस्कार</td>
+    <td>1</td>
+    <td>विवाह</td>
+</tr>
+<tr>
+    <td>मरणोत्तर संस्कार</td>
+    <td>1</td>
+    <td>अन्त्येष्टि</td>
+</tr>
+<tr>
+    <th>कुल</th>
+    <th>16</th>
+    <th>षोडश संस्कार</th>
+</tr>
+</table>
+
+<div class="important">
+<b>परीक्षा उपयोगी तथ्य:</b> संस्कारों की कुल संख्या 16 है।
+इन्हें षोडश संस्कार कहा जाता है।
+</div>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. जन्मपूर्व संस्कार</h2>
+
+<p>
+जन्मपूर्व संस्कार वे संस्कार हैं जो बच्चे के जन्म से पहले किए जाते हैं।
+इस पाठ में इनकी संख्या तीन बताई गई है।
+</p>
+
+<h3 class="green">तीन जन्मपूर्व संस्कार</h3>
+<ol>
+    <li><b>गर्भाधान:</b> संतान प्राप्ति से संबंधित प्रारंभिक संस्कार।</li>
+    <li><b>पुंसवन:</b> गर्भस्थ शिशु के कल्याण की कामना से किया जाने वाला संस्कार।</li>
+    <li><b>सीमन्तोन्नयन:</b> गर्भवती स्त्री के कल्याण और प्रसन्नता से जुड़ा संस्कार।</li>
+</ol>
+
+<div class="note">
+इन संस्कारों का उद्देश्य गर्भवती स्त्री और गर्भस्थ शिशु के कल्याण
+की कामना करना बताया गया है।
+</div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. शैशव संस्कार</h2>
+
+<p>
+शैशव संस्कार बच्चे के जन्म के बाद बचपन में किए जाने वाले संस्कार हैं।
+इस पाठ में इनकी संख्या छह बताई गई है।
+</p>
+
+<h3 class="green">छह शैशव संस्कार</h3>
+<ol>
+    <li><b>जातकर्म:</b> बच्चे के जन्म के अवसर पर किया जाने वाला संस्कार।</li>
+    <li><b>नामकरण:</b> बच्चे का नाम रखने का संस्कार।</li>
+    <li><b>निष्क्रमण:</b> बच्चे को पहली बार घर से बाहर ले जाने से संबंधित संस्कार।</li>
+    <li><b>अन्नप्राशन:</b> बच्चे को पहली बार अन्न खिलाने का संस्कार।</li>
+    <li><b>चूडाकर्म:</b> बच्चे के बालों से संबंधित संस्कार।</li>
+    <li><b>कर्णवेध:</b> कान छेदने से संबंधित संस्कार।</li>
+</ol>
+
+<div class="important">
+<b>याद रखने की ट्रिक:</b>
+जातकर्म, नामकरण, निष्क्रमण, अन्नप्राशन, चूडाकर्म और कर्णवेध –
+ये छह शैशव संस्कार हैं।
+</div>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. शैक्षणिक संस्कार</h2>
+
+<p>
+शैक्षणिक संस्कार शिक्षा और विद्यार्थी जीवन से संबंधित हैं।
+इनकी संख्या पाँच बताई गई है।
+इन संस्कारों का संबंध अध्ययन, गुरु और शिक्षा के नियमों से है।
+</p>
+
+<h3 class="green">पाँच शैक्षणिक संस्कार</h3>
+
+<ol>
+    <li>
+        <b>अक्षरारम्भ:</b> बच्चे द्वारा अक्षर और अंक लिखना प्रारंभ करना।
+    </li>
+    <li>
+        <b>उपनयन:</b> गुरु के मार्गदर्शन में शिक्षा और अनुशासित विद्यार्थी जीवन में प्रवेश।
+    </li>
+    <li>
+        <b>वेदारम्भ:</b> प्राचीन परंपरा में वेदों का अध्ययन प्रारंभ करना।
+    </li>
+    <li>
+        <b>केशान्त:</b> विद्यार्थी के प्रथम क्षौर कर्म से संबंधित संस्कार।
+        इसे गोदान संस्कार भी कहा गया है।
+    </li>
+    <li>
+        <b>समावर्तन:</b> शिक्षा पूरी होने पर गुरु के आश्रम से गृहस्थ जीवन की ओर लौटना।
+    </li>
+</ol>
+
+<div class="note">
+प्राचीन काल में विद्यार्थी गुरु के घर रहकर शिक्षा प्राप्त करते थे।
+गुरु उन्हें सत्य बोलने, धर्म का पालन करने और नियमित अध्ययन करने की
+शिक्षा देते थे।
+</div>
+
+<h3 class="green">गुरु के प्रमुख उपदेश</h3>
+<ul>
+    <li>सत्यं वद – सत्य बोलो।</li>
+    <li>धर्मं चर – धर्म का आचरण करो।</li>
+    <li>स्वाध्यायान्मा प्रमदः – स्वाध्याय में लापरवाही मत करो।</li>
+</ul>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. विवाह संस्कार</h2>
+
+<p>
+विवाह गृहस्थ जीवन से संबंधित प्रमुख संस्कार है।
+इस पाठ में विवाह को एक पवित्र संस्कार माना गया है।
+विवाह के अवसर पर कई परंपरागत कार्य किए जाते हैं।
+</p>
+
+<h3 class="green">विवाह संस्कार के प्रमुख कार्य</h3>
+<ol>
+    <li><b>वाग्दान:</b> विवाह संबंध की स्वीकृति देना।</li>
+    <li><b>मण्डपनिर्माण:</b> विवाह के लिए मंडप बनाना।</li>
+    <li><b>स्वागत:</b> वर पक्ष का वधू के घर स्वागत करना।</li>
+    <li><b>कन्यादान:</b> विवाह की एक पारंपरिक रस्म।</li>
+    <li><b>अग्निस्थापन:</b> विवाह विधि में अग्नि स्थापित करना।</li>
+    <li><b>पाणिग्रहण:</b> वर-वधू द्वारा एक-दूसरे का हाथ ग्रहण करना।</li>
+    <li><b>लाजाहोम:</b> विवाह की एक पारंपरिक धार्मिक क्रिया।</li>
+    <li><b>सप्तपदी:</b> सात कदमों की परंपरागत रस्म।</li>
+    <li><b>सिन्दूरदान:</b> विवाह की एक पारंपरिक रस्म।</li>
+</ol>
+
+<div class="info">
+विवाह संस्कार के माध्यम से दो व्यक्ति गृहस्थ जीवन में प्रवेश करते हैं
+और परिवार तथा समाज के प्रति अपनी जिम्मेदारियाँ निभाते हैं।
+</div>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. अन्त्येष्टि संस्कार</h2>
+
+<p>
+अन्त्येष्टि मरणोत्तर संस्कार है। यह मनुष्य के जीवन के बाद
+परंपरागत रूप से किया जाने वाला अंतिम संस्कार माना गया है।
+</p>
+
+<h3 class="green">मुख्य बातें</h3>
+<ul>
+    <li>अन्त्येष्टि संस्कार मृत्यु के बाद किया जाता है।</li>
+    <li>यह मरणोत्तर संस्कारों में शामिल है।</li>
+    <li>इस पाठ में इसे सोलह संस्कारों में अंतिम संस्कार बताया गया है।</li>
+</ul>
+
+<div class="note">
+<b>महत्वपूर्ण:</b> अन्त्येष्टि संस्कार का संबंध जीवन के अंतिम चरण के
+बाद निभाई जाने वाली परंपरा से है।
+</div>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. संस्कारों का उद्देश्य</h2>
+
+<p>
+भारतीय संस्कारों का मुख्य उद्देश्य मनुष्य के जीवन में अच्छे गुणों का
+विकास करना और दोषों को दूर करना है।
+ये संस्कार व्यक्ति को परिवार तथा समाज के साथ जोड़ते हैं।
+</p>
+
+<h3 class="green">संस्कारों से मिलने वाली सीख</h3>
+<ul>
+    <li>जीवन में अनुशासन बनाए रखना।</li>
+    <li>बड़ों का सम्मान करना।</li>
+    <li>शिक्षा और ज्ञान का महत्व समझना।</li>
+    <li>परिवार के प्रति जिम्मेदारी निभाना।</li>
+    <li>अच्छे आचरण और गुणों को अपनाना।</li>
+    <li>अपनी संस्कृति और परंपराओं को समझना।</li>
+</ul>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr>
+    <th>संस्कृत शब्द</th>
+    <th>हिन्दी अर्थ</th>
+</tr>
+<tr><td>संस्काराः</td><td>संस्कार</td></tr>
+<tr><td>वैशिष्ट्यम्</td><td>विशेषता</td></tr>
+<tr><td>जीवने</td><td>जीवन में</td></tr>
+<tr><td>अनुष्ठिताः</td><td>सम्पन्न किए गए</td></tr>
+<tr><td>परिमार्जनम्</td><td>सुधार, शुद्धि</td></tr>
+<tr><td>दोषापनयनम्</td><td>दोषों को दूर करना</td></tr>
+<tr><td>गुणाधानम्</td><td>गुणों का विकास</td></tr>
+<tr><td>प्राचीनकालतः</td><td>प्राचीन समय से</td></tr>
+<tr><td>आशीर्वादः</td><td>आशीर्वाद</td></tr>
+<tr><td>गर्भवती</td><td>गर्भ धारण करने वाली स्त्री</td></tr>
+<tr><td>शैशवम्</td><td>बचपन</td></tr>
+<tr><td>अक्षरारम्भः</td><td>अक्षर लिखना प्रारंभ करना</td></tr>
+<tr><td>समावर्तनम्</td><td>शिक्षा पूरी करके लौटना</td></tr>
+<tr><td>अन्त्येष्टिः</td><td>अंतिम संस्कार</td></tr>
+<tr><td>प्रसन्नता</td><td>खुशी</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. अध्याय सारांश</h2>
+
+<ul>
+    <li>भारतीय संस्कृति में संस्कारों का विशेष महत्व है।</li>
+    <li>संस्कार का अर्थ परिष्कार और अच्छे गुणों का विकास है।</li>
+    <li>इस पाठ में कुल सोलह संस्कार बताए गए हैं।</li>
+    <li>तीन संस्कार जन्म से पहले किए जाते हैं।</li>
+    <li>छह संस्कार शैशव अवस्था से संबंधित हैं।</li>
+    <li>पाँच संस्कार शिक्षा से संबंधित हैं।</li>
+    <li>विवाह एक गृहस्थ संस्कार है।</li>
+    <li>अन्त्येष्टि मरणोत्तर संस्कार है।</li>
+    <li>संस्कार मनुष्य के व्यक्तित्व और जीवन को बेहतर बनाने में सहायक हैं।</li>
+</ul>
+
+<div class="important">
+<b>एक पंक्ति में पूरा अध्याय:</b>
+भारतीय संस्कार मनुष्य के जीवन के विभिन्न चरणों में अच्छे गुणों,
+अनुशासन और सांस्कृतिक मूल्यों के विकास से जुड़े हुए हैं।
+</div>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. संस्काराः कति सन्ति?</b>
+<p><b>उत्तर:</b> संस्काराः षोडश सन्ति।</p>
+<p>हिन्दी: संस्कार सोलह हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. जन्मतः पूर्वं कति संस्काराः भवन्ति?</b>
+<p><b>उत्तर:</b> जन्मतः पूर्वं त्रयः संस्काराः भवन्ति।</p>
+<p>हिन्दी: जन्म से पहले तीन संस्कार होते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. शैशवे कति संस्काराः भवन्ति?</b>
+<p><b>उत्तर:</b> शैशवे षट् संस्काराः भवन्ति।</p>
+<p>हिन्दी: बचपन में छह संस्कार होते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. शैक्षणिकाः संस्काराः कति सन्ति?</b>
+<p><b>उत्तर:</b> शैक्षणिकाः संस्काराः पञ्च सन्ति।</p>
+<p>हिन्दी: शैक्षणिक संस्कार पाँच हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. अक्षरारम्भः कीदृशः संस्कारः?</b>
+<p><b>उत्तर:</b> अक्षरारम्भः शैक्षणिकः संस्कारः अस्ति।</p>
+<p>हिन्दी: अक्षरारम्भ शैक्षणिक संस्कार है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. गृहस्थजीवनस्य एकः संस्कारः कः?</b>
+<p><b>उत्तर:</b> विवाहः गृहस्थजीवनस्य एकः संस्कारः अस्ति।</p>
+<p>हिन्दी: विवाह गृहस्थ जीवन का एक संस्कार है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. अन्त्येष्टिसंस्कारः कदा सम्पाद्यते?</b>
+<p><b>उत्तर:</b> अन्त्येष्टिसंस्कारः मरणानन्तरं सम्पाद्यते।</p>
+<p>हिन्दी: अन्त्येष्टि संस्कार मृत्यु के बाद किया जाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. पुंसवनसंस्कारः कदा क्रियते?</b>
+<p><b>उत्तर:</b> पुंसवनसंस्कारः जन्मतः पूर्वं क्रियते।</p>
+<p>हिन्दी: पुंसवन संस्कार जन्म से पहले किया जाता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. पुरा शिष्यः वेदारम्भं कुत्र करोति स्म?</b>
+<p><b>उत्तर:</b> पुरा शिष्यः गुरुगृहे वेदारम्भं करोति स्म।</p>
+<p>हिन्दी: प्राचीन काल में विद्यार्थी गुरु के घर में वेदों का अध्ययन शुरू करता था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. संस्काराः मानवस्य कुत्र योगदानं कुर्वन्ति?</b>
+<p><b>उत्तर:</b> संस्काराः मानवस्य परिमार्जने, दोषापनयने गुणाधाने च योगदानं कुर्वन्ति।</p>
+<p>हिन्दी: संस्कार मनुष्य के सुधार, दोषों को दूर करने और गुणों के विकास में योगदान देते हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. शैशवसंस्कारेषु के के संस्काराः भवन्ति?</b>
+<p><b>उत्तर:</b> जातकर्म, नामकरणम्, निष्क्रमणम्, अन्नप्राशनम्, चूडाकर्म, कर्णवेधश्च शैशवसंस्काराः सन्ति।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. विवाहसंस्कारे कानि मुख्यानि कार्याणि भवन्ति?</b>
+<p><b>उत्तर:</b> वाग्दानम्, मण्डपनिर्माणम्, कन्यादानम्, अग्निस्थापनम्, पाणिग्रहणम्, लाजाहोमः, सप्तपदी, सिन्दूरदानम् इत्यादीनि मुख्यानि कार्याणि भवन्ति।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. केशान्तसंस्कारस्य नामान्तरं किम्?</b>
+<p><b>उत्तर:</b> केशान्तसंस्कारस्य नामान्तरं गोदानसंस्कारः अस्ति।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. समावर्तनसंस्कारः किम्?</b>
+<p><b>उत्तर:</b> समावर्तनसंस्कारः शिक्षावसाने शिष्यस्य गुरुगृहात् गृहस्थजीवने प्रवेशः अस्ति।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 15. भारतीयजीवनदर्शनस्य महत्वपूर्णम् उपादानं किम्?</b>
+<p><b>उत्तरम्:</b> संस्कारः भारतीयजीवनदर्शनस्य महत्वपूर्णम् उपादानम् अस्ति।</p>
+</div>
+</div>
+
+<!-- TOPIC 14 -->
+<div class="topic" id="topic14">
+<h2 class="yellow">14. MCQ टेस्ट – अपना ज्ञान जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. संस्काराः कति सन्ति?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) दश</label>
+<label><input type="radio" name="q1" value="b"> (B) षोडश</label>
+<label><input type="radio" name="q1" value="c"> (C) विंशतिः</label>
+<label><input type="radio" name="q1" value="d"> (D) अष्ट</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>2. जन्मपूर्व संस्कारों की संख्या कितनी है?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) तीन</label>
+<label><input type="radio" name="q2" value="b"> (B) चार</label>
+<label><input type="radio" name="q2" value="c"> (C) छह</label>
+<label><input type="radio" name="q2" value="d"> (D) पाँच</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>3. शैशव संस्कारों की संख्या कितनी है?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) तीन</label>
+<label><input type="radio" name="q3" value="b"> (B) पाँच</label>
+<label><input type="radio" name="q3" value="c"> (C) छह</label>
+<label><input type="radio" name="q3" value="d"> (D) सात</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>4. नामकरण किस प्रकार का संस्कार है?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) जन्मपूर्व</label>
+<label><input type="radio" name="q4" value="b"> (B) शैशव</label>
+<label><input type="radio" name="q4" value="c"> (C) शैक्षणिक</label>
+<label><input type="radio" name="q4" value="d"> (D) मरणोत्तर</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>5. अक्षरारम्भ किस प्रकार का संस्कार है?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) शैक्षणिक</label>
+<label><input type="radio" name="q5" value="b"> (B) शैशव</label>
+<label><input type="radio" name="q5" value="c"> (C) गृहस्थ</label>
+<label><input type="radio" name="q5" value="d"> (D) मरणोत्तर</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>6. शैक्षणिक संस्कार कितने हैं?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) तीन</label>
+<label><input type="radio" name="q6" value="b"> (B) चार</label>
+<label><input type="radio" name="q6" value="c"> (C) छह</label>
+<label><input type="radio" name="q6" value="d"> (D) पाँच</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>7. विवाह किस वर्ग का संस्कार है?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) जन्मपूर्व</label>
+<label><input type="radio" name="q7" value="b"> (B) शैशव</label>
+<label><input type="radio" name="q7" value="c"> (C) गृहस्थ</label>
+<label><input type="radio" name="q7" value="d"> (D) मरणोत्तर</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>8. अन्त्येष्टि संस्कार कब किया जाता है?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) जन्म से पहले</label>
+<label><input type="radio" name="q8" value="b"> (B) मृत्यु के बाद</label>
+<label><input type="radio" name="q8" value="c"> (C) शिक्षा के समय</label>
+<label><input type="radio" name="q8" value="d"> (D) विवाह के समय</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>9. केशान्त संस्कार का दूसरा नाम क्या है?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) गोदान संस्कार</label>
+<label><input type="radio" name="q9" value="b"> (B) जातकर्म</label>
+<label><input type="radio" name="q9" value="c"> (C) नामकरण</label>
+<label><input type="radio" name="q9" value="d"> (D) निष्क्रमण</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>10. समावर्तन संस्कार किससे संबंधित है?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) जन्म</label>
+<label><input type="radio" name="q10" value="b"> (B) विवाह</label>
+<label><input type="radio" name="q10" value="c"> (C) नामकरण</label>
+<label><input type="radio" name="q10" value="d"> (D) शिक्षा समाप्ति</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+
+</form>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+    <a href="sanskrit10-chapter-05.html" class="nav-btn">⬅ Previous Chapter</a>
+    <a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+    <a href="sanskrit10-chapter-07.html" class="nav-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach((question)=>{
+        const correct = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const labels = question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct","wrong");
+            const input = label.querySelector("input");
+
+            if(input.value === correct){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(selected.value === correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        " अंक (" + Math.round(score/questions.length*100) + "%)";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach((label)=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

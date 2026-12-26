@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 04 - Magnetic Effects of Electric Current | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f3ff;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(135deg,#312e81,#6d28d9,#db2777);
+    color:white;
+    text-align:center;
+    padding:35px 18px;
+}
+header h1{font-size:27px;margin-bottom:8px}
+header p{font-size:15px}
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:1001;
+    background:#312e81;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:22px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    background:#1e1b4b;
+    color:white;
+    padding:65px 18px 25px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+.sidebar.active{left:0}
+.sidebar h3{color:#f9a8d4;margin-bottom:15px}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    border-radius:7px;
+    margin:5px 0;
+    background:#312e81;
+}
+.sidebar a:hover{background:#7c3aed}
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:999;
+}
+.overlay.active{display:block}
+.container{
+    max-width:1050px;
+    margin:25px auto;
+    padding:0 15px;
+}
+.card{
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    margin-bottom:22px;
+    box-shadow:0 4px 15px #312e8112;
+    border-left:5px solid #7c3aed;
+}
+.card h2{
+    color:#5b21b6;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.card h3{color:#be185d;margin:15px 0 8px}
+.card p{margin:8px 0}
+.card ul,.card ol{padding-left:25px}
+.definition{
+    background:#ede9fe;
+    border-left:4px solid #7c3aed;
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.formula{
+    background:#fce7f3;
+    color:#9d174d;
+    padding:13px;
+    border-radius:8px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
+}
+.example{
+    background:#ecfdf5;
+    border-left:4px solid #059669;
+    padding:14px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.warning{
+    background:#fff7ed;
+    border-left:4px solid #ea580c;
+    padding:14px;
+    border-radius:8px;
+    margin:12px 0;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+th{background:#ede9fe;color:#4c1d95}
+.quiz-question{
+    background:#faf5ff;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ddd6fe;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{
+    display:block;
+    padding:7px 9px;
+    margin:5px 0;
+    border-radius:6px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.correct-answer{background:#bbf7d0!important;color:#14532d}
+.wrong-answer{background:#fecaca!important;color:#991b1b}
+.submit-btn,.reset-btn{
+    border:0;
+    padding:12px 22px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    margin:8px 5px 8px 0;
+}
+.submit-btn{background:#6d28d9}
+.reset-btn{background:#475569}
+#result{
+    font-weight:bold;
+    font-size:18px;
+    margin-top:15px;
+}
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+.chapter-navigation a{
+    flex:1;
+    min-width:150px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:13px;
+    border-radius:10px;
+    font-weight:bold;
+}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.complete-box{
+    background:linear-gradient(135deg,#ede9fe,#fce7f3,#dbeafe);
+    border:2px solid #8b5cf6;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    margin:25px 0;
+}
+.complete-box h2{color:#5b21b6}
+.complete-box a{
+    display:inline-block;
+    background:#6d28d9;
+    color:white;
+    padding:11px 18px;
+    margin:8px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+footer{
+    background:#1e1b4b;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:35px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px}
+    .card{padding:16px}
+    .chapter-navigation{flex-direction:column}
+    .chapter-navigation a{width:100%}
+    table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#intro">1. चुंबकीय क्षेत्र</a>
+    <a href="#fieldlines">2. चुंबकीय क्षेत्र रेखाएँ</a>
+    <a href="#straight">3. सीधे तार का चुंबकीय क्षेत्र</a>
+    <a href="#rightthumb">4. दक्षिण हस्त अंगूठा नियम</a>
+    <a href="#loop">5. वृत्ताकार कुंडली</a>
+    <a href="#solenoid">6. परिनालिका</a>
+    <a href="#force">7. चुंबकीय बल</a>
+    <a href="#fleming">8. फ्लेमिंग का वामहस्त नियम</a>
+    <a href="#induction">9. विद्युत चुंबकीय प्रेरण</a>
+    <a href="#generator">10. विद्युत जनित्र</a>
+    <a href="#domestic">11. घरेलू विद्युत परिपथ</a>
+    <a href="#safety">12. विद्युत सुरक्षा</a>
+    <a href="#questions">13. महत्त्वपूर्ण प्रश्न</a>
+    <a href="#quiz">14. MCQ टेस्ट</a>
+</nav>
+
+<header>
+    <h1>Chapter 04 : Magnetic Effects of Electric Current</h1>
+    <p>विद्युत धारा के चुंबकीय प्रभाव</p>
+    <p>Class 10 Science | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="intro">
+<h2>1. चुंबकीय क्षेत्र (Magnetic Field)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> चुंबक के चारों ओर का वह क्षेत्र जहाँ उसके चुंबकीय बल का प्रभाव अनुभव किया जा सकता है, चुंबकीय क्षेत्र कहलाता है।
+</div>
+
+<p>चुंबक के दो ध्रुव होते हैं:</p>
+<ul>
+<li>उत्तर ध्रुव (North Pole)</li>
+<li>दक्षिण ध्रुव (South Pole)</li>
+</ul>
+
+<h3>चुंबकीय ध्रुवों के नियम</h3>
+<ul>
+<li>समान ध्रुव एक-दूसरे को प्रतिकर्षित करते हैं।</li>
+<li>विपरीत ध्रुव एक-दूसरे को आकर्षित करते हैं।</li>
+<li>चुंबक के ध्रुव हमेशा जोड़े में पाए जाते हैं।</li>
+</ul>
+
+<div class="definition">
+<strong>महत्त्वपूर्ण:</strong> विद्युत धारा प्रवाहित होने पर उसके आसपास चुंबकीय क्षेत्र उत्पन्न होता है। इसे विद्युत धारा का चुंबकीय प्रभाव कहते हैं।
+</div>
+</section>
+
+<section class="card" id="fieldlines">
+<h2>2. चुंबकीय क्षेत्र रेखाएँ (Magnetic Field Lines)</h2>
+
+<p>चुंबकीय क्षेत्र को दर्शाने वाली काल्पनिक रेखाओं को चुंबकीय क्षेत्र रेखाएँ कहते हैं।</p>
+
+<h3>चुंबकीय क्षेत्र रेखाओं के गुण</h3>
+<ol>
+<li>चुंबक के बाहर ये उत्तर ध्रुव से दक्षिण ध्रुव की ओर जाती हैं।</li>
+<li>चुंबक के अंदर ये दक्षिण ध्रुव से उत्तर ध्रुव की ओर जाती हैं।</li>
+<li>ये हमेशा बंद वक्र बनाती हैं।</li>
+<li>दो चुंबकीय क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटतीं।</li>
+<li>जहाँ रेखाएँ पास-पास होती हैं, वहाँ चुंबकीय क्षेत्र अधिक प्रबल होता है।</li>
+</ol>
+
+<div class="definition">
+<strong>याद रखें:</strong> चुंबकीय क्षेत्र रेखाएँ एक-दूसरे को नहीं काटतीं, क्योंकि किसी बिंदु पर चुंबकीय क्षेत्र की दिशा एक ही होती है।
+</div>
+</section>
+
+<section class="card" id="straight">
+<h2>3. सीधे धारावाही तार के कारण चुंबकीय क्षेत्र</h2>
+
+<p>जब किसी सीधे तार में विद्युत धारा प्रवाहित होती है, तो उसके चारों ओर चुंबकीय क्षेत्र उत्पन्न होता है।</p>
+
+<ul>
+<li>चुंबकीय क्षेत्र रेखाएँ तार के चारों ओर संकेंद्रित वृत्त बनाती हैं।</li>
+<li>तार के पास चुंबकीय क्षेत्र अधिक प्रबल होता है।</li>
+<li>धारा बढ़ाने पर चुंबकीय क्षेत्र की प्रबलता बढ़ती है।</li>
+<li>तार से दूरी बढ़ाने पर चुंबकीय क्षेत्र कमजोर होता है।</li>
+</ul>
+
+<div class="definition">
+<strong>ध्यान दें:</strong> विद्युत धारा की दिशा बदलने पर चुंबकीय क्षेत्र की दिशा भी बदल जाती है।
+</div>
+</section>
+
+<section class="card" id="rightthumb">
+<h2>4. दक्षिण हस्त अंगूठा नियम (Right-Hand Thumb Rule)</h2>
+
+<div class="definition">
+<strong>नियम:</strong> यदि हम अपने दाएँ हाथ में सीधे धारावाही तार को इस प्रकार पकड़ें कि अंगूठा विद्युत धारा की दिशा बताए, तो मुड़ी हुई उँगलियाँ चुंबकीय क्षेत्र रेखाओं की दिशा बताती हैं।
+</div>
+
+<h3>इस नियम का उपयोग</h3>
+<ul>
+<li>धारावाही तार के चारों ओर चुंबकीय क्षेत्र की दिशा ज्ञात करने में।</li>
+<li>धारा की दिशा और चुंबकीय क्षेत्र की दिशा के संबंध को समझने में।</li>
+</ul>
+
+<div class="example">
+<strong>उदाहरण:</strong> यदि तार में धारा ऊपर की ओर जा रही है, तो दाएँ हाथ के अंगूठे को ऊपर रखकर मुड़ी उँगलियों से चुंबकीय क्षेत्र की दिशा समझी जा सकती है।
+</div>
+</section>
+
+<section class="card" id="loop">
+<h2>5. वृत्ताकार कुंडली के कारण चुंबकीय क्षेत्र</h2>
+
+<p>जब किसी तार को वृत्ताकार आकार में मोड़कर उसमें विद्युत धारा प्रवाहित की जाती है, तो उसके चारों ओर चुंबकीय क्षेत्र उत्पन्न होता है।</p>
+
+<ul>
+<li>कुंडली के प्रत्येक भाग से उत्पन्न चुंबकीय क्षेत्र एक-दूसरे को मजबूत करता है।</li>
+<li>कुंडली के केंद्र पर चुंबकीय क्षेत्र लगभग सीधी समानांतर रेखाओं जैसा दिखाई देता है।</li>
+<li>कुंडली में फेरों की संख्या बढ़ाने पर चुंबकीय क्षेत्र की प्रबलता बढ़ती है।</li>
+<li>धारा बढ़ाने पर भी चुंबकीय क्षेत्र की प्रबलता बढ़ती है।</li>
+</ul>
+</section>
+
+<section class="card" id="solenoid">
+<h2>6. परिनालिका (Solenoid)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> विद्युतरोधी तार की अनेक वृत्ताकार कुंडलियों को पास-पास लपेटकर बनाई गई लंबी बेलनाकार कुंडली को परिनालिका कहते हैं।
+</div>
+
+<h3>परिनालिका के चुंबकीय क्षेत्र की विशेषताएँ</h3>
+<ul>
+<li>परिनालिका के अंदर चुंबकीय क्षेत्र लगभग एकसमान होता है।</li>
+<li>इसके अंदर क्षेत्र रेखाएँ लगभग सीधी और समानांतर होती हैं।</li>
+<li>यह छड़ चुंबक की तरह व्यवहार कर सकती है।</li>
+<li>धारा की दिशा बदलने पर इसके उत्तर और दक्षिण ध्रुव बदल जाते हैं।</li>
+</ul>
+
+<h3>विद्युत चुंबक (Electromagnet)</h3>
+<p>जब किसी परिनालिका के अंदर नरम लोहे का टुकड़ा रखा जाता है और उसमें धारा प्रवाहित की जाती है, तो वह शक्तिशाली चुंबक बन जाता है। इसे विद्युत चुंबक कहते हैं।</p>
+
+<h3>उपयोग</h3>
+<ul>
+<li>विद्युत घंटी</li>
+<li>विद्युत रिले</li>
+<li>क्रेन में लोहे की वस्तुएँ उठाने के लिए</li>
+<li>कुछ विद्युत उपकरणों में</li>
+</ul>
+</section>
+
+<section class="card" id="force">
+<h2>7. चुंबकीय क्षेत्र में धारावाही चालक पर बल</h2>
+
+<p>जब किसी धारावाही चालक को चुंबकीय क्षेत्र में रखा जाता है, तो चालक पर बल लगता है।</p>
+
+<p>इस बल की दिशा विद्युत धारा और चुंबकीय क्षेत्र दोनों की दिशा पर निर्भर करती है।</p>
+
+<h3>बल किन बातों पर निर्भर करता है?</h3>
+<ul>
+<li>चुंबकीय क्षेत्र की प्रबलता।</li>
+<li>चालक में प्रवाहित विद्युत धारा।</li>
+<li>चालक की चुंबकीय क्षेत्र के साथ स्थिति।</li>
+</ul>
+
+<div class="formula">
+F = B × I × L
+</div>
+
+<p>यह सूत्र तब लागू होता है जब चालक चुंबकीय क्षेत्र के लंबवत हो।</p>
+
+<table>
+<tr><th>प्रतीक</th><th>अर्थ</th><th>SI मात्रक</th></tr>
+<tr><td>F</td><td>बल</td><td>न्यूटन (N)</td></tr>
+<tr><td>B</td><td>चुंबकीय क्षेत्र</td><td>टेस्ला (T)</td></tr>
+<tr><td>I</td><td>विद्युत धारा</td><td>ऐम्पियर (A)</td></tr>
+<tr><td>L</td><td>चालक की लंबाई</td><td>मीटर (m)</td></tr>
+</table>
+
+<div class="example">
+<strong>हल किया हुआ उदाहरण:</strong><br>
+प्रश्न: किसी चालक की लंबाई 2 m है। उसमें 3 A धारा प्रवाहित हो रही है। यदि चुंबकीय क्षेत्र 0.5 T हो और चालक क्षेत्र के लंबवत हो, तो बल ज्ञात कीजिए।<br><br>
+दिया है: B = 0.5 T, I = 3 A, L = 2 m<br>
+सूत्र: F = B × I × L<br>
+F = 0.5 × 3 × 2<br>
+<strong>उत्तर: F = 3 N</strong>
+</div>
+</section>
+
+<section class="card" id="fleming">
+<h2>8. फ्लेमिंग का वामहस्त नियम (Fleming's Left-Hand Rule)</h2>
+
+<div class="definition">
+यदि बाएँ हाथ के अंगूठे, तर्जनी और मध्यमा को एक-दूसरे के लंबवत फैलाया जाए, तो तर्जनी चुंबकीय क्षेत्र की दिशा, मध्यमा विद्युत धारा की दिशा और अंगूठा चालक पर लगने वाले बल अथवा गति की दिशा बताता है।
+</div>
+
+<h3>इसका उपयोग</h3>
+<p>इस नियम का उपयोग चुंबकीय क्षेत्र में रखे धारावाही चालक पर लगने वाले बल की दिशा ज्ञात करने के लिए किया जाता है।</p>
+
+<h3>विद्युत मोटर (Electric Motor)</h3>
+<div class="definition">
+<strong>परिभाषा:</strong> वह यंत्र जो विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलता है, विद्युत मोटर कहलाता है।
+</div>
+
+<h3>मोटर का सिद्धांत</h3>
+<p>चुंबकीय क्षेत्र में रखी धारावाही कुंडली पर बल लगता है, जिससे वह घूमने लगती है।</p>
+
+<h3>मुख्य भाग</h3>
+<ul>
+<li>आयताकार कुंडली</li>
+<li>शक्तिशाली चुंबक</li>
+<li>विभक्त वलय (Split Ring)</li>
+<li>कार्बन ब्रश</li>
+<li>विद्युत स्रोत</li>
+</ul>
+
+<h3>उपयोग</h3>
+<ul>
+<li>पंखा</li>
+<li>मिक्सर</li>
+<li>पानी का पंप</li>
+<li>वॉशिंग मशीन</li>
+</ul>
+</section>
+
+<section class="card" id="induction">
+<h2>9. विद्युत चुंबकीय प्रेरण (Electromagnetic Induction)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> जब किसी कुंडली से संबंधित चुंबकीय क्षेत्र में परिवर्तन होता है, तो कुंडली में प्रेरित विद्युत वाहक बल उत्पन्न होता है। यदि परिपथ बंद हो, तो प्रेरित धारा भी प्रवाहित हो सकती है। इस घटना को विद्युत चुंबकीय प्रेरण कहते हैं।
+</div>
+
+<h3>इसे कैसे समझें?</h3>
+<p>यदि चुंबक और कुंडली के बीच सापेक्ष गति हो, तो कुंडली से संबंधित चुंबकीय क्षेत्र बदल सकता है। इससे कुंडली में प्रेरित विद्युत वाहक बल उत्पन्न होता है।</p>
+
+<h3>प्रेरित धारा उत्पन्न करने के तरीके</h3>
+<ul>
+<li>चुंबक और कुंडली के बीच सापेक्ष गति कराना।</li>
+<li>कुंडली से संबंधित चुंबकीय क्षेत्र में परिवर्तन करना।</li>
+</ul>
+
+<h3>फ्लेमिंग का दक्षिणहस्त नियम (Fleming's Right-Hand Rule)</h3>
+<p>यदि दाएँ हाथ के अंगूठे, तर्जनी और मध्यमा को एक-दूसरे के लंबवत फैलाया जाए, तो अंगूठा चालक की गति, तर्जनी चुंबकीय क्षेत्र और मध्यमा प्रेरित धारा की दिशा बताती है।</p>
+
+<div class="definition">
+<strong>याद रखें:</strong> वामहस्त नियम मोटर में बल की दिशा बताता है, जबकि दक्षिणहस्त नियम जनित्र में प्रेरित धारा की दिशा बताता है।
+</div>
+</section>
+
+<section class="card" id="generator">
+<h2>10. विद्युत जनित्र (Electric Generator)</h2>
+
+<div class="definition">
+<strong>परिभाषा:</strong> वह यंत्र जो यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है, विद्युत जनित्र कहलाता है।
+</div>
+
+<h3>जनित्र का सिद्धांत</h3>
+<p>यह विद्युत चुंबकीय प्रेरण के सिद्धांत पर कार्य करता है। जब कुंडली को चुंबकीय क्षेत्र में घुमाया जाता है, तो उसमें प्रेरित विद्युत वाहक बल उत्पन्न होता है।</p>
+
+<h3>मुख्य भाग</h3>
+<ul>
+<li>कुंडली</li>
+<li>चुंबक</li>
+<li>सर्पी वलय (Slip Rings)</li>
+<li>कार्बन ब्रश</li>
+<li>बाहरी परिपथ</li>
+</ul>
+
+<h3>मोटर और जनित्र में अंतर</h3>
+<table>
+<tr><th>विद्युत मोटर</th><th>विद्युत जनित्र</th></tr>
+<tr><td>विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है।</td><td>यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है।</td></tr>
+<tr><td>विद्युत धारा से गति उत्पन्न होती है।</td><td>गति से प्रेरित विद्युत उत्पन्न होती है।</td></tr>
+<tr><td>वामहस्त नियम उपयोगी है।</td><td>दक्षिणहस्त नियम उपयोगी है।</td></tr>
+</table>
+</section>
+
+<section class="card" id="domestic">
+<h2>11. घरेलू विद्युत परिपथ (Domestic Electric Circuits)</h2>
+
+<p>घरों में विद्युत ऊर्जा को सुरक्षित रूप से विभिन्न उपकरणों तक पहुँचाने के लिए घरेलू विद्युत परिपथ का उपयोग किया जाता है।</p>
+
+<h3>घरेलू परिपथ के मुख्य तार</h3>
+<table>
+<tr><th>तार</th><th>कार्य</th></tr>
+<tr><td>लाइव तार (Live Wire)</td><td>विद्युत ऊर्जा को उपकरण तक पहुँचाता है।</td></tr>
+<tr><td>न्यूट्रल तार (Neutral Wire)</td><td>धारा के लिए वापसी का मार्ग प्रदान करता है।</td></tr>
+<tr><td>अर्थ तार (Earth Wire)</td><td>खराबी की स्थिति में सुरक्षा प्रदान करने में मदद करता है।</td></tr>
+</table>
+
+<h3>फ्यूज (Fuse)</h3>
+<div class="definition">
+फ्यूज एक सुरक्षा युक्ति है। अधिक धारा प्रवाहित होने पर इसका तार गर्म होकर पिघल जाता है और परिपथ टूट जाता है।
+</div>
+
+<h3>MCB (Miniature Circuit Breaker)</h3>
+<p>MCB एक स्वचालित सुरक्षा युक्ति है। अधिक धारा या शॉर्ट सर्किट जैसी स्थिति में यह परिपथ को बंद कर देती है।</p>
+
+<h3>अर्थिंग (Earthing)</h3>
+<p>अर्थिंग उपकरण के धातु वाले बाहरी भाग को पृथ्वी से जोड़कर विद्युत झटके के खतरे को कम करने में सहायता करती है।</p>
+
+<h3>घरों में उपकरण समानांतर क्रम में क्यों जोड़े जाते हैं?</h3>
+<ul>
+<li>प्रत्येक उपकरण को समान विभवांतर मिलता है।</li>
+<li>प्रत्येक उपकरण को अलग-अलग चालू या बंद किया जा सकता है।</li>
+<li>एक उपकरण खराब होने पर दूसरे उपकरण सामान्य रूप से काम कर सकते हैं।</li>
+</ul>
+</section>
+
+<section class="card" id="safety">
+<h2>12. विद्युत सुरक्षा: शॉर्ट सर्किट और अतिभारण</h2>
+
+<h3>1. शॉर्ट सर्किट (Short Circuit)</h3>
+<p>जब लाइव और न्यूट्रल तार सीधे संपर्क में आ जाते हैं, तो परिपथ में बहुत अधिक धारा प्रवाहित हो सकती है। इस स्थिति को शॉर्ट सर्किट कहते हैं।</p>
+
+<h3>2. अतिभारण (Overloading)</h3>
+<p>जब किसी परिपथ से उसकी सुरक्षित क्षमता से अधिक विद्युत धारा ली जाती है, तो उसे अतिभारण कहते हैं।</p>
+
+<h3>शॉर्ट सर्किट और अतिभारण में अंतर</h3>
+<table>
+<tr><th>शॉर्ट सर्किट</th><th>अतिभारण</th></tr>
+<tr><td>तारों के सीधे संपर्क से हो सकता है।</td><td>एक परिपथ पर बहुत अधिक भार पड़ने से हो सकता है।</td></tr>
+<tr><td>धारा अचानक बहुत बढ़ सकती है।</td><td>धारा सुरक्षित सीमा से अधिक हो जाती है।</td></tr>
+</table>
+
+<div class="warning">
+<strong>सुरक्षा चेतावनी:</strong> बिजली के खुले तार, स्विच बोर्ड या घरेलू मेन सप्लाई को स्वयं न खोलें और न छुएँ। बिजली से जुड़ा कोई भी मरम्मत कार्य केवल योग्य इलेक्ट्रिशियन द्वारा किया जाना चाहिए।
+</div>
+</section>
+
+<section class="card" id="questions">
+<h2>13. महत्त्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. चुंबकीय क्षेत्र किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> चुंबक के चारों ओर का वह क्षेत्र जहाँ चुंबकीय बल का प्रभाव अनुभव होता है, चुंबकीय क्षेत्र कहलाता है।</p>
+
+<h3>प्रश्न 2. चुंबकीय क्षेत्र रेखाएँ क्या हैं?</h3>
+<p><strong>उत्तर:</strong> चुंबकीय क्षेत्र की दिशा और स्वरूप को दर्शाने वाली काल्पनिक रेखाएँ चुंबकीय क्षेत्र रेखाएँ कहलाती हैं।</p>
+
+<h3>प्रश्न 3. चुंबकीय क्षेत्र रेखाएँ एक-दूसरे को क्यों नहीं काटतीं?</h3>
+<p><strong>उत्तर:</strong> क्योंकि किसी एक बिंदु पर चुंबकीय क्षेत्र की दिशा एक ही होती है। यदि रेखाएँ काटेंगी, तो उस बिंदु पर क्षेत्र की दो दिशाएँ होंगी, जो संभव नहीं है।</p>
+
+<h3>प्रश्न 4. दक्षिण हस्त अंगूठा नियम क्या है?</h3>
+<p><strong>उत्तर:</strong> दाएँ हाथ का अंगूठा धारा की दिशा और मुड़ी हुई उँगलियाँ चुंबकीय क्षेत्र की दिशा बताती हैं।</p>
+
+<h3>प्रश्न 5. परिनालिका किसे कहते हैं?</h3>
+<p><strong>उत्तर:</strong> विद्युतरोधी तार की अनेक वृत्ताकार कुंडलियों से बनी लंबी बेलनाकार कुंडली परिनालिका कहलाती है।</p>
+
+<h3>प्रश्न 6. विद्युत चुंबक क्या है?</h3>
+<p><strong>उत्तर:</strong> धारा प्रवाहित परिनालिका के अंदर नरम लोहे का टुकड़ा रखने से बना चुंबक विद्युत चुंबक कहलाता है।</p>
+
+<h3>प्रश्न 7. विद्युत मोटर का सिद्धांत लिखिए।</h3>
+<p><strong>उत्तर:</strong> चुंबकीय क्षेत्र में रखी धारावाही कुंडली पर बल लगता है, जिससे वह घूमने लगती है।</p>
+
+<h3>प्रश्न 8. विद्युत चुंबकीय प्रेरण क्या है?</h3>
+<p><strong>उत्तर:</strong> चुंबकीय क्षेत्र में परिवर्तन के कारण कुंडली में प्रेरित विद्युत वाहक बल उत्पन्न होने की घटना विद्युत चुंबकीय प्रेरण कहलाती है।</p>
+
+<h3>प्रश्न 9. विद्युत जनित्र किस सिद्धांत पर कार्य करता है?</h3>
+<p><strong>उत्तर:</strong> विद्युत जनित्र विद्युत चुंबकीय प्रेरण के सिद्धांत पर कार्य करता है।</p>
+
+<h3>प्रश्न 10. फ्यूज का क्या कार्य है?</h3>
+<p><strong>उत्तर:</strong> अधिक धारा प्रवाहित होने पर फ्यूज पिघलकर परिपथ को तोड़ देता है और उपकरणों की सुरक्षा में सहायता करता है।</p>
+
+<h3>प्रश्न 11. घरों में उपकरण समानांतर क्रम में क्यों जोड़े जाते हैं?</h3>
+<p><strong>उत्तर:</strong> ताकि प्रत्येक उपकरण को समान विभवांतर मिले और उन्हें स्वतंत्र रूप से चालू या बंद किया जा सके।</p>
+
+<h3>प्रश्न 12. मोटर और जनित्र में एक मुख्य अंतर बताइए।</h3>
+<p><strong>उत्तर:</strong> मोटर विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है, जबकि जनित्र यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है।</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>14. Chapter Test – 10 MCQ</h2>
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p>1. चुंबकीय क्षेत्र की SI इकाई क्या है?</p>
+<label><input type="radio" name="q1" value="a"> न्यूटन</label>
+<label><input type="radio" name="q1" value="b"> टेस्ला</label>
+<label><input type="radio" name="q1" value="c"> ऐम्पियर</label>
+<label><input type="radio" name="q1" value="d"> वोल्ट</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>2. चुंबकीय क्षेत्र रेखाएँ चुंबक के बाहर किस दिशा में जाती हैं?</p>
+<label><input type="radio" name="q2" value="a"> दक्षिण से उत्तर</label>
+<label><input type="radio" name="q2" value="b"> दोनों दिशाओं में</label>
+<label><input type="radio" name="q2" value="c"> उत्तर से दक्षिण</label>
+<label><input type="radio" name="q2" value="d"> कोई दिशा नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>3. सीधे धारावाही तार के चारों ओर चुंबकीय क्षेत्र रेखाएँ कैसी होती हैं?</p>
+<label><input type="radio" name="q3" value="a"> संकेंद्रित वृत्ताकार</label>
+<label><input type="radio" name="q3" value="b"> सीधी रेखाएँ</label>
+<label><input type="radio" name="q3" value="c"> त्रिभुजाकार</label>
+<label><input type="radio" name="q3" value="d"> वर्गाकार</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>4. दक्षिण हस्त अंगूठा नियम किसकी दिशा बताता है?</p>
+<label><input type="radio" name="q4" value="a"> केवल बल</label>
+<label><input type="radio" name="q4" value="b"> चुंबकीय क्षेत्र</label>
+<label><input type="radio" name="q4" value="c"> प्रतिरोध</label>
+<label><input type="radio" name="q4" value="d"> विभवांतर</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>5. परिनालिका के अंदर चुंबकीय क्षेत्र कैसा होता है?</p>
+<label><input type="radio" name="q5" value="a"> शून्य</label>
+<label><input type="radio" name="q5" value="b"> अनियमित</label>
+<label><input type="radio" name="q5" value="c"> लगभग एकसमान</label>
+<label><input type="radio" name="q5" value="d"> हमेशा बदलता हुआ</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>6. फ्लेमिंग का वामहस्त नियम किसमें उपयोगी है?</p>
+<label><input type="radio" name="q6" value="a"> विद्युत मोटर</label>
+<label><input type="radio" name="q6" value="b"> विद्युत जनित्र</label>
+<label><input type="radio" name="q6" value="c"> फ्यूज</label>
+<label><input type="radio" name="q6" value="d"> बैटरी</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p>7. विद्युत चुंबकीय प्रेरण की खोज किस वैज्ञानिक ने की थी?</p>
+<label><input type="radio" name="q7" value="a"> न्यूटन</label>
+<label><input type="radio" name="q7" value="b"> आइंस्टीन</label>
+<label><input type="radio" name="q7" value="c"> ओम</label>
+<label><input type="radio" name="q7" value="d"> माइकल फैराडे</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p>8. विद्युत जनित्र किस ऊर्जा को विद्युत ऊर्जा में बदलता है?</p>
+<label><input type="radio" name="q8" value="a"> रासायनिक ऊर्जा</label>
+<label><input type="radio" name="q8" value="b"> यांत्रिक ऊर्जा</label>
+<label><input type="radio" name="q8" value="c"> प्रकाश ऊर्जा</label>
+<label><input type="radio" name="q8" value="d"> ध्वनि ऊर्जा</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p>9. घरों में विद्युत उपकरण सामान्यतः किस क्रम में जोड़े जाते हैं?</p>
+<label><input type="radio" name="q9" value="a"> श्रेणी क्रम</label>
+<label><input type="radio" name="q9" value="b"> मिश्रित क्रम ही</label>
+<label><input type="radio" name="q9" value="c"> समानांतर क्रम</label>
+<label><input type="radio" name="q9" value="d"> किसी क्रम में नहीं</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p>10. फ्यूज का मुख्य कार्य क्या है?</p>
+<label><input type="radio" name="q10" value="a"> अधिक धारा से सुरक्षा</label>
+<label><input type="radio" name="q10" value="b"> वोल्टेज बढ़ाना</label>
+<label><input type="radio" name="q10" value="c"> ऊर्जा बनाना</label>
+<label><input type="radio" name="q10" value="d"> चुंबक बनाना</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+</form>
+</section>
+
+<div class="complete-box">
+    <h2>🎉 Physics के सभी 4 Chapters पूरे हुए!</h2>
+    <p>बहुत अच्छा! आपने Physics के सभी निर्धारित अध्यायों के नोट्स पढ़ लिए हैं। अब अपनी तैयारी जाँचने के लिए MCQ और महत्त्वपूर्ण प्रश्नों का अभ्यास करें।</p>
+    <a href="physics10.html">📚 Back to Physics Topics</a>
+    <p style="margin-top:12px">अगला विषय जोड़ने के लिए उसकी जानकारी और अध्यायों की सूची तैयार रखें।</p>
+</div>
+
+<div class="chapter-navigation">
+    <a href="physics10-chapter-03.html" class="preview-btn">⬅ Preview</a>
+    <a href="physics10.html" class="home-btn">🏠 All Chapters</a>
+</div>
+
+</div>
+
+<footer>
+    <h3>NRT Study Zone</h3>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Science | Physics Chapter 04</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+    });
+});
+
+function checkQuiz(){
+    const questions=document.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const correct=question.dataset.answer;
+        const selected=question.querySelector("input:checked");
+        const labels=question.querySelectorAll("label");
+
+        labels.forEach(label=>{
+            label.classList.remove("correct-answer","wrong-answer");
+            const input=label.querySelector("input");
+
+            if(input.value===correct){
+                label.classList.add("correct-answer");
+            }
+        });
+
+        if(selected){
+            attempted++;
+            if(selected.value===correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong-answer");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        "आपका स्कोर: "+score+" / 10<br>"+
+        "प्रयास किए गए प्रश्न: "+attempted+" / 10<br>"+
+        (score>=8?"बहुत शानदार! 🌟":
+        score>=5?"अच्छा प्रयास! 👍":"अभी और अभ्यास करें। 📚");
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct-answer","wrong-answer");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

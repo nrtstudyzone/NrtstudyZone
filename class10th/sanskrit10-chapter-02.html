@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पाटलिपुत्रवैभवम् | NRT Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #283593, #673ab7);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    border: none;
+    background: #ffca28;
+    color: #222;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #172554;
+    color: white;
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 10px;
+    margin: 5px 0;
+    background: #263b70;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #3949ab;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.topic {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.module-title {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+    color: white;
+    padding: 12px;
+    border-left: 6px solid #ffca28;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.yellow {
+    background: #fff0bd;
+    color: #6d4c00;
+    padding: 9px 12px;
+    border-left: 5px solid #ffb300;
+    border-radius: 5px;
+    margin: 18px 0 10px;
+    font-size: 18px;
+}
+
+.green {
+    background: #d9f5df;
+    color: #176b32;
+    padding: 8px 12px;
+    border-left: 5px solid #2e9d50;
+    border-radius: 5px;
+    margin: 14px 0 8px;
+    font-size: 17px;
+}
+
+.note {
+    background: #e8f1ff;
+    border-left: 5px solid #2878d0;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.info {
+    background: #f1eaff;
+    border-left: 5px solid #8055c7;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.important {
+    background: #ffe5e5;
+    border-left: 5px solid #e53935;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #e5e9ff;
+}
+
+.question {
+    background: #f7f8ff;
+    border-left: 4px solid #536dfe;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.question p {
+    margin: 5px 0;
+}
+
+.quiz-question {
+    background: #f7f8ff;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #d9def5;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 7px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 7px;
+}
+
+.correct {
+    background: #c8f7d2 !important;
+    color: #145c27;
+}
+
+.wrong {
+    background: #ffd4d4 !important;
+    color: #9b1515;
+}
+
+.submit-btn, .reset-btn {
+    border: none;
+    padding: 11px 20px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+
+.submit-btn {
+    background: #2878d0;
+}
+
+.reset-btn {
+    background: #e53935;
+}
+
+.result {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #3949ab;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.navigation a:hover {
+    background: #283593;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .topic {
+        padding: 14px;
+    }
+
+    .module-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1">1. पाठ परिचय</a>
+    <a href="#topic2">2. पाटलिपुत्र का प्राचीन इतिहास</a>
+    <a href="#topic3">3. मौर्यकाल और अशोक</a>
+    <a href="#topic4">4. संस्कृत साहित्य की परंपरा</a>
+    <a href="#topic5">5. पाटलिपुत्र के प्राचीन नाम</a>
+    <a href="#topic6">6. गुप्तकाल और कौमुदी महोत्सव</a>
+    <a href="#topic7">7. मध्यकाल और आधुनिक पटना</a>
+    <a href="#topic8">8. पटना के दर्शनीय स्थल</a>
+    <a href="#topic9">9. शब्दार्थ</a>
+    <a href="#topic10">10. संधि और समास</a>
+    <a href="#topic11">11. प्रकृति-प्रत्यय</a>
+    <a href="#topic12">12. अध्याय सारांश</a>
+    <a href="#topic13">13. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic14">14. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>पाटलिपुत्रवैभवम्</h1>
+    <p>Class 10th | Sanskrit – पीयूषम् द्वितीयो भागः | NRT Study Zone</p>
+</header>
+
+<div class="container">
+
+    <!-- TOPIC 1 -->
+    <section class="topic" id="topic1">
+        <h2 class="module-title">1. पाठ परिचय (पाठ का परिचय)</h2>
+
+        <h3 class="yellow">पाटलिपुत्रवैभवम् का अर्थ</h3>
+
+        <p>पाटलिपुत्रवैभवम् दो शब्दों से मिलकर बना है – पाटलिपुत्र और वैभवम्। पाटलिपुत्र का अर्थ प्राचीन पटना और वैभवम् का अर्थ गौरव, समृद्धि या महिमा है।</p>
+
+        <p>इस पाठ में बिहार की राजधानी पटना के प्राचीन इतिहास, धार्मिक महत्त्व, राजनीतिक गौरव, साहित्यिक परंपरा और आधुनिक विकास का वर्णन किया गया है।</p>
+
+        <h3 class="yellow">पाठ के रचनाकार और आधार</h3>
+
+        <p>इस पाठ में प्राचीन पाटलिपुत्र के गौरव का वर्णन किया गया है। इसमें दामोदरगुप्त के काव्य 'कुट्टनीमत' का एक पद्य तथा राजशेखर की 'काव्यमीमांसा' का उल्लेख मिलता है।</p>
+
+        <div class="note">
+            <b>सरल अर्थ:</b> यह पाठ हमें बताता है कि पाटलिपुत्र प्राचीन भारत का एक प्रसिद्ध, समृद्ध और महत्त्वपूर्ण नगर था।
+        </div>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section class="topic" id="topic2">
+        <h2 class="module-title">2. पाटलिपुत्र का प्राचीन इतिहास</h2>
+
+        <h3 class="yellow">पाटलिग्राम का परिचय</h3>
+
+        <p>प्राचीन काल में गंगा नदी के किनारे पाटलिग्राम नामक एक गाँव स्थित था। भगवान बुद्ध कई बार यहाँ आए थे। उन्होंने कहा था कि यह गाँव आगे चलकर एक महानगर बनेगा, लेकिन कलह और बाढ़ के कारण इसे विनाश का सामना भी करना पड़ सकता है।</p>
+
+        <p>समय बीतने के साथ पाटलिग्राम का नाम पाटलिपुत्र प्रसिद्ध हुआ। यह नगर धीरे-धीरे भारत के प्रमुख नगरों में शामिल हो गया।</p>
+
+        <h3 class="yellow">दामोदरगुप्त का वर्णन</h3>
+
+        <p>दामोदरगुप्त नामक कवि ने अपने काव्य 'कुट्टनीमत' में पाटलिपुत्र की प्रशंसा की है। उन्होंने इसे पृथ्वी का तिलक और सरस्वती का निवास स्थान बताया है।</p>
+
+        <div class="info">
+            <b>पद्य का भावार्थ:</b> पाटलिपुत्र पृथ्वी की शोभा बढ़ाने वाला महानगर था। यह विद्या और सरस्वती की परंपरा का प्रमुख केंद्र था।
+        </div>
+
+        <h3 class="yellow">महत्त्वपूर्ण तथ्य</h3>
+        <ul>
+            <li>पाटलिग्राम गंगा नदी के किनारे स्थित था।</li>
+            <li>भगवान बुद्ध यहाँ कई बार आए थे।</li>
+            <li>बाद में पाटलिग्राम पाटलिपुत्र के नाम से प्रसिद्ध हुआ।</li>
+            <li>पाटलिपुत्र प्राचीन भारत का प्रसिद्ध महानगर था।</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section class="topic" id="topic3">
+        <h2 class="module-title">3. मौर्यकाल और सम्राट अशोक</h2>
+
+        <h3 class="yellow">चन्द्रगुप्त मौर्य के समय पाटलिपुत्र</h3>
+
+        <p>चन्द्रगुप्त मौर्य के शासनकाल में पाटलिपुत्र नगर की शोभा और सुरक्षा व्यवस्था बहुत अच्छी थी। यूनानी राजदूत मेगास्थनीज ने अपने संस्मरणों में इस नगर की व्यवस्था और विशेषताओं का वर्णन किया है।</p>
+
+        <h3 class="yellow">मेगास्थनीज का परिचय</h3>
+
+        <p>मेगास्थनीज यूनान का राजदूत था। वह चन्द्रगुप्त मौर्य के दरबार में आया था। उसने पाटलिपुत्र नगर की व्यवस्था और वैभव का वर्णन अपने संस्मरणों में किया।</p>
+
+        <h3 class="yellow">सम्राट अशोक के समय पाटलिपुत्र</h3>
+
+        <p>सम्राट अशोक के शासनकाल में पाटलिपुत्र का वैभव और अधिक समृद्ध हुआ। अशोक प्राचीन भारत के महान शासकों में से एक थे। उनका संबंध पाटलिपुत्र से था।</p>
+
+        <div class="note">
+            <b>याद रखें:</b> चन्द्रगुप्त मौर्य के समय नगर की सुरक्षा व्यवस्था उत्कृष्ट थी और अशोक के समय नगर का वैभव बहुत समृद्ध हुआ।
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section class="topic" id="topic4">
+        <h2 class="module-title">4. संस्कृत साहित्य की परंपरा</h2>
+
+        <h3 class="yellow">राजशेखर का उल्लेख</h3>
+
+        <p>राजशेखर ने अपने प्रसिद्ध ग्रंथ 'काव्यमीमांसा' में पाटलिपुत्र की प्राचीन सरस्वती परंपरा का आदरपूर्वक स्मरण किया है। इससे पता चलता है कि पाटलिपुत्र विद्या और साहित्य का महत्त्वपूर्ण केंद्र था।</p>
+
+        <h3 class="yellow">प्रमुख विद्वान</h3>
+
+        <table>
+            <tr>
+                <th>विद्वान</th>
+                <th>परिचय</th>
+            </tr>
+            <tr>
+                <td>पाणिनि</td>
+                <td>प्रसिद्ध संस्कृत वैयाकरण।</td>
+            </tr>
+            <tr>
+                <td>व्याडि</td>
+                <td>प्राचीन विद्वान।</td>
+            </tr>
+            <tr>
+                <td>वररुचि</td>
+                <td>प्राचीन संस्कृत विद्वान।</td>
+            </tr>
+            <tr>
+                <td>पतञ्जलि</td>
+                <td>संस्कृत व्याकरण के प्रसिद्ध आचार्य।</td>
+            </tr>
+            <tr>
+                <td>राजशेखर</td>
+                <td>काव्यमीमांसा के रचयिता।</td>
+            </tr>
+        </table>
+
+        <div class="info">
+            <b>मुख्य बात:</b> पाटलिपुत्र केवल राजनीतिक नगर ही नहीं, बल्कि संस्कृत भाषा, व्याकरण और साहित्य की परंपरा का भी महत्त्वपूर्ण केंद्र था।
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section class="topic" id="topic5">
+        <h2 class="module-title">5. पाटलिपुत्र के प्राचीन नाम</h2>
+
+        <h3 class="yellow">अन्य नाम</h3>
+
+        <p>प्राचीन संस्कृत ग्रंथों और पुराणों में पाटलिपुत्र के अन्य नाम भी मिलते हैं। इनमें पुष्पपुर और कुसुमपुर प्रमुख हैं।</p>
+
+        <table>
+            <tr>
+                <th>नाम</th>
+                <th>परिचय</th>
+            </tr>
+            <tr>
+                <td>पाटलिपुत्र</td>
+                <td>प्राचीन नगर का प्रसिद्ध नाम।</td>
+            </tr>
+            <tr>
+                <td>पुष्पपुर</td>
+                <td>पाटलिपुत्र का एक अन्य नाम।</td>
+            </tr>
+            <tr>
+                <td>कुसुमपुर</td>
+                <td>पाटलिपुत्र का प्राचीन नाम।</td>
+            </tr>
+            <tr>
+                <td>पटना</td>
+                <td>वर्तमान नगर का नाम।</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">पाटलिपुत्र नाम की उत्पत्ति</h3>
+
+        <p>पाठ के अनुसार नगर के आसपास पाटल पुष्पों की अधिकता थी। पाटल पुष्पों से जुड़ी परंपरा के आधार पर पाटलिपुत्र नाम प्रचलित हुआ।</p>
+
+        <div class="note">
+            <b>परीक्षा उपयोगी:</b> पाटलिपुत्र के दो अन्य प्राचीन नाम पुष्पपुर और कुसुमपुर हैं।
+        </div>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section class="topic" id="topic6">
+        <h2 class="module-title">6. गुप्तकाल और कौमुदी महोत्सव</h2>
+
+        <h3 class="yellow">गुप्तकाल में उत्सव</h3>
+
+        <p>गुप्तवंश के शासनकाल में शरद ऋतु के समय कौमुदी महोत्सव नामक बड़ा समारोह बहुत प्रसिद्ध था। इस उत्सव में नगर के लोग आनंदपूर्वक भाग लेते थे।</p>
+
+        <h3 class="yellow">कौमुदी महोत्सव का महत्त्व</h3>
+
+        <ul>
+            <li>यह शरद ऋतु में आयोजित होने वाला समारोह था।</li>
+            <li>गुप्तकाल में यह बहुत लोकप्रिय था।</li>
+            <li>नगर के लोग इसमें आनंदपूर्वक शामिल होते थे।</li>
+            <li>पाठ में इसकी तुलना वर्तमान दुर्गापूजा के समारोह से की गई है।</li>
+        </ul>
+
+        <div class="info">
+            <b>विशेष तथ्य:</b> कौमुदी महोत्सव गुप्तवंश के शासनकाल में अत्यंत प्रचलित था।
+        </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section class="topic" id="topic7">
+        <h2 class="module-title">7. मध्यकाल और आधुनिक पटना</h2>
+
+        <h3 class="yellow">मध्यकाल में पाटलिपुत्र</h3>
+
+        <p>समय के परिवर्तन के साथ मध्यकाल में पाटलिपुत्र की स्थिति कमजोर हुई और नगर में जर्जरता आ गई। इसके संकेत मुद्राराक्षस आदि साहित्यिक ग्रंथों में मिलते हैं।</p>
+
+        <h3 class="yellow">मुगलकाल में विकास</h3>
+
+        <p>मुगलवंश के शासनकाल में इस नगर का फिर से विकास और पुनरुद्धार हुआ।</p>
+
+        <h3 class="yellow">अंग्रेजी शासनकाल</h3>
+
+        <p>अंग्रेजी शासनकाल में पाटलिपुत्र का विकास और अधिक हुआ। मध्यकाल में यह नगर पटना नाम से प्रसिद्ध हो गया।</p>
+
+        <h3 class="yellow">पटने देवी</h3>
+
+        <p>पाठ में नगर की पालिका देवी पटने देवी का उल्लेख है। उनकी पूजा आज भी की जाती है।</p>
+
+        <h3 class="yellow">वर्तमान पटना</h3>
+
+        <p>आज पटना बिहार की राजधानी है। यह एक विशाल और विकसित नगर है। नगर का विस्तार लगातार हो रहा है।</p>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section class="topic" id="topic8">
+        <h2 class="module-title">8. पटना के दर्शनीय स्थल</h2>
+
+        <h3 class="yellow">प्रमुख दर्शनीय स्थान</h3>
+
+        <table>
+            <tr>
+                <th>स्थान</th>
+                <th>विशेषता</th>
+            </tr>
+            <tr>
+                <td>गाँधी सेतु</td>
+                <td>गंगा नदी पर बना प्रसिद्ध पुल।</td>
+            </tr>
+            <tr>
+                <td>गोलघर</td>
+                <td>पटना का प्रसिद्ध ऐतिहासिक भवन।</td>
+            </tr>
+            <tr>
+                <td>तारामंडल</td>
+                <td>खगोलीय जानकारी का केंद्र।</td>
+            </tr>
+            <tr>
+                <td>जैविक उद्यान</td>
+                <td>वनस्पतियों और जीव-जंतुओं का स्थान।</td>
+            </tr>
+            <tr>
+                <td>संग्रहालय</td>
+                <td>ऐतिहासिक वस्तुओं का संग्रह।</td>
+            </tr>
+            <tr>
+                <td>उच्च न्यायालय</td>
+                <td>न्याय व्यवस्था का प्रमुख संस्थान।</td>
+            </tr>
+            <tr>
+                <td>सचिवालय</td>
+                <td>प्रशासनिक कार्यों का केंद्र।</td>
+            </tr>
+            <tr>
+                <td>महावीर मंदिर</td>
+                <td>प्रसिद्ध धार्मिक स्थल।</td>
+            </tr>
+            <tr>
+                <td>गुरुद्वारा</td>
+                <td>दसवें सिख गुरु गोविन्द सिंह का जन्मस्थान।</td>
+            </tr>
+        </table>
+
+        <h3 class="yellow">गुरु गोविन्द सिंह का जन्मस्थान</h3>
+
+        <p>पटना में सिख समुदाय का एक प्रसिद्ध पवित्र स्थल है। यह दसवें गुरु गोविन्द सिंह का जन्मस्थान है। इस गुरुद्वारे में देश के अनेक तीर्थयात्री दर्शन के लिए आते हैं।</p>
+
+        <h3 class="yellow">पाटलिपुत्र का वर्तमान महत्त्व</h3>
+
+        <p>वर्तमान पटना बिहार की राजधानी होने के साथ-साथ ऐतिहासिक, धार्मिक, सांस्कृतिक, राजनीतिक और आर्थिक दृष्टि से भी महत्त्वपूर्ण नगर है।</p>
+    </section>
+
+    <!-- TOPIC 9 -->
+    <section class="topic" id="topic9">
+        <h2 class="module-title">9. प्रमुख शब्दार्थ (शब्दार्थाः)</h2>
+
+        <table>
+            <tr>
+                <th>संस्कृत शब्द</th>
+                <th>हिंदी अर्थ</th>
+            </tr>
+            <tr><td>मही</td><td>पृथ्वी</td></tr>
+            <tr><td>पुरन्दरः</td><td>इन्द्र</td></tr>
+            <tr><td>बहुकृत्वः</td><td>अनेक बार</td></tr>
+            <tr><td>आगतः</td><td>आया</td></tr>
+            <tr><td>उत्कृष्टम्</td><td>श्रेष्ठ / अच्छा</td></tr>
+            <tr><td>सुतराम्</td><td>अत्यधिक / और अधिक</td></tr>
+            <tr><td>प्रावर्तत</td><td>चलती थी / प्रचलित थी</td></tr>
+            <tr><td>नामान्तरम्</td><td>दूसरा नाम</td></tr>
+            <tr><td>आश्रित्य</td><td>आश्रय लेकर</td></tr>
+            <tr><td>अद्यावधि</td><td>आज तक</td></tr>
+            <tr><td>महीतलम्</td><td>पृथ्वी का तल</td></tr>
+            <tr><td>महानगरम्</td><td>बड़ा नगर</td></tr>
+            <tr><td>सरस्वती</td><td>विद्या की देवी</td></tr>
+            <tr><td>वैभवम्</td><td>गौरव / समृद्धि</td></tr>
+            <tr><td>दर्शनीयम्</td><td>देखने योग्य</td></tr>
+            <tr><td>पूजनीयम्</td><td>पूजा करने योग्य</td></tr>
+            <tr><td>समृद्धम्</td><td>धनवान / विकसित</td></tr>
+            <tr><td>तीर्थयात्रिणः</td><td>तीर्थयात्री</td></tr>
+            <tr><td>संस्मरणम्</td><td>स्मरण / याद</td></tr>
+            <tr><td>जीर्णम्</td><td>पुराना / जर्जर</td></tr>
+        </table>
+    </section>
+
+    <!-- TOPIC 10 -->
+    <section class="topic" id="topic10">
+        <h2 class="module-title">10. संधि और समास</h2>
+
+        <h3 class="yellow">संधि-विच्छेद</h3>
+
+        <p>दो वर्णों के मेल से बने शब्द को अलग-अलग करना संधि-विच्छेद कहलाता है।</p>
+
+        <table>
+            <tr>
+                <th>संधियुक्त पद</th>
+                <th>संधि-विच्छेद</th>
+            </tr>
+            <tr><td>गङ्गायास्तीरे</td><td>गङ्गायाः + तीरे</td></tr>
+            <tr><td>समागतः</td><td>सम् + आगतः</td></tr>
+            <tr><td>ग्रामोदयम्</td><td>ग्रामः + अयम्</td></tr>
+            <tr><td>सर्वदाक्रान्तम्</td><td>सर्वदा + आक्रान्तम्</td></tr>
+            <tr><td>नगरस्यास्य</td><td>नगरस्य + अस्य</td></tr>
+            <tr><td>उत्सवाश्च</td><td>उत्सवाः + च</td></tr>
+            <tr><td>नगरेऽस्मिन्</td><td>नगरे + अस्मिन्</td></tr>
+            <tr><td>शब्दोऽपि</td><td>शब्दः + अपि</td></tr>
+            <tr><td>पटनेति</td><td>पटना + इति</td></tr>
+            <tr><td>निर्गतः</td><td>निः + गतः</td></tr>
+            <tr><td>अस्योत्तरस्याम्</td><td>अस्य + उत्तरस्याम्</td></tr>
+            <tr><td>किञ्च</td><td>किम् + च</td></tr>
+            <tr><td>इत्येते</td><td>इति + एते</td></tr>
+        </table>
+
+        <h3 class="yellow">समास और विग्रह</h3>
+
+        <p>दो या दो से अधिक शब्दों को मिलाकर एक संक्षिप्त शब्द बनाना समास कहलाता है।</p>
+
+        <table>
+            <tr>
+                <th>समस्त पद</th>
+                <th>विग्रह</th>
+                <th>समास का भेद</th>
+            </tr>
+            <tr>
+                <td>महानगरम्</td>
+                <td>महत् च तत् नगरम्</td>
+                <td>कर्मधारय</td>
+            </tr>
+            <tr>
+                <td>सरस्वतीकुलगृहम्</td>
+                <td>सरस्वत्याः कुलगृहम्</td>
+                <td>षष्ठी तत्पुरुष</td>
+            </tr>
+            <tr>
+                <td>महीतलतिलकम्</td>
+                <td>महीतलस्य तिलकम्</td>
+                <td>षष्ठी तत्पुरुष</td>
+            </tr>
+            <tr>
+                <td>सचिवालयः</td>
+                <td>सचिवानाम् आलयः</td>
+                <td>षष्ठी तत्पुरुष</td>
+            </tr>
+            <tr>
+                <td>गोलगृहम्</td>
+                <td>गोलं तत् च गृहम्</td>
+                <td>कर्मधारय</td>
+            </tr>
+            <tr>
+                <td>तारामण्डलम्</td>
+                <td>ताराणां मण्डलानि सन्ति यस्मिन् तत्</td>
+                <td>बहुव्रीहि</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- TOPIC 11 -->
+    <section class="topic" id="topic11">
+        <h2 class="module-title">11. प्रकृति-प्रत्यय विभाग</h2>
+
+        <p>धातु या मूल शब्द में प्रत्यय जोड़ने से नया शब्द बनता है। मूल शब्द को प्रकृति और जुड़ने वाले अंश को प्रत्यय कहते हैं।</p>
+
+        <table>
+            <tr>
+                <th>शब्द</th>
+                <th>प्रकृति + प्रत्यय</th>
+            </tr>
+            <tr>
+                <td>समागतः</td>
+                <td>सम् + आ + √गम् + क्त</td>
+            </tr>
+            <tr>
+                <td>स्थितः</td>
+                <td>√स्था + क्त</td>
+            </tr>
+            <tr>
+                <td>उत्कृष्टा</td>
+                <td>उत् + √कृष् + क्त + टाप्</td>
+            </tr>
+            <tr>
+                <td>निर्गतः</td>
+                <td>निर् + √गम् + क्त</td>
+            </tr>
+            <tr>
+                <td>पूजनीयम्</td>
+                <td>√पूज् + अनीयर्</td>
+            </tr>
+            <tr>
+                <td>दर्शनीयम्</td>
+                <td>√दृश् + अनीयर्</td>
+            </tr>
+            <tr>
+                <td>आश्रित्य</td>
+                <td>आ + √श्रि + ल्यप्</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <b>परीक्षा टिप:</b> प्रकृति-प्रत्यय में मूल धातु और उससे बनने वाले शब्द का संबंध समझकर अभ्यास करें।
+        </div>
+    </section>
+
+    <!-- TOPIC 12 -->
+    <section class="topic" id="topic12">
+        <h2 class="module-title">12. अध्याय सारांश</h2>
+
+        <ul>
+            <li>पाटलिपुत्र बिहार की राजधानी पटना का प्राचीन नाम है।</li>
+            <li>प्राचीन समय में गंगा नदी के किनारे पाटलिग्राम स्थित था।</li>
+            <li>भगवान बुद्ध कई बार पाटलिग्राम आए थे।</li>
+            <li>दामोदरगुप्त ने कुट्टनीमत काव्य में पाटलिपुत्र की प्रशंसा की।</li>
+            <li>चन्द्रगुप्त मौर्य के समय नगर की सुरक्षा व्यवस्था अच्छी थी।</li>
+            <li>मेगास्थनीज ने नगर का वर्णन अपने संस्मरणों में किया।</li>
+            <li>अशोक के समय पाटलिपुत्र का वैभव बहुत समृद्ध हुआ।</li>
+            <li>पुष्पपुर और कुसुमपुर इसके अन्य प्राचीन नाम हैं।</li>
+            <li>गुप्तकाल में कौमुदी महोत्सव प्रसिद्ध था।</li>
+            <li>मुगलकाल और अंग्रेजी शासनकाल में नगर का विकास हुआ।</li>
+            <li>वर्तमान पटना बिहार की राजधानी है।</li>
+            <li>गोलघर, तारामंडल, संग्रहालय और महावीर मंदिर इसके प्रसिद्ध स्थल हैं।</li>
+        </ul>
+
+        <div class="note">
+            <b>अध्याय का मुख्य संदेश:</b> पाटलिपुत्र प्राचीन भारत का ऐतिहासिक, धार्मिक, साहित्यिक और राजनीतिक दृष्टि से गौरवशाली नगर रहा है।
+        </div>
+    </section>
+
+    <!-- TOPIC 13 -->
+    <section class="topic" id="topic13">
+        <h2 class="module-title">13. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+        <div class="question">
+            <p><b>प्रश्न 1. पाटलिपुत्र किस राज्य की राजधानी है?</b></p>
+            <p><b>उत्तर:</b> पाटलिपुत्र अर्थात् पटना बिहार राज्य की राजधानी है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 2. पाटलिपुत्र का इतिहास कितने वर्षों का बताया गया है?</b></p>
+            <p><b>उत्तर:</b> पाठ के अनुसार इसका इतिहास लगभग ढाई हजार वर्षों का बताया गया है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 3. पाटलिग्राम किस नदी के किनारे स्थित था?</b></p>
+            <p><b>उत्तर:</b> पाटलिग्राम गंगा नदी के किनारे स्थित था।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 4. पाटलिग्राम के महानगर बनने की भविष्यवाणी किसने की थी?</b></p>
+            <p><b>उत्तर:</b> भगवान बुद्ध ने पाटलिग्राम के महानगर बनने की बात कही थी।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 5. कुट्टनीमत काव्य के रचयिता कौन हैं?</b></p>
+            <p><b>उत्तर:</b> कुट्टनीमत काव्य के रचयिता दामोदरगुप्त हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 6. चन्द्रगुप्त मौर्य के समय पाटलिपुत्र की व्यवस्था कैसी थी?</b></p>
+            <p><b>उत्तर:</b> चन्द्रगुप्त मौर्य के समय पाटलिपुत्र की शोभा और सुरक्षा व्यवस्था अत्यंत उत्कृष्ट थी।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 7. पाटलिपुत्र का वर्णन किस यूनानी राजदूत ने किया था?</b></p>
+            <p><b>उत्तर:</b> यूनानी राजदूत मेगास्थनीज ने पाटलिपुत्र का वर्णन किया था।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 8. अशोक के समय पाटलिपुत्र का वैभव कैसा था?</b></p>
+            <p><b>उत्तर:</b> अशोक के समय पाटलिपुत्र का वैभव बहुत अधिक समृद्ध हुआ था।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 9. काव्यमीमांसा नामक ग्रंथ के लेखक कौन हैं?</b></p>
+            <p><b>उत्तर:</b> काव्यमीमांसा नामक ग्रंथ के लेखक राजशेखर हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 10. पाटलिपुत्र के दो अन्य प्राचीन नाम क्या हैं?</b></p>
+            <p><b>उत्तर:</b> पाटलिपुत्र के दो अन्य नाम पुष्पपुर और कुसुमपुर हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 11. कौमुदी महोत्सव किस काल में प्रसिद्ध था?</b></p>
+            <p><b>उत्तर:</b> कौमुदी महोत्सव गुप्तवंश के शासनकाल में बहुत प्रसिद्ध था।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 12. मध्यकाल में पाटलिपुत्र का पुनरुद्धार किस शासनकाल में हुआ?</b></p>
+            <p><b>उत्तर:</b> मध्यकाल में मुगलवंश के शासनकाल में पाटलिपुत्र का पुनरुद्धार हुआ।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 13. पाटलिपुत्र किस नाम से प्रसिद्ध हुआ?</b></p>
+            <p><b>उत्तर:</b> पाटलिपुत्र मध्यकाल में पटना नाम से प्रसिद्ध हुआ।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 14. पटने देवी कौन हैं?</b></p>
+            <p><b>उत्तर:</b> पटने देवी पटना नगर की पालिका देवी मानी जाती हैं और आज भी पूजी जाती हैं।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 15. गुरु गोविन्द सिंह का जन्मस्थान कहाँ है?</b></p>
+            <p><b>उत्तर:</b> दसवें सिख गुरु गोविन्द सिंह का जन्मस्थान पटना में स्थित प्रसिद्ध गुरुद्वारा है।</p>
+        </div>
+
+        <div class="question">
+            <p><b>प्रश्न 16. पटना के चार दर्शनीय स्थलों के नाम लिखिए।</b></p>
+            <p><b>उत्तर:</b> गोलघर, तारामंडल, संग्रहालय और महावीर मंदिर पटना के चार दर्शनीय स्थल हैं।</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 14 -->
+    <section class="topic" id="topic14">
+        <h2 class="module-title">14. MCQ टेस्ट (बहुविकल्पीय प्रश्न)</h2>
+
+        <p>नीचे दिए गए प्रश्नों को हल करें और अंत में Submit Test पर क्लिक करें।</p>
+
+        <div id="quiz"></div>
+
+        <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+        <div class="result" id="result"></div>
+    </section>
+
+    <div class="navigation">
+        <a href="sanskrit10-chapter-01.html">⬅ Previous Chapter</a>
+        <a href="sanskrit10.html">All Chapters</a>
+        <a href="sanskrit10-chapter-03.html">Next Chapter ➜</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone | Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+    {
+        q: "पाटलिपुत्र किस राज्य की राजधानी है?",
+        options: ["उत्तर प्रदेश", "बिहार", "झारखंड", "पश्चिम बंगाल"],
+        answer: 1
+    },
+    {
+        q: "पाटलिग्राम किस नदी के किनारे स्थित था?",
+        options: ["यमुना", "गंडक", "गंगा", "कोसी"],
+        answer: 2
+    },
+    {
+        q: "पाटलिपुत्र का प्राचीन नाम कौन-सा है?",
+        options: ["कुसुमपुर", "माधवपुर", "इन्द्रपुर", "रामपुर"],
+        answer: 0
+    },
+    {
+        q: "कुट्टनीमत काव्य के रचयिता कौन हैं?",
+        options: ["कालिदास", "दामोदरगुप्त", "भवभूति", "बाणभट्ट"],
+        answer: 1
+    },
+    {
+        q: "चन्द्रगुप्त मौर्य के दरबार में यूनानी राजदूत कौन था?",
+        options: ["फाह्यान", "इत्सिंग", "मेगास्थनीज", "ह्वेनसांग"],
+        answer: 2
+    },
+    {
+        q: "पाटलिपुत्र का वैभव किसके समय अधिक समृद्ध हुआ?",
+        options: ["अशोक", "अकबर", "शेरशाह", "हर्षवर्धन"],
+        answer: 0
+    },
+    {
+        q: "काव्यमीमांसा ग्रंथ के लेखक कौन हैं?",
+        options: ["पाणिनि", "राजशेखर", "पतञ्जलि", "व्याडि"],
+        answer: 1
+    },
+    {
+        q: "कौमुदी महोत्सव किस काल में प्रसिद्ध था?",
+        options: ["मौर्यकाल", "गुप्तकाल", "मुगलकाल", "अंग्रेजी काल"],
+        answer: 1
+    },
+    {
+        q: "पाटलिपुत्र किस नाम से प्रसिद्ध हुआ?",
+        options: ["दिल्ली", "वाराणसी", "पटना", "प्रयाग"],
+        answer: 2
+    },
+    {
+        q: "दसवें सिख गुरु गोविन्द सिंह का जन्मस्थान कहाँ है?",
+        options: ["अमृतसर", "पटना", "दिल्ली", "लखनऊ"],
+        answer: 1
+    }
+];
+
+function loadQuiz() {
+    let quizHTML = "";
+
+    questions.forEach((question, index) => {
+        quizHTML += `
+            <div class="quiz-question" id="question-${index}">
+                <p>${index + 1}. ${question.q}</p>
+                ${question.options.map((option, optionIndex) => `
+                    <label id="label-${index}-${optionIndex}">
+                        <input type="radio" name="q${index}" value="${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `;
+    });
+
+    document.getElementById("quiz").innerHTML = quizHTML;
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.getElementById(
+                `label-${index}-${optionIndex}`
+            );
+
+            label.classList.remove("correct", "wrong");
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+        });
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `label-${index}-${selectedAnswer}`
+                ).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका स्कोर: " + score + " / " + questions.length;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label => {
+        label.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>विश्वशान्तिः | Class 10 Sanskrit | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f4f6fb;
+    color:#263238;
+    line-height:1.7;
+}
+header{
+    background:linear-gradient(120deg,#4527a0,#7b1fa2);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+    border-bottom:5px solid #ffca28;
+}
+header h1{
+    font-size:27px;
+    margin-bottom:5px;
+}
+header p{font-size:14px;}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:none;
+    background:#ffca28;
+    color:#222;
+    font-size:22px;
+    padding:7px 13px;
+    border-radius:7px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100%;
+    background:#172554;
+    color:white;
+    z-index:1000;
+    overflow-y:auto;
+    padding:65px 15px 25px;
+    transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{
+    color:#ffca28;
+    margin:0 0 15px;
+    border-bottom:1px solid #64748b;
+    padding-bottom:10px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 10px;
+    margin:5px 0;
+    border-radius:6px;
+    background:#263b70;
+    font-size:14px;
+}
+.sidebar a:hover{background:#7c3aed;}
+.container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:0 14px;
+}
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#673ab7);
+    color:white;
+    padding:14px;
+    text-align:center;
+    border:3px solid #ffca28;
+    border-radius:10px;
+    margin:20px 0;
+    font-size:21px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:17px 0;
+    border-radius:10px;
+    box-shadow:0 2px 9px #00000012;
+    border-left:5px solid #673ab7;
+}
+.yellow{
+    background:#ffca28;
+    color:#222;
+    padding:9px 12px;
+    border-radius:6px;
+    margin:12px 0;
+    font-size:18px;
+}
+.green{
+    background:#dcedc8;
+    color:#245b20;
+    padding:8px 11px;
+    border-left:4px solid #43a047;
+    border-radius:5px;
+    margin:12px 0 7px;
+    font-size:16px;
+}
+.note{
+    background:#fff8e1;
+    border-left:4px solid #ffb300;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.info{
+    background:#e3f2fd;
+    border-left:4px solid #1976d2;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.important{
+    background:#f3e5f5;
+    border-left:4px solid #8e24aa;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.topic p{margin:8px 0;}
+.topic ul,.topic ol{padding-left:25px;margin:8px 0;}
+.topic li{margin:5px 0;}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #bbb;
+    padding:9px;
+    text-align:left;
+}
+th{background:#e8eaf6;}
+.question{
+    background:#f5f5f5;
+    padding:12px;
+    margin:10px 0;
+    border-radius:7px;
+    border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;
+    padding:14px;
+    margin:13px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+.quiz-question label{
+    display:block;
+    padding:7px;
+    margin:5px 0;
+    border-radius:5px;
+    cursor:pointer;
+}
+.quiz-question input{margin-right:7px;}
+.correct{
+    background:#c8e6c9!important;
+    color:#1b5e20;
+}
+.wrong{
+    background:#ffcdd2!important;
+    color:#b71c1c;
+}
+.submit-btn,.reset-btn,.nav-btn{
+    border:none;
+    padding:11px 18px;
+    border-radius:7px;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    margin:6px 4px;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.result{
+    font-weight:bold;
+    font-size:18px;
+    margin:12px 0;
+}
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+.nav-btn{
+    background:#3949ab;
+    text-decoration:none;
+    display:inline-block;
+}
+.nav-btn:hover{background:#283593;}
+footer{
+    text-align:center;
+    background:#172554;
+    color:white;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .module-title{font-size:18px;}
+    .topic{padding:13px;}
+    th,td{padding:6px;font-size:13px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>📚 Chapter Topics</h3>
+    <a href="#topic1" onclick="toggleMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="toggleMenu()">2. विश्व में अशान्ति</a>
+    <a href="#topic3" onclick="toggleMenu()">3. अशान्ति के कारण</a>
+    <a href="#topic4" onclick="toggleMenu()">4. विश्वशान्ति के उपाय</a>
+    <a href="#topic5" onclick="toggleMenu()">5. परोपकार और मैत्रीभाव</a>
+    <a href="#topic6" onclick="toggleMenu()">6. वसुधैव कुटुम्बकम्</a>
+    <a href="#topic7" onclick="toggleMenu()">7. पाठ का सारांश</a>
+    <a href="#topic8" onclick="toggleMenu()">8. शब्दार्थ</a>
+    <a href="#topic9" onclick="toggleMenu()">9. व्याकरण</a>
+    <a href="#topic10" onclick="toggleMenu()">10. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic11" onclick="toggleMenu()">11. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>🌍 विश्वशान्तिः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 13 : विश्वशान्तिः
+</div>
+
+<section class="topic" id="topic1">
+    <h2 class="yellow">1. पाठ परिचय</h2>
+
+    <p><b>विश्वशान्तिः</b> का अर्थ है – पूरे संसार में शान्ति स्थापित होना। इस पाठ में लेखक ने संसार में फैली अशान्ति के कारणों तथा उसे दूर करने के उपायों का वर्णन किया है।</p>
+
+    <div class="info">
+        <b>पाठ का मुख्य संदेश:</b>
+        संसार में शान्ति स्थापित करने के लिए प्रेम, करुणा, सहनशीलता, आपसी सहयोग और परोपकार की भावना आवश्यक है।
+    </div>
+
+    <h3 class="green">इस पाठ से हमें क्या सीख मिलती है?</h3>
+    <ul>
+        <li>सभी देशों और मनुष्यों के साथ मैत्रीपूर्ण व्यवहार करना चाहिए।</li>
+        <li>दूसरों की उन्नति देखकर ईर्ष्या नहीं करनी चाहिए।</li>
+        <li>स्वार्थ और द्वेष को छोड़कर परोपकार करना चाहिए।</li>
+        <li>विश्व को एक परिवार मानकर रहना चाहिए।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic2">
+    <h2 class="yellow">2. विश्व में अशान्ति</h2>
+
+    <p>वर्तमान संसार के अनेक देशों में किसी-न-किसी रूप में अशान्ति दिखाई देती है। कहीं देशों के अंदर आपसी विवाद होते हैं, तो कहीं अलग-अलग देशों के बीच तनाव बना रहता है।</p>
+
+    <h3 class="green">अशान्ति का प्रभाव</h3>
+    <ol>
+        <li>लोगों के बीच भय और अविश्वास बढ़ता है।</li>
+        <li>देशों के विकास में बाधा आती है।</li>
+        <li>शिक्षा, व्यापार और सामाजिक जीवन प्रभावित होते हैं।</li>
+        <li>मानवता और आपसी सहयोग कमजोर पड़ते हैं।</li>
+    </ol>
+
+    <div class="note">
+        <b>याद रखें:</b> शान्ति केवल युद्ध का न होना नहीं है, बल्कि समाज में न्याय, सुरक्षा, सहयोग और आपसी सम्मान का होना भी है।
+    </div>
+</section>
+
+<section class="topic" id="topic3">
+    <h2 class="yellow">3. अशान्ति के कारण</h2>
+
+    <p>पाठ के अनुसार अशान्ति के प्रमुख कारण द्वेष और असहिष्णुता हैं। इनके साथ स्वार्थ, ईर्ष्या और अविश्वास भी विवाद को बढ़ाते हैं।</p>
+
+    <h3 class="green">अशान्ति के प्रमुख कारण</h3>
+    <ol>
+        <li><b>द्वेष:</b> दूसरों के प्रति घृणा या शत्रुता रखना।</li>
+        <li><b>असहिष्णुता:</b> दूसरों के विचारों और मान्यताओं को स्वीकार न करना।</li>
+        <li><b>स्वार्थ:</b> केवल अपने लाभ के बारे में सोचना।</li>
+        <li><b>ईर्ष्या:</b> दूसरों की उन्नति देखकर जलन महसूस करना।</li>
+        <li><b>अविश्वास:</b> एक-दूसरे पर भरोसा न करना।</li>
+    </ol>
+
+    <div class="important">
+        <b>महत्वपूर्ण बात:</b> जब व्यक्ति केवल अपने हित को महत्व देता है और दूसरों के अधिकारों का सम्मान नहीं करता, तब समाज में विवाद उत्पन्न हो सकते हैं।
+    </div>
+</section>
+
+<section class="topic" id="topic4">
+    <h2 class="yellow">4. विश्वशान्ति के उपाय</h2>
+
+    <p>विश्व में शान्ति स्थापित करने के लिए सभी देशों और लोगों को मिलकर प्रयास करना चाहिए। केवल भाषण देने से शान्ति नहीं आती, बल्कि अच्छे विचारों को व्यवहार में लाना भी आवश्यक है।</p>
+
+    <h3 class="green">शान्ति स्थापित करने के उपाय</h3>
+    <ol>
+        <li>सभी देशों के बीच आपसी सहयोग बढ़ाना चाहिए।</li>
+        <li>विवादों का समाधान बातचीत से करना चाहिए।</li>
+        <li>एक-दूसरे के धर्म, भाषा और संस्कृति का सम्मान करना चाहिए।</li>
+        <li>द्वेष और ईर्ष्या की भावना को त्यागना चाहिए।</li>
+        <li>शिक्षा और नैतिक मूल्यों का प्रचार करना चाहिए।</li>
+        <li>मानवता और परोपकार को बढ़ावा देना चाहिए।</li>
+    </ol>
+
+    <div class="info">
+        <b>पाठ का विचार:</b> अशान्ति के कारणों को समझकर ही उनका सही समाधान खोजा जा सकता है।
+    </div>
+</section>
+
+<section class="topic" id="topic5">
+    <h2 class="yellow">5. परोपकार और मैत्रीभाव</h2>
+
+    <p>परोपकार का अर्थ है दूसरों की भलाई करना। जब मनुष्य अपने स्वार्थ को छोड़कर दूसरों की सहायता करता है, तब समाज में प्रेम और विश्वास बढ़ता है।</p>
+
+    <h3 class="green">परोपकार का महत्व</h3>
+    <ul>
+        <li>लोगों के बीच प्रेम और सहयोग बढ़ता है।</li>
+        <li>आपसी शत्रुता कम होती है।</li>
+        <li>समाज में एकता और सद्भाव बना रहता है।</li>
+        <li>कठिन समय में लोग एक-दूसरे की सहायता करते हैं।</li>
+    </ul>
+
+    <p>पाठ में भगवान बुद्ध के विचार का उल्लेख है कि वैर को वैर से समाप्त नहीं किया जा सकता। करुणा और मैत्रीभाव से ही वैर को शान्त किया जा सकता है।</p>
+
+    <div class="note">
+        <b>सीख:</b> दूसरों के प्रति दया, प्रेम और सहयोग का व्यवहार करना विश्वशान्ति की दिशा में महत्वपूर्ण कदम है।
+    </div>
+</section>
+
+<section class="topic" id="topic6">
+    <h2 class="yellow">6. वसुधैव कुटुम्बकम्</h2>
+
+    <p>भारतीय संस्कृति में पूरे संसार को एक परिवार मानने की भावना को <b>वसुधैव कुटुम्बकम्</b> कहा गया है। इसका अर्थ है – पूरी पृथ्वी एक परिवार है।</p>
+
+    <div class="important">
+        <h3 class="green">प्रसिद्ध संस्कृत श्लोक</h3>
+        <p style="text-align:center;font-size:19px;">
+            अयं निजः परो वेति गणना लघुचेतसाम्।<br>
+            उदारचरितानां तु वसुधैव कुटुम्बकम्॥
+        </p>
+    </div>
+
+    <h3 class="green">श्लोक का सरल अर्थ</h3>
+    <p>यह अपना है और यह पराया है – ऐसा विचार छोटे मन वाले लोग करते हैं। उदार हृदय वाले लोगों के लिए पूरी पृथ्वी ही एक परिवार होती है।</p>
+
+    <h3 class="green">इस श्लोक से शिक्षा</h3>
+    <ul>
+        <li>सभी मनुष्यों को समान भाव से देखना चाहिए।</li>
+        <li>जाति, भाषा, क्षेत्र और देश के आधार पर भेदभाव नहीं करना चाहिए।</li>
+        <li>सभी के कल्याण की भावना रखनी चाहिए।</li>
+    </ul>
+</section>
+
+<section class="topic" id="topic7">
+    <h2 class="yellow">7. पाठ का सारांश</h2>
+
+    <p>इस पाठ में संसार में फैली अशान्ति और उसके कारणों का वर्णन किया गया है। द्वेष, असहिष्णुता, स्वार्थ, ईर्ष्या और अविश्वास अशान्ति को बढ़ाते हैं। इन समस्याओं को दूर करने के लिए प्रेम, करुणा, सहनशीलता, मैत्री और परोपकार आवश्यक हैं।</p>
+
+    <p>पाठ में बताया गया है कि केवल उपदेश देना पर्याप्त नहीं है, बल्कि अच्छे विचारों को अपने जीवन में अपनाना चाहिए। भारतीय संस्कृति का संदेश <b>“वसुधैव कुटुम्बकम्”</b> विश्वशान्ति का महत्वपूर्ण आधार है।</p>
+
+    <div class="info">
+        <b>एक वाक्य में सार:</b> प्रेम, सहयोग, सहनशीलता और परोपकार से ही विश्व में स्थायी शान्ति स्थापित हो सकती है।
+    </div>
+</section>
+
+<section class="topic" id="topic8">
+    <h2 class="yellow">8. महत्वपूर्ण शब्दार्थ</h2>
+
+    <table>
+        <tr>
+            <th>संस्कृत शब्द</th>
+            <th>हिंदी अर्थ</th>
+        </tr>
+        <tr><td>अशान्तिः</td><td>अशान्ति</td></tr>
+        <tr><td>शान्तिः</td><td>शान्ति</td></tr>
+        <tr><td>द्वेषः</td><td>घृणा / शत्रुता</td></tr>
+        <tr><td>असहिष्णुता</td><td>सहन न करने का भाव</td></tr>
+        <tr><td>स्वार्थः</td><td>अपना हित</td></tr>
+        <tr><td>ईर्ष्या</td><td>जलन</td></tr>
+        <tr><td>वैरम्</td><td>शत्रुता</td></tr>
+        <tr><td>करुणा</td><td>दया</td></tr>
+        <tr><td>मैत्री</td><td>मित्रता</td></tr>
+        <tr><td>परोपकारः</td><td>दूसरों की भलाई</td></tr>
+        <tr><td>उदारचरितानाम्</td><td>उदार स्वभाव वाले लोगों का</td></tr>
+        <tr><td>वसुधा</td><td>पृथ्वी</td></tr>
+        <tr><td>कुटुम्बकम्</td><td>परिवार</td></tr>
+        <tr><td>निवारणम्</td><td>दूर करना</td></tr>
+        <tr><td>उत्कर्षः</td><td>उन्नति</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic9">
+    <h2 class="yellow">9. व्याकरण</h2>
+
+    <h3 class="green">संधि-विच्छेद</h3>
+    <table>
+        <tr><th>शब्द</th><th>संधि-विच्छेद</th></tr>
+        <tr><td>वसुधैव</td><td>वसुधा + एव</td></tr>
+        <tr><td>भवतीति</td><td>भवति + इति</td></tr>
+        <tr><td>वेति</td><td>वा + इति</td></tr>
+        <tr><td>अद्यापि</td><td>अद्य + अपि</td></tr>
+        <tr><td>परोपकारः</td><td>पर + उपकारः</td></tr>
+    </table>
+
+    <h3 class="green">समास</h3>
+    <table>
+        <tr><th>समस्त पद</th><th>समास का प्रकार</th></tr>
+        <tr><td>अशान्तिः</td><td>नञ् तत्पुरुष</td></tr>
+        <tr><td>महापुरुषः</td><td>कर्मधारय</td></tr>
+        <tr><td>विश्वशान्तिः</td><td>षष्ठी तत्पुरुष</td></tr>
+        <tr><td>परोपकारः</td><td>षष्ठी तत्पुरुष</td></tr>
+        <tr><td>शीतयुद्धम्</td><td>कर्मधारय</td></tr>
+    </table>
+
+    <h3 class="green">विलोम शब्द</h3>
+    <table>
+        <tr><th>शब्द</th><th>विलोम</th></tr>
+        <tr><td>शान्तिः</td><td>अशान्तिः</td></tr>
+        <tr><td>स्वार्थः</td><td>परमार्थः</td></tr>
+        <tr><td>द्वेषः</td><td>मैत्री</td></tr>
+        <tr><td>उत्कर्षः</td><td>अपकर्षः</td></tr>
+        <tr><td>उदारः</td><td>अनुदारः</td></tr>
+    </table>
+</section>
+
+<section class="topic" id="topic10">
+    <h2 class="yellow">10. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+    <div class="question">
+        <b>प्रश्न 1. विश्वशान्तिः का क्या अर्थ है?</b>
+        <p><b>उत्तर:</b> विश्वशान्तिः का अर्थ है पूरे संसार में शान्ति, प्रेम और सद्भाव की स्थापना होना।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 2. अशान्ति के दो प्रमुख कारण क्या हैं?</b>
+        <p><b>उत्तर:</b> द्वेष और असहिष्णुता अशान्ति के दो प्रमुख कारण हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 3. स्वार्थ से क्या हानि होती है?</b>
+        <p><b>उत्तर:</b> स्वार्थ के कारण व्यक्ति दूसरों के हितों की उपेक्षा करता है। इससे वैर, विवाद और अशान्ति बढ़ती है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 4. विश्वशान्ति के लिए किन गुणों की आवश्यकता है?</b>
+        <p><b>उत्तर:</b> विश्वशान्ति के लिए प्रेम, करुणा, सहनशीलता, मैत्री, सहयोग और परोपकार की आवश्यकता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 5. परोपकार का क्या अर्थ है?</b>
+        <p><b>उत्तर:</b> दूसरों की भलाई करना और आवश्यकता पड़ने पर उनकी सहायता करना परोपकार कहलाता है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 6. वैर की शान्ति किस प्रकार होती है?</b>
+        <p><b>उत्तर:</b> वैर की शान्ति वैर से नहीं, बल्कि करुणा, प्रेम और मैत्रीभाव से होती है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 7. 'वसुधैव कुटुम्बकम्' का क्या अर्थ है?</b>
+        <p><b>उत्तर:</b> इसका अर्थ है कि पूरी पृथ्वी एक परिवार है। सभी मनुष्यों के साथ परिवार जैसा व्यवहार करना चाहिए।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 8. केवल उपदेश देना पर्याप्त क्यों नहीं है?</b>
+        <p><b>उत्तर:</b> क्योंकि अच्छे विचारों का वास्तविक लाभ तभी मिलता है जब उन्हें अपने व्यवहार और जीवन में अपनाया जाए।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 9. उदार हृदय वाले व्यक्ति संसार को किस रूप में देखते हैं?</b>
+        <p><b>उत्तर:</b> उदार हृदय वाले व्यक्ति पूरे संसार को एक परिवार के रूप में देखते हैं।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 10. इस पाठ से हमें क्या शिक्षा मिलती है?</b>
+        <p><b>उत्तर:</b> इस पाठ से हमें द्वेष और स्वार्थ छोड़कर प्रेम, सहयोग, करुणा और परोपकार अपनाने की शिक्षा मिलती है।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 11. अशान्ति को दूर करने के लिए क्या करना चाहिए?</b>
+        <p><b>उत्तर:</b> लोगों और देशों के बीच बातचीत, सहयोग, सहनशीलता तथा आपसी सम्मान को बढ़ावा देना चाहिए।</p>
+    </div>
+
+    <div class="question">
+        <b>प्रश्न 12. विश्वशान्ति में शिक्षा की क्या भूमिका है?</b>
+        <p><b>उत्तर:</b> शिक्षा मनुष्य में विवेक, सहनशीलता, नैतिकता और दूसरों के प्रति सम्मान की भावना विकसित करती है।</p>
+    </div>
+</section>
+
+<section class="topic" id="topic11">
+    <h2 class="yellow">11. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+    <p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit Test पर क्लिक करें।</p>
+
+    <div id="quiz"></div>
+
+    <button class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+    <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+    <div class="result" id="result"></div>
+</section>
+
+<div class="navigation">
+    <a class="nav-btn" href="sanskrit10-chapter-12.html">⬅ Previous Chapter</a>
+    <a class="nav-btn" href="sanskrit10.html">📚 All Chapters</a>
+    <a class="nav-btn" href="sanskrit10-chapter-14.html">Next Chapter ➡</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+    <p>Class 10 Sanskrit – Chapter 13</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+const questions = [
+{
+ q:"विश्वशान्तिः का अर्थ क्या है?",
+ options:["विश्व में अशान्ति","विश्व में शान्ति","केवल देश की उन्नति","व्यक्तिगत लाभ"],
+ ans:1
+},
+{
+ q:"पाठ के अनुसार अशान्ति के दो प्रमुख कारण कौन-से हैं?",
+ options:["प्रेम और दया","द्वेष और असहिष्णुता","शिक्षा और ज्ञान","सहयोग और मैत्री"],
+ ans:1
+},
+{
+ q:"परोपकार का अर्थ क्या है?",
+ options:["अपना लाभ","दूसरों की भलाई","दूसरों से ईर्ष्या","विवाद करना"],
+ ans:1
+},
+{
+ q:"'वसुधैव कुटुम्बकम्' का अर्थ क्या है?",
+ options:["केवल अपना परिवार","पूरा संसार एक परिवार","केवल अपना देश","केवल अपना गाँव"],
+ ans:1
+},
+{
+ q:"वैर की शान्ति किससे होती है?",
+ options:["क्रोध से","द्वेष से","करुणा और मैत्री से","ईर्ष्या से"],
+ ans:2
+},
+{
+ q:"स्वार्थ का विपरीत भाव कौन-सा है?",
+ options:["परमार्थ","द्वेष","अशान्ति","अविश्वास"],
+ ans:0
+},
+{
+ q:"'वसुधा' शब्द का अर्थ क्या है?",
+ options:["आकाश","पृथ्वी","जल","अग्नि"],
+ ans:1
+},
+{
+ q:"उदारचरितानाम् का संबंध किससे है?",
+ options:["उदार स्वभाव वाले लोगों से","क्रोधी लोगों से","स्वार्थी लोगों से","आलसी लोगों से"],
+ ans:0
+},
+{
+ q:"विश्वशान्ति के लिए क्या आवश्यक है?",
+ options:["ईर्ष्या","असहिष्णुता","आपसी सहयोग","अविश्वास"],
+ ans:2
+},
+{
+ q:"इस पाठ का मुख्य संदेश क्या है?",
+ options:["केवल अपना हित","दूसरों से विवाद","प्रेम, सहयोग और परोपकार","दूसरों की उन्नति से ईर्ष्या"],
+ ans:2
+}
+];
+
+function loadQuiz(){
+    const quiz=document.getElementById("quiz");
+    quiz.innerHTML="";
+
+    questions.forEach((q,i)=>{
+        let html=`<div class="quiz-question" id="question${i}">
+            <b>प्रश्न ${i+1}. ${q.q}</b>`;
+
+        q.options.forEach((option,j)=>{
+            html+=`<label id="label${i}_${j}">
+                <input type="radio" name="q${i}" value="${j}">
+                ${String.fromCharCode(65+j)}. ${option}
+            </label>`;
+        });
+
+        html+="</div>";
+        quiz.innerHTML+=html;
+    });
+}
+
+function checkQuiz(){
+    let score=0;
+
+    questions.forEach((q,i)=>{
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+
+        q.options.forEach((option,j)=>{
+            const label=document.getElementById(`label${i}_${j}`);
+            label.classList.remove("correct","wrong");
+
+            if(j===q.ans){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            const answer=Number(selected.value);
+
+            if(answer===q.ans){
+                score++;
+            }else{
+                document.getElementById(`label${i}_${answer}`).classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML=
+        `आपका स्कोर: ${score} / ${questions.length}<br>`+
+        (score>=8?"बहुत अच्छा! आपकी तैयारी शानदार है।":
+        score>=5?"अच्छा प्रयास! एक बार फिर अभ्यास करें।":
+        "अध्याय को दोबारा पढ़ें और फिर टेस्ट दें।");
+}
+
+function resetQuiz(){
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.checked=false;
+    });
+
+    document.querySelectorAll(".quiz-question label").forEach(label=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML="";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

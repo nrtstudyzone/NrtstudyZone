@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>संस्कृतसाहित्ये लेखिकाः | Class 10 Sanskrit | NRT Study Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f7fb;
+    color:#263238;
+    line-height:1.8;
+}
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{
+    font-size:28px;
+}
+header p{
+    margin-top:5px;
+    font-size:15px;
+}
+.menu-btn{
+    position:fixed;
+    top:12px;
+    left:12px;
+    z-index:1001;
+    border:none;
+    background:#ffca28;
+    color:#222;
+    padding:10px 14px;
+    border-radius:6px;
+    font-size:20px;
+    cursor:pointer;
+}
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    overflow-y:auto;
+    background:#172554;
+    color:white;
+    padding:65px 15px 20px;
+    z-index:1000;
+    transition:0.3s;
+}
+.sidebar.active{
+    left:0;
+}
+.sidebar h3{
+    text-align:center;
+    color:#ffca28;
+    margin-bottom:15px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:9px 10px;
+    margin:5px 0;
+    background:#263b70;
+    border-radius:5px;
+    font-size:14px;
+}
+.sidebar a:hover{
+    background:#ffca28;
+    color:#222;
+}
+.container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:15px;
+}
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;
+    padding:13px;
+    border-left:6px solid #ffca28;
+    border-radius:6px;
+    margin:25px 0 15px;
+    font-size:21px;
+}
+.topic{
+    background:white;
+    padding:18px;
+    margin:18px 0;
+    border-radius:9px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.yellow{
+    background:#ffecb3;
+    color:#6d4c00;
+    padding:9px 12px;
+    border-left:5px solid #ff9800;
+    border-radius:5px;
+    margin:15px 0 10px;
+    font-size:18px;
+}
+.green{
+    background:#c8e6c9;
+    color:#1b5e20;
+    padding:8px 12px;
+    border-left:5px solid #2e7d32;
+    border-radius:5px;
+    margin:13px 0 8px;
+    font-size:17px;
+}
+.note{
+    background:#fff8e1;
+    border-left:5px solid #ffb300;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.info{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+.important{
+    background:#fce4ec;
+    border-left:5px solid #c2185b;
+    padding:12px;
+    margin:12px 0;
+    border-radius:5px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+}
+th,td{
+    border:1px solid #bbb;
+    padding:9px;
+    text-align:left;
+}
+th{
+    background:#e8eaf6;
+}
+.question{
+    background:#f5f5f5;
+    padding:12px;
+    margin:12px 0;
+    border-radius:6px;
+    border-left:4px solid #5e35b1;
+}
+.question p{
+    margin:5px 0;
+}
+.quiz-question{
+    background:#fafafa;
+    border:1px solid #ddd;
+    padding:13px;
+    margin:13px 0;
+    border-radius:7px;
+}
+.quiz-question label{
+    display:block;
+    padding:6px;
+    margin:4px 0;
+    border-radius:4px;
+    cursor:pointer;
+}
+.quiz-question input{
+    margin-right:7px;
+}
+.correct{
+    background:#c8e6c9 !important;
+    color:#1b5e20;
+}
+.wrong{
+    background:#ffcdd2 !important;
+    color:#b71c1c;
+}
+.submit-btn,.reset-btn,.nav-btn{
+    border:none;
+    padding:11px 18px;
+    margin:8px 5px 8px 0;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    text-decoration:none;
+    display:inline-block;
+}
+.submit-btn{
+    background:#2e7d32;
+    color:white;
+}
+.reset-btn{
+    background:#c62828;
+    color:white;
+}
+.nav-btn{
+    background:#1565c0;
+    color:white;
+}
+.result{
+    font-size:18px;
+    font-weight:bold;
+    margin:15px 0;
+}
+footer{
+    text-align:center;
+    background:#172554;
+    color:white;
+    padding:18px;
+    margin-top:30px;
+}
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    .module-title{font-size:19px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. वैदिक काल की ऋषिकाएँ</a>
+    <a href="#topic3" onclick="closeMenu()">3. मैत्रेयी, गार्गी एवं सुलभा</a>
+    <a href="#topic4" onclick="closeMenu()">4. विजयाङ्का एवं अन्य लेखिकाएँ</a>
+    <a href="#topic5" onclick="closeMenu()">5. गंगादेवी एवं तिरुमलाम्बा</a>
+    <a href="#topic6" onclick="closeMenu()">6. आधुनिक संस्कृत लेखिकाएँ</a>
+    <a href="#topic7" onclick="closeMenu()">7. प्रमुख रचनाएँ</a>
+    <a href="#topic8" onclick="closeMenu()">8. शब्दार्थ</a>
+    <a href="#topic9" onclick="closeMenu()">9. संधि-विच्छेद</a>
+    <a href="#topic10" onclick="closeMenu()">10. समास</a>
+    <a href="#topic11" onclick="closeMenu()">11. अध्याय सारांश</a>
+    <a href="#topic12" onclick="closeMenu()">12. महत्वपूर्ण प्रश्न-उत्तर</a>
+    <a href="#topic13" onclick="closeMenu()">13. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>संस्कृतसाहित्ये लेखिकाः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् भाग–2</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">पाठ 4 : संस्कृतसाहित्ये लेखिकाः</div>
+
+<div class="info">
+    <b>पाठ का मुख्य विचार:</b> संस्कृत साहित्य के विकास में पुरुषों के साथ-साथ महिलाओं का भी महत्वपूर्ण योगदान रहा है। वैदिक काल से आधुनिक युग तक अनेक विदुषियों और लेखिकाओं ने संस्कृत साहित्य को समृद्ध बनाया है।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय</h2>
+
+<p>
+‘संस्कृतसाहित्ये लेखिकाः’ बिहार बोर्ड कक्षा 10 की संस्कृत पुस्तक ‘पीयूषम् भाग–2’ का चतुर्थ पाठ है।
+इस पाठ में संस्कृत साहित्य के विकास में महिलाओं के योगदान का वर्णन किया गया है।
+</p>
+
+<p>
+समाज का विकास पुरुषों और महिलाओं दोनों के सहयोग से होता है।
+इसी प्रकार साहित्य के निर्माण और संरक्षण में भी दोनों का समान महत्व है।
+प्राचीन काल से ही महिलाओं ने वेदों, दर्शन, काव्य और साहित्य के क्षेत्र में अपनी प्रतिभा दिखाई है।
+</p>
+
+<h3 class="green">पाठ से जुड़ी महत्वपूर्ण जानकारी</h3>
+<ul>
+    <li>पाठ का नाम – संस्कृतसाहित्ये लेखिकाः</li>
+    <li>पुस्तक – पीयूषम् भाग–2</li>
+    <li>पाठ संख्या – चतुर्थः पाठः</li>
+    <li>मुख्य विषय – संस्कृत साहित्य में महिलाओं का योगदान</li>
+</ul>
+
+<div class="note">
+    <b>याद रखें:</b> इस पाठ में वैदिक काल, लौकिक संस्कृत साहित्य, विजयनगर राज्य और आधुनिक काल की संस्कृत लेखिकाओं का परिचय दिया गया है।
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. वैदिक काल की ऋषिकाएँ</h2>
+
+<p>
+वैदिक काल में केवल पुरुष ऋषि ही मंत्रों के ज्ञाता नहीं थे,
+बल्कि अनेक महिलाएँ भी मंत्रों की ज्ञाता थीं। इन्हें ऋषिका कहा जाता है।
+उन्होंने वैदिक मंत्रों के दर्शन और ज्ञान के क्षेत्र में महत्वपूर्ण योगदान दिया।
+</p>
+
+<h3 class="green">वेदों में ऋषिकाओं की संख्या</h3>
+
+<table>
+<tr>
+    <th>वेद</th>
+    <th>ऋषिकाओं की संख्या</th>
+</tr>
+<tr>
+    <td>ऋग्वेद</td>
+    <td>24 ऋषिकाएँ</td>
+</tr>
+<tr>
+    <td>अथर्ववेद</td>
+    <td>5 ऋषिकाएँ</td>
+</tr>
+</table>
+
+<h3 class="green">प्रमुख ऋषिकाओं के नाम</h3>
+<ol>
+    <li>यमी</li>
+    <li>अपाला</li>
+    <li>उर्वशी</li>
+    <li>इन्द्राणी</li>
+    <li>वागाम्भृणी</li>
+</ol>
+
+<div class="important">
+    <b>परीक्षा के लिए महत्वपूर्ण:</b> ऋग्वेद में 24 तथा अथर्ववेद में 5 ऋषिकाओं का उल्लेख मिलता है।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. मैत्रेयी, गार्गी एवं सुलभा</h2>
+
+<h3 class="green">मैत्रेयी</h3>
+<p>
+मैत्रेयी याज्ञवल्क्य की पत्नी थीं। बृहदारण्यक उपनिषद् में उनका वर्णन मिलता है।
+वे महान दार्शनिक प्रतिभा वाली विदुषी थीं। उन्होंने आत्मतत्त्व के ज्ञान में विशेष रुचि दिखाई।
+</p>
+
+<h3 class="green">गार्गी वाचक्नवी</h3>
+<p>
+गार्गी वाचक्नवी अत्यंत विदुषी और शास्त्रार्थ में कुशल थीं।
+वे राजा जनक की सभा में विद्वानों के साथ शास्त्रार्थ करती थीं।
+उनकी विद्वता संस्कृत साहित्य और दर्शन के इतिहास में प्रसिद्ध है।
+</p>
+
+<h3 class="green">सुलभा</h3>
+<p>
+महाभारत में सुलभा नामक विदुषी का वर्णन मिलता है।
+वे जीवनभर वेदान्त के अध्ययन और चिंतन में लगी रहती थीं।
+</p>
+
+<table>
+<tr>
+    <th>विदुषी</th>
+    <th>प्रमुख परिचय</th>
+</tr>
+<tr>
+    <td>मैत्रेयी</td>
+    <td>याज्ञवल्क्य की पत्नी, दार्शनिक प्रतिभा</td>
+</tr>
+<tr>
+    <td>गार्गी वाचक्नवी</td>
+    <td>राजा जनक की सभा में शास्त्रार्थ कुशल</td>
+</tr>
+<tr>
+    <td>सुलभा</td>
+    <td>वेदान्त के अध्ययन में रुचि रखने वाली विदुषी</td>
+</tr>
+</table>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. विजयाङ्का एवं अन्य लेखिकाएँ</h2>
+
+<p>
+लौकिक संस्कृत साहित्य में भी अनेक महिलाओं ने काव्य रचना की।
+पाठ के अनुसार लगभग 40 कवयित्रियों के करीब 150 पद्य विभिन्न स्थानों पर मिलते हैं।
+इनमें विजयाङ्का को विशेष स्थान प्राप्त है।
+</p>
+
+<h3 class="green">विजयाङ्का</h3>
+<p>
+विजयाङ्का प्रसिद्ध संस्कृत कवयित्री थीं। उनके समय का अनुमान आठवीं शताब्दी के आसपास लगाया जाता है।
+पाठ में उनके श्याम वर्ण का उल्लेख एक प्रसिद्ध पद्य के माध्यम से किया गया है।
+</p>
+
+<div class="note">
+    <b>प्रसिद्ध पद्य:</b>
+    <p>
+    नीलोत्पलदलश्यामां विजयाङ्कामजानता।<br>
+    वृथैव दण्डिना प्रोक्ता सर्वशुक्ला सरस्वती॥
+    </p>
+    <b>सरल भावार्थ:</b> इस पद्य में कवि दण्डी द्वारा विजयाङ्का के श्याम वर्ण का उल्लेख किया गया है। कवि कहता है कि विजयाङ्का को न जानने के कारण सरस्वती को सर्वथा श्वेत कहना उचित नहीं है।
+</div>
+
+<h3 class="green">अन्य प्रसिद्ध संस्कृत लेखिकाएँ</h3>
+<ul>
+    <li>शीला भट्टारिका</li>
+    <li>देवकुमारिका</li>
+    <li>रामभद्राम्बा</li>
+</ul>
+
+<p>
+ये दक्षिण भारत की प्रसिद्ध संस्कृत लेखिकाओं में गिनी जाती हैं।
+</p>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. गंगादेवी एवं तिरुमलाम्बा</h2>
+
+<h3 class="green">गंगादेवी</h3>
+<p>
+विजयनगर राज्य में संस्कृत भाषा के संरक्षण और विकास के लिए प्रयास किए जाते थे।
+वहाँ की राजपरिवार की महिलाएँ भी संस्कृत में रचनाएँ करती थीं।
+</p>
+
+<p>
+कृष्णराय की रानी गंगादेवी ने ‘मधुराविजयम्’ नामक महाकाव्य की रचना की।
+इस महाकाव्य में उनके स्वामी की मधुरै विजय की घटना का वर्णन किया गया है।
+इसमें अलंकारों का सुंदर प्रयोग मिलता है।
+</p>
+
+<h3 class="green">तिरुमलाम्बा</h3>
+<p>
+अच्युतराय की रानी तिरुमलाम्बा ने ‘वरदाम्बिकापरिणयम्’ नामक चम्पूकाव्य की रचना की।
+यह रचना संस्कृत गद्य की सुंदर शैली और लंबे समस्त पदों के लिए प्रसिद्ध है।
+</p>
+
+<table>
+<tr>
+    <th>लेखिका</th>
+    <th>प्रमुख रचना</th>
+</tr>
+<tr>
+    <td>गंगादेवी</td>
+    <td>मधुराविजयम्</td>
+</tr>
+<tr>
+    <td>तिरुमलाम्बा</td>
+    <td>वरदाम्बिकापरिणयम्</td>
+</tr>
+</table>
+
+<div class="important">
+    <b>परीक्षा में याद रखें:</b> गंगादेवी – मधुराविजयम् और तिरुमलाम्बा – वरदाम्बिकापरिणयम्।
+</div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. आधुनिक संस्कृत लेखिकाएँ</h2>
+
+<h3 class="green">पण्डिता क्षमाराव</h3>
+<p>
+आधुनिक काल की प्रसिद्ध संस्कृत लेखिकाओं में पण्डिता क्षमाराव का नाम महत्वपूर्ण है।
+उनका जीवनकाल 1890 से 1953 ईस्वी तक था।
+वे विदुषी और संस्कृत की प्रसिद्ध लेखिका थीं।
+</p>
+
+<p>
+उन्होंने अपने पिता शंकर पाण्डुरंग पण्डित का जीवनचरित ‘शङ्करचरितम्’ नाम से लिखा।
+वे गांधीजी के विचारों से प्रभावित थीं।
+</p>
+
+<h3 class="green">क्षमाराव की प्रमुख रचनाएँ</h3>
+<ul>
+    <li>शङ्करचरितम्</li>
+    <li>सत्याग्रहगीता</li>
+    <li>मीरालहरी</li>
+    <li>कथामुक्तावली</li>
+    <li>विचित्रपरिषद्यात्रा</li>
+    <li>ग्रामज्योतिः</li>
+</ul>
+
+<h3 class="green">वर्तमान समय की लेखिकाएँ</h3>
+<p>
+पाठ में आधुनिक समय की संस्कृत लेखिकाओं के रूप में निम्न नामों का उल्लेख है:
+</p>
+<ul>
+    <li>पुष्पा दीक्षित</li>
+    <li>वनमाला भवालकर</li>
+    <li>मिथिलेश कुमारी मिश्र</li>
+</ul>
+
+<div class="info">
+    <b>विशेष:</b> आधुनिक संस्कृत लेखिकाएँ भी अपनी रचनाओं के माध्यम से संस्कृत साहित्य को आगे बढ़ा रही हैं।
+</div>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. प्रमुख रचनाएँ एवं लेखिकाएँ</h2>
+
+<table>
+<tr>
+    <th>लेखिका</th>
+    <th>रचना / परिचय</th>
+</tr>
+<tr>
+    <td>मैत्रेयी</td>
+    <td>बृहदारण्यक उपनिषद् में दार्शनिक विदुषी के रूप में वर्णित</td>
+</tr>
+<tr>
+    <td>गार्गी वाचक्नवी</td>
+    <td>जनक की सभा में शास्त्रार्थ कुशल</td>
+</tr>
+<tr>
+    <td>सुलभा</td>
+    <td>महाभारत में वर्णित वेदान्त की विदुषी</td>
+</tr>
+<tr>
+    <td>विजयाङ्का</td>
+    <td>प्राचीन संस्कृत कवयित्री</td>
+</tr>
+<tr>
+    <td>गंगादेवी</td>
+    <td>मधुराविजयम्</td>
+</tr>
+<tr>
+    <td>तिरुमलाम्बा</td>
+    <td>वरदाम्बिकापरिणयम्</td>
+</tr>
+<tr>
+    <td>पण्डिता क्षमाराव</td>
+    <td>शङ्करचरितम्, सत्याग्रहगीता आदि</td>
+</tr>
+</table>
+
+<div class="note">
+    <b>पढ़ने की ट्रिक:</b>
+    <ul>
+        <li>गंगादेवी – मधुराविजयम्</li>
+        <li>तिरुमलाम्बा – वरदाम्बिकापरिणयम्</li>
+        <li>क्षमाराव – शङ्करचरितम्</li>
+    </ul>
+</div>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr>
+    <th>संस्कृत शब्द</th>
+    <th>हिंदी अर्थ</th>
+</tr>
+<tr><td>अधुना</td><td>अब / इस समय</td></tr>
+<tr><td>उभयोः</td><td>दोनों का</td></tr>
+<tr><td>लभन्ते</td><td>प्राप्त करते हैं</td></tr>
+<tr><td>तत्पराः</td><td>उत्सुक / तैयार</td></tr>
+<tr><td>ज्ञायेत</td><td>जाना जाए</td></tr>
+<tr><td>विपुलम्</td><td>विशाल / बहुत अधिक</td></tr>
+<tr><td>संवर्धितम्</td><td>विकसित किया गया</td></tr>
+<tr><td>आरभ्य</td><td>प्रारंभ करके</td></tr>
+<tr><td>वैदिकयुगे</td><td>वैदिक काल में</td></tr>
+<tr><td>ऋषयः</td><td>ऋषि</td></tr>
+<tr><td>निर्दिश्यन्ते</td><td>उल्लेख किए जाते हैं</td></tr>
+<tr><td>स्पष्टरूपेण</td><td>स्पष्ट रूप से</td></tr>
+<tr><td>इतस्ततः</td><td>इधर-उधर</td></tr>
+<tr><td>वृथा</td><td>व्यर्थ</td></tr>
+<tr><td>प्रोक्ता</td><td>कही गई</td></tr>
+<tr><td>अनुमीयते</td><td>अनुमान किया जाता है</td></tr>
+<tr><td>प्रभृतयः</td><td>आदि</td></tr>
+<tr><td>विदितमेव</td><td>ज्ञात ही है</td></tr>
+<tr><td>अरचयत्</td><td>रचना की</td></tr>
+<tr><td>पूरयन्ति</td><td>पूर्ण करते हैं</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. संधि-विच्छेद</h2>
+
+<table>
+<tr>
+    <th>संधि युक्त पद</th>
+    <th>संधि-विच्छेद</th>
+</tr>
+<tr><td>स्त्रियोऽपि</td><td>स्त्रियः + अपि</td></tr>
+<tr><td>प्राचीनकालादेव</td><td>प्राचीनकालात् + एव</td></tr>
+<tr><td>न्यूनाधिकम्</td><td>न्यून + अधिकम्</td></tr>
+<tr><td>दत्तावधानम्</td><td>दत्त + अवधानम्</td></tr>
+<tr><td>बृहदारण्यकोपनिषदि</td><td>बृहदारण्यक + उपनिषदि</td></tr>
+<tr><td>तत्रैव</td><td>तत्र + एव</td></tr>
+<tr><td>तस्मिन्नेव</td><td>तस्मिन् + एव</td></tr>
+<tr><td>आसन्निति</td><td>आसन् + इति</td></tr>
+<tr><td>वृथाैव</td><td>वृथा + एव</td></tr>
+<tr><td>इतस्ततः</td><td>इतः + ततः</td></tr>
+<tr><td>श्यामवर्णासीदिति</td><td>श्यामवर्णा + आसीत् + इति</td></tr>
+<tr><td>काव्यानाञ्च</td><td>काव्यानाम् + च</td></tr>
+<tr><td>वैदिककालादारभ्य</td><td>वैदिककालात् + आरभ्य</td></tr>
+</table>
+
+<div class="note">
+    <b>ध्यान दें:</b> संधि-विच्छेद का अभ्यास करते समय विसर्ग, स्वर और व्यंजन संधि के नियमों को भी समझें।
+</div>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. समास</h2>
+
+<table>
+<tr>
+    <th>समस्त पद</th>
+    <th>विग्रह</th>
+    <th>समास का नाम</th>
+</tr>
+<tr>
+    <td>संस्कृतसाहित्ये</td>
+    <td>संस्कृतस्य साहित्ये</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>प्राचीनकालात्</td>
+    <td>प्राचीनः च असौ कालः</td>
+    <td>कर्मधारय</td>
+</tr>
+<tr>
+    <td>वैदिकयुगे</td>
+    <td>वैदिकं च तत् युगम्</td>
+    <td>कर्मधारय</td>
+</tr>
+<tr>
+    <td>आत्मतत्त्वम्</td>
+    <td>आत्मनः तत्त्वम्</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>स्वस्वामिनः</td>
+    <td>स्वस्य स्वामिनः</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>जीवनचरितम्</td>
+    <td>जीवनस्य चरितम्</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>नीलोत्पलम्</td>
+    <td>नीलम् च तत् उत्पलम्</td>
+    <td>कर्मधारय</td>
+</tr>
+<tr>
+    <td>शास्त्रार्थकुशला</td>
+    <td>शास्त्रार्थे कुशला</td>
+    <td>सप्तमी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>संस्कृतलेखिकाः</td>
+    <td>संस्कृतस्य लेखिकाः</td>
+    <td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+    <td>संस्कृतरचनाकुशलाः</td>
+    <td>संस्कृतरचनायां कुशलाः</td>
+    <td>सप्तमी तत्पुरुष</td>
+</tr>
+</table>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. अध्याय सारांश</h2>
+
+<p>
+‘संस्कृतसाहित्ये लेखिकाः’ पाठ में संस्कृत साहित्य के विकास में महिलाओं के योगदान का वर्णन किया गया है।
+वैदिक काल में ऋग्वेद और अथर्ववेद में अनेक ऋषिकाओं का उल्लेख मिलता है।
+यमी, अपाला, उर्वशी, इन्द्राणी और वागाम्भृणी उनमें प्रमुख हैं।
+</p>
+
+<p>
+बृहदारण्यक उपनिषद् में मैत्रेयी तथा राजा जनक की सभा में गार्गी वाचक्नवी का वर्णन मिलता है।
+महाभारत में सुलभा का उल्लेख है।
+लौकिक संस्कृत साहित्य में विजयाङ्का, शीला भट्टारिका, देवकुमारिका और रामभद्राम्बा जैसी लेखिकाएँ प्रसिद्ध हैं।
+</p>
+
+<p>
+विजयनगर राज्य की गंगादेवी ने ‘मधुराविजयम्’ और तिरुमलाम्बा ने ‘वरदाम्बिकापरिणयम्’ की रचना की।
+आधुनिक काल में पण्डिता क्षमाराव ने संस्कृत साहित्य को समृद्ध किया।
+</p>
+
+<div class="important">
+    <b>पाठ की शिक्षा:</b> साहित्य और ज्ञान के विकास में महिलाओं तथा पुरुषों दोनों का समान योगदान है। हमें सभी विदुषियों के ज्ञान और परिश्रम का सम्मान करना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. महत्वपूर्ण प्रश्न-उत्तर</h2>
+
+<div class="question">
+<p><b>प्रश्न 1.</b> ‘संस्कृतसाहित्ये लेखिकाः’ पाठ में किसके योगदान का वर्णन है?</p>
+<p><b>उत्तर:</b> इस पाठ में संस्कृत साहित्य के विकास में महिलाओं के योगदान का वर्णन है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 2.</b> वैदिक युग में मंत्रों की ज्ञाता कौन थीं?</p>
+<p><b>उत्तर:</b> वैदिक युग में ऋषियों के साथ-साथ ऋषिकाएँ भी मंत्रों की ज्ञाता थीं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 3.</b> ऋग्वेद में कितनी ऋषिकाओं का उल्लेख है?</p>
+<p><b>उत्तर:</b> ऋग्वेद में 24 ऋषिकाओं का उल्लेख है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 4.</b> अथर्ववेद में कितनी ऋषिकाओं का उल्लेख है?</p>
+<p><b>उत्तर:</b> अथर्ववेद में 5 ऋषिकाओं का उल्लेख है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 5.</b> पाँच प्रमुख ऋषिकाओं के नाम लिखिए।</p>
+<p><b>उत्तर:</b> यमी, अपाला, उर्वशी, इन्द्राणी और वागाम्भृणी पाँच प्रमुख ऋषिकाएँ हैं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 6.</b> याज्ञवल्क्य की पत्नी कौन थीं?</p>
+<p><b>उत्तर:</b> याज्ञवल्क्य की पत्नी मैत्रेयी थीं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 7.</b> गार्गी वाचक्नवी किसकी सभा में शास्त्रार्थ करती थीं?</p>
+<p><b>उत्तर:</b> गार्गी वाचक्नवी राजा जनक की सभा में शास्त्रार्थ करती थीं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 8.</b> महाभारत में किस विदुषी का वर्णन मिलता है?</p>
+<p><b>उत्तर:</b> महाभारत में सुलभा नामक विदुषी का वर्णन मिलता है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 9.</b> लौकिक संस्कृत साहित्य में लगभग कितनी कवयित्रियों का वर्णन मिलता है?</p>
+<p><b>उत्तर:</b> लौकिक संस्कृत साहित्य में लगभग 40 कवयित्रियों का वर्णन मिलता है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 10.</b> विजयाङ्का कौन थीं?</p>
+<p><b>उत्तर:</b> विजयाङ्का प्राचीन काल की प्रसिद्ध संस्कृत कवयित्री थीं। उनका समय लगभग आठवीं शताब्दी माना जाता है।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 11.</b> गंगादेवी ने किस महाकाव्य की रचना की?</p>
+<p><b>उत्तर:</b> गंगादेवी ने ‘मधुराविजयम्’ नामक महाकाव्य की रचना की।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 12.</b> तिरुमलाम्बा ने किस काव्य की रचना की?</p>
+<p><b>उत्तर:</b> तिरुमलाम्बा ने ‘वरदाम्बिकापरिणयम्’ नामक चम्पूकाव्य की रचना की।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 13.</b> पण्डिता क्षमाराव कौन थीं?</p>
+<p><b>उत्तर:</b> पण्डिता क्षमाराव आधुनिक काल की प्रसिद्ध संस्कृत लेखिका थीं। उनका जीवनकाल 1890 से 1953 ईस्वी तक था।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 14.</b> ‘शङ्करचरितम्’ की रचयित्री कौन थीं?</p>
+<p><b>उत्तर:</b> ‘शङ्करचरितम्’ की रचयित्री पण्डिता क्षमाराव थीं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 15.</b> क्षमाराव की कोई चार रचनाएँ लिखिए।</p>
+<p><b>उत्तर:</b> सत्याग्रहगीता, मीरालहरी, कथामुक्तावली और ग्रामज्योतिः उनकी प्रमुख रचनाएँ हैं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 16.</b> आधुनिक संस्कृत लेखिकाओं के नाम लिखिए।</p>
+<p><b>उत्तर:</b> पुष्पा दीक्षित, वनमाला भवालकर और मिथिलेश कुमारी मिश्र आधुनिक संस्कृत लेखिकाओं में शामिल हैं।</p>
+</div>
+
+<div class="question">
+<p><b>प्रश्न 17.</b> इस पाठ का मुख्य संदेश क्या है?</p>
+<p><b>उत्तर:</b> इस पाठ का मुख्य संदेश है कि संस्कृत साहित्य के विकास में महिलाओं का भी महत्वपूर्ण योगदान रहा है। हमें उनके ज्ञान और साहित्यिक योगदान का सम्मान करना चाहिए।</p>
+</div>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. MCQ टेस्ट – अपनी तैयारी जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. ‘संस्कृतसाहित्ये लेखिकाः’ किस पुस्तक का पाठ है?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) रामायण</label>
+<label><input type="radio" name="q1" value="b"> (B) पीयूषम् भाग–2</label>
+<label><input type="radio" name="q1" value="c"> (C) महाभारत</label>
+<label><input type="radio" name="q1" value="d"> (D) हितोपदेश</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>2. ऋग्वेद में कितनी ऋषिकाओं का उल्लेख है?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) 24</label>
+<label><input type="radio" name="q2" value="b"> (B) 5</label>
+<label><input type="radio" name="q2" value="c"> (C) 10</label>
+<label><input type="radio" name="q2" value="d"> (D) 12</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>3. अथर्ववेद में कितनी ऋषिकाओं का उल्लेख है?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) 24</label>
+<label><input type="radio" name="q3" value="b"> (B) 15</label>
+<label><input type="radio" name="q3" value="c"> (C) 5</label>
+<label><input type="radio" name="q3" value="d"> (D) 30</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>4. याज्ञवल्क्य की पत्नी कौन थीं?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) गार्गी</label>
+<label><input type="radio" name="q4" value="b"> (B) मैत्रेयी</label>
+<label><input type="radio" name="q4" value="c"> (C) सुलभा</label>
+<label><input type="radio" name="q4" value="d"> (D) विजयाङ्का</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>5. गार्गी वाचक्नवी किसकी सभा में शास्त्रार्थ करती थीं?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) राजा जनक</label>
+<label><input type="radio" name="q5" value="b"> (B) अशोक</label>
+<label><input type="radio" name="q5" value="c"> (C) चन्द्रगुप्त</label>
+<label><input type="radio" name="q5" value="d"> (D) कृष्णदेव राय</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>6. महाभारत में किस विदुषी का वर्णन है?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) गंगादेवी</label>
+<label><input type="radio" name="q6" value="b"> (B) तिरुमलाम्बा</label>
+<label><input type="radio" name="q6" value="c"> (C) सुलभा</label>
+<label><input type="radio" name="q6" value="d"> (D) क्षमाराव</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>7. विजयाङ्का किस रूप में प्रसिद्ध थीं?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) नाटककार</label>
+<label><input type="radio" name="q7" value="b"> (B) कवयित्री</label>
+<label><input type="radio" name="q7" value="c"> (C) वैज्ञानिक</label>
+<label><input type="radio" name="q7" value="d"> (D) इतिहासकार</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>8. ‘मधुराविजयम्’ की रचयित्री कौन थीं?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) गंगादेवी</label>
+<label><input type="radio" name="q8" value="b"> (B) मैत्रेयी</label>
+<label><input type="radio" name="q8" value="c"> (C) गार्गी</label>
+<label><input type="radio" name="q8" value="d"> (D) क्षमाराव</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>9. ‘वरदाम्बिकापरिणयम्’ की रचयित्री कौन थीं?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) विजयाङ्का</label>
+<label><input type="radio" name="q9" value="b"> (B) गंगादेवी</label>
+<label><input type="radio" name="q9" value="c"> (C) तिरुमलाम्बा</label>
+<label><input type="radio" name="q9" value="d"> (D) सुलभा</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>10. ‘शङ्करचरितम्’ की रचयित्री कौन थीं?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) मैत्रेयी</label>
+<label><input type="radio" name="q10" value="b"> (B) गार्गी</label>
+<label><input type="radio" name="q10" value="c"> (C) गंगादेवी</label>
+<label><input type="radio" name="q10" value="d"> (D) पण्डिता क्षमाराव</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>11. पण्डिता क्षमाराव का जीवनकाल क्या था?</b></p>
+<label><input type="radio" name="q11" value="a"> (A) 1890–1953 ई.</label>
+<label><input type="radio" name="q11" value="b"> (B) 1800–1850 ई.</label>
+<label><input type="radio" name="q11" value="c"> (C) 1950–2000 ई.</label>
+<label><input type="radio" name="q11" value="d"> (D) 1700–1750 ई.</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>12. इस पाठ का मुख्य विषय क्या है?</b></p>
+<label><input type="radio" name="q12" value="a"> (A) युद्ध का वर्णन</label>
+<label><input type="radio" name="q12" value="b"> (B) संस्कृत साहित्य में महिलाओं का योगदान</label>
+<label><input type="radio" name="q12" value="c"> (C) प्रकृति का वर्णन</label>
+<label><input type="radio" name="q12" value="d"> (D) राजाओं का इतिहास</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="topic">
+<h2 class="yellow">अध्याय नेविगेशन</h2>
+
+<a href="sanskrit10-chapter-03.html" class="nav-btn">← Previous Chapter</a>
+<a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+<a href="sanskrit10-chapter-05.html" class="nav-btn">Next Chapter →</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    let questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function(question){
+        let correctAnswer = question.dataset.answer;
+        let selected = question.querySelector("input:checked");
+        let labels = question.querySelectorAll("label");
+
+        labels.forEach(function(label){
+            label.classList.remove("correct","wrong");
+            let input = label.querySelector("input");
+
+            if(input.value === correctAnswer){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            attempted++;
+
+            if(selected.value === correctAnswer){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        "<br>आपने " + attempted + " प्रश्न हल किए।";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach(function(label){
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नीतिश्लोकाः | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#263238;line-height:1.8;}
+
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px;margin-bottom:5px;}
+
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:1001;
+    background:#ffca28;color:#222;border:none;
+    padding:10px 15px;border-radius:6px;
+    font-size:20px;cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    overflow-y:auto;background:#172554;color:white;
+    padding:65px 15px 20px;z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{color:#ffca28;margin-bottom:15px;}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:9px 10px;margin:5px 0;
+    background:#263b70;border-radius:5px;font-size:14px;
+}
+.sidebar a:hover{background:#5e35b1;}
+
+.container{max-width:1000px;margin:20px auto;padding:15px;}
+
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;padding:13px;border-left:6px solid #ffca28;
+    border-radius:6px;margin:20px 0;font-size:21px;
+}
+
+.topic{
+    background:white;padding:18px;margin:18px 0;
+    border-radius:9px;box-shadow:0 2px 8px #00000012;
+}
+.yellow{
+    background:#ffecb3;color:#6d4c00;padding:9px 12px;
+    border-left:5px solid #ff9800;margin:15px 0 10px;
+    border-radius:4px;
+}
+.green{
+    background:#c8e6c9;color:#1b5e20;padding:8px 12px;
+    border-left:5px solid #2e7d32;margin:12px 0 8px;
+    border-radius:4px;
+}
+.note{
+    background:#fff8e1;border-left:5px solid #ffb300;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.info{
+    background:#e3f2fd;border-left:5px solid #1976d2;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.important{
+    background:#fce4ec;border-left:5px solid #c2185b;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+ul,ol{padding-left:25px;margin:8px 0;}
+li{margin:5px 0;}
+
+.shloka{
+    background:#f3e5f5;border-left:5px solid #7b1fa2;
+    padding:14px;margin:12px 0;border-radius:6px;
+    text-align:center;font-size:18px;font-weight:bold;
+    color:#4a148c;
+}
+.meaning{
+    background:#e8f5e9;padding:12px;margin:10px 0;
+    border-radius:5px;
+}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;}
+th,td{border:1px solid #bbb;padding:9px;text-align:left;}
+th{background:#e8eaf6;}
+
+.question{
+    background:#f5f5f5;padding:12px;margin:12px 0;
+    border-radius:6px;border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;border:1px solid #ddd;
+    padding:13px;margin:13px 0;border-radius:7px;
+}
+.quiz-question label{
+    display:block;padding:7px;margin:5px 0;
+    border-radius:4px;cursor:pointer;
+}
+.correct{background:#c8e6c9!important;color:#1b5e20;}
+.wrong{background:#ffcdd2!important;color:#b71c1c;}
+
+.submit-btn,.reset-btn,.nav-btn{
+    padding:10px 17px;border:none;border-radius:5px;
+    color:white;cursor:pointer;margin:7px 4px;
+    font-size:15px;text-decoration:none;display:inline-block;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.nav-btn{background:#1565c0;}
+.nav-buttons{text-align:center;margin:25px 0;}
+#result{font-weight:bold;margin:15px 0;font-size:18px;}
+
+footer{
+    background:#172554;color:white;text-align:center;
+    padding:18px;margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+    .shloka{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. विदुरनीति का परिचय</a>
+    <a href="#topic3" onclick="closeMenu()">3. प्रथम एवं द्वितीय श्लोक</a>
+    <a href="#topic4" onclick="closeMenu()">4. तृतीय एवं चतुर्थ श्लोक</a>
+    <a href="#topic5" onclick="closeMenu()">5. पंचम एवं षष्ठ श्लोक</a>
+    <a href="#topic6" onclick="closeMenu()">6. सप्तम एवं अष्टम श्लोक</a>
+    <a href="#topic7" onclick="closeMenu()">7. नवम एवं दशम श्लोक</a>
+    <a href="#topic8" onclick="closeMenu()">8. महत्वपूर्ण शब्दार्थ</a>
+    <a href="#topic9" onclick="closeMenu()">9. संधि-विच्छेद</a>
+    <a href="#topic10" onclick="closeMenu()">10. श्लोकों से शिक्षा</a>
+    <a href="#topic11" onclick="closeMenu()">11. अध्याय सारांश</a>
+    <a href="#topic12" onclick="closeMenu()">12. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic13" onclick="closeMenu()">13. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>नीतिश्लोकाः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 07 : नीतिश्लोकाः (नीति के श्लोक)
+</div>
+
+<div class="info">
+    <b>इस पाठ में हम सीखेंगे:</b>
+    विदुरनीति के दस श्लोकों का अर्थ, बुद्धिमान व्यक्ति के गुण,
+    क्षमा, विद्या, अहिंसा, सत्य, विनय तथा अच्छे आचरण का महत्व।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय</h2>
+
+<p>
+नीतिश्लोकाः पाठ महाभारत के उद्योगपर्व से संकलित विदुरनीति का
+एक अंश है। इसमें विदुर द्वारा धृतराष्ट्र को दी गई नीतिपूर्ण शिक्षाओं
+का वर्णन मिलता है।
+</p>
+
+<p>
+जब युद्ध निकट आ गया था, तब धृतराष्ट्र ने अपने मन की शांति और
+उचित मार्गदर्शन के लिए विदुर से नीति संबंधी प्रश्न पूछे।
+विदुर ने उन प्रश्नों के उत्तर देकर जीवन के महत्वपूर्ण सिद्धांत समझाए।
+</p>
+
+<div class="note">
+<b>सरल शब्दों में:</b> इस पाठ के श्लोक हमें बताते हैं कि बुद्धिमान
+व्यक्ति कैसा होता है और मनुष्य को किन बुराइयों से बचना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. विदुरनीति का परिचय</h2>
+
+<h3 class="green">विदुर कौन थे?</h3>
+
+<p>
+विदुर महाभारत के एक महान नीतिज्ञ और धृतराष्ट्र के मंत्री थे।
+वे अपनी बुद्धिमत्ता, सत्यप्रियता और उचित सलाह के लिए प्रसिद्ध थे।
+</p>
+
+<h3 class="green">विदुरनीति क्या है?</h3>
+
+<p>
+विदुर द्वारा धृतराष्ट्र को दिए गए नीति संबंधी उपदेशों का संग्रह
+विदुरनीति कहलाता है। इसमें मनुष्य के अच्छे आचरण, बुद्धिमत्ता,
+धैर्य और नैतिक जीवन की शिक्षा दी गई है।
+</p>
+
+<h3 class="green">पाठ का स्रोत</h3>
+<ul>
+    <li>ग्रंथ – महाभारत</li>
+    <li>पर्व – उद्योगपर्व</li>
+    <li>नीति उपदेश देने वाले – विदुर</li>
+    <li>उपदेश सुनने वाले – धृतराष्ट्र</li>
+</ul>
+
+<div class="important">
+<b>परीक्षा उपयोगी:</b> नीतिश्लोकाः पाठ विदुरनीति से संकलित है,
+जो महाभारत के उद्योगपर्व का अंश है।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. प्रथम एवं द्वितीय श्लोक</h2>
+
+<h3 class="green">प्रथम श्लोक</h3>
+
+<div class="shloka">
+यस्य कृत्यं न विजानन्ति शीतमुष्णं भयं रतिः।<br>
+समृद्धिरसमृद्धिर्वा स वै पण्डित उच्यते॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+जिस व्यक्ति के कार्य को ठंड, गर्मी, भय, आनंद, समृद्धि या विपत्ति
+प्रभावित नहीं कर पाते, वह वास्तव में बुद्धिमान कहलाता है।
+</div>
+
+<b>भावार्थ:</b>
+बुद्धिमान व्यक्ति कठिन परिस्थितियों में भी अपने कर्तव्य से पीछे
+नहीं हटता। वह सुख-दुःख और लाभ-हानि में संतुलित रहता है।
+</div>
+
+<div class="topic">
+<h3 class="green">द्वितीय श्लोक</h3>
+
+<div class="shloka">
+तत्त्वज्ञः सर्वभूतानां योगज्ञः सर्वकर्मणाम्।<br>
+उपायज्ञो मनुष्याणां नरः पण्डित उच्यते॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+जो व्यक्ति सभी प्राणियों के स्वभाव और वास्तविकता को जानता है,
+सभी कार्यों की उचित विधि समझता है तथा मनुष्यों के लिए सही उपाय
+जानता है, वही बुद्धिमान कहलाता है।
+</div>
+
+<b>भावार्थ:</b>
+सच्चा विद्वान केवल पुस्तकीय ज्ञान रखने वाला नहीं होता,
+बल्कि उसे सही निर्णय लेने और समस्याओं का समाधान करने का
+ज्ञान भी होता है।
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. तृतीय एवं चतुर्थ श्लोक</h2>
+
+<h3 class="green">तृतीय श्लोक</h3>
+
+<div class="shloka">
+अनाहूतः प्रविशति अपृष्टो बहु भाषते।<br>
+अविश्वस्ते विश्वसिति मूढचेताः नराधमः॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+मूर्ख व्यक्ति बिना बुलाए प्रवेश करता है, बिना पूछे बहुत बोलता है
+और अविश्वसनीय व्यक्ति पर भी विश्वास कर लेता है।
+</div>
+
+<b>भावार्थ:</b>
+मनुष्य को अवसर, स्थान और परिस्थिति के अनुसार व्यवहार करना चाहिए।
+बिना सोचे-समझे बोलना और गलत व्यक्ति पर विश्वास करना उचित नहीं है।
+</div>
+
+<div class="topic">
+<h3 class="green">चतुर्थ श्लोक</h3>
+
+<div class="shloka">
+एको धर्मः परं श्रेयः क्षमैका शान्तिरुत्तमा।<br>
+विद्यैका परमा तृप्तिः अहिंसैका सुखावहा॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+धर्म सबसे बड़ा कल्याण करने वाला है, क्षमा सबसे उत्तम शांति है,
+विद्या सबसे बड़ी संतुष्टि है और अहिंसा सुख देने वाली है।
+</div>
+
+<b>भावार्थ:</b>
+इस श्लोक में धर्म, क्षमा, विद्या और अहिंसा के महत्व को बताया गया है।
+इन गुणों को अपनाने से मनुष्य का जीवन अच्छा बनता है।
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. पंचम एवं षष्ठ श्लोक</h2>
+
+<h3 class="green">पंचम श्लोक</h3>
+
+<div class="shloka">
+त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः।<br>
+कामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत्॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+कामना, क्रोध और लोभ – ये तीन आत्म-विनाश के द्वार हैं।
+इसलिए मनुष्य को इन तीनों बुराइयों का त्याग करना चाहिए।
+</div>
+
+<b>भावार्थ:</b>
+अत्यधिक इच्छाएँ, गुस्सा और लालच मनुष्य को गलत रास्ते पर ले जाते हैं।
+इसलिए इन पर नियंत्रण रखना आवश्यक है।
+</div>
+
+<div class="topic">
+<h3 class="green">षष्ठ श्लोक</h3>
+
+<div class="shloka">
+बहु दोषाः पुरुषेणैह हातव्या भूतिमिच्छता।<br>
+निद्रा तन्द्रा भयं क्रोध आलस्यं दीर्घसूत्रता॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+उन्नति और समृद्धि चाहने वाले मनुष्य को छह दोषों का त्याग करना चाहिए –
+अधिक नींद, तंद्रा, भय, क्रोध, आलस्य और काम को टालने की आदत।
+</div>
+
+<h3 class="green">छह त्याज्य दोष</h3>
+<table>
+<tr><th>दोष</th><th>अर्थ</th></tr>
+<tr><td>निद्रा</td><td>अधिक सोना</td></tr>
+<tr><td>तन्द्रा</td><td>सुस्ती या ऊँघना</td></tr>
+<tr><td>भय</td><td>डर</td></tr>
+<tr><td>क्रोध</td><td>गुस्सा</td></tr>
+<tr><td>आलस्य</td><td>काम न करने की आदत</td></tr>
+<tr><td>दीर्घसूत्रता</td><td>काम को टालते रहना</td></tr>
+</table>
+
+<div class="important">
+<b>याद रखें:</b> छः दोष हैं – निद्रा, तन्द्रा, भय, क्रोध, आलस्य और दीर्घसूत्रता।
+</div>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. सप्तम एवं अष्टम श्लोक</h2>
+
+<h3 class="green">सप्तम श्लोक</h3>
+
+<div class="shloka">
+सत्येन रक्ष्यते धर्मो विद्या योगेन रक्ष्यते।<br>
+मृजया रक्ष्यते रूपं कुलं वृत्तेन रक्ष्यते॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+सत्य से धर्म की रक्षा होती है, अभ्यास और एकाग्रता से विद्या की रक्षा
+होती है, स्वच्छता से रूप की रक्षा होती है तथा अच्छे आचरण से कुल
+की प्रतिष्ठा बनी रहती है।
+</div>
+
+<b>भावार्थ:</b>
+हर अच्छी चीज की रक्षा के लिए उचित गुण आवश्यक हैं।
+सत्य, अभ्यास, स्वच्छता और सदाचार जीवन में महत्वपूर्ण हैं।
+</div>
+
+<div class="topic">
+<h3 class="green">अष्टम श्लोक</h3>
+
+<div class="shloka">
+सुलभाः पुरुषा राजन् सततं प्रियवादिनः।<br>
+अप्रियस्य तु पथ्यस्य वक्ता श्रोता च दुर्लभः॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+हे राजन्! हमेशा प्रिय बातें कहने वाले लोग आसानी से मिल जाते हैं,
+लेकिन हितकारी होने पर भी अप्रिय बात कहने वाला और उसे सुनने वाला
+व्यक्ति बहुत कठिनाई से मिलता है।
+</div>
+
+<b>भावार्थ:</b>
+सच्चा हितैषी वही है जो आवश्यकता पड़ने पर हमारी गलती बताता है।
+हमें केवल मीठी बातें ही नहीं, बल्कि अपने हित की सच्ची सलाह भी
+स्वीकार करनी चाहिए।
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. नवम एवं दशम श्लोक</h2>
+
+<h3 class="green">नवम श्लोक</h3>
+
+<div class="shloka">
+पूजनीयाः महाभागाः पुण्याश्च गृहदीप्तयः।<br>
+स्त्रियः श्रियो गृहस्योक्तास्तस्माद्रक्ष्या विशेषतः॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+स्त्रियाँ घर की शोभा और समृद्धि मानी गई हैं।
+इसलिए वे सम्मान और आदर की पात्र हैं तथा उनकी विशेष देखभाल
+और सुरक्षा की जानी चाहिए।
+</div>
+
+<b>भावार्थ:</b>
+इस श्लोक में परिवार में स्त्रियों के सम्मान और महत्व को बताया गया है।
+</div>
+
+<div class="topic">
+<h3 class="green">दशम श्लोक</h3>
+
+<div class="shloka">
+अकीर्तिं विनयो हन्ति हन्त्यनर्थं पराक्रमः।<br>
+हन्ति नित्यं क्षमा क्रोधमाचारो हन्त्यलक्षणम्॥
+</div>
+
+<div class="meaning">
+<b>सरल हिन्दी अर्थ:</b>
+विनय अपयश को दूर करता है, पराक्रम अनर्थ को नष्ट करता है,
+क्षमा क्रोध को समाप्त करती है और अच्छा आचरण बुरे लक्षणों को
+दूर करता है।
+</div>
+
+<b>भावार्थ:</b>
+मनुष्य को विनम्र, साहसी, क्षमाशील और सदाचारी होना चाहिए।
+इन गुणों से उसका व्यक्तित्व श्रेष्ठ बनता है।
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+<tr><td>कृत्यम्</td><td>कार्य</td></tr>
+<tr><td>शीतम्</td><td>ठंड</td></tr>
+<tr><td>उष्णम्</td><td>गर्मी</td></tr>
+<tr><td>समृद्धिः</td><td>सम्पन्नता</td></tr>
+<tr><td>असमृद्धिः</td><td>विपन्नता</td></tr>
+<tr><td>पण्डितः</td><td>विद्वान</td></tr>
+<tr><td>तत्त्वज्ञः</td><td>तत्व को जानने वाला</td></tr>
+<tr><td>उपायज्ञः</td><td>उपाय जानने वाला</td></tr>
+<tr><td>अनाहूतः</td><td>बिना बुलाया हुआ</td></tr>
+<tr><td>अपृष्टः</td><td>बिना पूछे</td></tr>
+<tr><td>मूढचेताः</td><td>मूर्ख बुद्धि वाला</td></tr>
+<tr><td>क्षमा</td><td>माफ करना</td></tr>
+<tr><td>तृप्तिः</td><td>संतुष्टि</td></tr>
+<tr><td>सुखावहा</td><td>सुख देने वाली</td></tr>
+<tr><td>नरकम्</td><td>दुःख का स्थान</td></tr>
+<tr><td>कामः</td><td>इच्छा या कामना</td></tr>
+<tr><td>क्रोधः</td><td>गुस्सा</td></tr>
+<tr><td>लोभः</td><td>लालच</td></tr>
+<tr><td>तन्द्रा</td><td>सुस्ती</td></tr>
+<tr><td>दीर्घसूत्रता</td><td>काम टालना</td></tr>
+<tr><td>मृजा</td><td>स्वच्छता</td></tr>
+<tr><td>वृत्तम्</td><td>आचरण</td></tr>
+<tr><td>प्रियवादिनः</td><td>मीठा बोलने वाले</td></tr>
+<tr><td>अप्रियः</td><td>अच्छा न लगने वाला</td></tr>
+<tr><td>पथ्यम्</td><td>हितकारी</td></tr>
+<tr><td>अकीर्तिः</td><td>अपयश</td></tr>
+<tr><td>विनयः</td><td>नम्रता</td></tr>
+<tr><td>पराक्रमः</td><td>साहस</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. संधि-विच्छेद</h2>
+
+<table>
+<tr><th>संधियुक्त पद</th><th>संधि-विच्छेद</th></tr>
+<tr><td>समृद्धिरसमृद्धिर्वा</td><td>समृद्धिः + असमृद्धिः + वा</td></tr>
+<tr><td>विद्यैका</td><td>विद्या + एका</td></tr>
+<tr><td>अहिंसैका</td><td>अहिंसा + एका</td></tr>
+<tr><td>नरकस्येदम्</td><td>नरकस्य + इदम्</td></tr>
+<tr><td>तत्त्वज्ञः</td><td>तत्त्व + ज्ञः</td></tr>
+<tr><td>उपायज्ञः</td><td>उपाय + ज्ञः</td></tr>
+<tr><td>हन्त्यनर्थम्</td><td>हन्ति + अनर्थम्</td></tr>
+<tr><td>तस्मादेतत्</td><td>तस्मात् + एतत्</td></tr>
+</table>
+
+<div class="note">
+<b>ध्यान दें:</b> संधि-विच्छेद करते समय शब्दों के मूल रूप और
+उनके मेल से बने रूप को ध्यानपूर्वक समझें।
+</div>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. श्लोकों से मिलने वाली शिक्षा</h2>
+
+<ol>
+    <li>कठिन परिस्थितियों में भी अपने कर्तव्य का पालन करना चाहिए।</li>
+    <li>सही निर्णय लेने के लिए ज्ञान और समझ आवश्यक है।</li>
+    <li>बिना बुलाए किसी के काम में हस्तक्षेप नहीं करना चाहिए।</li>
+    <li>धर्म, क्षमा, विद्या और अहिंसा को अपनाना चाहिए।</li>
+    <li>काम, क्रोध और लोभ से बचना चाहिए।</li>
+    <li>आलस्य और काम टालने की आदत छोड़नी चाहिए।</li>
+    <li>सत्य और अच्छे आचरण का पालन करना चाहिए।</li>
+    <li>हितकारी सलाह को ध्यानपूर्वक सुनना चाहिए।</li>
+    <li>स्त्रियों का सम्मान करना चाहिए।</li>
+    <li>विनम्रता, साहस और क्षमा जैसे गुण अपनाने चाहिए।</li>
+</ol>
+
+<div class="important">
+<b>मुख्य संदेश:</b> मनुष्य को सत्यवादी, क्षमाशील, विनम्र,
+परिश्रमी और सदाचारी बनना चाहिए।
+</div>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. अध्याय सारांश</h2>
+
+<ul>
+    <li>नीतिश्लोकाः पाठ महाभारत के उद्योगपर्व से लिया गया है।</li>
+    <li>यह पाठ विदुरनीति का अंश है।</li>
+    <li>विदुर ने धृतराष्ट्र को नीति संबंधी उपदेश दिए।</li>
+    <li>बुद्धिमान व्यक्ति कठिन परिस्थितियों में भी कर्तव्य निभाता है।</li>
+    <li>धर्म, क्षमा, विद्या और अहिंसा श्रेष्ठ गुण हैं।</li>
+    <li>काम, क्रोध और लोभ मनुष्य के विनाश के तीन द्वार हैं।</li>
+    <li>निद्रा, तन्द्रा, भय, क्रोध, आलस्य और दीर्घसूत्रता छह दोष हैं।</li>
+    <li>सत्य से धर्म और अच्छे आचरण से कुल की प्रतिष्ठा बनी रहती है।</li>
+    <li>विनय, पराक्रम और क्षमा मनुष्य के महत्वपूर्ण गुण हैं।</li>
+</ul>
+
+<div class="info">
+<b>एक पंक्ति में पूरा पाठ:</b>
+नीतिश्लोकाः हमें अच्छे आचरण, बुद्धिमत्ता, सत्य, क्षमा और
+अनुशासन से जीवन जीने की शिक्षा देते हैं।
+</div>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. विदुरः कः आसीत्?</b>
+<p><b>उत्तर:</b> विदुरः धृतराष्ट्रस्य मन्त्रिप्रवरः आसीत्।</p>
+<p>हिन्दी: विदुर धृतराष्ट्र के श्रेष्ठ मंत्री थे।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. नीतिश्लोकाः पाठः कस्मात् ग्रन्थात् संकलितः?</b>
+<p><b>उत्तर:</b> नीतिश्लोकाः पाठः महाभारतात् संकलितः।</p>
+<p>हिन्दी: नीतिश्लोक पाठ महाभारत से संकलित है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. विदुरनीतिः महाभारतस्य कस्मात् पर्वात् गृहीता?</b>
+<p><b>उत्तर:</b> विदुरनीतिः महाभारतस्य उद्योगपर्वात् गृहीता।</p>
+<p>हिन्दी: विदुरनीति महाभारत के उद्योगपर्व से ली गई है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. उत्तमा शान्तिः का?</b>
+<p><b>उत्तर:</b> क्षमा उत्तमा शान्तिः अस्ति।</p>
+<p>हिन्दी: क्षमा सबसे उत्तम शांति है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. परमा तृप्तिः का?</b>
+<p><b>उत्तर:</b> विद्या परमा तृप्तिः अस्ति।</p>
+<p>हिन्दी: विद्या सबसे बड़ी संतुष्टि है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. नरकस्य त्रिविधं द्वारं किम्?</b>
+<p><b>उत्तर:</b> कामः, क्रोधः, लोभश्च नरकस्य त्रिविधं द्वारम्।</p>
+<p>हिन्दी: काम, क्रोध और लोभ नरक के तीन द्वार हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. षड् दोषाः के?</b>
+<p><b>उत्तर:</b> निद्रा, तन्द्रा, भयं, क्रोधः, आलस्यं, दीर्घसूत्रता च षड् दोषाः सन्ति।</p>
+<p>हिन्दी: नींद, सुस्ती, भय, क्रोध, आलस्य और काम टालना छह दोष हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. धर्मः केन रक्ष्यते?</b>
+<p><b>उत्तर:</b> धर्मः सत्येन रक्ष्यते।</p>
+<p>हिन्दी: धर्म की रक्षा सत्य से होती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. विद्या केन रक्ष्यते?</b>
+<p><b>उत्तर:</b> विद्या योगेन रक्ष्यते।</p>
+<p>हिन्दी: विद्या अभ्यास और एकाग्रता से सुरक्षित रहती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. विनयः किम् हन्ति?</b>
+<p><b>उत्तर:</b> विनयः अकीर्तिम् हन्ति।</p>
+<p>हिन्दी: विनय अपयश को दूर करता है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. क्षमा कं हन्ति?</b>
+<p><b>उत्तर:</b> क्षमा क्रोधं हन्ति।</p>
+<p>हिन्दी: क्षमा क्रोध को समाप्त करती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. सुखावहा का?</b>
+<p><b>उत्तर:</b> अहिंसा सुखावहा अस्ति।</p>
+<p>हिन्दी: अहिंसा सुख देने वाली है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. स्त्रियः कस्य श्रियः उक्ताः?</b>
+<p><b>उत्तर:</b> स्त्रियः गृहस्य श्रियः उक्ताः।</p>
+<p>हिन्दी: स्त्रियाँ घर की शोभा कही गई हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. कुलं केन रक्ष्यते?</b>
+<p><b>उत्तर:</b> कुलं वृत्तेन रक्ष्यते।</p>
+<p>हिन्दी: कुल की प्रतिष्ठा अच्छे आचरण से बनी रहती है।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 15. प्रियवादिनः पुरुषाः कीदृशाः भवन्ति?</b>
+<p><b>उत्तर:</b> प्रियवादिनः पुरुषाः सुलभाः भवन्ति।</p>
+<p>हिन्दी: मीठी बातें करने वाले लोग आसानी से मिल जाते हैं।</p>
+</div>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. MCQ टेस्ट – अपना ज्ञान जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. नीतिश्लोकाः पाठः किससे संकलित है?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) रामायण</label>
+<label><input type="radio" name="q1" value="b"> (B) महाभारत</label>
+<label><input type="radio" name="q1" value="c"> (C) रामचरितमानस</label>
+<label><input type="radio" name="q1" value="d"> (D) पंचतंत्र</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>2. विदुरनीति महाभारत के किस पर्व से ली गई है?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) आदिपर्व</label>
+<label><input type="radio" name="q2" value="b"> (B) वनपर्व</label>
+<label><input type="radio" name="q2" value="c"> (C) उद्योगपर्व</label>
+<label><input type="radio" name="q2" value="d"> (D) शांतिपर्व</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>3. विदुर ने किसे नीति का उपदेश दिया?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) धृतराष्ट्र</label>
+<label><input type="radio" name="q3" value="b"> (B) अर्जुन</label>
+<label><input type="radio" name="q3" value="c"> (C) भीम</label>
+<label><input type="radio" name="q3" value="d"> (D) युधिष्ठिर</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>4. उत्तमा शान्तिः का अस्ति?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) विद्या</label>
+<label><input type="radio" name="q4" value="b"> (B) क्षमा</label>
+<label><input type="radio" name="q4" value="c"> (C) धनम्</label>
+<label><input type="radio" name="q4" value="d"> (D) बलम्</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>5. परमा तृप्तिः का?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) क्षमा</label>
+<label><input type="radio" name="q5" value="b"> (B) अहिंसा</label>
+<label><input type="radio" name="q5" value="c"> (C) विद्या</label>
+<label><input type="radio" name="q5" value="d"> (D) धनम्</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>6. नरकस्य त्रिविधं द्वारं किम्?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) कामः, क्रोधः, लोभः</label>
+<label><input type="radio" name="q6" value="b"> (B) सत्यं, धर्मः, विद्या</label>
+<label><input type="radio" name="q6" value="c"> (C) क्षमा, दया, शान्तिः</label>
+<label><input type="radio" name="q6" value="d"> (D) निद्रा, विद्या, बलम्</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>7. छह दोषों में कौन शामिल है?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) दया</label>
+<label><input type="radio" name="q7" value="b"> (B) सत्य</label>
+<label><input type="radio" name="q7" value="c"> (C) विनय</label>
+<label><input type="radio" name="q7" value="d"> (D) दीर्घसूत्रता</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>8. धर्मः केन रक्ष्यते?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) धनेन</label>
+<label><input type="radio" name="q8" value="b"> (B) सत्येन</label>
+<label><input type="radio" name="q8" value="c"> (C) बलेन</label>
+<label><input type="radio" name="q8" value="d"> (D) रूपेण</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>9. कुलं केन रक्ष्यते?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) धनेन</label>
+<label><input type="radio" name="q9" value="b"> (B) रूपेण</label>
+<label><input type="radio" name="q9" value="c"> (C) वृत्तेन</label>
+<label><input type="radio" name="q9" value="d"> (D) बलेन</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>10. विनयः किम् हन्ति?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) अकीर्तिम्</label>
+<label><input type="radio" name="q10" value="b"> (B) विद्यां</label>
+<label><input type="radio" name="q10" value="c"> (C) धर्मम्</label>
+<label><input type="radio" name="q10" value="d"> (D) सुखम्</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+
+</form>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+    <a href="sanskrit10-chapter-06.html" class="nav-btn">⬅ Previous Chapter</a>
+    <a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+    <a href="sanskrit10-chapter-08.html" class="nav-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach((question)=>{
+        const correct = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const labels = question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct","wrong");
+            const input = label.querySelector("input");
+
+            if(input.value === correct){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(selected.value === correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        " अंक (" + Math.round(score/questions.length*100) + "%)";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach((label)=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

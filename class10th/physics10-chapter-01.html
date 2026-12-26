@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 01 - Light Reflection and Refraction | NRT Study Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#eff6ff;color:#1e293b;line-height:1.75}
+header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:26px}
+.menu-btn{position:fixed;top:12px;left:12px;z-index:10;background:#172554;color:white;border:0;border-radius:8px;padding:10px 14px;font-size:22px;cursor:pointer}
+.sidebar{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#172554;color:white;z-index:20;padding:65px 15px 20px;overflow-y:auto;transition:.3s}
+.sidebar.active{left:0}
+.sidebar h3{color:#93c5fd}
+.sidebar a{display:block;color:white;text-decoration:none;padding:10px;margin:5px 0;background:#ffffff18;border-radius:7px}
+.sidebar a:hover{background:#2563eb}
+.close-btn{position:absolute;right:15px;top:12px;background:#7c3aed;color:white;border:0;padding:7px 12px;border-radius:6px;cursor:pointer}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;padding:22px;margin:20px 0;border-radius:15px;border-left:6px solid #2563eb;box-shadow:0 4px 15px #00000012}
+h2{color:#1d4ed8;border-bottom:2px solid #bfdbfe;padding-bottom:7px}
+h3{color:#6d28d9}
+.highlight{background:#eff6ff;border:1px solid #93c5fd;padding:14px;border-radius:10px;margin:12px 0}
+.example{background:#f5f3ff;padding:14px;border-radius:10px;border-left:4px solid #7c3aed;margin:12px 0}
+.formula{background:#dbeafe;padding:14px;border-radius:10px;text-align:center;font-size:19px;font-weight:bold;color:#1e40af;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #bfdbfe;padding:10px;text-align:left}
+th{background:#dbeafe}
+.question{background:#f0f9ff;padding:15px;border-radius:10px;margin:14px 0}
+.question label{display:block;padding:6px;border-radius:6px;cursor:pointer}
+.correct{background:#bbf7d0!important;color:#14532d}
+.wrong{background:#fecaca!important;color:#991b1b}
+.submit-btn{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;border:0;padding:12px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
+.result{font-weight:bold;margin-top:15px;font-size:18px}
+.chapter-navigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:30px 0}
+.chapter-navigation a{flex:1;min-width:150px;text-align:center;color:white;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold}
+.preview-btn{background:#0891b2}
+.home-btn{background:#059669}
+.next-btn{background:#7c3aed}
+footer{text-align:center;padding:20px;background:#172554;color:white}
+@media(max-width:600px){header h1{font-size:21px}.container{padding:12px}.card{padding:15px}.chapter-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="openMenu()">☰</button>
+
+<nav class="sidebar" id="sidebar">
+<button class="close-btn" onclick="closeMenu()">✕</button>
+<h3>📚 Chapter Topics</h3>
+<a href="#intro">1. प्रकाश का परिचय</a>
+<a href="#reflection">2. प्रकाश का परावर्तन</a>
+<a href="#spherical">3. गोलीय दर्पण</a>
+<a href="#mirrorformula">4. दर्पण सूत्र</a>
+<a href="#refraction">5. प्रकाश का अपवर्तन</a>
+<a href="#lens">6. लेंस के प्रकार</a>
+<a href="#lensimage">7. लेंस द्वारा प्रतिबिंब</a>
+<a href="#lensformula">8. लेंस सूत्र एवं आवर्धन</a>
+<a href="#power">9. लेंस की क्षमता</a>
+<a href="#numerical">10. हल किए हुए Numerical</a>
+<a href="#questions">11. महत्वपूर्ण प्रश्न</a>
+<a href="#quiz">12. MCQ टेस्ट</a>
+</nav>
+
+<header>
+<h1>Chapter 01 : Light – Reflection and Refraction</h1>
+<p>प्रकाश – परावर्तन तथा अपवर्तन | Class 10 Physics</p>
+<p>📘 NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>1. प्रकाश का परिचय (Introduction to Light)</h2>
+<p>प्रकाश ऊर्जा का एक रूप है, जिसकी सहायता से हम वस्तुओं को देख पाते हैं। प्रकाश सामान्यतः सीधी रेखा में चलता है, जब वह एक समान माध्यम में यात्रा करता है।</p>
+
+<div class="highlight">
+<b>प्रकाश की चाल:</b><br>
+निर्वात में प्रकाश की चाल लगभग 3 × 10<sup>8</sup> मीटर/सेकंड होती है।
+</div>
+
+<h3>प्रकाश से संबंधित प्रमुख घटनाएँ</h3>
+<ul>
+<li><b>परावर्तन:</b> प्रकाश का किसी सतह से टकराकर वापस उसी माध्यम में लौटना।</li>
+<li><b>अपवर्तन:</b> प्रकाश का एक पारदर्शी माध्यम से दूसरे माध्यम में जाने पर दिशा बदलना।</li>
+<li><b>अवशोषण:</b> किसी पदार्थ द्वारा प्रकाश ऊर्जा को ग्रहण करना।</li>
+<li><b>प्रकीर्णन:</b> प्रकाश का कणों के कारण अलग-अलग दिशाओं में फैलना।</li>
+</ul>
+</div>
+
+<div class="card" id="reflection">
+<h2>2. प्रकाश का परावर्तन (Reflection of Light)</h2>
+<p>जब प्रकाश की किरण किसी चमकदार सतह से टकराकर उसी माध्यम में वापस लौटती है, तो इस घटना को प्रकाश का परावर्तन कहते हैं।</p>
+
+<h3>परावर्तन के नियम</h3>
+<ol>
+<li>आपतित किरण, परावर्तित किरण और आपतन बिंदु पर खींचा गया अभिलंब एक ही तल में होते हैं।</li>
+<li>आपतन कोण और परावर्तन कोण बराबर होते हैं।</li>
+</ol>
+
+<div class="formula">∠i = ∠r</div>
+
+<p>यहाँ i = आपतन कोण तथा r = परावर्तन कोण है।</p>
+
+<h3>परावर्तन के प्रकार</h3>
+<ul>
+<li><b>नियमित परावर्तन:</b> चिकनी सतह से परावर्तित किरणें एक निश्चित दिशा में जाती हैं।</li>
+<li><b>विसरित परावर्तन:</b> खुरदरी सतह से परावर्तित किरणें अलग-अलग दिशाओं में फैलती हैं।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> समतल दर्पण में चेहरा दिखाई देना नियमित परावर्तन का उदाहरण है।
+</div>
+</div>
+
+<div class="card" id="spherical">
+<h2>3. गोलीय दर्पण (Spherical Mirrors)</h2>
+<p>जिस दर्पण की परावर्तक सतह किसी खोखले गोले का भाग होती है, उसे गोलीय दर्पण कहते हैं।</p>
+
+<h3>गोलीय दर्पण के प्रकार</h3>
+
+<h3>1. अवतल दर्पण (Concave Mirror)</h3>
+<p>जिस दर्पण की परावर्तक सतह अंदर की ओर मुड़ी होती है, उसे अवतल दर्पण कहते हैं।</p>
+<div class="example">
+<b>उपयोग:</b> शेविंग दर्पण, दंत चिकित्सक का दर्पण तथा वाहनों की हेडलाइट में परावर्तक।
+</div>
+
+<h3>2. उत्तल दर्पण (Convex Mirror)</h3>
+<p>जिस दर्पण की परावर्तक सतह बाहर की ओर उभरी होती है, उसे उत्तल दर्पण कहते हैं।</p>
+<div class="example">
+<b>उपयोग:</b> वाहनों में पीछे का दृश्य देखने के लिए।
+</div>
+
+<h3>गोलीय दर्पण के मुख्य भाग</h3>
+<ul>
+<li><b>ध्रुव (P):</b> दर्पण की परावर्तक सतह का मध्य बिंदु।</li>
+<li><b>वक्रता केंद्र (C):</b> उस गोले का केंद्र जिसका दर्पण एक भाग है।</li>
+<li><b>मुख्य अक्ष:</b> ध्रुव और वक्रता केंद्र से गुजरने वाली सीधी रेखा।</li>
+<li><b>मुख्य फोकस (F):</b> मुख्य अक्ष के समानांतर आने वाली किरणों के परावर्तन के बाद मिलने या मिलती हुई प्रतीत होने का बिंदु।</li>
+<li><b>फोकस दूरी (f):</b> ध्रुव और मुख्य फोकस के बीच की दूरी।</li>
+<li><b>वक्रता त्रिज्या (R):</b> ध्रुव और वक्रता केंद्र के बीच की दूरी।</li>
+</ul>
+
+<div class="formula">R = 2f या f = R/2</div>
+
+<h3>दर्पण द्वारा प्रतिबिंब</h3>
+<table>
+<tr><th>अवतल दर्पण में वस्तु की स्थिति</th><th>प्रतिबिंब की स्थिति एवं प्रकृति</th></tr>
+<tr><td>अनंत पर</td><td>F पर, वास्तविक, उल्टा और अत्यंत छोटा</td></tr>
+<tr><td>C से परे</td><td>C और F के बीच, वास्तविक, उल्टा और छोटा</td></tr>
+<tr><td>C पर</td><td>C पर, वास्तविक, उल्टा और समान आकार</td></tr>
+<tr><td>C और F के बीच</td><td>C से परे, वास्तविक, उल्टा और बड़ा</td></tr>
+<tr><td>F पर</td><td>अनंत पर, वास्तविक, उल्टा और अत्यधिक बड़ा</td></tr>
+<tr><td>F और P के बीच</td><td>दर्पण के पीछे, आभासी, सीधा और बड़ा</td></tr>
+</table>
+
+<div class="highlight">
+<b>उत्तल दर्पण:</b> वस्तु की किसी भी स्थिति में प्रतिबिंब हमेशा दर्पण के पीछे ध्रुव और फोकस के बीच बनता है। यह आभासी, सीधा और छोटा होता है।
+</div>
+</div>
+
+<div class="card" id="mirrorformula">
+<h2>4. दर्पण सूत्र एवं आवर्धन</h2>
+
+<h3>दर्पण सूत्र (Mirror Formula)</h3>
+<div class="formula">1/f = 1/v + 1/u</div>
+<ul>
+<li>f = फोकस दूरी</li>
+<li>v = प्रतिबिंब दूरी</li>
+<li>u = वस्तु दूरी</li>
+</ul>
+
+<h3>दर्पण में आवर्धन (Magnification)</h3>
+<div class="formula">m = h'/h = -v/u</div>
+<ul>
+<li>m = आवर्धन</li>
+<li>h' = प्रतिबिंब की ऊँचाई</li>
+<li>h = वस्तु की ऊँचाई</li>
+</ul>
+
+<h3>कार्तीय चिह्न परिपाटी (Sign Convention)</h3>
+<ul>
+<li>सभी दूरियाँ ध्रुव से मापी जाती हैं।</li>
+<li>आपतित प्रकाश की दिशा में मापी गई दूरी धनात्मक होती है।</li>
+<li>विपरीत दिशा में मापी गई दूरी ऋणात्मक होती है।</li>
+<li>मुख्य अक्ष के ऊपर की ऊँचाई धनात्मक होती है।</li>
+<li>मुख्य अक्ष के नीचे की ऊँचाई ऋणात्मक होती है।</li>
+</ul>
+
+<div class="highlight">
+<b>विशेष:</b> अवतल दर्पण की फोकस दूरी ऋणात्मक और उत्तल दर्पण की फोकस दूरी धनात्मक होती है।
+</div>
+</div>
+
+<div class="card" id="refraction">
+<h2>5. प्रकाश का अपवर्तन (Refraction of Light)</h2>
+<p>जब प्रकाश की किरण एक पारदर्शी माध्यम से दूसरे पारदर्शी माध्यम में प्रवेश करती है, तो उसकी चाल बदलने के कारण उसकी दिशा बदल सकती है। इस घटना को प्रकाश का अपवर्तन कहते हैं।</p>
+
+<h3>अपवर्तन के नियम</h3>
+<ol>
+<li>आपतित किरण, अपवर्तित किरण और आपतन बिंदु पर खींचा गया अभिलंब एक ही तल में होते हैं।</li>
+<li>निश्चित दो माध्यमों के लिए आपतन कोण की ज्या और अपवर्तन कोण की ज्या का अनुपात स्थिर रहता है।</li>
+</ol>
+
+<h3>स्नेल का नियम (Snell's Law)</h3>
+<div class="formula">n₁ sin i = n₂ sin r</div>
+
+<h3>अपवर्तनांक (Refractive Index)</h3>
+<p>निर्वात में प्रकाश की चाल और किसी माध्यम में प्रकाश की चाल के अनुपात को उस माध्यम का निरपेक्ष अपवर्तनांक कहते हैं।</p>
+
+<div class="formula">n = c/v</div>
+<ul>
+<li>c = निर्वात में प्रकाश की चाल।</li>
+<li>v = माध्यम में प्रकाश की चाल।</li>
+<li>n = माध्यम का अपवर्तनांक।</li>
+</ul>
+
+<h3>सघन और विरल माध्यम</h3>
+<ul>
+<li><b>विरल से सघन माध्यम:</b> प्रकाश सामान्यतः अभिलंब की ओर मुड़ता है।</li>
+<li><b>सघन से विरल माध्यम:</b> प्रकाश सामान्यतः अभिलंब से दूर मुड़ता है।</li>
+<li><b>अभिलंब पर प्रवेश:</b> किरण की दिशा नहीं बदलती, लेकिन उसकी चाल बदल सकती है।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b> पानी में रखी पेंसिल टेढ़ी दिखाई देती है। यह प्रकाश के अपवर्तन के कारण होता है।
+</div>
+</div>
+
+<div class="card" id="lens">
+<h2>6. लेंस के प्रकार (Types of Lenses)</h2>
+<p>लेंस एक पारदर्शी माध्यम होता है जिसकी कम-से-कम एक सतह वक्र होती है। यह प्रकाश का अपवर्तन करके प्रतिबिंब बनाता है।</p>
+
+<h3>1. उत्तल लेंस (Convex Lens)</h3>
+<p>बीच में मोटा और किनारों पर पतला लेंस उत्तल लेंस कहलाता है। यह समानांतर प्रकाश किरणों को एकत्र करता है, इसलिए इसे अभिसारी लेंस भी कहते हैं।</p>
+
+<div class="example">
+<b>उपयोग:</b> आवर्धक काँच, कैमरा और कुछ प्रकार के चश्मों में।
+</div>
+
+<h3>2. अवतल लेंस (Concave Lens)</h3>
+<p>बीच में पतला और किनारों पर मोटा लेंस अवतल लेंस कहलाता है। यह समानांतर प्रकाश किरणों को फैलाता है, इसलिए इसे अपसारी लेंस कहते हैं।</p>
+
+<div class="example">
+<b>उपयोग:</b> निकट दृष्टि दोष के सुधार के लिए चश्मे में।
+</div>
+
+<h3>लेंस के मुख्य भाग</h3>
+<ul>
+<li><b>प्रकाशिक केंद्र (O):</b> लेंस का केंद्रीय बिंदु।</li>
+<li><b>मुख्य अक्ष:</b> लेंस के दोनों वक्रता केंद्रों को मिलाने वाली रेखा।</li>
+<li><b>मुख्य फोकस (F):</b> मुख्य अक्ष के समानांतर किरणों के अपवर्तन के बाद मिलने या मिलती हुई प्रतीत होने का बिंदु।</li>
+<li><b>फोकस दूरी (f):</b> प्रकाशिक केंद्र और मुख्य फोकस के बीच की दूरी।</li>
+</ul>
+</div>
+
+<div class="card" id="lensimage">
+<h2>7. लेंस द्वारा प्रतिबिंब निर्माण</h2>
+
+<h3>उत्तल लेंस में प्रतिबिंब</h3>
+<table>
+<tr><th>वस्तु की स्थिति</th><th>प्रतिबिंब की स्थिति और प्रकृति</th></tr>
+<tr><td>अनंत पर</td><td>F₂ पर, वास्तविक, उल्टा और अत्यंत छोटा</td></tr>
+<tr><td>2F₁ से परे</td><td>F₂ और 2F₂ के बीच, वास्तविक, उल्टा और छोटा</td></tr>
+<tr><td>2F₁ पर</td><td>2F₂ पर, वास्तविक, उल्टा और समान आकार</td></tr>
+<tr><td>F₁ और 2F₁ के बीच</td><td>2F₂ से परे, वास्तविक, उल्टा और बड़ा</td></tr>
+<tr><td>F₁ पर</td><td>अनंत पर, वास्तविक, उल्टा और अत्यधिक बड़ा</td></tr>
+<tr><td>O और F₁ के बीच</td><td>वस्तु की ओर, आभासी, सीधा और बड़ा</td></tr>
+</table>
+
+<h3>अवतल लेंस में प्रतिबिंब</h3>
+<p>अवतल लेंस में वस्तु की किसी भी स्थिति पर प्रतिबिंब लेंस की उसी ओर O और F₁ के बीच बनता है। यह हमेशा आभासी, सीधा और छोटा होता है।</p>
+</div>
+
+<div class="card" id="lensformula">
+<h2>8. लेंस सूत्र एवं आवर्धन</h2>
+
+<h3>लेंस सूत्र (Lens Formula)</h3>
+<div class="formula">1/f = 1/v - 1/u</div>
+<ul>
+<li>f = लेंस की फोकस दूरी।</li>
+<li>v = प्रतिबिंब दूरी।</li>
+<li>u = वस्तु दूरी।</li>
+</ul>
+
+<h3>लेंस में आवर्धन</h3>
+<div class="formula">m = h'/h = v/u</div>
+
+<h3>लेंस के लिए चिह्न परिपाटी</h3>
+<ul>
+<li>सभी दूरियाँ प्रकाशिक केंद्र से मापी जाती हैं।</li>
+<li>आपतित प्रकाश की दिशा में दूरी धनात्मक होती है।</li>
+<li>विपरीत दिशा में दूरी ऋणात्मक होती है।</li>
+<li>मुख्य अक्ष के ऊपर की ऊँचाई धनात्मक होती है।</li>
+<li>मुख्य अक्ष के नीचे की ऊँचाई ऋणात्मक होती है।</li>
+</ul>
+
+<div class="highlight">
+<b>विशेष:</b> उत्तल लेंस की फोकस दूरी धनात्मक और अवतल लेंस की फोकस दूरी ऋणात्मक होती है।
+</div>
+</div>
+
+<div class="card" id="power">
+<h2>9. लेंस की क्षमता (Power of Lens)</h2>
+<p>लेंस की प्रकाश किरणों को अभिसारित या अपसारित करने की क्षमता को लेंस की क्षमता कहते हैं।</p>
+
+<div class="formula">P = 1/f</div>
+<p>यहाँ f मीटर में होना चाहिए।</p>
+
+<h3>लेंस की क्षमता की इकाई</h3>
+<p>लेंस की क्षमता की SI इकाई डायोप्टर (D) है।</p>
+
+<ul>
+<li>उत्तल लेंस की क्षमता धनात्मक होती है।</li>
+<li>अवतल लेंस की क्षमता ऋणात्मक होती है।</li>
+<li>कम फोकस दूरी वाले लेंस की क्षमता का परिमाण अधिक होता है।</li>
+</ul>
+
+<div class="example">
+<b>उदाहरण:</b><br>
+यदि किसी लेंस की फोकस दूरी 50 cm है, तो<br>
+f = 50/100 = 0.5 m<br>
+P = 1/0.5 = +2 D (उत्तल लेंस के लिए)।
+</div>
+</div>
+
+<div class="card" id="numerical">
+<h2>10. हल किए हुए Numerical</h2>
+
+<h3>Numerical 1: दर्पण सूत्र</h3>
+<p><b>प्रश्न:</b> एक अवतल दर्पण की फोकस दूरी -15 cm है। वस्तु को दर्पण से 30 cm दूर रखा गया है। प्रतिबिंब दूरी ज्ञात करें।</p>
+
+<div class="example">
+<b>दिया है:</b><br>
+f = -15 cm<br>
+u = -30 cm<br><br>
+दर्पण सूत्र:<br>
+1/f = 1/v + 1/u<br><br>
+1/-15 = 1/v + 1/-30<br>
+-1/15 = 1/v - 1/30<br>
+1/v = -1/15 + 1/30<br>
+1/v = -1/30<br>
+<b>v = -30 cm</b>
+<br><br>
+अतः प्रतिबिंब दर्पण के सामने 30 cm दूरी पर बनेगा।
+</div>
+
+<h3>Numerical 2: दर्पण में आवर्धन</h3>
+<p><b>प्रश्न:</b> यदि u = -20 cm और v = -40 cm है, तो आवर्धन ज्ञात करें।</p>
+
+<div class="example">
+m = -v/u<br>
+m = -(-40)/(-20)<br>
+<b>m = -2</b><br>
+प्रतिबिंब उल्टा और वस्तु से दोगुना बड़ा है।
+</div>
+
+<h3>Numerical 3: अपवर्तनांक</h3>
+<p><b>प्रश्न:</b> किसी माध्यम में प्रकाश की चाल 2 × 10<sup>8</sup> m/s है। उसका अपवर्तनांक ज्ञात करें।</p>
+
+<div class="example">
+n = c/v<br>
+c = 3 × 10<sup>8</sup> m/s<br>
+v = 2 × 10<sup>8</sup> m/s<br><br>
+n = (3 × 10<sup>8</sup>)/(2 × 10<sup>8</sup>)<br>
+<b>n = 1.5</b>
+</div>
+
+<h3>Numerical 4: लेंस सूत्र</h3>
+<p><b>प्रश्न:</b> एक उत्तल लेंस की फोकस दूरी +10 cm है। वस्तु को लेंस से 15 cm दूर रखा गया है। प्रतिबिंब दूरी ज्ञात करें।</p>
+
+<div class="example">
+f = +10 cm<br>
+u = -15 cm<br><br>
+लेंस सूत्र:<br>
+1/f = 1/v - 1/u<br>
+1/10 = 1/v - 1/(-15)<br>
+1/10 = 1/v + 1/15<br>
+1/v = 1/10 - 1/15<br>
+1/v = 1/30<br>
+<b>v = +30 cm</b><br><br>
+अतः प्रतिबिंब लेंस के दूसरी ओर 30 cm पर बनेगा।
+</div>
+
+<h3>Numerical 5: लेंस की क्षमता</h3>
+<p><b>प्रश्न:</b> एक अवतल लेंस की फोकस दूरी -25 cm है। क्षमता ज्ञात करें।</p>
+
+<div class="example">
+f = -25 cm = -0.25 m<br>
+P = 1/f<br>
+P = 1/(-0.25)<br>
+<b>P = -4 D</b>
+</div>
+</div>
+
+<div class="card" id="questions">
+<h2>11. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<h3>प्रश्न 1. प्रकाश का परावर्तन क्या है?</h3>
+<p><b>उत्तर:</b> प्रकाश का किसी सतह से टकराकर उसी माध्यम में वापस लौटना परावर्तन कहलाता है।</p>
+
+<h3>प्रश्न 2. परावर्तन के नियम लिखिए।</h3>
+<p><b>उत्तर:</b> आपतित किरण, परावर्तित किरण और अभिलंब एक ही तल में होते हैं। आपतन कोण और परावर्तन कोण बराबर होते हैं।</p>
+
+<h3>प्रश्न 3. अवतल दर्पण क्या है?</h3>
+<p><b>उत्तर:</b> जिस गोलीय दर्पण की परावर्तक सतह अंदर की ओर मुड़ी होती है, उसे अवतल दर्पण कहते हैं।</p>
+
+<h3>प्रश्न 4. उत्तल दर्पण का उपयोग वाहनों में क्यों किया जाता है?</h3>
+<p><b>उत्तर:</b> क्योंकि यह सीधा, छोटा प्रतिबिंब बनाता है और अधिक क्षेत्र का दृश्य दिखाता है।</p>
+
+<h3>प्रश्न 5. दर्पण सूत्र लिखिए।</h3>
+<p><b>उत्तर:</b> 1/f = 1/v + 1/u</p>
+
+<h3>प्रश्न 6. प्रकाश का अपवर्तन क्या है?</h3>
+<p><b>उत्तर:</b> एक माध्यम से दूसरे माध्यम में जाने पर प्रकाश की चाल बदलने के कारण उसकी दिशा में परिवर्तन होना अपवर्तन कहलाता है।</p>
+
+<h3>प्रश्न 7. अपवर्तनांक का सूत्र लिखिए।</h3>
+<p><b>उत्तर:</b> n = c/v</p>
+
+<h3>प्रश्न 8. उत्तल लेंस और अवतल लेंस में अंतर बताइए।</h3>
+<p><b>उत्तर:</b> उत्तल लेंस बीच में मोटा और किनारों पर पतला होता है। अवतल लेंस बीच में पतला और किनारों पर मोटा होता है।</p>
+
+<h3>प्रश्न 9. लेंस की क्षमता की SI इकाई क्या है?</h3>
+<p><b>उत्तर:</b> डायोप्टर (D)।</p>
+
+<h3>प्रश्न 10. लेंस का सूत्र लिखिए।</h3>
+<p><b>उत्तर:</b> 1/f = 1/v - 1/u</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>12. Chapter Test – MCQ Quiz</h2>
+<p>सही विकल्प चुनें और Submit Test पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p><b>1. प्रकाश की चाल निर्वात में लगभग कितनी होती है?</b></p>
+<label><input type="radio" name="q1" value="a"> 3 × 10⁶ m/s</label>
+<label><input type="radio" name="q1" value="b"> 3 × 10⁸ m/s</label>
+<label><input type="radio" name="q1" value="c"> 3 × 10⁵ m/s</label>
+<label><input type="radio" name="q1" value="d"> 3 × 10⁴ m/s</label>
+</div>
+
+<div class="question">
+<p><b>2. परावर्तन के नियम के अनुसार आपतन कोण किसके बराबर होता है?</b></p>
+<label><input type="radio" name="q2" value="a"> अपवर्तन कोण</label>
+<label><input type="radio" name="q2" value="b"> परावर्तन कोण</label>
+<label><input type="radio" name="q2" value="c"> 90°</label>
+<label><input type="radio" name="q2" value="d"> 180°</label>
+</div>
+
+<div class="question">
+<p><b>3. शेविंग दर्पण के रूप में सामान्यतः कौन-सा दर्पण उपयोग होता है?</b></p>
+<label><input type="radio" name="q3" value="a"> समतल</label>
+<label><input type="radio" name="q3" value="b"> उत्तल</label>
+<label><input type="radio" name="q3" value="c"> अवतल</label>
+<label><input type="radio" name="q3" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question">
+<p><b>4. वाहनों के पीछे देखने वाले दर्पण में कौन-सा दर्पण प्रयोग होता है?</b></p>
+<label><input type="radio" name="q4" value="a"> अवतल</label>
+<label><input type="radio" name="q4" value="b"> उत्तल</label>
+<label><input type="radio" name="q4" value="c"> समतल</label>
+<label><input type="radio" name="q4" value="d"> बेलनाकार</label>
+</div>
+
+<div class="question">
+<p><b>5. गोलीय दर्पण में वक्रता त्रिज्या और फोकस दूरी का संबंध क्या है?</b></p>
+<label><input type="radio" name="q5" value="a"> R = f/2</label>
+<label><input type="radio" name="q5" value="b"> R = 2f</label>
+<label><input type="radio" name="q5" value="c"> R = 3f</label>
+<label><input type="radio" name="q5" value="d"> R = f</label>
+</div>
+
+<div class="question">
+<p><b>6. अपवर्तनांक का सूत्र क्या है?</b></p>
+<label><input type="radio" name="q6" value="a"> n = v/c</label>
+<label><input type="radio" name="q6" value="b"> n = c/v</label>
+<label><input type="radio" name="q6" value="c"> n = c × v</label>
+<label><input type="radio" name="q6" value="d"> n = c + v</label>
+</div>
+
+<div class="question">
+<p><b>7. उत्तल लेंस किस प्रकार का लेंस है?</b></p>
+<label><input type="radio" name="q7" value="a"> अपसारी</label>
+<label><input type="radio" name="q7" value="b"> अभिसारी</label>
+<label><input type="radio" name="q7" value="c"> समतल</label>
+<label><input type="radio" name="q7" value="d"> इनमें से कोई नहीं</label>
+</div>
+
+<div class="question">
+<p><b>8. लेंस की क्षमता की इकाई क्या है?</b></p>
+<label><input type="radio" name="q8" value="a"> मीटर</label>
+<label><input type="radio" name="q8" value="b"> न्यूटन</label>
+<label><input type="radio" name="q8" value="c"> डायोप्टर</label>
+<label><input type="radio" name="q8" value="d"> जूल</label>
+</div>
+
+<div class="question">
+<p><b>9. अवतल लेंस की फोकस दूरी कैसी होती है?</b></p>
+<label><input type="radio" name="q9" value="a"> धनात्मक</label>
+<label><input type="radio" name="q9" value="b"> ऋणात्मक</label>
+<label><input type="radio" name="q9" value="c"> शून्य</label>
+<label><input type="radio" name="q9" value="d"> अनंत</label>
+</div>
+
+<div class="question">
+<p><b>10. लेंस सूत्र कौन-सा है?</b></p>
+<label><input type="radio" name="q10" value="a"> 1/f = 1/v + 1/u</label>
+<label><input type="radio" name="q10" value="b"> 1/f = 1/v - 1/u</label>
+<label><input type="radio" name="q10" value="c"> f = u + v</label>
+<label><input type="radio" name="q10" value="d"> f = uv</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="reset" class="submit-btn" onclick="resetQuiz()" style="background:#57534e">Reset</button>
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<div class="chapter-navigation">
+<a href="physics10.html" class="preview-btn">⬅ Preview</a>
+<a href="physics10.html" class="home-btn">🏠 All Chapters</a>
+<a href="physics10-chapter-02.html" class="next-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 NRT Study Zone</p>
+<p>Learn Today, Lead Tomorrow 🌟</p>
+</footer>
+
+<script>
+function openMenu(){
+document.getElementById("sidebar").classList.add("active");
+}
+function closeMenu(){
+document.getElementById("sidebar").classList.remove("active");
+}
+
+const answers={
+q1:"b",q2:"b",q3:"c",q4:"b",q5:"b",
+q6:"b",q7:"b",q8:"c",q9:"b",q10:"b"
+};
+
+function checkQuiz(){
+let score=0;
+let total=Object.keys(answers).length;
+
+document.querySelectorAll(".question").forEach(q=>{
+q.querySelectorAll("label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+});
+
+for(let key in answers){
+let selected=document.querySelector('input[name="'+key+'"]:checked');
+let correct=document.querySelector('input[name="'+key+'"][value="'+answers[key]+'"]');
+correct.parentElement.classList.add("correct");
+
+if(selected){
+if(selected.value===answers[key]){
+score++;
+}else{
+selected.parentElement.classList.add("wrong");
+}
+}
+}
+
+document.getElementById("result").innerHTML=
+"आपका स्कोर: "+score+" / "+total+
+(score>=8?" 🎉 बहुत अच्छा!":
+score>=5?" 👍 अच्छा प्रयास!":" 📚 फिर से नोट्स पढ़कर प्रयास करें।");
+}
+
+function resetQuiz(){
+document.getElementById("result").innerHTML="";
+document.querySelectorAll(".question label").forEach(label=>{
+label.classList.remove("correct","wrong");
+});
+}
+</script>
+
+</body>
+</html>

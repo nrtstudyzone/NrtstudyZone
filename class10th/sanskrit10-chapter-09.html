@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>स्वामी दयानन्दः | NRT Study Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#263238;line-height:1.8;}
+
+header{
+    background:linear-gradient(120deg,#4527a0,#7e57c2);
+    color:white;text-align:center;padding:25px 15px;
+}
+header h1{font-size:27px;margin-bottom:5px;}
+
+.menu-btn{
+    position:fixed;top:12px;left:12px;z-index:1001;
+    background:#ffca28;color:#222;border:none;
+    padding:10px 15px;border-radius:6px;
+    font-size:20px;cursor:pointer;
+}
+
+.sidebar{
+    position:fixed;top:0;left:-290px;width:270px;height:100%;
+    overflow-y:auto;background:#172554;color:white;
+    padding:65px 15px 20px;z-index:1000;transition:.3s;
+}
+.sidebar.active{left:0;}
+.sidebar h3{color:#ffca28;margin-bottom:15px;}
+.sidebar a{
+    display:block;color:white;text-decoration:none;
+    padding:9px 10px;margin:5px 0;
+    background:#263b70;border-radius:5px;font-size:14px;
+}
+.sidebar a:hover{background:#5e35b1;}
+
+.container{max-width:1000px;margin:20px auto;padding:15px;}
+
+.module-title{
+    background:linear-gradient(90deg,#1565c0,#5e35b1);
+    color:white;padding:13px;border-left:6px solid #ffca28;
+    border-radius:6px;margin:20px 0;font-size:21px;
+}
+
+.topic{
+    background:white;padding:18px;margin:18px 0;
+    border-radius:9px;box-shadow:0 2px 8px #00000012;
+}
+.yellow{
+    background:#ffecb3;color:#6d4c00;padding:9px 12px;
+    border-left:5px solid #ff9800;margin:15px 0 10px;
+    border-radius:4px;
+}
+.green{
+    background:#c8e6c9;color:#1b5e20;padding:8px 12px;
+    border-left:5px solid #2e7d32;margin:12px 0 8px;
+    border-radius:4px;
+}
+.note{
+    background:#fff8e1;border-left:5px solid #ffb300;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.info{
+    background:#e3f2fd;border-left:5px solid #1976d2;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+.important{
+    background:#fce4ec;border-left:5px solid #c2185b;
+    padding:12px;margin:12px 0;border-radius:5px;
+}
+
+ul,ol{padding-left:25px;margin:8px 0;}
+li{margin:5px 0;}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;}
+th,td{border:1px solid #bbb;padding:9px;text-align:left;}
+th{background:#e8eaf6;}
+
+.question{
+    background:#f5f5f5;padding:12px;margin:12px 0;
+    border-radius:6px;border-left:4px solid #5e35b1;
+}
+.quiz-question{
+    background:#fafafa;border:1px solid #ddd;
+    padding:13px;margin:13px 0;border-radius:7px;
+}
+.quiz-question label{
+    display:block;padding:7px;margin:5px 0;
+    border-radius:4px;cursor:pointer;
+}
+.correct{background:#c8e6c9!important;color:#1b5e20;}
+.wrong{background:#ffcdd2!important;color:#b71c1c;}
+
+.submit-btn,.reset-btn,.nav-btn{
+    padding:10px 17px;border:none;border-radius:5px;
+    color:white;cursor:pointer;margin:7px 4px;
+    font-size:15px;text-decoration:none;display:inline-block;
+}
+.submit-btn{background:#2e7d32;}
+.reset-btn{background:#c62828;}
+.nav-btn{background:#1565c0;}
+.nav-buttons{text-align:center;margin:25px 0;}
+#result{font-weight:bold;margin:15px 0;font-size:18px;}
+
+footer{
+    background:#172554;color:white;text-align:center;
+    padding:18px;margin-top:30px;
+}
+
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .container{padding:10px;}
+    .topic{padding:13px;}
+    table{font-size:13px;}
+    th,td{padding:6px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h3>Chapter Topics</h3>
+    <a href="#topic1" onclick="closeMenu()">1. पाठ परिचय</a>
+    <a href="#topic2" onclick="closeMenu()">2. तत्कालीन भारतीय समाज</a>
+    <a href="#topic3" onclick="closeMenu()">3. जन्म एवं बाल्यकाल</a>
+    <a href="#topic4" onclick="closeMenu()">4. शिवरात्रि की घटना</a>
+    <a href="#topic5" onclick="closeMenu()">5. वैराग्य एवं गुरु की खोज</a>
+    <a href="#topic6" onclick="closeMenu()">6. गुरु विरजानन्द</a>
+    <a href="#topic7" onclick="closeMenu()">7. सामाजिक सुधार</a>
+    <a href="#topic8" onclick="closeMenu()">8. आर्य समाज की स्थापना</a>
+    <a href="#topic9" onclick="closeMenu()">9. शिक्षा में योगदान</a>
+    <a href="#topic10" onclick="closeMenu()">10. महत्वपूर्ण शब्दार्थ</a>
+    <a href="#topic11" onclick="closeMenu()">11. संधि-विच्छेद</a>
+    <a href="#topic12" onclick="closeMenu()">12. प्रकृति-प्रत्यय एवं समास</a>
+    <a href="#topic13" onclick="closeMenu()">13. अध्याय सारांश</a>
+    <a href="#topic14" onclick="closeMenu()">14. महत्वपूर्ण प्रश्न</a>
+    <a href="#topic15" onclick="closeMenu()">15. MCQ टेस्ट</a>
+</div>
+
+<header>
+    <h1>स्वामी दयानन्दः</h1>
+    <p>कक्षा 10वीं | संस्कृत | पीयूषम् द्वितीयो भागः</p>
+    <p>NRT Study Zone – Learn Today, Lead Tomorrow</p>
+</header>
+
+<div class="container">
+
+<div class="module-title">
+    Chapter 09 : स्वामी दयानन्दः (स्वामी दयानन्द)
+</div>
+
+<div class="info">
+    <b>इस पाठ में हम सीखेंगे:</b>
+    स्वामी दयानन्द सरस्वती का जीवन परिचय, उनका बचपन,
+    गुरु विरजानन्द से शिक्षा, आर्य समाज की स्थापना तथा
+    भारतीय समाज और शिक्षा के क्षेत्र में उनका योगदान।
+</div>
+
+<!-- TOPIC 1 -->
+<div class="topic" id="topic1">
+<h2 class="yellow">1. पाठ परिचय</h2>
+
+<p>
+स्वामी दयानन्द आधुनिक भारत के महान समाज-सुधारक और धार्मिक
+विचारक थे। उन्होंने भारतीय समाज में फैली अनेक कुरीतियों का विरोध
+किया और वैदिक विचारों के प्रचार पर बल दिया।
+</p>
+
+<p>
+उन्होंने आर्य समाज नामक संस्था की स्थापना करके समाज सुधार,
+शिक्षा और राष्ट्रीय चेतना के विकास में महत्वपूर्ण योगदान दिया।
+</p>
+
+<h3 class="green">पाठ के मुख्य बिंदु</h3>
+<ul>
+    <li>स्वामी दयानन्द आर्य समाज के संस्थापक थे।</li>
+    <li>उन्होंने सामाजिक कुरीतियों का विरोध किया।</li>
+    <li>उन्होंने वेदों के ज्ञान के प्रचार पर बल दिया।</li>
+    <li>उन्होंने शिक्षा और समाज सुधार के लिए कार्य किया।</li>
+</ul>
+
+<div class="note">
+<b>सरल शब्दों में:</b> यह पाठ स्वामी दयानन्द के जीवन,
+उनके विचारों और भारतीय समाज के सुधार में उनके योगदान का
+परिचय कराता है।
+</div>
+</div>
+
+<!-- TOPIC 2 -->
+<div class="topic" id="topic2">
+<h2 class="yellow">2. तत्कालीन भारतीय समाज</h2>
+
+<p>
+स्वामी दयानन्द के समय भारतीय समाज में अनेक सामाजिक समस्याएँ
+मौजूद थीं। समाज में जातिगत भेदभाव, अस्पृश्यता, धार्मिक आडम्बर,
+स्त्री शिक्षा की कमी और विधवाओं की खराब सामाजिक स्थिति जैसी
+समस्याएँ थीं।
+</p>
+
+<h3 class="green">उस समय की प्रमुख सामाजिक समस्याएँ</h3>
+<ol>
+    <li><b>जातिवाद:</b> जाति के आधार पर लोगों में भेदभाव किया जाता था।</li>
+    <li><b>अस्पृश्यता:</b> कुछ लोगों के साथ छुआछूत का व्यवहार होता था।</li>
+    <li><b>धार्मिक आडम्बर:</b> धर्म के नाम पर कई अनुचित परंपराएँ प्रचलित थीं।</li>
+    <li><b>स्त्री शिक्षा का अभाव:</b> महिलाओं को शिक्षा के पर्याप्त अवसर नहीं मिलते थे।</li>
+    <li><b>विधवाओं की स्थिति:</b> विधवाओं को समाज में अनेक कठिनाइयों का सामना करना पड़ता था।</li>
+    <li><b>शिक्षा का सीमित प्रसार:</b> शिक्षा सभी लोगों तक समान रूप से नहीं पहुँच पाती थी।</li>
+</ol>
+
+<div class="important">
+<b>परीक्षा उपयोगी:</b> स्वामी दयानन्द ने समाज में फैली
+असमानता और कुरीतियों को दूर करने का प्रयास किया।
+</div>
+</div>
+
+<!-- TOPIC 3 -->
+<div class="topic" id="topic3">
+<h2 class="yellow">3. स्वामी दयानन्द का जन्म एवं बाल्यकाल</h2>
+
+<p>
+स्वामी दयानन्द का जन्म 1824 ईस्वी में गुजरात प्रदेश के टंकारा
+नामक गाँव में हुआ था। बचपन में उनका नाम मूलशंकर रखा गया था।
+उनका परिवार शिवोपासक था।
+</p>
+
+<h3 class="green">जीवन से जुड़ी महत्वपूर्ण बातें</h3>
+
+<table>
+<tr>
+    <th>विवरण</th>
+    <th>जानकारी</th>
+</tr>
+<tr>
+    <td>जन्म नाम</td>
+    <td>मूलशंकर</td>
+</tr>
+<tr>
+    <td>जन्म वर्ष</td>
+    <td>1824 ईस्वी</td>
+</tr>
+<tr>
+    <td>जन्म स्थान</td>
+    <td>टंकारा, गुजरात</td>
+</tr>
+<tr>
+    <td>पारिवारिक उपासना</td>
+    <td>शिवोपासना</td>
+</tr>
+<tr>
+    <td>प्रमुख गुरु</td>
+    <td>स्वामी विरजानन्द</td>
+</tr>
+<tr>
+    <td>स्थापित संस्था</td>
+    <td>आर्य समाज</td>
+</tr>
+</table>
+
+<p>
+मूलशंकर ने प्रारंभ से ही संस्कृत शिक्षा प्राप्त की।
+उनमें ज्ञान प्राप्त करने और सत्य को जानने की विशेष जिज्ञासा थी।
+</p>
+</div>
+
+<!-- TOPIC 4 -->
+<div class="topic" id="topic4">
+<h2 class="yellow">4. शिवरात्रि की घटना</h2>
+
+<p>
+बालक मूलशंकर के जीवन में शिवरात्रि की एक घटना महत्वपूर्ण
+मानी जाती है। शिवरात्रि के अवसर पर उनके परिवार में रात्रि-जागरण
+हो रहा था।
+</p>
+
+<p>
+रात्रि में उन्होंने देखा कि मंदिर में शिव की प्रतिमा पर चढ़ाई गई
+सामग्री को चूहे खा रहे थे। इस घटना ने उनके मन में मूर्ति-पूजा
+के विषय में प्रश्न उत्पन्न किए।
+</p>
+
+<h3 class="green">इस घटना का प्रभाव</h3>
+<ul>
+    <li>मूलशंकर के मन में सत्य जानने की जिज्ञासा बढ़ी।</li>
+    <li>उन्होंने धार्मिक मान्यताओं पर विचार करना शुरू किया।</li>
+    <li>उनके मन में मूर्ति-पूजा के प्रति अनास्था उत्पन्न हुई।</li>
+    <li>उन्होंने सत्य और वास्तविक ज्ञान की खोज का मार्ग अपनाया।</li>
+</ul>
+
+<div class="note">
+<b>याद रखें:</b> शिवरात्रि की घटना मूलशंकर के जीवन में
+विचार परिवर्तन का एक महत्वपूर्ण कारण बनी।
+</div>
+</div>
+
+<!-- TOPIC 5 -->
+<div class="topic" id="topic5">
+<h2 class="yellow">5. वैराग्य एवं गुरु की खोज</h2>
+
+<p>
+कुछ समय बाद मूलशंकर की प्रिय बहन का निधन हो गया।
+इस घटना से उनके मन में जीवन और मृत्यु के बारे में गंभीर विचार
+उत्पन्न हुए। उनके मन में वैराग्य की भावना बढ़ने लगी।
+</p>
+
+<p>
+इसके बाद उन्होंने घर छोड़ दिया और विभिन्न विद्वानों,
+संतों तथा साधुओं के संपर्क में रहकर ज्ञान की खोज की।
+वे सत्य और धर्म के वास्तविक स्वरूप को समझना चाहते थे।
+</p>
+
+<h3 class="green">मुख्य घटनाएँ</h3>
+<ol>
+    <li>परिवार में हुई मृत्यु की घटना से वे प्रभावित हुए।</li>
+    <li>उनके मन में वैराग्य की भावना उत्पन्न हुई।</li>
+    <li>उन्होंने घर छोड़कर ज्ञान की खोज प्रारंभ की।</li>
+    <li>वे अनेक विद्वानों और साधुओं से मिले।</li>
+    <li>अंततः वे मथुरा में स्वामी विरजानन्द के पास पहुँचे।</li>
+</ol>
+</div>
+
+<!-- TOPIC 6 -->
+<div class="topic" id="topic6">
+<h2 class="yellow">6. गुरु विरजानन्द से शिक्षा</h2>
+
+<p>
+स्वामी दयानन्द मथुरा में प्रज्ञाचक्षु विद्वान स्वामी विरजानन्द
+के पास पहुँचे। उन्होंने गुरु विरजानन्द से वैदिक धर्म और
+संस्कृत का अध्ययन प्रारंभ किया।
+</p>
+
+<h3 class="green">गुरु से प्राप्त शिक्षा</h3>
+<ul>
+    <li>वेदों के ज्ञान का अध्ययन।</li>
+    <li>सत्य और धर्म का महत्व।</li>
+    <li>अज्ञान और अंधविश्वास का विरोध।</li>
+    <li>समाज में शुद्ध ज्ञान का प्रचार।</li>
+</ul>
+
+<p>
+गुरु के उपदेशों से प्रभावित होकर स्वामी दयानन्द ने अपना जीवन
+वैदिक धर्म के प्रचार और सत्य के प्रसार के लिए समर्पित कर दिया।
+</p>
+
+<div class="important">
+<b>महत्वपूर्ण तथ्य:</b> स्वामी दयानन्द के गुरु का नाम
+स्वामी विरजानन्द था।
+</div>
+</div>
+
+<!-- TOPIC 7 -->
+<div class="topic" id="topic7">
+<h2 class="yellow">7. स्वामी दयानन्द के सामाजिक सुधार</h2>
+
+<p>
+स्वामी दयानन्द ने समाज में फैली बुराइयों को दूर करने के लिए
+महत्वपूर्ण प्रयास किए। वे चाहते थे कि समाज में सभी लोगों को
+सम्मान और शिक्षा के समान अवसर प्राप्त हों।
+</p>
+
+<h3 class="green">उनके प्रमुख सुधार कार्य</h3>
+<ol>
+    <li><b>स्त्री शिक्षा:</b> महिलाओं की शिक्षा को प्रोत्साहित किया।</li>
+    <li><b>अस्पृश्यता का विरोध:</b> छुआछूत जैसी सामाजिक बुराइयों का विरोध किया।</li>
+    <li><b>बाल विवाह का विरोध:</b> बाल विवाह जैसी कुरीति को समाप्त करने का प्रयास किया।</li>
+    <li><b>मूर्ति-पूजा पर विचार:</b> उन्होंने मूर्ति-पूजा का विरोध किया।</li>
+    <li><b>धार्मिक आडम्बर:</b> धर्म के नाम पर होने वाले अनुचित आडम्बरों का खण्डन किया।</li>
+    <li><b>वेदों का प्रचार:</b> वेदों के अध्ययन और प्रचार को महत्व दिया।</li>
+    <li><b>सामाजिक समानता:</b> समाज में समानता और सद्भावना का संदेश दिया।</li>
+</ol>
+
+<div class="info">
+उनका उद्देश्य समाज को अज्ञान, अंधविश्वास और भेदभाव से मुक्त
+करके ज्ञान और सदाचार की ओर ले जाना था।
+</div>
+</div>
+
+<!-- TOPIC 8 -->
+<div class="topic" id="topic8">
+<h2 class="yellow">8. आर्य समाज की स्थापना</h2>
+
+<p>
+स्वामी दयानन्द ने अपने विचारों और सामाजिक सुधार के कार्यों को
+आगे बढ़ाने के लिए 1875 ईस्वी में मुंबई में आर्य समाज की स्थापना की।
+</p>
+
+<h3 class="green">आर्य समाज के प्रमुख उद्देश्य</h3>
+<ol>
+    <li>सत्य का ग्रहण और असत्य का त्याग करना।</li>
+    <li>वेदों का प्रचार और प्रसार करना।</li>
+    <li>सभी लोगों के कल्याण के लिए कार्य करना।</li>
+    <li>ज्ञान और शिक्षा का विस्तार करना।</li>
+    <li>सामाजिक भेदभाव को दूर करना।</li>
+    <li>मानवता और परोपकार की भावना बढ़ाना।</li>
+</ol>
+
+<div class="important">
+<b>परीक्षा में याद रखें:</b>
+आर्य समाज की स्थापना – 1875 ईस्वी, मुंबई।
+</div>
+</div>
+
+<!-- TOPIC 9 -->
+<div class="topic" id="topic9">
+<h2 class="yellow">9. शिक्षा एवं साहित्य में योगदान</h2>
+
+<p>
+स्वामी दयानन्द ने शिक्षा को समाज सुधार का महत्वपूर्ण साधन माना।
+उन्होंने प्राचीन शिक्षा-पद्धति की कमियों को समझते हुए
+नई शिक्षा-पद्धति के विकास की प्रेरणा दी।
+</p>
+
+<h3 class="green">प्रमुख साहित्यिक योगदान</h3>
+<ul>
+    <li>उन्होंने अपने सिद्धांतों के प्रचार के लिए <b>सत्यार्थ प्रकाश</b> नामक ग्रंथ की रचना की।</li>
+    <li>उन्होंने वेदों के भाष्य संस्कृत और हिन्दी में लिखे।</li>
+    <li>उन्होंने वैदिक ज्ञान के अध्ययन पर बल दिया।</li>
+    <li>उन्होंने समाज में शिक्षा के प्रसार को प्रोत्साहित किया।</li>
+</ul>
+
+<h3 class="green">शिक्षा संस्थाओं पर प्रभाव</h3>
+<p>
+उनके अनुयायियों ने उनके विचारों से प्रेरित होकर गुरुकुलों और
+दयानन्द एंग्लो वैदिक (DAV) विद्यालयों के विकास में योगदान दिया।
+इन संस्थाओं ने शिक्षा के प्रसार में महत्वपूर्ण भूमिका निभाई।
+</p>
+
+<h3 class="green">स्वामी दयानन्द का निधन</h3>
+<p>
+स्वामी दयानन्द का निधन 1883 ईस्वी में हुआ।
+उनके विचार और समाज सुधार के कार्य आज भी स्मरण किए जाते हैं।
+</p>
+
+<div class="note">
+<b>महत्वपूर्ण तिथियाँ:</b>
+<ul>
+    <li>जन्म – 1824 ईस्वी</li>
+    <li>आर्य समाज की स्थापना – 1875 ईस्वी</li>
+    <li>निधन – 1883 ईस्वी</li>
+</ul>
+</div>
+</div>
+
+<!-- TOPIC 10 -->
+<div class="topic" id="topic10">
+<h2 class="yellow">10. महत्वपूर्ण शब्दार्थ</h2>
+
+<table>
+<tr><th>संस्कृत शब्द</th><th>हिन्दी अर्थ</th></tr>
+<tr><td>उद्धारकः</td><td>उद्धार करने वाला</td></tr>
+<tr><td>प्रभूतम्</td><td>बहुत अधिक</td></tr>
+<tr><td>योगदानम्</td><td>योगदान</td></tr>
+<tr><td>दुर्वृत्ताः</td><td>बुरी प्रथाएँ</td></tr>
+<tr><td>खण्डयित्वा</td><td>खंडन करके</td></tr>
+<tr><td>शुद्धतत्त्वज्ञानम्</td><td>शुद्ध वास्तविक ज्ञान</td></tr>
+<tr><td>वैषम्यम्</td><td>असमानता</td></tr>
+<tr><td>अस्पृश्यता</td><td>छुआछूत</td></tr>
+<tr><td>आडम्बरः</td><td>दिखावा</td></tr>
+<tr><td>अल्पव्यापकता</td><td>कम प्रसार</td></tr>
+<tr><td>नूनम्</td><td>निश्चित रूप से</td></tr>
+<tr><td>विग्रहम्</td><td>मूर्ति</td></tr>
+<tr><td>विहाय</td><td>छोड़कर</td></tr>
+<tr><td>अनास्था</td><td>आस्था का अभाव</td></tr>
+<tr><td>वैराग्यम्</td><td>सांसारिक मोह से विरक्ति</td></tr>
+<tr><td>प्रज्ञाचक्षुः</td><td>नेत्रहीन विद्वान</td></tr>
+<tr><td>दीक्षिताः</td><td>दीक्षा प्राप्त करने वाले</td></tr>
+<tr><td>सम्प्रति</td><td>इस समय</td></tr>
+<tr><td>अनन्तरम्</td><td>बाद में</td></tr>
+<tr><td>स्मरणीयम्</td><td>याद रखने योग्य</td></tr>
+<tr><td>परित्यज्य</td><td>त्यागकर</td></tr>
+<tr><td>सत्यान्वेषी</td><td>सत्य की खोज करने वाला</td></tr>
+</table>
+</div>
+
+<!-- TOPIC 11 -->
+<div class="topic" id="topic11">
+<h2 class="yellow">11. संधि-विच्छेद</h2>
+
+<table>
+<tr><th>संधियुक्त पद</th><th>संधि-विच्छेद</th></tr>
+<tr><td>इत्यादयः</td><td>इति + आदयः</td></tr>
+<tr><td>धर्मोद्धारकाः</td><td>धर्म + उद्धारकाः</td></tr>
+<tr><td>सत्यान्वेषिणः</td><td>सत्य + अन्वेषिणः</td></tr>
+<tr><td>संकल्पाच्च</td><td>संकल्पात् + च</td></tr>
+<tr><td>वर्षेऽभूत्</td><td>वर्षे + अभूत्</td></tr>
+<tr><td>शिवोपासकः</td><td>शिव + उपासकः</td></tr>
+<tr><td>साधूनाञ्च</td><td>साधूनाम् + च</td></tr>
+<tr><td>स्वजीवनमसौ</td><td>स्वजीवनम् + असौ</td></tr>
+<tr><td>समाजोद्धारकः</td><td>समाज + उद्धारकः</td></tr>
+<tr><td>विद्यालयानाञ्च</td><td>विद्यालयानाम् + च</td></tr>
+</table>
+
+<div class="note">
+संधि-विच्छेद में संयुक्त शब्द को उसके मूल शब्दों में अलग किया जाता है।
+</div>
+</div>
+
+<!-- TOPIC 12 -->
+<div class="topic" id="topic12">
+<h2 class="yellow">12. प्रकृति-प्रत्यय एवं समास</h2>
+
+<h3 class="green">प्रकृति-प्रत्यय विभाग</h3>
+
+<table>
+<tr><th>पद</th><th>प्रकृति / धातु</th><th>प्रत्यय</th></tr>
+<tr><td>जातम्</td><td>जन्</td><td>क्त</td></tr>
+<tr><td>दृष्टम्</td><td>दृश्</td><td>क्त</td></tr>
+<tr><td>गतः</td><td>गम्</td><td>क्त</td></tr>
+<tr><td>आरुह्य</td><td>आ + रुह्</td><td>ल्यप्</td></tr>
+<tr><td>परित्यज्य</td><td>परि + त्यज्</td><td>ल्यप्</td></tr>
+<tr><td>कृत्वा</td><td>कृ</td><td>क्त्वा</td></tr>
+<tr><td>स्मरणीयम्</td><td>स्मृ</td><td>अनीयर्</td></tr>
+<tr><td>दर्शयित्वा</td><td>दृश् + णिच्</td><td>क्त्वा</td></tr>
+</table>
+
+<h3 class="green">समास एवं विग्रह</h3>
+
+<table>
+<tr><th>समस्त पद</th><th>विग्रह</th><th>समास</th></tr>
+<tr>
+<td>धर्मोद्धारकः</td>
+<td>धर्मस्य उद्धारकः</td>
+<td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+<td>शिवोपासकः</td>
+<td>शिवस्य उपासकः</td>
+<td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+<td>मूर्तिपूजा</td>
+<td>मूर्तेः पूजा</td>
+<td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+<td>शिक्षापद्धतिः</td>
+<td>शिक्षायाः पद्धतिः</td>
+<td>षष्ठी तत्पुरुष</td>
+</tr>
+<tr>
+<td>जातिवादकृतम्</td>
+<td>जातिवादेन कृतम्</td>
+<td>तृतीया तत्पुरुष</td>
+</tr>
+<tr>
+<td>अव्यापकता</td>
+<td>न व्यापक्ता</td>
+<td>नञ् समास</td>
+</tr>
+<tr>
+<td>संस्कृतशिक्षा</td>
+<td>संस्कृतस्य शिक्षा</td>
+<td>षष्ठी तत्पुरुष</td>
+</tr>
+</table>
+</div>
+
+<!-- TOPIC 13 -->
+<div class="topic" id="topic13">
+<h2 class="yellow">13. अध्याय सारांश</h2>
+
+<ul>
+    <li>स्वामी दयानन्द का जन्म 1824 ईस्वी में गुजरात के टंकारा गाँव में हुआ था।</li>
+    <li>उनका बचपन का नाम मूलशंकर था।</li>
+    <li>शिवरात्रि की घटना ने उनके विचारों को प्रभावित किया।</li>
+    <li>उन्होंने सत्य की खोज में घर छोड़ दिया।</li>
+    <li>उन्होंने मथुरा में गुरु विरजानन्द से शिक्षा प्राप्त की।</li>
+    <li>उन्होंने सामाजिक कुरीतियों और धार्मिक आडम्बरों का विरोध किया।</li>
+    <li>उन्होंने 1875 ईस्वी में मुंबई में आर्य समाज की स्थापना की।</li>
+    <li>उन्होंने सत्यार्थ प्रकाश नामक ग्रंथ की रचना की।</li>
+    <li>उन्होंने वेदों के अध्ययन और शिक्षा के प्रसार पर बल दिया।</li>
+    <li>उनका निधन 1883 ईस्वी में हुआ।</li>
+</ul>
+
+<div class="important">
+<b>एक पंक्ति में पूरा अध्याय:</b>
+स्वामी दयानन्द एक महान समाज-सुधारक थे जिन्होंने आर्य समाज की
+स्थापना करके वैदिक ज्ञान, शिक्षा और सामाजिक सुधार के क्षेत्र में
+महत्वपूर्ण योगदान दिया।
+</div>
+</div>
+
+<!-- TOPIC 14 -->
+<div class="topic" id="topic14">
+<h2 class="yellow">14. महत्वपूर्ण प्रश्न एवं उत्तर</h2>
+
+<div class="question">
+<b>प्रश्न 1. स्वामी दयानन्दस्य जन्म कुत्र अभवत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य जन्म गुजरातप्रदेशस्य टंकारानामके ग्रामे अभवत्।</p>
+<p>हिन्दी: स्वामी दयानन्द का जन्म गुजरात प्रदेश के टंकारा गाँव में हुआ था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 2. स्वामी दयानन्दस्य बाल्यनाम किम् आसीत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य बाल्यनाम मूलशङ्करः आसीत्।</p>
+<p>हिन्दी: स्वामी दयानन्द का बचपन का नाम मूलशंकर था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 3. स्वामी दयानन्दस्य जन्म कदा अभवत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य जन्म 1824 ईस्वी वर्षे अभवत्।</p>
+<p>हिन्दी: उनका जन्म 1824 ईस्वी में हुआ था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 4. स्वामी दयानन्दस्य परिवारः कीदृशः आसीत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य परिवारः शिवोपासकः आसीत्।</p>
+<p>हिन्दी: उनका परिवार शिव की उपासना करने वाला था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 5. मूलशङ्करस्य मनसि वैराग्यभावः कथम् उत्पन्नः?</b>
+<p><b>उत्तर:</b> स्वसुः निधनात् मूलशङ्करस्य मनसि वैराग्यभावः उत्पन्नः।</p>
+<p>हिन्दी: उनकी बहन की मृत्यु के बाद मूलशंकर के मन में वैराग्य उत्पन्न हुआ।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 6. स्वामी दयानन्दस्य गुरुः कः आसीत्?</b>
+<p><b>उत्तर:</b> स्वामी विरजानन्दः स्वामी दयानन्दस्य गुरुः आसीत्।</p>
+<p>हिन्दी: स्वामी विरजानन्द उनके गुरु थे।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 7. स्वामी दयानन्दः कस्य संस्थायाः संस्थापकः आसीत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दः आर्यसमाजस्य संस्थापकः आसीत्।</p>
+<p>हिन्दी: स्वामी दयानन्द आर्य समाज के संस्थापक थे।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 8. आर्यसमाजस्य स्थापना कदा अभवत्?</b>
+<p><b>उत्तर:</b> आर्यसमाजस्य स्थापना 1875 ईस्वी वर्षे अभवत्।</p>
+<p>हिन्दी: आर्य समाज की स्थापना 1875 ईस्वी में हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 9. आर्यसमाजस्य स्थापना कुत्र अभवत्?</b>
+<p><b>उत्तर:</b> आर्यसमाजस्य स्थापना मुम्बईनगरे अभवत्।</p>
+<p>हिन्दी: आर्य समाज की स्थापना मुंबई में हुई थी।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 10. स्वामी दयानन्दः कस्य ग्रन्थस्य रचनाम् अकरोत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दः सत्यार्थप्रकाशस्य रचनाम् अकरोत्।</p>
+<p>हिन्दी: स्वामी दयानन्द ने सत्यार्थ प्रकाश ग्रंथ की रचना की।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 11. स्वामी दयानन्दः कस्य प्रचारम् अकरोत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दः वैदिकधर्मस्य प्रचारम् अकरोत्।</p>
+<p>हिन्दी: उन्होंने वैदिक धर्म का प्रचार किया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 12. स्वामी दयानन्दः केषां निवारणाय प्रयासम् अकरोत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दः अस्पृश्यतायाः, बालविवाहस्य तथा सामाजिकदोषाणां निवारणाय प्रयासम् अकरोत्।</p>
+<p>हिन्दी: उन्होंने अस्पृश्यता, बाल विवाह और सामाजिक बुराइयों को दूर करने का प्रयास किया।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 13. स्वामी दयानन्दस्य निधनं कदा अभवत्?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य निधनं 1883 ईस्वी वर्षे अभवत्।</p>
+<p>हिन्दी: उनका निधन 1883 ईस्वी में हुआ था।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 14. आर्यसमाजस्य शाखाः कुत्र वर्तन्ते?</b>
+<p><b>उत्तर:</b> आर्यसमाजस्य शाखाः देशे विदेशेषु च वर्तन्ते।</p>
+<p>हिन्दी: आर्य समाज की शाखाएँ देश और विदेश में हैं।</p>
+</div>
+
+<div class="question">
+<b>प्रश्न 15. स्वामी दयानन्दस्य योगदानं कीदृशम् अस्ति?</b>
+<p><b>उत्तर:</b> स्वामी दयानन्दस्य योगदानं समाजोद्धारस्य शिक्षायाश्च क्षेत्रे महत्त्वपूर्णम् अस्ति।</p>
+<p>हिन्दी: समाज सुधार और शिक्षा के क्षेत्र में उनका योगदान महत्वपूर्ण है।</p>
+</div>
+</div>
+
+<!-- TOPIC 15 -->
+<div class="topic" id="topic15">
+<h2 class="yellow">15. MCQ टेस्ट – अपना ज्ञान जाँचें</h2>
+
+<p>सभी प्रश्नों के सही विकल्प चुनें। अंत में Submit पर क्लिक करें।</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-answer="b">
+<p><b>1. स्वामी दयानन्द का जन्म कहाँ हुआ था?</b></p>
+<label><input type="radio" name="q1" value="a"> (A) बिहार</label>
+<label><input type="radio" name="q1" value="b"> (B) गुजरात</label>
+<label><input type="radio" name="q1" value="c"> (C) राजस्थान</label>
+<label><input type="radio" name="q1" value="d"> (D) उत्तर प्रदेश</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>2. स्वामी दयानन्द का बचपन का नाम क्या था?</b></p>
+<label><input type="radio" name="q2" value="a"> (A) विवेकानन्द</label>
+<label><input type="radio" name="q2" value="b"> (B) रामशंकर</label>
+<label><input type="radio" name="q2" value="c"> (C) मूलशंकर</label>
+<label><input type="radio" name="q2" value="d"> (D) देवशंकर</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>3. स्वामी दयानन्द का जन्म किस वर्ष हुआ था?</b></p>
+<label><input type="radio" name="q3" value="a"> (A) 1824 ईस्वी</label>
+<label><input type="radio" name="q3" value="b"> (B) 1875 ईस्वी</label>
+<label><input type="radio" name="q3" value="c"> (C) 1883 ईस्वी</label>
+<label><input type="radio" name="q3" value="d"> (D) 1857 ईस्वी</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>4. स्वामी दयानन्द के गुरु कौन थे?</b></p>
+<label><input type="radio" name="q4" value="a"> (A) स्वामी विवेकानन्द</label>
+<label><input type="radio" name="q4" value="b"> (B) रामकृष्ण परमहंस</label>
+<label><input type="radio" name="q4" value="c"> (C) चाणक्य</label>
+<label><input type="radio" name="q4" value="d"> (D) स्वामी विरजानन्द</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>5. आर्य समाज की स्थापना किसने की?</b></p>
+<label><input type="radio" name="q5" value="a"> (A) स्वामी विवेकानन्द</label>
+<label><input type="radio" name="q5" value="b"> (B) स्वामी दयानन्द</label>
+<label><input type="radio" name="q5" value="c"> (C) राजा राममोहन राय</label>
+<label><input type="radio" name="q5" value="d"> (D) महात्मा गांधी</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>6. आर्य समाज की स्थापना कब हुई?</b></p>
+<label><input type="radio" name="q6" value="a"> (A) 1824 ईस्वी</label>
+<label><input type="radio" name="q6" value="b"> (B) 1883 ईस्वी</label>
+<label><input type="radio" name="q6" value="c"> (C) 1875 ईस्वी</label>
+<label><input type="radio" name="q6" value="d"> (D) 1905 ईस्वी</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<p><b>7. आर्य समाज की स्थापना कहाँ हुई?</b></p>
+<label><input type="radio" name="q7" value="a"> (A) मुंबई</label>
+<label><input type="radio" name="q7" value="b"> (B) पटना</label>
+<label><input type="radio" name="q7" value="c"> (C) दिल्ली</label>
+<label><input type="radio" name="q7" value="d"> (D) कोलकाता</label>
+</div>
+
+<div class="quiz-question" data-answer="d">
+<p><b>8. स्वामी दयानन्द ने किस ग्रंथ की रचना की?</b></p>
+<label><input type="radio" name="q8" value="a"> (A) रामचरितमानस</label>
+<label><input type="radio" name="q8" value="b"> (B) गीतांजलि</label>
+<label><input type="radio" name="q8" value="c"> (C) अर्थशास्त्र</label>
+<label><input type="radio" name="q8" value="d"> (D) सत्यार्थ प्रकाश</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<p><b>9. शिवरात्रि की घटना के समय मूलशंकर ने क्या देखा?</b></p>
+<label><input type="radio" name="q9" value="a"> (A) पक्षी गा रहे थे</label>
+<label><input type="radio" name="q9" value="b"> (B) चूहे प्रतिमा पर चढ़ी सामग्री खा रहे थे</label>
+<label><input type="radio" name="q9" value="c"> (C) लोग नृत्य कर रहे थे</label>
+<label><input type="radio" name="q9" value="d"> (D) वर्षा हो रही थी</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<p><b>10. स्वामी दयानन्द का निधन किस वर्ष हुआ?</b></p>
+<label><input type="radio" name="q10" value="a"> (A) 1824 ईस्वी</label>
+<label><input type="radio" name="q10" value="b"> (B) 1875 ईस्वी</label>
+<label><input type="radio" name="q10" value="c"> (C) 1883 ईस्वी</label>
+<label><input type="radio" name="q10" value="d"> (D) 1901 ईस्वी</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="checkQuiz()">Submit Test</button>
+<button type="button" class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+
+<div id="result"></div>
+
+</form>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+    <a href="sanskrit10-chapter-08.html" class="nav-btn">⬅ Previous Chapter</a>
+    <a href="sanskrit10.html" class="nav-btn">All Chapters</a>
+    <a href="sanskrit10-chapter-10.html" class="nav-btn">Next Chapter ➜</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 NRT Study Zone</p>
+    <p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+function checkQuiz(){
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+
+    questions.forEach((question)=>{
+        const correct = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const labels = question.querySelectorAll("label");
+
+        labels.forEach((label)=>{
+            label.classList.remove("correct","wrong");
+            const input = label.querySelector("input");
+
+            if(input.value === correct){
+                label.classList.add("correct");
+            }
+        });
+
+        if(selected){
+            if(selected.value === correct){
+                score++;
+            }else{
+                selected.parentElement.classList.add("wrong");
+            }
+        }
+    });
+
+    document.getElementById("result").innerHTML =
+        "आपका परिणाम: " + score + " / " + questions.length +
+        " अंक (" + Math.round(score/questions.length*100) + "%)";
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+
+    document.querySelectorAll(".quiz-question label").forEach((label)=>{
+        label.classList.remove("correct","wrong");
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
