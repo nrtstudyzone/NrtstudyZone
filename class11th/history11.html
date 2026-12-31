@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Class 11 History Notes | NRT Study Zone</title>
+<meta name="description" content="Class 11 Bihar Board History Notes in Hindi and English. Complete self study notes, historical events, important questions and MCQs at NRT Study Zone.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f7fc;
+color:#243047;
+line-height:1.7;
+}
+
+.topbar{
+background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+color:white;
+padding:22px 15px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 3px 12px #0002;
+}
+
+.topbar h1{font-size:25px}
+.topbar p{font-size:14px;margin-top:5px}
+
+.menu-btn{
+position:fixed;
+top:17px;
+left:12px;
+z-index:300;
+background:#ffb703;
+color:#14213d;
+border:none;
+border-radius:9px;
+font-size:25px;
+width:43px;
+height:43px;
+cursor:pointer;
+box-shadow:0 3px 10px #0003;
+}
+
+.sidebar{
+position:fixed;
+top:0;
+left:-310px;
+width:290px;
+height:100%;
+background:white;
+z-index:250;
+overflow-y:auto;
+padding:18px;
+box-shadow:3px 0 15px #0002;
+transition:.3s;
+}
+
+.sidebar.open{left:0}
+.sidebar h2{color:#1769aa;margin:12px 0;font-size:21px}
+.sidebar p{color:#667085;font-size:13px;margin-bottom:12px}
+
+.chapter-link{
+display:block;
+width:100%;
+text-align:left;
+padding:11px;
+margin:7px 0;
+border:1px solid #dce6f2;
+border-radius:8px;
+background:#f5f9ff;
+color:#243047;
+cursor:pointer;
+font-size:14px;
+}
+
+.chapter-link:hover,.chapter-link.active{
+background:linear-gradient(90deg,#1769aa,#16a6a1);
+color:white;
+}
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+background:#0007;
+z-index:200;
+}
+
+.overlay.show{display:block}
+
+.container{
+max-width:1000px;
+margin:22px auto;
+padding:0 14px;
+}
+
+.welcome{
+background:white;
+padding:22px;
+border-radius:13px;
+border-left:6px solid #16a6a1;
+box-shadow:0 3px 12px #0001;
+margin-bottom:20px;
+}
+
+.module-title{
+background:linear-gradient(90deg,#102a71,#1769aa);
+color:white;
+padding:15px;
+border-radius:10px;
+margin:15px 0;
+font-size:22px;
+}
+
+.yellow{
+background:#ffe29a;
+color:#654300;
+padding:10px 13px;
+border-left:5px solid #f59e0b;
+border-radius:6px;
+margin:20px 0 10px;
+font-size:19px;
+}
+
+.green{
+background:#d8f5df;
+color:#14532d;
+padding:8px 12px;
+border-left:5px solid #22a06b;
+border-radius:6px;
+margin:14px 0 8px;
+font-size:17px;
+}
+
+.note,.info,.important,.example,.warning{
+padding:14px;
+border-radius:8px;
+margin:12px 0;
+}
+
+.note{background:#edf5ff;border-left:5px solid #2878d0}
+.info{background:#e5fbf5;border-left:5px solid #16a085}
+.important{background:#fff2df;border-left:5px solid #f39c12}
+.example{background:#f2edff;border-left:5px solid #805ad5}
+.warning{background:#fff0f0;border-left:5px solid #e05252}
+
+p{margin:9px 0}
+ul,ol{padding-left:25px;margin:8px 0}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin:12px 0;
+background:white;
+}
+
+th,td{
+border:1px solid #d6dfeb;
+padding:9px;
+text-align:left;
+}
+
+th{background:#1769aa;color:white}
+
+.quiz-question{
+background:white;
+padding:15px;
+margin:14px 0;
+border:1px solid #dce5ef;
+border-radius:9px;
+}
+
+.quiz-question p{font-weight:bold}
+.quiz-question label{display:block;padding:5px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+
+.explanation{
+display:none;
+background:#edf5ff;
+padding:9px;
+margin-top:8px;
+border-radius:6px;
+}
+
+.quiz-result{
+padding:14px;
+margin-top:15px;
+background:#e5fbf5;
+border-radius:8px;
+font-weight:bold;
+display:none;
+}
+
+.check-btn{
+background:linear-gradient(90deg,#1769aa,#16a6a1);
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin:10px 0;
+}
+
+.chapter-navigation{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+margin:28px 0;
+padding-top:18px;
+border-top:2px solid #e2e8f0;
+}
+
+.nav-btn{
+display:inline-block;
+text-decoration:none;
+background:linear-gradient(120deg,#1769aa,#16a6a1);
+color:white;
+padding:11px 17px;
+border-radius:8px;
+font-weight:bold;
+border:0;
+cursor:pointer;
+font-size:14px;
+}
+
+.nav-btn.home{
+background:linear-gradient(120deg,#f59e0b,#f97316);
+}
+
+.chapter{display:none}
+.chapter.active{display:block}
+
+footer{
+background:#102a71;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:35px;
+}
+
+@media(max-width:600px){
+.topbar h1{font-size:19px;padding-left:35px}
+.topbar p{font-size:12px}
+.container{padding:0 10px}
+.module-title{font-size:19px}
+.yellow{font-size:17px}
+.chapter-navigation{justify-content:center}
+.nav-btn{font-size:13px;padding:10px 12px}
+table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Chapter Menu">⋮</button>
+
+<header class="topbar">
+<h1>Class 11 History</h1>
+<p>कक्षा 11 इतिहास | Bihar Board | Hindi + English</p>
+<p>Complete Self Study Notes – NRT Study Zone</p>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+<h2>📚 History Chapters</h2>
+<p>अपना अध्याय चुनें और पढ़ाई शुरू करें।</p>
+<div id="chapterList"></div>
+</aside>
+
+<main class="container">
+
+<div class="welcome">
+<h2>Welcome to History Self Study</h2>
+
+<p>इस पेज पर Class 11 History के अध्यायों को आसान हिंदी और English में समझाया जाएगा।</p>
+
+<div class="info">
+<b>Textbook:</b> Themes in World History
+<br>
+<b>विषय:</b> विश्व इतिहास की प्रमुख घटनाएँ, सभ्यताएँ, साम्राज्य और सांस्कृतिक परिवर्तन।
+</div>
+
+<p>हर अध्याय में ऐतिहासिक पृष्ठभूमि, समयरेखा, महत्वपूर्ण घटनाएँ, प्रमुख व्यक्तित्व, कारण और परिणाम, महत्वपूर्ण प्रश्न तथा 10 MCQs दिए जाएँगे।</p>
+
+<div class="important">
+<b>पढ़ने का तरीका:</b> इतिहास पढ़ते समय घटनाओं का समय, स्थान, कारण और परिणाम समझें। केवल तारीखें याद करने के बजाय घटनाओं के बीच संबंध समझने की कोशिश करें।
+</div>
+
+<button class="check-btn" onclick="showChapter(1)">Start Chapter 1 →</button>
+</div>
+
+<!-- CHAPTER 1 SE 7 TAK KA CODE YAHAN ADD HOGA -->
+
+</main>
+
+<footer>
+<h3>NRT Study Zone</h3>
+<p>Learn Today, Lead Tomorrow</p>
+<p>Class 11 History | Bihar Board Notes</p>
+</footer>
+
+<script>
+
+const chapters=[
+"Writing and City Life",
+"An Empire Across Three Continents",
+"Nomadic Empires",
+"The Three Orders",
+"Changing Cultural Traditions",
+"Displacing Indigenous Peoples",
+"Paths to Modernisation"
+];
+
+function buildSidebar(){
+const list=document.getElementById("chapterList");
+
+chapters.forEach((name,index)=>{
+const button=document.createElement("button");
+
+button.className="chapter-link";
+button.id="link"+(index+1);
+button.innerHTML="Chapter "+String(index+1).padStart(2,"0")+" : "+name;
+
+button.onclick=()=>showChapter(index+1);
+list.appendChild(button);
+});
+}
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("overlay").classList.toggle("show");
+}
+
+function showChapter(number){
+const selected=document.getElementById("chapter"+number);
+
+if(!selected){
+alert("Chapter "+number+" ke notes abhi add nahi kiye gaye hain.");
+return;
+}
+
+document.querySelectorAll(".chapter").forEach(ch=>{
+ch.classList.remove("active");
+});
+
+selected.classList.add("active");
+
+document.querySelectorAll(".chapter-link").forEach(link=>{
+link.classList.remove("active");
+});
+
+const activeLink=document.getElementById("link"+number);
+if(activeLink)activeLink.classList.add("active");
+
+document.getElementById("sidebar").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function buildNavigation(){
+document.querySelectorAll(".chapter").forEach((chapter,index)=>{
+
+if(chapter.querySelector(".chapter-navigation"))return;
+
+const number=index+1;
+const nav=document.createElement("div");
+nav.className="chapter-navigation";
+
+let html="";
+
+if(number>1){
+html+=`<button class="nav-btn" onclick="showChapter(${number-1})">← Previous Chapter</button>`;
+}else{
+html+="<span></span>";
+}
+
+html+=`<a class="nav-btn home" href="../index.html">⌂ Home</a>`;
+
+if(number<chapters.length){
+html+=`<button class="nav-btn" onclick="showChapter(${number+1})">Next Chapter →</button>`;
+}else{
+html+=`<a class="nav-btn home" href="../index.html">✓ Course Complete</a>`;
+}
+
+nav.innerHTML=html;
+chapter.appendChild(nav);
+});
+}
+
+function checkChapterQuiz(button){
+const quiz=button.closest(".quiz");
+const questions=quiz.querySelectorAll(".quiz-question");
+
+let score=0;
+let attempted=0;
+
+questions.forEach(question=>{
+const correct=question.dataset.answer;
+const selected=question.querySelector("input:checked");
+const explanation=question.querySelector(".explanation");
+
+question.querySelectorAll("label").forEach(label=>{
+label.style.color="#243047";
+});
+
+if(selected){
+attempted++;
+
+if(selected.value===correct){
+score++;
+selected.parentElement.style.color="green";
+}else{
+selected.parentElement.style.color="red";
+}
+}
+
+if(explanation)explanation.style.display="block";
+});
+
+const result=quiz.querySelector(".quiz-result");
+result.style.display="block";
+
+result.innerHTML=
+"आपका Score: "+score+" / "+questions.length+
+"<br>Attempted: "+attempted+
+"<br>"+(score>=questions.length*.7?
+"बहुत अच्छा! अपनी तैयारी जारी रखें।":
+"अच्छा प्रयास! गलत उत्तरों को दोबारा समझें।");
+}
+
+buildSidebar();
+buildNavigation();
+
+</script>
+
+</body>
+</html>
