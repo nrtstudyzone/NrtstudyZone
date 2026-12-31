@@ -2,404 +2,866 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Class 11 Biology Notes | NRT Study Zone</title>
+<title>Class 11 Biology Notes | NRT Study Zone</title>
+<meta name="description" content="Class 11 Biology NCERT and Bihar Board Complete Self Study Notes in Hindi and English at NRT Study Zone.">
 
-    <meta name="description" content="Class 11 Biology Hindi and English Notes, NCERT based self study material, diagrams and chapter-wise notes by NRT Study Zone.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body{
+    background:#f1f6f9;
+    color:#263238;
+    line-height:1.7;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f7ff;
-            color: #222;
-            line-height: 1.6;
-        }
+.topbar{
+    background:linear-gradient(120deg,#075985,#0891b2,#10b981);
+    color:white;
+    padding:20px 55px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 12px #0002;
+}
 
-        header {
-            background: linear-gradient(120deg, #102a71, #1769aa, #16a6a1);
-            color: white;
-            text-align: center;
-            padding: 35px 15px;
-        }
+.topbar h1{font-size:24px;}
+.topbar p{font-size:14px;}
 
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
+.menu-btn{
+    position:absolute;
+    left:15px;
+    top:15px;
+    background:#ffffff25;
+    border:1px solid #ffffff70;
+    color:white;
+    font-size:25px;
+    padding:2px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
 
-        header p {
-            font-size: 16px;
-            margin: 5px 0;
-        }
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-310px;
+    width:290px;
+    max-width:85%;
+    height:100%;
+    background:white;
+    z-index:200;
+    padding:20px;
+    overflow-y:auto;
+    box-shadow:3px 0 15px #0002;
+    transition:.3s;
+}
 
-        .container {
-            max-width: 1150px;
-            margin: auto;
-            padding: 25px 15px;
-        }
+.sidebar.open{left:0;}
 
-        .intro {
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-            border-left: 5px solid #16a6a1;
-        }
+.sidebar h2{
+    color:#087f5b;
+    margin:35px 0 15px;
+}
 
-        .intro h2 {
-            color: #102a71;
-            margin-bottom: 10px;
-        }
+.sidebar a{
+    display:block;
+    padding:11px;
+    margin:7px 0;
+    text-decoration:none;
+    color:#164e63;
+    background:#e0f2fe;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:14px;
+}
 
-        .intro p {
-            color: #444;
-            font-size: 15px;
-            margin-bottom: 8px;
-        }
+.sidebar a.active,.sidebar a:hover{
+    background:#059669;
+    color:white;
+}
 
-        .chapter-heading {
-            text-align: center;
-            color: #102a71;
-            margin-bottom: 20px;
-            font-size: 25px;
-        }
+.close-menu{
+    float:right;
+    border:0;
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
 
-        .chapter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:15px;
+}
 
-        .chapter-card {
-            background: white;
-            border: 1px solid #dce8f8;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            transition: 0.3s;
-        }
+.chapter{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 3px 15px #0001;
+    margin:20px 0;
+}
 
-        .chapter-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(16,42,113,0.13);
-        }
+.chapter.active{display:block;}
 
-        .chapter-number {
-            display: inline-block;
-            background: #e3f2fd;
-            color: #1261a0;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
+.module-title{
+    background:linear-gradient(120deg,#075985,#0891b2,#10b981);
+    color:white;
+    padding:22px;
+    border-radius:12px;
+    text-align:center;
+    margin-bottom:20px;
+}
 
-        .chapter-card h3 {
-            color: #102a71;
-            font-size: 19px;
-            margin-bottom: 8px;
-        }
+.module-title h2{font-size:24px;}
 
-        .chapter-card p {
-            color: #555;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
+.yellow{
+    background:#fef3c7;
+    border-left:5px solid #f59e0b;
+    padding:10px;
+    margin:22px 0 12px;
+    border-radius:6px;
+    color:#92400e;
+}
 
-        .chapter-card a {
-            text-decoration: none;
-            display: block;
-        }
+.green{
+    background:#dcfce7;
+    border-left:5px solid #16a34a;
+    padding:9px;
+    margin:15px 0 10px;
+    border-radius:6px;
+    color:#166534;
+}
 
-        .chapter-card button {
-            width: 100%;
-            border: none;
-            padding: 11px;
-            border-radius: 8px;
-            background: linear-gradient(120deg, #1769aa, #16a6a1);
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.note,.info,.example,.important,.formula{
+    padding:14px;
+    border-radius:9px;
+    margin:13px 0;
+}
 
-        .chapter-card button:hover {
-            background: linear-gradient(120deg, #102a71, #087f8c);
-        }
+.note{background:#eff6ff;border-left:5px solid #3b82f6;}
+.info{background:#ecfeff;border-left:5px solid #0891b2;}
+.example{background:#f0fdf4;border-left:5px solid #22c55e;}
+.important{background:#fff7ed;border-left:5px solid #f97316;}
 
-        .back-area {
-            text-align: center;
-        }
+.formula{
+    background:#f0fdfa;
+    border:1px solid #5eead4;
+    text-align:center;
+    font-weight:bold;
+    color:#115e59;
+    line-height:2;
+}
 
-        .back-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 11px 22px;
-            background: linear-gradient(120deg, #ff9800, #f44336);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
+.chapter p{margin:10px 0;}
+.chapter ul,.chapter ol{padding-left:25px;margin:10px 0;}
 
-        .back-button:hover {
-            background: linear-gradient(120deg, #e65100, #c62828);
-        }
+.chapter-quiz{
+    background:#f8fafc;
+    border:1px solid #cbd5e1;
+    padding:15px;
+    border-radius:12px;
+    margin-top:15px;
+}
 
-        footer {
-            background: #102a71;
-            color: white;
-            text-align: center;
-            padding: 20px 10px;
-            margin-top: 35px;
-        }
+.quiz-question{
+    background:white;
+    padding:13px;
+    border-radius:9px;
+    margin:15px 0;
+    border:1px solid #dbeafe;
+}
 
-        @media (max-width: 500px) {
-            header h1 {
-                font-size: 23px;
-            }
+.quiz-option{
+    display:block;
+    padding:8px;
+    margin:6px 0;
+    background:#f1f5f9;
+    border-radius:6px;
+    cursor:pointer;
+}
 
-            .chapter-grid {
-                grid-template-columns: 1fr;
-            }
+.quiz-option:hover{background:#dbeafe;}
 
-            .intro {
-                padding: 17px;
-            }
-        }
-    </style>
+.check-quiz-btn{
+    background:linear-gradient(120deg,#087f5b,#10b981);
+    color:white;
+    padding:12px 22px;
+    border:0;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.quiz-result{
+    margin-top:15px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.chapter-navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.chapter-navigation button{
+    background:linear-gradient(120deg,#075985,#0891b2);
+    color:white;
+    padding:11px 17px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.chapter-navigation button:hover{background:#047857;}
+
+@media(max-width:600px){
+    .topbar h1{font-size:19px;}
+    .topbar{padding:18px 48px;}
+    .container{padding:8px;}
+    .chapter{padding:13px;}
+    .module-title h2{font-size:20px;}
+    .chapter-navigation button{flex:1;}
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Class 11 Biology – Complete Self Study Notes</h1>
-        <p>कक्षा 11 जीव विज्ञान | Hindi + English Notes</p>
-        <p>Basic to Advanced | NCERT Based Study Material</p>
-        <p>Learn Today, Lead Tomorrow</p>
-    </header>
+<header class="topbar">
+    <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    <h1>Class 11 Biology</h1>
+    <p>कक्षा 11 जीव विज्ञान | Complete Self Study Notes</p>
+</header>
 
-    <div class="container">
+<nav class="sidebar" id="sidebar">
+    <button class="close-menu" onclick="toggleMenu()">✕</button>
+    <h2>📚 Biology Chapters</h2>
+    <div id="chapterList"></div>
+</nav>
 
-        <div class="intro">
-            <h2>Welcome to Class 11 Biology</h2>
+<main class="container" id="chapterContainer">
 
-            <p>
-                NRT Study Zone में आपका स्वागत है। यहाँ कक्षा 11 जीव विज्ञान
-                के सभी अध्यायों को सरल हिंदी और अंग्रेज़ी में समझाया जाएगा।
-                प्रत्येक अध्याय में महत्वपूर्ण परिभाषाएँ, वैज्ञानिक शब्द,
-                उदाहरण, चित्रों का वर्णन और आवश्यक प्रक्रियाओं की व्याख्या
-                दी जाएगी।
-            </p>
 
-            <p>
-                हमारा उद्देश्य विद्यार्थियों को Basic से Advanced स्तर तक
-                Biology पढ़ाना है, ताकि वे स्वयं पढ़कर प्रत्येक विषय को
-                अच्छी तरह समझ सकें।
-            </p>
-        </div>
+<section class="chapter" id="chapter1" data-title="The Living World (जीव जगत)">
 
-        <h2 class="chapter-heading">🌿 Biology Chapter List</h2>
+<div class="module-title">
+    <h2>Chapter 1: The Living World</h2>
+    <p>जीव जगत | Class 11 Biology | NCERT Complete Self Study Notes</p>
+</div>
 
-        <div class="chapter-grid">
+<div class="note">
+    <b>इस अध्याय में हम क्या सीखेंगे?</b>
+    <p>इस अध्याय में हम जानेंगे कि जीवित जीव किसे कहते हैं, उनमें कौन-कौन से विशेष लक्षण पाए जाते हैं, जैव विविधता क्या है, जीवों का नामकरण और वर्गीकरण कैसे किया जाता है तथा टैक्सोनॉमी और सिस्टमैटिक्स का क्या महत्व है।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 01</span>
-                <h3>The Living World</h3>
-                <p>जीव जगत</p>
-                <a href="biology11chapter1.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<h3 class="yellow">1. जीव जगत का परिचय (Introduction to The Living World)</h3>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 02</span>
-                <h3>Biological Classification</h3>
-                <p>जैविक वर्गीकरण</p>
-                <a href="biology11chapter2.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>हमारे चारों ओर अनेक प्रकार की वस्तुएँ और जीव पाए जाते हैं। कुछ वस्तुएँ निर्जीव होती हैं, जैसे पत्थर, पानी, मिट्टी और हवा। जबकि पेड़-पौधे, मनुष्य, पशु और सूक्ष्मजीव सजीव होते हैं।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 03</span>
-                <h3>Plant Kingdom</h3>
-                <p>वनस्पति जगत</p>
-                <a href="biology11chapter3.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>पृथ्वी पर पाए जाने वाले सभी प्रकार के जीवों को मिलाकर जीव जगत (Living World) कहा जाता है। जीवों की संख्या और विविधता बहुत अधिक है। इसलिए उनका अध्ययन, पहचान और वर्गीकरण करना आवश्यक है।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 04</span>
-                <h3>Animal Kingdom</h3>
-                <p>प्राणी जगत</p>
-                <a href="biology11chapter4.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="info">
+    <b>जीव विज्ञान (Biology):</b>
+    <p>जीव विज्ञान विज्ञान की वह शाखा है जिसमें जीवों की संरचना, कार्य, वृद्धि, उत्पत्ति, विकास तथा उनके पर्यावरण के साथ संबंधों का अध्ययन किया जाता है।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 05</span>
-                <h3>Morphology of Flowering Plants</h3>
-                <p>पुष्पी पादपों की आकारिकी</p>
-                <a href="biology11chapter5.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<h3 class="yellow">2. जीवित जीवों के लक्षण (Characteristics of Living Organisms)</h3>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 06</span>
-                <h3>Anatomy of Flowering Plants</h3>
-                <p>पुष्पी पादपों की शारीरिकी</p>
-                <a href="biology11chapter6.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>अब प्रश्न उठता है कि किसी वस्तु को जीवित कैसे पहचानें? जीवों में कुछ विशेष लक्षण पाए जाते हैं, जो उन्हें निर्जीव वस्तुओं से अलग करते हैं।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 07</span>
-                <h3>Structural Organisation in Animals</h3>
-                <p>प्राणियों में संरचनात्मक संगठन</p>
-                <a href="biology11chapter7.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<h4 class="green">A. वृद्धि (Growth)</h4>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 08</span>
-                <h3>Cell: The Unit of Life</h3>
-                <p>कोशिका : जीवन की इकाई</p>
-                <a href="biology11chapter8.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>जीवों में आकार और द्रव्यमान में वृद्धि होती है। पौधों में वृद्धि जीवनभर होती रह सकती है, जबकि अधिकांश जंतुओं में वृद्धि एक निश्चित आयु तक अधिक होती है।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 09</span>
-                <h3>Biomolecules</h3>
-                <p>जैव अणु</p>
-                <a href="biology11chapter9.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>एक छोटा पौधा समय के साथ बड़ा पेड़ बन जाता है। मनुष्य का बच्चा भी धीरे-धीरे बड़ा होता है।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 10</span>
-                <h3>Cell Cycle and Cell Division</h3>
-                <p>कोशिका चक्र एवं कोशिका विभाजन</p>
-                <a href="biology11chapter10.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="important">
+    <b>महत्वपूर्ण बात:</b>
+    <p>निर्जीव वस्तुओं में भी बाहरी पदार्थों के जमाव से आकार बढ़ सकता है, लेकिन यह जीवों जैसी आंतरिक वृद्धि नहीं होती। इसलिए केवल वृद्धि को जीवन का निर्णायक लक्षण नहीं माना जा सकता।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 11</span>
-                <h3>Photosynthesis in Higher Plants</h3>
-                <p>उच्च पादपों में प्रकाश संश्लेषण</p>
-                <a href="biology11chapter11.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<h4 class="green">B. प्रजनन (Reproduction)</h4>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 12</span>
-                <h3>Respiration in Plants</h3>
-                <p>पादपों में श्वसन</p>
-                <a href="biology11chapter12.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>प्रजनन वह जैविक प्रक्रिया है जिसके द्वारा जीव अपने समान नई संतति उत्पन्न करते हैं। यह जीवों की प्रजाति को बनाए रखने में सहायता करता है।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 13</span>
-                <h3>Plant Growth and Development</h3>
-                <p>पादप वृद्धि एवं विकास</p>
-                <a href="biology11chapter13.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>प्रजनन मुख्यतः दो प्रकार का होता है:</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 14</span>
-                <h3>Breathing and Exchange of Gases</h3>
-                <p>श्वास एवं गैसों का विनिमय</p>
-                <a href="biology11chapter14.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="info">
+    <b>1. लैंगिक प्रजनन (Sexual Reproduction)</b>
+    <p>इसमें सामान्यतः नर और मादा युग्मकों के संलयन से नई संतति बनती है।</p>
+    <p><b>उदाहरण:</b> मनुष्य, अधिकांश पुष्पीय पौधे।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 15</span>
-                <h3>Body Fluids and Circulation</h3>
-                <p>शरीर द्रव तथा परिसंचरण</p>
-                <a href="biology11chapter15.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="info">
+    <b>2. अलैंगिक प्रजनन (Asexual Reproduction)</b>
+    <p>इसमें सामान्यतः एक जनक से बिना युग्मकों के संलयन के नई संतति उत्पन्न होती है।</p>
+    <p><b>उदाहरण:</b> अमीबा में द्विखंडन, यीस्ट में मुकुलन।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 16</span>
-                <h3>Excretory Products and Their Elimination</h3>
-                <p>उत्सर्जी उत्पाद एवं उनका निष्कासन</p>
-                <a href="biology11chapter16.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<div class="important">
+    <b>अपवाद याद रखें:</b>
+    <p>खच्चर, श्रमिक मधुमक्खी और बाँझ मानव दंपति जैसे उदाहरणों में प्रजनन नहीं होता या सामान्य रूप से संभव नहीं होता। इसलिए प्रजनन को भी जीवन का सार्वभौमिक निर्णायक लक्षण नहीं माना जा सकता।</p>
+</div>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 17</span>
-                <h3>Locomotion and Movement</h3>
-                <p>गमन एवं संचलन</p>
-                <a href="biology11chapter17.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<h4 class="green">C. उपापचय (Metabolism)</h4>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 18</span>
-                <h3>Neural Control and Coordination</h3>
-                <p>तंत्रिकीय नियंत्रण एवं समन्वय</p>
-                <a href="biology11chapter18.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>जीवों के शरीर में लगातार अनेक रासायनिक प्रतिक्रियाएँ होती रहती हैं। इन सभी रासायनिक प्रतिक्रियाओं के कुल योग को उपापचय कहते हैं।</p>
 
-            <div class="chapter-card">
-                <span class="chapter-number">Chapter 19</span>
-                <h3>Chemical Coordination and Integration</h3>
-                <p>रासायनिक समन्वय एवं एकीकरण</p>
-                <a href="biology11chapter19.html">
-                    <button>Open Complete Notes</button>
-                </a>
-            </div>
+<p>उपापचय दो मुख्य प्रक्रियाओं से मिलकर बना है:</p>
 
-        </div>
+<div class="info">
+    <b>1. अपचय (Catabolism)</b>
+    <p>जटिल पदार्थों का सरल पदार्थों में टूटना अपचय कहलाता है। इस प्रक्रिया में सामान्यतः ऊर्जा मुक्त होती है।</p>
+    <p><b>उदाहरण:</b> कोशिकीय श्वसन में ग्लूकोज का टूटना।</p>
+</div>
 
-        <div class="back-area">
-            <a href="science11.html" class="back-button">
-                ← Back to Class 11 Science
-            </a>
-        </div>
+<div class="info">
+    <b>2. उपचय (Anabolism)</b>
+    <p>सरल पदार्थों से जटिल पदार्थों का निर्माण उपचय कहलाता है। इसमें ऊर्जा की आवश्यकता होती है।</p>
+    <p><b>उदाहरण:</b> प्रोटीन का निर्माण।</p>
+</div>
 
+<div class="important">
+    <b>परीक्षा के लिए:</b>
+    <p>उपापचय जीवित कोशिकाओं का महत्वपूर्ण लक्षण है। किसी निर्जीव वस्तु में स्वतंत्र रूप से उपापचयी क्रियाएँ नहीं होतीं।</p>
+</div>
+
+<h4 class="green">D. कोशिकीय संगठन (Cellular Organisation)</h4>
+
+<p>सभी जीव कोशिकाओं से बने होते हैं। कोशिका जीवन की संरचनात्मक और क्रियात्मक मूल इकाई है।</p>
+
+<ul>
+    <li>एककोशिकीय जीव: शरीर केवल एक कोशिका से बना होता है।</li>
+    <li>बहुकोशिकीय जीव: शरीर अनेक कोशिकाओं से बना होता है।</li>
+</ul>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>अमीबा और पैरामीशियम एककोशिकीय जीव हैं। मनुष्य और आम का पेड़ बहुकोशिकीय जीव हैं।</p>
+</div>
+
+<h4 class="green">E. चेतना (Consciousness)</h4>
+
+<p>जीव अपने आसपास के वातावरण में होने वाले परिवर्तनों को महसूस कर सकते हैं और उनके प्रति प्रतिक्रिया देते हैं। इसे चेतना कहते हैं।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>छुईमुई (Mimosa pudica) की पत्तियाँ छूने पर मुड़ जाती हैं। मनुष्य तेज आवाज सुनकर प्रतिक्रिया देता है।</p>
+</div>
+
+<h4 class="green">F. अन्य महत्वपूर्ण लक्षण</h4>
+
+<ul>
+    <li>जीवों में स्व-नियमन (Self-regulation) की क्षमता होती है।</li>
+    <li>जीव पर्यावरण के साथ अंतःक्रिया करते हैं।</li>
+    <li>जीवों में जीवन-चक्र और विकास पाया जाता है।</li>
+    <li>जीवों में अनुकूलन और विकासीय परिवर्तन होते हैं।</li>
+</ul>
+
+<div class="important">
+    <b>सबसे महत्वपूर्ण निष्कर्ष:</b>
+    <p>जीवों की पहचान के लिए केवल वृद्धि या प्रजनन पर्याप्त नहीं है। उपापचय और चेतना जीवित अवस्था को समझने के महत्वपूर्ण लक्षण हैं।</p>
+</div>
+
+<h3 class="yellow">3. जैव विविधता (Biodiversity)</h3>
+
+<p>पृथ्वी पर पाए जाने वाले जीवों में आकार, रंग, संरचना, आवास और जीवन-शैली की बहुत अधिक भिन्नता होती है। जीवों की इसी विविधता को जैव विविधता कहते हैं।</p>
+
+<div class="info">
+    <b>परिभाषा:</b>
+    <p>किसी क्षेत्र या पूरी पृथ्वी पर पाए जाने वाले जीवों की विविधता को जैव विविधता कहते हैं।</p>
+</div>
+
+<h4 class="green">जैव विविधता के उदाहरण</h4>
+
+<ul>
+    <li>सूक्ष्मजीव जैसे बैक्टीरिया।</li>
+    <li>पौधे जैसे घास, झाड़ियाँ और वृक्ष।</li>
+    <li>जंतु जैसे मछली, पक्षी और स्तनधारी।</li>
+    <li>विभिन्न प्रकार के कवक और शैवाल।</li>
+</ul>
+
+<div class="important">
+    <b>याद रखें:</b>
+    <p>जीवों की पहचान और वर्गीकरण के लिए जैव विविधता का अध्ययन आवश्यक है।</p>
+</div>
+
+<h3 class="yellow">4. नामकरण की आवश्यकता (Need for Nomenclature)</h3>
+
+<p>एक ही जीव को अलग-अलग स्थानों पर अलग-अलग स्थानीय नामों से जाना जा सकता है। इससे वैज्ञानिकों को भ्रम हो सकता है। इस समस्या को दूर करने के लिए जीवों के वैज्ञानिक नाम रखे जाते हैं।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>आम को हिंदी में आम, अंग्रेजी में Mango और अलग-अलग भाषाओं में दूसरे नामों से जाना जाता है। वैज्ञानिक नाम Mangifera indica होने से दुनिया भर के वैज्ञानिक इसे एक ही नाम से पहचान सकते हैं।</p>
+</div>
+
+<h3 class="yellow">5. द्विनाम पद्धति (Binomial Nomenclature)</h3>
+
+<p>जीवों के वैज्ञानिक नामकरण की वह पद्धति जिसमें प्रत्येक जीव का वैज्ञानिक नाम दो शब्दों से मिलकर बनता है, द्विनाम पद्धति कहलाती है।</p>
+
+<p>इस पद्धति को व्यवस्थित रूप देने का श्रेय कैरोलस लिनियस (Carolus Linnaeus) को दिया जाता है।</p>
+
+<div class="info">
+    <b>द्विनाम पद्धति के दो भाग:</b>
+    <p>1. वंश नाम (Generic Name)</p>
+    <p>2. जाति विशेषण (Specific Epithet)</p>
+</div>
+
+<div class="example">
+    <b>उदाहरण: आम का वैज्ञानिक नाम</b>
+    <p><i>Mangifera indica</i></p>
+    <p>Mangifera = वंश नाम</p>
+    <p>indica = जाति विशेषण</p>
+</div>
+
+<h4 class="green">वैज्ञानिक नाम लिखने के नियम</h4>
+
+<ol>
+    <li>वैज्ञानिक नाम लैटिन या लैटिनीकरण किए गए शब्दों में होते हैं।</li>
+    <li>पहला शब्द वंश का नाम होता है और उसका पहला अक्षर बड़ा लिखा जाता है।</li>
+    <li>दूसरा शब्द जाति विशेषण होता है और छोटे अक्षरों में लिखा जाता है।</li>
+    <li>मुद्रित रूप में वैज्ञानिक नाम इटैलिक में लिखे जाते हैं।</li>
+    <li>हाथ से लिखते समय दोनों शब्दों को अलग-अलग रेखांकित किया जाता है।</li>
+    <li>वैज्ञानिक नाम के बाद नामकरण करने वाले वैज्ञानिक का नाम भी लिखा जा सकता है।</li>
+</ol>
+
+<div class="important">
+    <b>अन्य उदाहरण:</b>
+    <p>मनुष्य – <i>Homo sapiens</i></p>
+    <p>आलू – <i>Solanum tuberosum</i></p>
+    <p>धान – <i>Oryza sativa</i></p>
+</div>
+
+<h3 class="yellow">6. वर्गिकी (Taxonomy)</h3>
+
+<p>जीवों की पहचान (Identification), नामकरण (Nomenclature) और वर्गीकरण (Classification) से संबंधित विज्ञान को वर्गिकी कहते हैं।</p>
+
+<div class="info">
+    <b>वर्गिकी के मुख्य कार्य:</b>
+    <ul>
+        <li>जीवों की पहचान करना।</li>
+        <li>जीवों को वैज्ञानिक नाम देना।</li>
+        <li>जीवों को समानताओं और भिन्नताओं के आधार पर समूहों में बाँटना।</li>
+    </ul>
+</div>
+
+<h3 class="yellow">7. वर्गिकी सहायक साधन (Taxonomical Aids)</h3>
+
+<p>जीवों की पहचान, अध्ययन और वर्गीकरण में सहायता देने वाली संग्रहण एवं अध्ययन सुविधाओं को वर्गिकी सहायक साधन कहते हैं।</p>
+
+<h4 class="green">A. हर्बेरियम (Herbarium)</h4>
+
+<p>हर्बेरियम सूखे, दबाए गए और सुरक्षित रखे गए पौधों के नमूनों का संग्रह होता है। इन नमूनों को हर्बेरियम शीट पर चिपकाया जाता है।</p>
+
+<div class="info">
+    <b>हर्बेरियम शीट पर जानकारी:</b>
+    <ul>
+        <li>पौधे का वैज्ञानिक नाम।</li>
+        <li>स्थानीय नाम।</li>
+        <li>संग्रह की तिथि।</li>
+        <li>संग्रह का स्थान।</li>
+        <li>संग्रहकर्ता का नाम।</li>
+    </ul>
+</div>
+
+<h4 class="green">B. वनस्पति उद्यान (Botanical Gardens)</h4>
+
+<p>वनस्पति उद्यानों में विभिन्न प्रकार के जीवित पौधों को वैज्ञानिक ढंग से उगाया और सुरक्षित रखा जाता है।</p>
+
+<div class="example">
+    <b>उदाहरण:</b>
+    <p>बोटैनिकल गार्डन में पौधों के नाम और उनकी जानकारी के साथ पौधों को प्रदर्शित किया जाता है।</p>
+</div>
+
+<h4 class="green">C. संग्रहालय (Museums)</h4>
+
+<p>संग्रहालयों में पौधों और जंतुओं के संरक्षित नमूने रखे जाते हैं। इनका उपयोग अध्ययन और पहचान के लिए किया जाता है।</p>
+
+<h4 class="green">D. प्राणी उद्यान (Zoological Parks)</h4>
+
+<p>प्राणी उद्यानों में विभिन्न प्रकार के जीवित जंतुओं को नियंत्रित और सुरक्षित वातावरण में रखा जाता है। इससे उनके व्यवहार और आदतों का अध्ययन किया जा सकता है।</p>
+
+<h4 class="green">E. कुंजी (Key)</h4>
+
+<p>कुंजी एक वर्गिकी साधन है जिसका उपयोग जीवों की पहचान करने के लिए किया जाता है। इसमें विपरीत लक्षणों के जोड़े दिए जाते हैं, जिन्हें Couplet कहा जाता है।</p>
+
+<div class="important">
+    <b>महत्वपूर्ण:</b>
+    <p>कुंजी का प्रत्येक कथन किसी जीव की पहचान में सहायता करता है। इसमें विपरीत लक्षणों वाले दो विकल्पों को Lead कहा जाता है।</p>
+</div>
+
+<h4 class="green">F. फ्लोरा, मैनुअल, मोनोग्राफ और कैटलॉग</h4>
+
+<div class="info">
+    <p><b>Flora (फ्लोरा):</b> किसी विशेष क्षेत्र में पाए जाने वाले पौधों के आवास और वितरण से संबंधित जानकारी।</p>
+    <p><b>Manual (मैनुअल):</b> किसी क्षेत्र में पाई जाने वाली प्रजातियों की पहचान में सहायता देने वाली पुस्तक।</p>
+    <p><b>Monograph (मोनोग्राफ):</b> किसी एक वर्गिकी समूह का विस्तृत विवरण।</p>
+    <p><b>Catalogue (कैटलॉग):</b> जीवों या नमूनों की व्यवस्थित सूची।</p>
+</div>
+
+<h3 class="yellow">8. वर्गीकरण की श्रेणियाँ (Taxonomic Categories)</h3>
+
+<p>जीवों को उनके समान लक्षणों के आधार पर विभिन्न स्तरों में व्यवस्थित किया जाता है। इन स्तरों को वर्गिकी श्रेणियाँ कहते हैं।</p>
+
+<div class="important">
+    <b>वर्गिकी पदानुक्रम (Taxonomic Hierarchy):</b>
+    <div class="formula">
+        Species (जाति)<br>↓<br>
+        Genus (वंश)<br>↓<br>
+        Family (कुल)<br>↓<br>
+        Order (गण)<br>↓<br>
+        Class (वर्ग)<br>↓<br>
+        Phylum / Division (संघ / विभाग)<br>↓<br>
+        Kingdom (जगत)
     </div>
+    <p>नीचे से ऊपर जाने पर जीवों की समान विशेषताएँ सामान्यतः कम होती जाती हैं और समूह में शामिल जीवों की संख्या बढ़ती जाती है।</p>
+</div>
 
-    <footer>
-        <p><b>NRT Study Zone</b></p>
-        <p>Learn Today, Lead Tomorrow</p>
-        <p>Class 11 Biology | Hindi + English Notes</p>
-    </footer>
+<h4 class="green">A. जाति (Species)</h4>
+<p>जाति वर्गीकरण की मूल इकाई है। इसमें ऐसे जीवों को रखा जाता है जिनमें अनेक समान लक्षण होते हैं।</p>
 
+<h4 class="green">B. वंश (Genus)</h4>
+<p>समान लक्षणों वाली निकट संबंधित जातियों के समूह को वंश कहते हैं।</p>
+
+<h4 class="green">C. कुल (Family)</h4>
+<p>समान विशेषताओं वाले संबंधित वंशों का समूह कुल कहलाता है।</p>
+
+<h4 class="green">D. गण (Order)</h4>
+<p>संबंधित कुलों के समूह को गण कहते हैं।</p>
+
+<h4 class="green">E. वर्ग (Class)</h4>
+<p>संबंधित गणों के समूह को वर्ग कहते हैं।</p>
+
+<h4 class="green">F. संघ या विभाग (Phylum / Division)</h4>
+<p>जंतुओं में संबंधित वर्गों को संघ और पौधों में संबंधित वर्गों को विभाग में रखा जाता है।</p>
+
+<h4 class="green">G. जगत (Kingdom)</h4>
+<p>यह वर्गीकरण का सबसे व्यापक स्तर है। इसमें संबंधित संघों या विभागों को रखा जाता है।</p>
+
+<h3 class="yellow">9. मनुष्य और आम का वर्गीकरण (Classification Examples)</h3>
+
+<div style="overflow-x:auto;">
+<table border="1" cellpadding="9" cellspacing="0" style="width:100%;border-collapse:collapse;text-align:center;">
+<tr>
+<th>श्रेणी</th>
+<th>मनुष्य</th>
+<th>आम</th>
+</tr>
+<tr><td>Kingdom</td><td>Animalia</td><td>Plantae</td></tr>
+<tr><td>Phylum / Division</td><td>Chordata</td><td>Angiospermae</td></tr>
+<tr><td>Class</td><td>Mammalia</td><td>Dicotyledonae</td></tr>
+<tr><td>Order</td><td>Primata</td><td>Sapindales</td></tr>
+<tr><td>Family</td><td>Hominidae</td><td>Anacardiaceae</td></tr>
+<tr><td>Genus</td><td>Homo</td><td>Mangifera</td></tr>
+<tr><td>Species</td><td>sapiens</td><td>indica</td></tr>
+</table>
+</div>
+
+<h3 class="yellow">10. सिस्टमैटिक्स (Systematics)</h3>
+
+<p>सिस्टमैटिक्स जीवों की विविधता तथा उनके विकासीय संबंधों सहित उनके वर्गीकरण का वैज्ञानिक अध्ययन है। इसमें जीवों की पहचान, नामकरण, वर्गीकरण और विकासीय संबंधों का अध्ययन शामिल होता है।</p>
+
+<div class="info">
+    <b>Taxonomy और Systematics में अंतर:</b>
+    <p><b>Taxonomy:</b> जीवों की पहचान, नामकरण और वर्गीकरण का अध्ययन।</p>
+    <p><b>Systematics:</b> वर्गिकी के साथ-साथ जीवों के विकासीय इतिहास और आपसी संबंधों का अध्ययन।</p>
+</div>
+
+<h3 class="yellow">11. Quick Revision – परीक्षा के लिए महत्वपूर्ण बातें</h3>
+
+<div class="important">
+    <p>1. जीव विज्ञान में जीवों का अध्ययन किया जाता है।</p>
+    <p>2. वृद्धि, प्रजनन, उपापचय और चेतना जीवों के महत्वपूर्ण लक्षण हैं।</p>
+    <p>3. उपापचय में उपचय और अपचय दोनों शामिल हैं।</p>
+    <p>4. जैव विविधता का अर्थ जीवों की विविधता है।</p>
+    <p>5. द्विनाम पद्धति में वैज्ञानिक नाम के दो शब्द होते हैं।</p>
+    <p>6. कैरोलस लिनियस ने द्विनाम पद्धति को व्यवस्थित रूप दिया।</p>
+    <p>7. वर्गिकी में पहचान, नामकरण और वर्गीकरण शामिल हैं।</p>
+    <p>8. हर्बेरियम में सूखे और सुरक्षित पौधों के नमूने रखे जाते हैं।</p>
+    <p>9. कुंजी में विपरीत लक्षणों के जोड़े होते हैं।</p>
+    <p>10. Species वर्गीकरण की मूल इकाई है।</p>
+    <p>11. वर्गिकी पदानुक्रम में Kingdom सबसे व्यापक श्रेणी है।</p>
+    <p>12. Systematics में विकासीय संबंधों का अध्ययन भी किया जाता है।</p>
+</div>
+
+<h3 class="yellow">12. महत्वपूर्ण शब्दावली (Important Terms)</h3>
+
+<div class="info">
+    <p><b>Growth:</b> वृद्धि</p>
+    <p><b>Reproduction:</b> प्रजनन</p>
+    <p><b>Metabolism:</b> उपापचय</p>
+    <p><b>Consciousness:</b> चेतना</p>
+    <p><b>Biodiversity:</b> जैव विविधता</p>
+    <p><b>Nomenclature:</b> नामकरण</p>
+    <p><b>Classification:</b> वर्गीकरण</p>
+    <p><b>Identification:</b> पहचान</p>
+    <p><b>Taxonomy:</b> वर्गिकी</p>
+    <p><b>Systematics:</b> सिस्टमैटिक्स</p>
+    <p><b>Taxonomic Hierarchy:</b> वर्गिकी पदानुक्रम</p>
+</div>
+
+<h3 class="yellow">13. MCQ Test – अपनी तैयारी जाँचें</h3>
+
+<p>सभी 10 प्रश्नों के उत्तर चुनें। अंत में Submit Answers पर क्लिक करें।</p>
+
+<div class="chapter-quiz">
+
+<div class="quiz-question" data-answer="1" data-explanation="उपापचय जीवित कोशिकाओं में होने वाली सभी रासायनिक प्रतिक्रियाओं का कुल योग है।">
+<p><b>Q1.</b> जीवित कोशिकाओं में होने वाली सभी रासायनिक प्रतिक्रियाओं के कुल योग को क्या कहते हैं?</p>
+<label class="quiz-option"><input type="radio" name="b1q1" value="0"> वृद्धि</label>
+<label class="quiz-option"><input type="radio" name="b1q1" value="1"> उपापचय</label>
+<label class="quiz-option"><input type="radio" name="b1q1" value="2"> प्रजनन</label>
+<label class="quiz-option"><input type="radio" name="b1q1" value="3"> अनुकूलन</label>
+</div>
+
+<div class="quiz-question" data-answer="2" data-explanation="Species या जाति वर्गीकरण की मूल इकाई है।">
+<p><b>Q2.</b> वर्गीकरण की मूल इकाई कौन-सी है?</p>
+<label class="quiz-option"><input type="radio" name="b1q2" value="0"> कुल</label>
+<label class="quiz-option"><input type="radio" name="b1q2" value="1"> वंश</label>
+<label class="quiz-option"><input type="radio" name="b1q2" value="2"> जाति</label>
+<label class="quiz-option"><input type="radio" name="b1q2" value="3"> जगत</label>
+</div>
+
+<div class="quiz-question" data-answer="0" data-explanation="द्विनाम पद्धति को व्यवस्थित रूप देने का श्रेय कैरोलस लिनियस को दिया जाता है।">
+<p><b>Q3.</b> द्विनाम पद्धति को व्यवस्थित रूप देने का श्रेय किसे दिया जाता है?</p>
+<label class="quiz-option"><input type="radio" name="b1q3" value="0"> कैरोलस लिनियस</label>
+<label class="quiz-option"><input type="radio" name="b1q3" value="1"> चार्ल्स डार्विन</label>
+<label class="quiz-option"><input type="radio" name="b1q3" value="2"> ग्रेगर मेंडल</label>
+<label class="quiz-option"><input type="radio" name="b1q3" value="3"> रॉबर्ट हुक</label>
+</div>
+
+<div class="quiz-question" data-answer="3" data-explanation="हर्बेरियम में दबाए और सुखाए गए पौधों के नमूने सुरक्षित रखे जाते हैं।">
+<p><b>Q4.</b> सूखे और दबाए गए पौधों के नमूने कहाँ रखे जाते हैं?</p>
+<label class="quiz-option"><input type="radio" name="b1q4" value="0"> संग्रहालय</label>
+<label class="quiz-option"><input type="radio" name="b1q4" value="1"> प्राणी उद्यान</label>
+<label class="quiz-option"><input type="radio" name="b1q4" value="2"> वनस्पति उद्यान</label>
+<label class="quiz-option"><input type="radio" name="b1q4" value="3"> हर्बेरियम</label>
+</div>
+
+<div class="quiz-question" data-answer="1" data-explanation="Mangifera आम का वंश नाम है।">
+<p><b>Q5.</b> Mangifera indica में Mangifera क्या है?</p>
+<label class="quiz-option"><input type="radio" name="b1q5" value="0"> जाति विशेषण</label>
+<label class="quiz-option"><input type="radio" name="b1q5" value="1"> वंश नाम</label>
+<label class="quiz-option"><input type="radio" name="b1q5" value="2"> कुल</label>
+<label class="quiz-option"><input type="radio" name="b1q5" value="3"> गण</label>
+</div>
+
+<div class="quiz-question" data-answer="2" data-explanation="द्विनाम पद्धति में प्रत्येक जीव के वैज्ञानिक नाम के दो शब्द होते हैं।">
+<p><b>Q6.</b> द्विनाम पद्धति में कितने शब्द होते हैं?</p>
+<label class="quiz-option"><input type="radio" name="b1q6" value="0"> एक</label>
+<label class="quiz-option"><input type="radio" name="b1q6" value="1"> तीन</label>
+<label class="quiz-option"><input type="radio" name="b1q6" value="2"> दो</label>
+<label class="quiz-option"><input type="radio" name="b1q6" value="3"> चार</label>
+</div>
+
+<div class="quiz-question" data-answer="0" data-explanation="जीवों की पहचान के लिए कुंजी में विपरीत लक्षणों के जोड़े दिए जाते हैं।">
+<p><b>Q7.</b> जीवों की पहचान में किस साधन का उपयोग होता है?</p>
+<label class="quiz-option"><input type="radio" name="b1q7" value="0"> कुंजी</label>
+<label class="quiz-option"><input type="radio" name="b1q7" value="1"> हर्बेरियम</label>
+<label class="quiz-option"><input type="radio" name="b1q7" value="2"> प्राणी उद्यान</label>
+<label class="quiz-option"><input type="radio" name="b1q7" value="3"> केवल संग्रहालय</label>
+</div>
+
+<div class="quiz-question" data-answer="3" data-explanation="Kingdom वर्गिकी पदानुक्रम की सबसे व्यापक श्रेणी है।">
+<p><b>Q8.</b> वर्गिकी पदानुक्रम की सबसे व्यापक श्रेणी कौन-सी है?</p>
+<label class="quiz-option"><input type="radio" name="b1q8" value="0"> Species</label>
+<label class="quiz-option"><input type="radio" name="b1q8" value="1"> Genus</label>
+<label class="quiz-option"><input type="radio" name="b1q8" value="2"> Family</label>
+<label class="quiz-option"><input type="radio" name="b1q8" value="3"> Kingdom</label>
+</div>
+
+<div class="quiz-question" data-answer="1" data-explanation="अपचय में जटिल पदार्थ सरल पदार्थों में टूटते हैं।">
+<p><b>Q9.</b> जटिल पदार्थों का सरल पदार्थों में टूटना क्या कहलाता है?</p>
+<label class="quiz-option"><input type="radio" name="b1q9" value="0"> उपचय</label>
+<label class="quiz-option"><input type="radio" name="b1q9" value="1"> अपचय</label>
+<label class="quiz-option"><input type="radio" name="b1q9" value="2"> प्रजनन</label>
+<label class="quiz-option"><input type="radio" name="b1q9" value="3"> वृद्धि</label>
+</div>
+
+<div class="quiz-question" data-answer="2" data-explanation="Systematics में जीवों की विविधता के साथ उनके विकासीय संबंधों का अध्ययन भी किया जाता है।">
+<p><b>Q10.</b> जीवों के विकासीय संबंधों का अध्ययन किसमें शामिल है?</p>
+<label class="quiz-option"><input type="radio" name="b1q10" value="0"> केवल प्रजनन</label>
+<label class="quiz-option"><input type="radio" name="b1q10" value="1"> केवल वृद्धि</label>
+<label class="quiz-option"><input type="radio" name="b1q10" value="2"> सिस्टमैटिक्स</label>
+<label class="quiz-option"><input type="radio" name="b1q10" value="3"> केवल उपापचय</label>
+</div>
+
+<button type="button" class="check-quiz-btn" onclick="checkChapterQuiz(this)">Submit Answers</button>
+
+<div class="quiz-result"></div>
+
+</div>
+
+</section>
+
+
+<!-- CHAPTER 1 SE 19 TAK KA CODE YAHAN ADD HOGA -->
+
+</main>
+
+<script>
+
+const chapters=[
+"The Living World (जीव जगत)",
+"Biological Classification (जैविक वर्गीकरण)",
+"Plant Kingdom (पादप जगत)",
+"Animal Kingdom (प्राणि जगत)",
+"Morphology of Flowering Plants (पुष्पी पादपों का आकारिकी)",
+"Anatomy of Flowering Plants (पुष्पी पादपों का शारीर)",
+"Structural Organisation in Animals (प्राणियों में संरचनात्मक संगठन)",
+"Cell: The Unit of Life (कोशिका: जीवन की इकाई)",
+"Biomolecules (जैव अणु)",
+"Cell Cycle and Cell Division (कोशिका चक्र और कोशिका विभाजन)",
+"Photosynthesis in Higher Plants (उच्च पादपों में प्रकाश संश्लेषण)",
+"Respiration in Plants (पादपों में श्वसन)",
+"Plant Growth and Development (पादप वृद्धि एवं परिवर्धन)",
+"Breathing and Exchange of Gases (श्वसन और गैसों का विनिमय)",
+"Body Fluids and Circulation (शरीर द्रव तथा परिसंचरण)",
+"Excretory Products and their Elimination (उत्सर्जी उत्पाद एवं उनका निष्कासन)",
+"Locomotion and Movement (गमन एवं संचलन)",
+"Neural Control and Coordination (तंत्रिकीय नियंत्रण एवं समन्वय)",
+"Chemical Coordination and Integration (रासायनिक समन्वय तथा एकीकरण)"
+];
+
+function buildSidebar(){
+    const list=document.getElementById("chapterList");
+
+    chapters.forEach((title,index)=>{
+        const link=document.createElement("a");
+        link.href="#chapter"+(index+1);
+        link.textContent="Chapter "+(index+1)+" : "+title;
+
+        link.onclick=function(e){
+            e.preventDefault();
+            showChapter(index+1);
+        };
+
+        list.appendChild(link);
+    });
+}
+
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function showChapter(number){
+    const target=document.getElementById("chapter"+number);
+    if(!target)return;
+
+    document.querySelectorAll(".chapter").forEach(ch=>{
+        ch.classList.remove("active");
+    });
+
+    target.classList.add("active");
+
+    document.querySelectorAll("#chapterList a").forEach((link,index)=>{
+        link.classList.toggle("active",index===number-1);
+    });
+
+    document.getElementById("sidebar").classList.remove("open");
+    window.scrollTo({top:0,behavior:"smooth"});
+    history.replaceState(null,"","#chapter"+number);
+}
+
+function buildNavigation(){
+    const allChapters=document.querySelectorAll(".chapter");
+
+    allChapters.forEach((chapter,index)=>{
+        if(chapter.querySelector(".chapter-navigation"))return;
+
+        const nav=document.createElement("div");
+        nav.className="chapter-navigation";
+
+        const previous=document.createElement("button");
+        previous.textContent="⬅ Previous";
+        previous.onclick=()=>showChapter(index);
+
+        const home=document.createElement("button");
+        home.textContent="🏠 Home";
+        home.onclick=()=>{
+            showChapter(1);
+        };
+
+        const next=document.createElement("button");
+        next.textContent="Next ➡";
+        next.onclick=()=>showChapter(index+2);
+
+        if(index===0)previous.style.visibility="hidden";
+        if(index===allChapters.length-1)next.style.visibility="hidden";
+
+        nav.append(previous,home,next);
+        chapter.appendChild(nav);
+    });
+}
+
+function checkChapterQuiz(button){
+    const quiz=button.closest(".chapter-quiz");
+    const questions=quiz.querySelectorAll(".quiz-question");
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+        const selected=question.querySelector("input:checked");
+        const answer=question.dataset.answer;
+
+        question.querySelectorAll(".quiz-option").forEach(option=>{
+            option.style.background="#f1f5f9";
+            option.style.color="#263238";
+        });
+
+        if(selected){
+            attempted++;
+            const selectedLabel=selected.closest(".quiz-option");
+
+            if(selected.value===answer){
+                score++;
+                selectedLabel.style.background="#bbf7d0";
+            }else{
+                selectedLabel.style.background="#fecaca";
+            }
+        }
+
+        const oldExplanation=question.querySelector(".quiz-explanation");
+        if(oldExplanation)oldExplanation.remove();
+
+        const explanation=document.createElement("p");
+        explanation.className="quiz-explanation";
+        explanation.style.color="#166534";
+        explanation.style.margin="8px 0";
+        explanation.textContent="✔ "+question.dataset.explanation;
+        question.appendChild(explanation);
+    });
+
+    quiz.querySelector(".quiz-result").innerHTML=
+        "आपका Score: "+score+"/"+questions.length+
+        "<br>Attempted: "+attempted+"/"+questions.length;
+
+    button.disabled=true;
+    button.textContent="Test Completed";
+}
+
+buildSidebar();
+
+const firstChapter=document.querySelector(".chapter");
+if(firstChapter)firstChapter.classList.add("active");
+
+buildNavigation();
+
+</script>
 </body>
 </html>
