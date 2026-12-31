@@ -1,141 +1,356 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Class 11 Chemistry Notes | NRT Study Zone</title>
 
+<meta name="description" content="Class 11 Chemistry complete NCERT and Bihar Board self study notes in Hindi and English at NRT Study Zone.">
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f2f7ff;
-    color: #222;
-    line-height: 1.6;
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f6fc;
+    color:#253047;
+    line-height:1.8;
 }
 
-header {
-    background: linear-gradient(120deg, #102a71, #1769aa, #16a6a1);
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
+.topbar{
+    background:linear-gradient(110deg,#102a71,#1769aa,#16a6a1);
+    color:white;
+    padding:18px 55px 18px 18px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 12px #0002;
 }
 
-header h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
+.topbar h2{
+    font-size:21px;
 }
 
-header p {
-    font-size: 16px;
-    margin: 5px 0;
+.topbar p{
+    font-size:13px;
 }
 
-.container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 25px 15px;
+.menu-btn{
+    position:fixed;
+    top:13px;
+    left:12px;
+    z-index:300;
+    border:0;
+    border-radius:8px;
+    background:#fff;
+    color:#102a71;
+    font-size:27px;
+    width:40px;
+    height:40px;
+    cursor:pointer;
 }
 
-.intro {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-    border-left: 5px solid #16a6a1;
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-310px;
+    width:285px;
+    height:100%;
+    background:#102a45;
+    color:white;
+    z-index:250;
+    padding:75px 15px 25px;
+    overflow-y:auto;
+    transition:.3s;
 }
 
-.intro h2 {
-    color: #102a71;
-    margin-bottom: 10px;
+.sidebar.open{
+    left:0;
 }
 
-.chapter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+.sidebar h3{
+    color:#ffcf54;
+    margin-bottom:15px;
 }
 
-.chapter-card {
-    background: white;
-    border: 1px solid #dce8f8;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    transition: 0.3s;
+.sidebar button{
+    width:100%;
+    padding:12px;
+    margin-bottom:8px;
+    border:0;
+    border-radius:8px;
+    text-align:left;
+    background:#1b4264;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
 }
 
-.chapter-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(16,42,113,0.13);
+.sidebar button.active{
+    background:linear-gradient(90deg,#ff9b32,#ffd34f);
+    color:#172b45;
+    font-weight:bold;
 }
 
-.chapter-number {
-    display: inline-block;
-    background: #e3f2fd;
-    color: #1261a0;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 12px;
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:200;
 }
 
-.chapter-card h3 {
-    color: #102a71;
-    font-size: 19px;
-    margin-bottom: 8px;
+.overlay.show{
+    display:block;
 }
 
-.chapter-card p {
-    color: #555;
-    font-size: 14px;
-    margin-bottom: 15px;
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:18px;
 }
 
-.chapter-card a {
-    text-decoration: none;
+.chapter{
+    display:none;
 }
 
-.chapter-card button {
-    width: 100%;
-    border: none;
-    padding: 11px;
-    border-radius: 8px;
-    background: linear-gradient(120deg, #1769aa, #16a6a1);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+.chapter.active{
+    display:block;
 }
 
-.chapter-card button:hover {
-    background: linear-gradient(120deg, #102a71, #087f8c);
+.module-title{
+    background:linear-gradient(120deg,#102a71,#1769aa,#16a6a1);
+    color:white;
+    padding:23px 15px;
+    text-align:center;
+    border-radius:14px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px #0002;
 }
 
-footer {
-    background: #102a71;
-    color: white;
-    text-align: center;
-    padding: 20px 10px;
-    margin-top: 35px;
+.module-title small{
+    font-size:14px;
 }
 
-@media (max-width: 500px) {
-    header h1 {
-        font-size: 23px;
+.yellow{
+    background:linear-gradient(90deg,#ffb52e,#ffe27b);
+    color:#442d00;
+    padding:10px 14px;
+    border-radius:8px;
+    margin:25px 0 15px;
+    font-size:19px;
+}
+
+.green{
+    background:#d9f6df;
+    color:#126c38;
+    border-left:5px solid #159447;
+    padding:8px 12px;
+    border-radius:6px;
+    margin:18px 0 10px;
+    font-size:17px;
+}
+
+p{
+    margin:10px 0;
+}
+
+ul,ol{
+    padding-left:25px;
+    margin:10px 0;
+}
+
+.note,.info,.example,.important,.formula{
+    padding:14px;
+    border-radius:9px;
+    margin:14px 0;
+    line-height:1.8;
+}
+
+.note{
+    background:#e8f1ff;
+    border-left:5px solid #3478dc;
+}
+
+.info{
+    background:#e7f9f8;
+    border-left:5px solid #16a6a1;
+}
+
+.example{
+    background:#fff5dc;
+    border-left:5px solid #f0a500;
+}
+
+.important{
+    background:#e1f8e8;
+    border-left:5px solid #16a34a;
+}
+
+.formula{
+    background:#f0eaff;
+    border-left:5px solid #8156d9;
+    text-align:center;
+    font-weight:bold;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+    background:white;
+}
+
+th,td{
+    border:1px solid #d5deeb;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#1769aa;
+    color:white;
+}
+
+.quiz-question{
+    background:white;
+    border:1px solid #dce4f0;
+    padding:16px;
+    margin:15px 0;
+    border-radius:11px;
+    box-shadow:0 2px 8px #00000008;
+}
+
+.quiz-question h3{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.quiz-option{
+    display:block;
+    padding:11px;
+    border:1px solid #d8e0ec;
+    border-radius:8px;
+    margin:8px 0;
+    cursor:pointer;
+    background:#f8faff;
+}
+
+.quiz-option:hover{
+    background:#eaf2ff;
+    border-color:#3478dc;
+}
+
+.quiz-option input{
+    margin-right:8px;
+}
+
+.quiz-option.correct{
+    background:#d8f9e3;
+    border:2px solid #159447;
+    color:#126b35;
+}
+
+.quiz-option.wrong{
+    background:#ffe0e0;
+    border:2px solid #dc3030;
+    color:#a51e1e;
+}
+
+.quiz-explanation{
+    display:none;
+    background:#fff5d9;
+    border-left:4px solid #e9a500;
+    padding:12px;
+    border-radius:8px;
+    margin-top:12px;
+}
+
+.quiz-submit{
+    display:block;
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:9px;
+    background:linear-gradient(90deg,#1769aa,#16a6a1);
+    color:white;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    margin:20px 0;
+}
+
+.quiz-result{
+    display:none;
+    background:#e6f7ec;
+    border:2px solid #159447;
+    border-radius:10px;
+    padding:16px;
+    text-align:center;
+    margin:15px 0;
+}
+
+.chapter-navigation{
+    display:flex;
+    gap:10px;
+    margin:30px 0;
+}
+
+.chapter-navigation button{
+    flex:1;
+    border:0;
+    border-radius:9px;
+    padding:12px 8px;
+    background:linear-gradient(90deg,#1769aa,#16a6a1);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.chapter-navigation button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.footer{
+    text-align:center;
+    background:#102a45;
+    color:white;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:600px){
+    .container{
+        padding:12px;
     }
 
-    .chapter-grid {
-        grid-template-columns: 1fr;
+    .module-title{
+        font-size:20px;
+    }
+
+    .yellow{
+        font-size:17px;
+    }
+
+    .chapter-navigation button{
+        font-size:12px;
+    }
+
+    table{
+        font-size:13px;
+    }
+
+    th,td{
+        padding:7px;
     }
 }
 </style>
@@ -143,152 +358,3507 @@ footer {
 
 <body>
 
-<header>
-    <h1>Class 11 Chemistry – Complete Self Study Notes</h1>
-    <p>कक्षा 11 रसायन विज्ञान | Hindi + English Notes</p>
-    <p>Basic to Advanced | NCERT Based Study Material</p>
-    <p>Learn Today, Lead Tomorrow</p>
+<header class="topbar">
+    <h2>NRT Study Zone</h2>
+    <p>Class 11 Chemistry | Complete Self Study Notes</p>
+    <p>Hindi + English | NCERT Bihar Board</p>
 </header>
 
-<div class="container">
+<button class="menu-btn" onclick="toggleMenu()">⋮</button>
 
-    <div class="intro">
-        <h2>Welcome to Class 11 Chemistry</h2>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+    <h3>📚 Chemistry Chapters</h3>
+    <div id="chapterMenu"></div>
+</aside>
+
+<main class="container" id="chapterContainer">
+
+
+<section class="chapter" id="chapter1" data-title="Some Basic Concepts of Chemistry">
+
+    <h2 class="module-title">
+        Chapter 01 – Some Basic Concepts of Chemistry
+        <br>
+        <small>रसायन विज्ञान की कुछ मूल अवधारणाएँ</small>
+    </h2>
+
+    <div class="note">
+        <b>स्वागत है विद्यार्थी!</b>
         <p>
-            यहाँ कक्षा 11 रसायन विज्ञान के सभी अध्यायों के Notes
-            हिंदी और English दोनों भाषाओं में उपलब्ध हैं।
-            प्रत्येक अध्याय को आसान भाषा में समझाया गया है,
-            ताकि विद्यार्थी बिना किसी कठिनाई के स्वयं पढ़ सकें।
+            इस अध्याय में हम रसायन विज्ञान की उन मूल बातों को समझेंगे
+            जिनकी आवश्यकता आगे के सभी अध्यायों में पड़ेगी।
+            इसे ध्यान से पढ़िए और दिए गए उदाहरणों को स्वयं हल करने का प्रयास कीजिए।
         </p>
     </div>
 
-    <div class="chapter-grid">
+    <!-- TOPIC 1 -->
+    <h3 class="yellow">1. रसायन विज्ञान का परिचय (Introduction to Chemistry)</h3>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 01</span>
-            <h3>Some Basic Concepts of Chemistry</h3>
-            <p>रसायन विज्ञान की कुछ मूल अवधारणाएँ</p>
-            <a href="chemistry11chapter1.html">
-                <button>Open Complete Notes</button>
-            </a>
+    <h4 class="green">रसायन विज्ञान क्या है?</h4>
+
+    <p>
+        <b>रसायन विज्ञान (Chemistry)</b> विज्ञान की वह शाखा है जिसमें
+        पदार्थों की संरचना, संघटन, गुण, अवस्था तथा उनमें होने वाले
+        परिवर्तनों का अध्ययन किया जाता है।
+    </p>
+
+    <p>
+        आसान भाषा में समझें तो हमारे आसपास मौजूद हवा, पानी, भोजन,
+        दवाइयाँ, धातुएँ और ईंधन आदि सभी पदार्थ हैं।
+        इनकी बनावट और इनके बीच होने वाली रासायनिक क्रियाओं को
+        रसायन विज्ञान में पढ़ा जाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <ul>
+            <li>लोहे पर जंग लगना – रासायनिक परिवर्तन।</li>
+            <li>दूध से दही बनना – रासायनिक परिवर्तन।</li>
+            <li>पानी का बर्फ बनना – भौतिक परिवर्तन।</li>
+            <li>भोजन का पचना – रासायनिक परिवर्तन।</li>
+        </ul>
+    </div>
+
+    <h4 class="green">रसायन विज्ञान की प्रमुख शाखाएँ</h4>
+
+    <ol>
+        <li><b>Organic Chemistry (कार्बनिक रसायन):</b> मुख्य रूप से कार्बन यौगिकों का अध्ययन।</li>
+        <li><b>Inorganic Chemistry (अकार्बनिक रसायन):</b> अधिकांश तत्वों और उनके यौगिकों का अध्ययन।</li>
+        <li><b>Physical Chemistry (भौतिक रसायन):</b> रासायनिक प्रक्रियाओं के नियमों और ऊर्जा संबंधी पहलुओं का अध्ययन।</li>
+        <li><b>Analytical Chemistry (विश्लेषणात्मक रसायन):</b> पदार्थों की पहचान और उनकी मात्रा का पता लगाना।</li>
+        <li><b>Biochemistry (जैव रसायन):</b> जीवों में होने वाली रासायनिक प्रक्रियाओं का अध्ययन।</li>
+    </ol>
+
+    <!-- TOPIC 2 -->
+    <h3 class="yellow">2. पदार्थ और उसका वर्गीकरण (Matter and Its Classification)</h3>
+
+    <h4 class="green">पदार्थ क्या है?</h4>
+
+    <p>
+        जिस वस्तु का द्रव्यमान (Mass) होता है और जो स्थान घेरती है,
+        उसे पदार्थ (Matter) कहते हैं।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b> पानी, हवा, लकड़ी, लोहा, दूध, पत्थर और ऑक्सीजन।
+    </div>
+
+    <h4 class="green">पदार्थ की भौतिक अवस्थाएँ (Physical States)</h4>
+
+    <p>पदार्थ की तीन सामान्य अवस्थाएँ होती हैं:</p>
+
+    <div class="info">
+        <b>1. ठोस (Solid)</b>
+        <p>
+            ठोस पदार्थ का आकार और आयतन निश्चित होता है।
+            इसके कण एक-दूसरे के बहुत पास होते हैं और अपनी जगह के आसपास कंपन करते हैं।
+        </p>
+        <b>उदाहरण:</b> बर्फ, पत्थर, लोहा।
+    </div>
+
+    <div class="info">
+        <b>2. द्रव (Liquid)</b>
+        <p>
+            द्रव का आयतन निश्चित होता है, लेकिन आकार निश्चित नहीं होता।
+            यह जिस बर्तन में रखा जाता है, उसी का आकार ले लेता है।
+        </p>
+        <b>उदाहरण:</b> पानी, तेल, दूध।
+    </div>
+
+    <div class="info">
+        <b>3. गैस (Gas)</b>
+        <p>
+            गैस का न तो आकार निश्चित होता है और न ही आयतन।
+            इसके कण एक-दूसरे से काफी दूर होते हैं और स्वतंत्र रूप से गति करते हैं।
+        </p>
+        <b>उदाहरण:</b> ऑक्सीजन, नाइट्रोजन, कार्बन डाइऑक्साइड।
+    </div>
+
+    <h4 class="green">पदार्थ का वर्गीकरण (Classification of Matter)</h4>
+
+    <p>संघटन के आधार पर पदार्थ दो प्रकार के होते हैं:</p>
+
+    <div class="info">
+        <b>A. शुद्ध पदार्थ (Pure Substance)</b>
+        <p>
+            जिस पदार्थ का संघटन निश्चित होता है और जिसमें एक ही प्रकार के
+            रासायनिक पदार्थ के कण होते हैं, उसे शुद्ध पदार्थ कहते हैं।
+        </p>
+        <ul>
+            <li><b>तत्व (Element):</b> ऐसा शुद्ध पदार्थ जिसे सामान्य रासायनिक विधियों से सरल पदार्थों में नहीं तोड़ा जा सकता। जैसे – H₂, O₂, Fe।</li>
+            <li><b>यौगिक (Compound):</b> दो या दो से अधिक तत्वों के निश्चित अनुपात में रासायनिक रूप से मिलने से बना शुद्ध पदार्थ। जैसे – H₂O, CO₂, NaCl।</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <b>B. मिश्रण (Mixture)</b>
+        <p>
+            दो या दो से अधिक पदार्थों के किसी भी अनुपात में भौतिक रूप से
+            मिलने पर मिश्रण बनता है। इसके घटकों को भौतिक विधियों से अलग किया जा सकता है।
+        </p>
+        <ul>
+            <li><b>समांगी मिश्रण (Homogeneous Mixture):</b> जिसका संघटन पूरे मिश्रण में एक समान हो। जैसे – नमक का घोल, हवा।</li>
+            <li><b>विषमांगी मिश्रण (Heterogeneous Mixture):</b> जिसका संघटन अलग-अलग भागों में समान न हो। जैसे – तेल और पानी, रेत और पानी।</li>
+        </ul>
+    </div>
+
+    <div class="important">
+        <b>याद रखें:</b>
+        <p>
+            तत्व और यौगिक शुद्ध पदार्थ हैं, जबकि मिश्रण शुद्ध पदार्थ नहीं है।
+            यौगिक में तत्व निश्चित अनुपात में रासायनिक रूप से जुड़े होते हैं,
+            लेकिन मिश्रण में घटकों का अनुपात बदल सकता है।
+        </p>
+    </div>
+
+    <!-- TOPIC 3 -->
+    <h3 class="yellow">3. भौतिक और रासायनिक गुण (Physical and Chemical Properties)</h3>
+
+    <h4 class="green">भौतिक गुण (Physical Properties)</h4>
+
+    <p>
+        वे गुण जिन्हें पदार्थ की रासायनिक पहचान बदले बिना देखा या मापा जा सकता है,
+        भौतिक गुण कहलाते हैं।
+    </p>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>रंग (Colour)</li>
+        <li>गंध (Odour)</li>
+        <li>घनत्व (Density)</li>
+        <li>गलनांक (Melting Point)</li>
+        <li>क्वथनांक (Boiling Point)</li>
+        <li>विद्युत चालकता (Electrical Conductivity)</li>
+    </ul>
+
+    <h4 class="green">रासायनिक गुण (Chemical Properties)</h4>
+
+    <p>
+        वे गुण जिनसे पता चलता है कि कोई पदार्थ रासायनिक अभिक्रिया करके
+        किस प्रकार दूसरे पदार्थ में बदल सकता है, रासायनिक गुण कहलाते हैं।
+    </p>
+
+    <b>उदाहरण:</b>
+    <ul>
+        <li>लोहे का ऑक्सीजन से अभिक्रिया करके जंग बनाना।</li>
+        <li>मैग्नीशियम का ऑक्सीजन में जलकर मैग्नीशियम ऑक्साइड बनाना।</li>
+        <li>किसी पदार्थ का अम्ल या क्षार के साथ अभिक्रिया करना।</li>
+    </ul>
+
+    <h4 class="green">भौतिक परिवर्तन और रासायनिक परिवर्तन</h4>
+
+    <div class="info">
+        <b>भौतिक परिवर्तन (Physical Change)</b>
+        <p>
+            इसमें पदार्थ की अवस्था, आकार या रूप बदलता है, लेकिन सामान्यतः
+            उसकी रासायनिक पहचान नहीं बदलती।
+        </p>
+        <b>उदाहरण:</b> बर्फ का पिघलना, पानी का जमना, कागज काटना।
+    </div>
+
+    <div class="info">
+        <b>रासायनिक परिवर्तन (Chemical Change)</b>
+        <p>
+            इसमें एक या अधिक नए पदार्थ बनते हैं जिनके गुण मूल पदार्थों से अलग होते हैं।
+        </p>
+        <b>उदाहरण:</b> लकड़ी का जलना, लोहे पर जंग लगना।
+    </div>
+
+    <!-- TOPIC 4 -->
+    <h3 class="yellow">4. मापन और SI मात्रक (Measurement and SI Units)</h3>
+
+    <p>
+        रसायन विज्ञान में किसी भी भौतिक राशि का सही मापन बहुत जरूरी है।
+        मापन के लिए संख्या और मात्रक दोनों की आवश्यकता होती है।
+    </p>
+
+    <div class="example">
+        उदाहरण: किसी वस्तु का द्रव्यमान 5 kg है।
+        यहाँ 5 संख्यात्मक मान है और kg मात्रक है।
+    </div>
+
+    <h4 class="green">SI की सात मूल राशियाँ (Seven SI Base Quantities)</h4>
+
+    <table>
+        <tr>
+            <th>भौतिक राशि</th>
+            <th>SI मात्रक</th>
+            <th>प्रतीक</th>
+        </tr>
+        <tr><td>लंबाई (Length)</td><td>मीटर</td><td>m</td></tr>
+        <tr><td>द्रव्यमान (Mass)</td><td>किलोग्राम</td><td>kg</td></tr>
+        <tr><td>समय (Time)</td><td>सेकंड</td><td>s</td></tr>
+        <tr><td>विद्युत धारा (Electric Current)</td><td>एम्पियर</td><td>A</td></tr>
+        <tr><td>तापमान (Temperature)</td><td>केल्विन</td><td>K</td></tr>
+        <tr><td>पदार्थ की मात्रा (Amount of Substance)</td><td>मोल</td><td>mol</td></tr>
+        <tr><td>ज्योति तीव्रता (Luminous Intensity)</td><td>कैंडेला</td><td>cd</td></tr>
+    </table>
+
+    <h4 class="green">कुछ महत्वपूर्ण व्युत्पन्न मात्रक (Derived Units)</h4>
+
+    <ul>
+        <li>आयतन (Volume) – m³</li>
+        <li>घनत्व (Density) – kg m⁻³</li>
+        <li>वेग (Velocity) – m s⁻¹</li>
+        <li>बल (Force) – न्यूटन (N)</li>
+        <li>ऊर्जा (Energy) – जूल (J)</li>
+        <li>दाब (Pressure) – पास्कल (Pa)</li>
+    </ul>
+
+    <h4 class="green">लंबाई और द्रव्यमान के कुछ रूपांतरण</h4>
+
+    <div class="formula">
+        1 km = 1000 m
+        <br>
+        1 m = 100 cm
+        <br>
+        1 cm = 10⁻² m
+        <br>
+        1 kg = 1000 g
+        <br>
+        1 g = 1000 mg
+        <br>
+        1 L = 1000 mL
+        <br>
+        1 mL = 1 cm³
+        <br>
+        1 L = 1 dm³
+    </div>
+
+    <h4 class="green">वैज्ञानिक संकेत (Scientific Notation)</h4>
+
+    <p>
+        बहुत बड़ी या बहुत छोटी संख्याओं को सरल रूप में लिखने की विधि
+        वैज्ञानिक संकेत कहलाती है।
+    </p>
+
+    <div class="formula">
+        N = a × 10ⁿ
+        <br>
+        जहाँ 1 ≤ a &lt; 10
+    </div>
+
+    <div class="example">
+        <b>उदाहरण 1:</b>
+        <br>
+        300000 = 3 × 10⁵
+        <br><br>
+        <b>उदाहरण 2:</b>
+        <br>
+        0.00045 = 4.5 × 10⁻⁴
+    </div>
+
+    <h4 class="green">महत्वपूर्ण अंक (Significant Figures)</h4>
+
+    <p>
+        किसी माप में वे सभी अंक जो निश्चित रूप से ज्ञात हों और पहला
+        अनिश्चित अंक, महत्वपूर्ण अंक कहलाते हैं।
+    </p>
+
+    <ul>
+        <li>सभी गैर-शून्य अंक महत्वपूर्ण होते हैं। जैसे 234 में 3 महत्वपूर्ण अंक हैं।</li>
+        <li>दो गैर-शून्य अंकों के बीच के शून्य महत्वपूर्ण होते हैं। जैसे 2005 में 4 महत्वपूर्ण अंक हैं।</li>
+        <li>दशमलव से पहले शुरुआती शून्य महत्वपूर्ण नहीं होते। जैसे 0.0045 में 2 महत्वपूर्ण अंक हैं।</li>
+        <li>दशमलव के बाद अंतिम शून्य महत्वपूर्ण होते हैं। जैसे 2.500 में 4 महत्वपूर्ण अंक हैं।</li>
+        <li>बिना दशमलव वाली संख्या के अंतिम शून्य अस्पष्ट हो सकते हैं; वैज्ञानिक संकेत से स्पष्टता आती है।</li>
+    </ul>
+
+    <div class="important">
+        <b>गणना के नियम:</b>
+        <ul>
+            <li>जोड़ और घटाव में उत्तर उतने ही दशमलव स्थानों तक लिखें जितने सबसे कम दशमलव स्थान वाले माप में हों।</li>
+            <li>गुणा और भाग में उत्तर में उतने ही महत्वपूर्ण अंक रखें जितने सबसे कम महत्वपूर्ण अंक वाले माप में हों।</li>
+        </ul>
+    </div>
+
+    <!-- TOPIC 5 -->
+    <h3 class="yellow">5. रासायनिक संयोजन के नियम (Laws of Chemical Combination)</h3>
+
+    <p>
+        रासायनिक अभिक्रियाओं में पदार्थ किस अनुपात में मिलते हैं,
+        इसे समझाने के लिए वैज्ञानिकों ने कुछ महत्वपूर्ण नियम दिए।
+    </p>
+
+    <h4 class="green">1. द्रव्यमान संरक्षण का नियम (Law of Conservation of Mass)</h4>
+
+    <p>
+        इस नियम के अनुसार किसी रासायनिक अभिक्रिया में कुल द्रव्यमान
+        न तो उत्पन्न होता है और न ही नष्ट होता है।
+        अभिकारकों का कुल द्रव्यमान उत्पादों के कुल द्रव्यमान के बराबर होता है।
+    </p>
+
+    <div class="formula">
+        कुल द्रव्यमान (Reactants) = कुल द्रव्यमान (Products)
+    </div>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        12 g कार्बन + 32 g ऑक्सीजन → 44 g कार्बन डाइऑक्साइड
+        <br>
+        कुल द्रव्यमान = 12 + 32 = 44 g
+    </div>
+
+    <h4 class="green">2. निश्चित अनुपात का नियम (Law of Definite Proportions)</h4>
+
+    <p>
+        किसी शुद्ध रासायनिक यौगिक में उपस्थित तत्व हमेशा द्रव्यमान के
+        एक निश्चित अनुपात में होते हैं, चाहे वह यौगिक कहीं से भी प्राप्त किया गया हो।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        पानी (H₂O) में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात हमेशा 1 : 8 होता है।
+    </div>
+
+    <h4 class="green">3. गुणित अनुपात का नियम (Law of Multiple Proportions)</h4>
+
+    <p>
+        जब दो तत्व आपस में मिलकर एक से अधिक यौगिक बनाते हैं,
+        तो एक तत्व के निश्चित द्रव्यमान के साथ जुड़ने वाले दूसरे तत्वों के
+        द्रव्यमान छोटे पूर्णांक अनुपात में होते हैं।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        CO और CO₂ में 12 g कार्बन के साथ क्रमशः 16 g और 32 g ऑक्सीजन जुड़ती है।
+        <br>
+        ऑक्सीजन का अनुपात = 16 : 32 = 1 : 2
+    </div>
+
+    <h4 class="green">4. गैसीय आयतनों का नियम (Gay-Lussac's Law of Gaseous Volumes)</h4>
+
+    <p>
+        समान ताप और दाब पर अभिक्रिया करने वाली गैसों के आयतन तथा
+        बनने वाली गैसीय उत्पादों के आयतन सरल पूर्णांक अनुपात में होते हैं।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        2 आयतन हाइड्रोजन + 1 आयतन ऑक्सीजन → 2 आयतन जलवाष्प
+        <br>
+        आयतन अनुपात = 2 : 1 : 2
+    </div>
+
+    <h4 class="green">5. एवोगैड्रो का नियम (Avogadro's Law)</h4>
+
+    <p>
+        समान ताप और दाब पर सभी गैसों के समान आयतनों में अणुओं की
+        संख्या समान होती है।
+    </p>
+
+    <div class="formula">
+        V ∝ n
+        <br>
+        V/n = Constant
+    </div>
+
+    <p>
+        यहाँ V = गैस का आयतन और n = गैस की मात्रा (मोल) है।
+    </p>
+
+    <!-- TOPIC 6 -->
+    <h3 class="yellow">6. डाल्टन का परमाणु सिद्धांत (Dalton's Atomic Theory)</h3>
+
+    <p>
+        जॉन डाल्टन ने पदार्थ की प्रकृति को समझाने के लिए परमाणु सिद्धांत प्रस्तुत किया।
+        इसके अनुसार:
+    </p>
+
+    <ol>
+        <li>सभी पदार्थ अत्यंत छोटे कणों अर्थात परमाणुओं से बने होते हैं।</li>
+        <li>एक ही तत्व के परमाणुओं के रासायनिक गुण समान होते हैं।</li>
+        <li>अलग-अलग तत्वों के परमाणुओं के गुण अलग होते हैं।</li>
+        <li>यौगिकों में परमाणु निश्चित सरल पूर्णांक अनुपात में जुड़ते हैं।</li>
+        <li>रासायनिक अभिक्रिया में परमाणुओं का पुनर्विन्यास होता है।</li>
+    </ol>
+
+    <div class="important">
+        <b>आधुनिक सुधार:</b>
+        <p>
+            डाल्टन के सिद्धांत के कुछ विचार आधुनिक विज्ञान के अनुसार संशोधित हुए हैं।
+            परमाणु विभाज्य होते हैं और एक ही तत्व के सभी परमाणुओं का द्रव्यमान
+            समान होना आवश्यक नहीं है, क्योंकि समस्थानिक (Isotopes) पाए जाते हैं।
+        </p>
+    </div>
+
+    <!-- TOPIC 7 -->
+    <h3 class="yellow">7. परमाणु द्रव्यमान और आणविक द्रव्यमान (Atomic and Molecular Mass)</h3>
+
+    <h4 class="green">परमाणु द्रव्यमान (Atomic Mass)</h4>
+
+    <p>
+        किसी तत्व के एक परमाणु का द्रव्यमान परमाणु द्रव्यमान कहलाता है।
+        इसे सामान्यतः परमाणु द्रव्यमान इकाई u में व्यक्त करते हैं।
+    </p>
+
+    <div class="formula">
+        1 u = कार्बन-12 के एक परमाणु के द्रव्यमान का 1/12 भाग
+    </div>
+
+    <p>
+        तत्वों के लिए दी जाने वाली मानक परमाणु द्रव्यमान की संख्याएँ
+        सामान्यतः उनके प्राकृतिक समस्थानिकों की प्रचुरता के अनुसार
+        भारित औसत होती हैं।
+    </p>
+
+    <h4 class="green">आणविक द्रव्यमान (Molecular Mass)</h4>
+
+    <p>
+        किसी अणु में उपस्थित सभी परमाणुओं के परमाणु द्रव्यमानों का योग
+        उसका आणविक द्रव्यमान कहलाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण: H₂O का आणविक द्रव्यमान</b>
+        <br>
+        H = 1 u, O = 16 u
+        <br>
+        H₂O = 2 × 1 + 16
+        <br>
+        = 18 u
+    </div>
+
+    <div class="example">
+        <b>उदाहरण: CO₂ का आणविक द्रव्यमान</b>
+        <br>
+        C = 12 u, O = 16 u
+        <br>
+        CO₂ = 12 + 2 × 16
+        <br>
+        = 44 u
+    </div>
+
+    <h4 class="green">सूत्र द्रव्यमान (Formula Mass)</h4>
+
+    <p>
+        आयनिक यौगिकों में अलग-अलग अणु नहीं होते, इसलिए उनके लिए
+        सूत्र इकाई में उपस्थित परमाणुओं के द्रव्यमानों का योग
+        सूत्र द्रव्यमान कहलाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण: NaCl</b>
+        <br>
+        Na = 23 u, Cl = 35.5 u
+        <br>
+        सूत्र द्रव्यमान = 23 + 35.5 = 58.5 u
+    </div>
+
+    <!-- TOPIC 8 -->
+    <h3 class="yellow">8. मोल संकल्पना (Mole Concept)</h3>
+
+    <h4 class="green">मोल क्या है? (What is Mole?)</h4>
+
+    <p>
+        मोल पदार्थ की मात्रा (Amount of Substance) की SI इकाई है।
+        एक मोल में ठीक 6.02214076 × 10²³ निर्दिष्ट मूल कण होते हैं।
+        इस संख्या को एवोगैड्रो नियतांक (Avogadro Constant) कहते हैं।
+    </p>
+
+    <div class="formula">
+        1 mol = 6.02214076 × 10²³ particles
+        <br>
+        Nₐ = 6.02214076 × 10²³ mol⁻¹
+    </div>
+
+    <p>
+        ये कण परमाणु, अणु, आयन, इलेक्ट्रॉन या अन्य निर्दिष्ट मूल कण हो सकते हैं।
+    </p>
+
+    <h4 class="green">मोल की आवश्यकता क्यों है?</h4>
+
+    <p>
+        परमाणु और अणु बहुत छोटे होते हैं। उनकी संख्या सीधे गिनना संभव नहीं है।
+        इसलिए रसायन विज्ञान में कणों की बड़ी संख्या को व्यक्त करने के लिए
+        मोल का उपयोग किया जाता है।
+    </p>
+
+    <h4 class="green">मोल, द्रव्यमान और कणों की संख्या का संबंध</h4>
+
+    <div class="formula">
+        मोल की संख्या (n) = दिया गया द्रव्यमान / मोलर द्रव्यमान
+        <br><br>
+        n = m / M
+        <br><br>
+        कणों की संख्या (N) = n × Nₐ
+        <br><br>
+        n = N / Nₐ
+    </div>
+
+    <p>
+        यहाँ:
+    </p>
+    <ul>
+        <li>n = मोल की संख्या</li>
+        <li>m = पदार्थ का द्रव्यमान (g)</li>
+        <li>M = मोलर द्रव्यमान (g mol⁻¹)</li>
+        <li>N = कणों की संख्या</li>
+        <li>Nₐ = एवोगैड्रो नियतांक</li>
+    </ul>
+
+    <h4 class="green">मोलर द्रव्यमान (Molar Mass)</h4>
+
+    <p>
+        किसी पदार्थ के एक मोल का द्रव्यमान उसका मोलर द्रव्यमान कहलाता है।
+        इसका SI मात्रक kg mol⁻¹ है, जबकि रसायन विज्ञान में g mol⁻¹ का
+        उपयोग भी सामान्य है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        पानी H₂O का मोलर द्रव्यमान = 18 g mol⁻¹
+        <br>
+        अर्थात 1 mol पानी का द्रव्यमान 18 g होगा।
+    </div>
+
+    <h4 class="green">हल किया हुआ सवाल 1</h4>
+
+    <div class="example">
+        <b>प्रश्न:</b> 36 g पानी में कितने मोल होंगे?
+        <br><br>
+        <b>दिया गया:</b>
+        <br>
+        द्रव्यमान (m) = 36 g
+        <br>
+        पानी का मोलर द्रव्यमान (M) = 18 g mol⁻¹
+        <br><br>
+        <b>सूत्र:</b>
+        <br>
+        n = m/M
+        <br><br>
+        <b>हल:</b>
+        <br>
+        n = 36/18
+        <br>
+        n = 2 mol
+        <br><br>
+        <b>उत्तर:</b> 2 मोल पानी।
+    </div>
+
+    <h4 class="green">हल किया हुआ सवाल 2</h4>
+
+    <div class="example">
+        <b>प्रश्न:</b> 2 मोल ऑक्सीजन अणुओं में कितने अणु होंगे?
+        <br><br>
+        n = 2 mol
+        <br>
+        Nₐ = 6.022 × 10²³
+        <br><br>
+        N = n × Nₐ
+        <br>
+        N = 2 × 6.022 × 10²³
+        <br>
+        N = 1.2044 × 10²⁴ अणु।
+    </div>
+
+    <div class="important">
+        <b>बहुत महत्वपूर्ण:</b>
+        <p>
+            1 mol O₂ में 6.022 × 10²³ ऑक्सीजन अणु होते हैं,
+            लेकिन ऑक्सीजन परमाणुओं की संख्या इससे दोगुनी होती है,
+            क्योंकि प्रत्येक O₂ अणु में 2 ऑक्सीजन परमाणु होते हैं।
+        </p>
+    </div>
+
+    <!-- TOPIC 9 -->
+    <h3 class="yellow">9. द्रव्यमान प्रतिशत और प्रतिशत संघटन (Mass Percentage and Percentage Composition)</h3>
+
+    <p>
+        किसी यौगिक में उपस्थित प्रत्येक तत्व का द्रव्यमान प्रतिशत
+        यह बताता है कि उस यौगिक के कुल द्रव्यमान का कितना प्रतिशत
+        उस तत्व के कारण है।
+    </p>
+
+    <div class="formula">
+        तत्व का द्रव्यमान प्रतिशत =
+        (यौगिक में तत्व का कुल द्रव्यमान / यौगिक का कुल द्रव्यमान) × 100
+    </div>
+
+    <h4 class="green">हल किया हुआ उदाहरण: पानी में हाइड्रोजन का प्रतिशत</h4>
+
+    <div class="example">
+        H₂O का मोलर द्रव्यमान = 18 g mol⁻¹
+        <br>
+        हाइड्रोजन का कुल द्रव्यमान = 2 g
+        <br><br>
+        हाइड्रोजन प्रतिशत = (2/18) × 100
+        <br>
+        = 11.11%
+        <br><br>
+        ऑक्सीजन प्रतिशत = (16/18) × 100
+        <br>
+        = 88.89%
+        <br><br>
+        कुल प्रतिशत = 100%
+    </div>
+
+    <!-- TOPIC 10 -->
+    <h3 class="yellow">10. अनुभवजन्य और आणविक सूत्र (Empirical and Molecular Formula)</h3>
+
+    <h4 class="green">अनुभवजन्य सूत्र (Empirical Formula)</h4>
+
+    <p>
+        किसी यौगिक में उपस्थित तत्वों के परमाणुओं की संख्या का
+        सबसे सरल पूर्णांक अनुपात बताने वाला सूत्र अनुभवजन्य सूत्र कहलाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        ग्लूकोज का आणविक सूत्र C₆H₁₂O₆ है।
+        <br>
+        इसका सबसे सरल अनुपात 1 : 2 : 1 है।
+        <br>
+        इसलिए इसका अनुभवजन्य सूत्र CH₂O है।
+    </div>
+
+    <h4 class="green">आणविक सूत्र (Molecular Formula)</h4>
+
+    <p>
+        किसी अणु में प्रत्येक तत्व के परमाणुओं की वास्तविक संख्या बताने वाला
+        सूत्र आणविक सूत्र कहलाता है।
+    </p>
+
+    <div class="formula">
+        आणविक सूत्र = (अनुभवजन्य सूत्र) × n
+        <br><br>
+        n = आणविक द्रव्यमान / अनुभवजन्य सूत्र द्रव्यमान
+    </div>
+
+    <h4 class="green">हल किया हुआ उदाहरण</h4>
+
+    <div class="example">
+        <b>प्रश्न:</b> किसी यौगिक का अनुभवजन्य सूत्र CH₂O है और उसका
+        आणविक द्रव्यमान 180 u है। आणविक सूत्र ज्ञात करें।
+        <br><br>
+        अनुभवजन्य सूत्र द्रव्यमान:
+        <br>
+        C + 2H + O = 12 + 2 + 16 = 30 u
+        <br><br>
+        n = 180/30 = 6
+        <br><br>
+        आणविक सूत्र = (CH₂O) × 6
+        <br>
+        = C₆H₁₂O₆
+        <br><br>
+        <b>उत्तर: C₆H₁₂O₆</b>
+    </div>
+
+    <!-- TOPIC 11 -->
+    <h3 class="yellow">11. रासायनिक समीकरण और स्टॉइकियोमेट्री (Chemical Equation and Stoichiometry)</h3>
+
+    <h4 class="green">रासायनिक समीकरण क्या है?</h4>
+
+    <p>
+        रासायनिक अभिक्रिया को संकेतों और रासायनिक सूत्रों के माध्यम से
+        संक्षेप में लिखना रासायनिक समीकरण कहलाता है।
+    </p>
+
+    <div class="formula">
+        2H₂ + O₂ → 2H₂O
+    </div>
+
+    <ul>
+        <li>बाईं ओर लिखे पदार्थ अभिकारक (Reactants) कहलाते हैं।</li>
+        <li>दाईं ओर लिखे पदार्थ उत्पाद (Products) कहलाते हैं।</li>
+        <li>तीर (→) अभिक्रिया की दिशा बताता है।</li>
+        <li>समीकरण को संतुलित करने पर दोनों ओर प्रत्येक तत्व के परमाणुओं की संख्या बराबर होती है।</li>
+    </ul>
+
+    <h4 class="green">समीकरण संतुलित करना (Balancing Chemical Equation)</h4>
+
+    <p>
+        किसी रासायनिक समीकरण को संतुलित करने के लिए सूत्रों के आगे
+        उचित गुणांक लगाए जाते हैं। सूत्र के अंदर के छोटे अंकों को
+        बदलकर समीकरण संतुलित नहीं करना चाहिए।
+    </p>
+
+    <div class="example">
+        <b>असंतुलित समीकरण:</b>
+        <br>
+        H₂ + O₂ → H₂O
+        <br><br>
+        <b>संतुलित समीकरण:</b>
+        <br>
+        2H₂ + O₂ → 2H₂O
+        <br><br>
+        बाईं ओर H = 4, O = 2
+        <br>
+        दाईं ओर H = 4, O = 2
+    </div>
+
+    <h4 class="green">स्टॉइकियोमेट्री (Stoichiometry)</h4>
+
+    <p>
+        संतुलित रासायनिक समीकरण के आधार पर अभिकारकों और उत्पादों की
+        मात्रा की गणना करना स्टॉइकियोमेट्री कहलाता है।
+    </p>
+
+    <div class="example">
+        <b>प्रश्न:</b> 2H₂ + O₂ → 2H₂O में 2 मोल H₂ से कितने मोल पानी बनेंगे,
+        यदि ऑक्सीजन पर्याप्त मात्रा में उपलब्ध हो?
+        <br><br>
+        समीकरण के अनुसार:
+        <br>
+        2 mol H₂ → 2 mol H₂O
+        <br><br>
+        इसलिए 2 mol H₂ से 2 mol H₂O बनेंगे।
+    </div>
+
+    <h4 class="green">सीमांत अभिकारक (Limiting Reagent)</h4>
+
+    <p>
+        वह अभिकारक जो सबसे पहले पूरी तरह समाप्त हो जाता है और
+        उत्पाद की अधिकतम मात्रा को सीमित करता है, सीमांत अभिकारक कहलाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        2H₂ + O₂ → 2H₂O
+        <br><br>
+        मान लीजिए हमारे पास 2 mol H₂ और 2 mol O₂ हैं।
+        <br>
+        2 mol H₂ को केवल 1 mol O₂ चाहिए।
+        <br>
+        इसलिए H₂ पहले समाप्त होगा।
+        <br>
+        अतः H₂ सीमांत अभिकारक है और 1 mol O₂ बच जाएगा।
+    </div>
+
+    <!-- TOPIC 12 -->
+    <h3 class="yellow">12. विलयनों की सांद्रता (Concentration of Solutions)</h3>
+
+    <p>
+        किसी विलयन में उपस्थित विलेय (Solute) की मात्रा को विलयन की
+        सांद्रता कहा जाता है।
+    </p>
+
+    <h4 class="green">1. द्रव्यमान प्रतिशत (Mass Percentage)</h4>
+
+    <div class="formula">
+        Mass % = (विलेय का द्रव्यमान / विलयन का कुल द्रव्यमान) × 100
+    </div>
+
+    <h4 class="green">2. आयतन प्रतिशत (Volume Percentage)</h4>
+
+    <div class="formula">
+        Volume % = (विलेय का आयतन / विलयन का कुल आयतन) × 100
+    </div>
+
+    <h4 class="green">3. द्रव्यमान-आयतन प्रतिशत (Mass by Volume Percentage)</h4>
+
+    <div class="formula">
+        Mass by Volume % =
+        (विलेय का द्रव्यमान ग्राम में / विलयन का आयतन mL में) × 100
+    </div>
+
+    <h4 class="green">4. मोलरता (Molarity)</h4>
+
+    <p>
+        एक लीटर विलयन में उपस्थित विलेय के मोलों की संख्या को मोलरता कहते हैं।
+    </p>
+
+    <div class="formula">
+        Molarity (M) = विलेय के मोल / विलयन का आयतन (लीटर में)
+        <br>
+        M = n/V
+    </div>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        यदि 1 लीटर विलयन में 0.5 mol NaCl उपस्थित है,
+        तो मोलरता = 0.5/1 = 0.5 M होगी।
+    </div>
+
+    <h4 class="green">5. मोललता (Molality)</h4>
+
+    <p>
+        एक किलोग्राम विलायक में उपस्थित विलेय के मोलों की संख्या
+        मोललता कहलाती है।
+    </p>
+
+    <div class="formula">
+        Molality (m) = विलेय के मोल / विलायक का द्रव्यमान (kg में)
+    </div>
+
+    <h4 class="green">6. मोल अंश (Mole Fraction)</h4>
+
+    <p>
+        किसी घटक के मोलों की संख्या और विलयन के सभी घटकों के कुल मोलों
+        की संख्या के अनुपात को मोल अंश कहते हैं।
+    </p>
+
+    <div class="formula">
+        Xₐ = घटक A के मोल / कुल मोल
+        <br><br>
+        Xₐ + Xᵦ = 1
+        <br>
+        (द्विघटकीय विलयन के लिए)
+    </div>
+
+    <h4 class="green">7. पार्ट्स पर मिलियन (Parts per Million – ppm)</h4>
+
+    <p>
+        बहुत कम सांद्रता वाले विलयनों को व्यक्त करने के लिए ppm का उपयोग किया जाता है।
+    </p>
+
+    <div class="formula">
+        ppm = (विलेय की मात्रा / विलयन की कुल मात्रा) × 10⁶
+    </div>
+
+    <div class="important">
+        <b>मोलरता और मोललता में अंतर:</b>
+        <ul>
+            <li>मोलरता में विलयन का आयतन लिया जाता है।</li>
+            <li>मोललता में विलायक का द्रव्यमान लिया जाता है।</li>
+            <li>तापमान बदलने पर आयतन बदल सकता है, इसलिए मोलरता बदल सकती है।</li>
+            <li>द्रव्यमान सामान्यतः तापमान से नहीं बदलता, इसलिए मोललता तापमान पर निर्भर नहीं करती।</li>
+        </ul>
+    </div>
+
+    <!-- QUICK REVISION -->
+    <h3 class="yellow">13. Quick Revision – एक नजर में पूरा अध्याय</h3>
+
+    <div class="important">
+        <ol>
+            <li>रसायन विज्ञान पदार्थ की संरचना, गुण और परिवर्तन का अध्ययन है।</li>
+            <li>पदार्थ की तीन सामान्य अवस्थाएँ ठोस, द्रव और गैस हैं।</li>
+            <li>शुद्ध पदार्थ में तत्व और यौगिक आते हैं।</li>
+            <li>मिश्रण समांगी या विषमांगी हो सकता है।</li>
+            <li>SI पद्धति में सात मूल मात्रक होते हैं।</li>
+            <li>द्रव्यमान संरक्षण के नियम के अनुसार कुल द्रव्यमान संरक्षित रहता है।</li>
+            <li>एक मोल में 6.02214076 × 10²³ मूल कण होते हैं।</li>
+            <li>मोल की गणना n = m/M से की जाती है।</li>
+            <li>अनुभवजन्य सूत्र सबसे सरल अनुपात बताता है।</li>
+            <li>आणविक सूत्र परमाणुओं की वास्तविक संख्या बताता है।</li>
+            <li>सीमांत अभिकारक उत्पाद की अधिकतम मात्रा सीमित करता है।</li>
+            <li>मोलरता में विलयन का आयतन और मोललता में विलायक का द्रव्यमान लिया जाता है।</li>
+        </ol>
+    </div>
+
+    <h3 class="yellow">14. महत्वपूर्ण सूत्र (Important Formula Sheet)</h3>
+
+    <div class="formula">
+        <b>1. मोल की संख्या:</b>
+        <br>n = m/M
+        <br><br>
+
+        <b>2. कणों की संख्या:</b>
+        <br>N = n × Nₐ
+        <br><br>
+
+        <b>3. मोलर द्रव्यमान:</b>
+        <br>M = m/n
+        <br><br>
+
+        <b>4. प्रतिशत संघटन:</b>
+        <br>Mass % = (तत्व का द्रव्यमान / यौगिक का द्रव्यमान) × 100
+        <br><br>
+
+        <b>5. आणविक सूत्र:</b>
+        <br>Molecular Formula = (Empirical Formula) × n
+        <br><br>
+
+        <b>6. मोलरता:</b>
+        <br>M = n/V (V लीटर में)
+        <br><br>
+
+        <b>7. मोललता:</b>
+        <br>m = विलेय के मोल / विलायक का द्रव्यमान (kg में)
+        <br><br>
+
+        <b>8. मोल अंश:</b>
+        <br>Xₐ = nₐ / कुल मोल
+    </div>
+
+    <!-- MCQ SECTION -->
+    <h3 class="yellow">15. अभ्यास प्रश्न – 10 महत्वपूर्ण MCQs</h3>
+
+    <div class="note">
+        <b>विद्यार्थियों के लिए निर्देश:</b>
+        <p>
+            सभी 10 प्रश्नों को ध्यान से पढ़ें। प्रत्येक प्रश्न का एक सही उत्तर चुनें।
+            अंत में Submit Answer दबाकर अपना परिणाम देखें।
+        </p>
+    </div>
+
+    <div class="chapter-quiz">
+
+        <div class="quiz-question" data-answer="1" data-explain="रसायन विज्ञान में पदार्थ की संरचना, संघटन, गुण और परिवर्तनों का अध्ययन किया जाता है।">
+            <h3>Q1. रसायन विज्ञान किसका अध्ययन है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q1" value="0"> A. केवल जीवों का</label>
+            <label class="quiz-option"><input type="radio" name="ch1q1" value="1"> B. पदार्थ और उसमें होने वाले परिवर्तनों का</label>
+            <label class="quiz-option"><input type="radio" name="ch1q1" value="2"> C. केवल पृथ्वी का</label>
+            <label class="quiz-option"><input type="radio" name="ch1q1" value="3"> D. केवल प्रकाश का</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 02</span>
-            <h3>Structure of Atom</h3>
-            <p>परमाणु की संरचना</p>
-            <a href="chemistry11chapter2.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="2" data-explain="समांगी मिश्रण में संघटन पूरे मिश्रण में एक समान होता है। नमक का घोल इसका उदाहरण है।">
+            <h3>Q2. निम्नलिखित में से समांगी मिश्रण कौन-सा है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q2" value="0"> A. तेल और पानी</label>
+            <label class="quiz-option"><input type="radio" name="ch1q2" value="1"> B. रेत और पानी</label>
+            <label class="quiz-option"><input type="radio" name="ch1q2" value="2"> C. नमक का घोल</label>
+            <label class="quiz-option"><input type="radio" name="ch1q2" value="3"> D. मिट्टी और पानी</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 03</span>
-            <h3>Classification of Elements and Periodicity in Properties</h3>
-            <p>तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता</p>
-            <a href="chemistry11chapter3.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="0" data-explain="द्रव्यमान संरक्षण के नियम के अनुसार अभिक्रिया से पहले और बाद का कुल द्रव्यमान समान रहता है।">
+            <h3>Q3. द्रव्यमान संरक्षण का नियम किसने दिया?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q3" value="0"> A. लैवॉज़ियर</label>
+            <label class="quiz-option"><input type="radio" name="ch1q3" value="1"> B. डाल्टन</label>
+            <label class="quiz-option"><input type="radio" name="ch1q3" value="2"> C. एवोगैड्रो</label>
+            <label class="quiz-option"><input type="radio" name="ch1q3" value="3"> D. रदरफोर्ड</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 04</span>
-            <h3>Chemical Bonding and Molecular Structure</h3>
-            <p>रासायनिक आबंधन तथा आण्विक संरचना</p>
-            <a href="chemistry11chapter4.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="3" data-explain="एक मोल में ठीक 6.02214076 × 10²³ निर्दिष्ट मूल कण होते हैं।">
+            <h3>Q4. एक मोल में मूल कणों की संख्या कितनी होती है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q4" value="0"> A. 3.011 × 10²³</label>
+            <label class="quiz-option"><input type="radio" name="ch1q4" value="1"> B. 6.022 × 10²²</label>
+            <label class="quiz-option"><input type="radio" name="ch1q4" value="2"> C. 9.8 × 10²³</label>
+            <label class="quiz-option"><input type="radio" name="ch1q4" value="3"> D. 6.02214076 × 10²³</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 05</span>
-            <h3>States of Matter</h3>
-            <p>पदार्थ की अवस्थाएँ</p>
-            <a href="chemistry11chapter5.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="1" data-explain="H₂O का आणविक द्रव्यमान = 2 × 1 + 16 = 18 u होता है।">
+            <h3>Q5. H₂O का आणविक द्रव्यमान कितना है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q5" value="0"> A. 16 u</label>
+            <label class="quiz-option"><input type="radio" name="ch1q5" value="1"> B. 18 u</label>
+            <label class="quiz-option"><input type="radio" name="ch1q5" value="2"> C. 20 u</label>
+            <label class="quiz-option"><input type="radio" name="ch1q5" value="3"> D. 22 u</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 06</span>
-            <h3>Thermodynamics</h3>
-            <p>ऊष्मागतिकी</p>
-            <a href="chemistry11chapter6.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="2" data-explain="मोल की संख्या = द्रव्यमान / मोलर द्रव्यमान = 36/18 = 2 mol।">
+            <h3>Q6. 36 g पानी में कितने मोल होते हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q6" value="0"> A. 1 mol</label>
+            <label class="quiz-option"><input type="radio" name="ch1q6" value="1"> B. 3 mol</label>
+            <label class="quiz-option"><input type="radio" name="ch1q6" value="2"> C. 2 mol</label>
+            <label class="quiz-option"><input type="radio" name="ch1q6" value="3"> D. 4 mol</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 07</span>
-            <h3>Equilibrium</h3>
-            <p>साम्यावस्था</p>
-            <a href="chemistry11chapter7.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="0" data-explain="ग्लूकोज C₆H₁₂O₆ का सबसे सरल परमाणु अनुपात CH₂O है।">
+            <h3>Q7. ग्लूकोज C₆H₁₂O₆ का अनुभवजन्य सूत्र क्या है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q7" value="0"> A. CH₂O</label>
+            <label class="quiz-option"><input type="radio" name="ch1q7" value="1"> B. C₂H₄O₂</label>
+            <label class="quiz-option"><input type="radio" name="ch1q7" value="2"> C. C₆H₁₂O₆</label>
+            <label class="quiz-option"><input type="radio" name="ch1q7" value="3"> D. CHO</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 08</span>
-            <h3>Redox Reactions</h3>
-            <p>अपचयोपचय अभिक्रियाएँ</p>
-            <a href="chemistry11chapter8.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="3" data-explain="मोलरता = विलेय के मोल / विलयन का आयतन लीटर में।">
+            <h3>Q8. मोलरता का सही सूत्र कौन-सा है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q8" value="0"> A. द्रव्यमान / आयतन</label>
+            <label class="quiz-option"><input type="radio" name="ch1q8" value="1"> B. आयतन / मोल</label>
+            <label class="quiz-option"><input type="radio" name="ch1q8" value="2"> C. मोल × आयतन</label>
+            <label class="quiz-option"><input type="radio" name="ch1q8" value="3"> D. मोल / आयतन (लीटर में)</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 09</span>
-            <h3>Hydrogen</h3>
-            <p>हाइड्रोजन</p>
-            <a href="chemistry11chapter9.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="1" data-explain="सीमांत अभिकारक वह अभिकारक है जो सबसे पहले समाप्त होकर उत्पाद की मात्रा को सीमित करता है।">
+            <h3>Q9. Limiting Reagent किसे कहते हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q9" value="0"> A. जो सबसे अधिक मात्रा में हो</label>
+            <label class="quiz-option"><input type="radio" name="ch1q9" value="1"> B. जो सबसे पहले पूरी तरह समाप्त हो</label>
+            <label class="quiz-option"><input type="radio" name="ch1q9" value="2"> C. जो उत्पाद बने</label>
+            <label class="quiz-option"><input type="radio" name="ch1q9" value="3"> D. जो अभिक्रिया न करे</label>
         </div>
 
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 10</span>
-            <h3>The s-Block Elements</h3>
-            <p>s-ब्लॉक के तत्व</p>
-            <a href="chemistry11chapter10.html">
-                <button>Open Complete Notes</button>
-            </a>
-        </div>
-
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 11</span>
-            <h3>Some p-Block Elements</h3>
-            <p>कुछ p-ब्लॉक तत्व</p>
-            <a href="chemistry11chapter11.html">
-                <button>Open Complete Notes</button>
-            </a>
-        </div>
-
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 12</span>
-            <h3>Organic Chemistry – Some Basic Principles and Techniques</h3>
-            <p>कार्बनिक रसायन के कुछ आधारभूत सिद्धांत एवं तकनीकें</p>
-            <a href="chemistry11chapter12.html">
-                <button>Open Complete Notes</button>
-            </a>
-        </div>
-
-        <div class="chapter-card">
-            <span class="chapter-number">Chapter 13</span>
-            <h3>Hydrocarbons</h3>
-            <p>हाइड्रोकार्बन</p>
-            <a href="chemistry11chapter13.html">
-                <button>Open Complete Notes</button>
-            </a>
+        <div class="quiz-question" data-answer="2" data-explain="मोललता में विलेय के मोलों को विलायक के द्रव्यमान (kg) से भाग दिया जाता है।">
+            <h3>Q10. मोललता किस पर आधारित होती है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch1q10" value="0"> A. विलयन के आयतन पर</label>
+            <label class="quiz-option"><input type="radio" name="ch1q10" value="1"> B. तापमान पर</label>
+            <label class="quiz-option"><input type="radio" name="ch1q10" value="2"> C. विलायक के द्रव्यमान पर</label>
+            <label class="quiz-option"><input type="radio" name="ch1q10" value="3"> D. केवल दाब पर</label>
         </div>
 
     </div>
-</div>
 
-<footer>
-    <p><b>NRT Study Zone</b></p>
+    <div class="note">
+        <b>अध्याय पूरा करने के बाद:</b>
+        <p>
+            अब सभी सूत्रों को एक बार दोहराएँ और मोल, प्रतिशत संघटन,
+            अनुभवजन्य सूत्र तथा मोलरता वाले सवालों का स्वयं अभ्यास करें।
+            ये अवधारणाएँ आगे के अध्यायों में भी काम आएँगी।
+        </p>
+    </div>
+
+</section>
+
+<section class="chapter" id="chapter2" data-title="Structure of Atom">
+
+    <h2 class="module-title">
+        Chapter 02 – Structure of Atom
+        <br>
+        <small>परमाणु की संरचना</small>
+    </h2>
+
+    <div class="note">
+        <b>इस अध्याय में आपका स्वागत है!</b>
+        <p>
+            पिछले अध्याय में हमने पदार्थ, परमाणु, अणु और मोल की मूल अवधारणाएँ पढ़ीं।
+            अब हम जानेंगे कि परमाणु के अंदर क्या होता है, इलेक्ट्रॉन कहाँ पाए जाते हैं,
+            नाभिक कैसे बना होता है और इलेक्ट्रॉन विभिन्न ऊर्जा स्तरों में कैसे व्यवस्थित होते हैं।
+        </p>
+    </div>
+
+    <h3 class="yellow">अध्याय के प्रमुख अध्ययन उद्देश्य (Learning Objectives)</h3>
+    <div class="info">
+        इस अध्याय के अंत तक आप समझ पाएँगे:
+        <ol>
+            <li>परमाणु की मूल संरचना।</li>
+            <li>इलेक्ट्रॉन, प्रोटॉन और न्यूट्रॉन।</li>
+            <li>थॉमसन और रदरफोर्ड के परमाणु मॉडल।</li>
+            <li>बोर का परमाणु मॉडल और उसकी सीमाएँ।</li>
+            <li>हाइड्रोजन परमाणु का स्पेक्ट्रम।</li>
+            <li>डी-ब्रॉग्ली और हाइजेनबर्ग के सिद्धांत।</li>
+            <li>क्वांटम संख्याएँ और ऑर्बिटल।</li>
+            <li>इलेक्ट्रॉनिक विन्यास के नियम।</li>
+        </ol>
+    </div>
+
+    <!-- TOPIC 1 -->
+    <h3 class="yellow">1. परमाणु का परिचय (Introduction to Atom)</h3>
+
+    <h4 class="green">परमाणु क्या है? (What is Atom?)</h4>
+
+    <p>
+        परमाणु (Atom) किसी तत्व का वह सबसे छोटा कण है जो उस तत्व के
+        रासायनिक गुणों को बनाए रखता है।
+    </p>
+
+    <p>
+        उदाहरण के लिए, सोना (Gold) अनेक सोने के परमाणुओं से बना होता है।
+        इसी प्रकार ऑक्सीजन गैस सामान्यतः O₂ अणुओं के रूप में पाई जाती है,
+        जिनमें प्रत्येक अणु में दो ऑक्सीजन परमाणु होते हैं।
+    </p>
+
+    <div class="important">
+        <b>महत्वपूर्ण:</b>
+        परमाणु अविभाज्य नहीं है। इसमें इलेक्ट्रॉन, प्रोटॉन और न्यूट्रॉन जैसे
+        उप-परमाण्विक कण पाए जाते हैं। हाइड्रोजन-1 के नाभिक में न्यूट्रॉन नहीं होता।
+    </div>
+
+    <h4 class="green">परमाणु की संरचना</h4>
+
+    <p>परमाणु के दो मुख्य भाग होते हैं:</p>
+
+    <div class="info">
+        <b>1. नाभिक (Nucleus)</b>
+        <p>
+            परमाणु के केंद्र में स्थित छोटा, सघन और धनावेशित भाग नाभिक कहलाता है।
+            इसमें प्रोटॉन और सामान्यतः न्यूट्रॉन पाए जाते हैं।
+            परमाणु का लगभग पूरा द्रव्यमान नाभिक में केंद्रित होता है।
+        </p>
+    </div>
+
+    <div class="info">
+        <b>2. नाभिक के बाहर इलेक्ट्रॉन</b>
+        <p>
+            इलेक्ट्रॉन ऋणावेशित कण हैं। वे नाभिक के आसपास क्वांटम ऑर्बिटल में पाए जाते हैं।
+            इलेक्ट्रॉनों का द्रव्यमान प्रोटॉन की तुलना में बहुत कम होता है।
+        </p>
+    </div>
+
+    <!-- TOPIC 2 -->
+    <h3 class="yellow">2. परमाणु के मूल कण (Fundamental Particles)</h3>
+
+    <p>
+        परमाणु में मुख्य रूप से तीन उप-परमाण्विक कणों का अध्ययन किया जाता है।
+    </p>
+
+    <table>
+        <tr>
+            <th>कण</th>
+            <th>आवेश</th>
+            <th>सापेक्ष द्रव्यमान</th>
+            <th>स्थान</th>
+        </tr>
+        <tr>
+            <td>इलेक्ट्रॉन (e⁻)</td>
+            <td>−1</td>
+            <td>लगभग 1/1836</td>
+            <td>नाभिक के बाहर</td>
+        </tr>
+        <tr>
+            <td>प्रोटॉन (p⁺)</td>
+            <td>+1</td>
+            <td>लगभग 1</td>
+            <td>नाभिक में</td>
+        </tr>
+        <tr>
+            <td>न्यूट्रॉन (n⁰)</td>
+            <td>0</td>
+            <td>लगभग 1</td>
+            <td>नाभिक में</td>
+        </tr>
+    </table>
+
+    <h4 class="green">इलेक्ट्रॉन की खोज (Discovery of Electron)</h4>
+
+    <p>
+        जे. जे. थॉमसन (J. J. Thomson) ने 1897 में कैथोड किरणों के प्रयोग द्वारा
+        इलेक्ट्रॉन की खोज की।
+    </p>
+
+    <div class="info">
+        <b>कैथोड किरणों की विशेषताएँ:</b>
+        <ul>
+            <li>ये ऋणावेशित कणों से बनी होती हैं।</li>
+            <li>विद्युत क्षेत्र में धनात्मक प्लेट की ओर मुड़ती हैं।</li>
+            <li>इनके गुण कैथोड और एनोड के पदार्थ पर निर्भर नहीं करते।</li>
+            <li>इनसे यह निष्कर्ष निकला कि इलेक्ट्रॉन परमाणु का एक मूल कण है।</li>
+        </ul>
+    </div>
+
+    <h4 class="green">प्रोटॉन (Proton)</h4>
+
+    <p>
+        प्रोटॉन धनावेशित उप-परमाण्विक कण है। यह परमाणु के नाभिक में पाया जाता है।
+        प्रोटॉन की संख्या से तत्व का परमाणु क्रमांक निर्धारित होता है।
+    </p>
+
+    <div class="formula">
+        प्रोटॉन का आवेश = +1.602 × 10⁻¹⁹ C
+    </div>
+
+    <h4 class="green">न्यूट्रॉन की खोज (Discovery of Neutron)</h4>
+
+    <p>
+        जेम्स चैडविक (James Chadwick) ने 1932 में न्यूट्रॉन की खोज की।
+        न्यूट्रॉन पर कोई विद्युत आवेश नहीं होता।
+    </p>
+
+    <div class="formula">
+        न्यूट्रॉन का आवेश = 0
+    </div>
+
+    <!-- TOPIC 3 -->
+    <h3 class="yellow">3. परमाणु क्रमांक और द्रव्यमान संख्या (Atomic Number and Mass Number)</h3>
+
+    <h4 class="green">परमाणु क्रमांक (Atomic Number – Z)</h4>
+
+    <p>
+        किसी परमाणु के नाभिक में उपस्थित प्रोटॉनों की संख्या को
+        परमाणु क्रमांक कहते हैं। इसे Z से दर्शाते हैं।
+    </p>
+
+    <div class="formula">
+        Z = प्रोटॉनों की संख्या
+        <br><br>
+        उदासीन परमाणु में:
+        <br>
+        इलेक्ट्रॉनों की संख्या = प्रोटॉनों की संख्या
+    </div>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        सोडियम का परमाणु क्रमांक 11 है।
+        <br>
+        अतः सोडियम के उदासीन परमाणु में:
+        <br>
+        प्रोटॉन = 11
+        <br>
+        इलेक्ट्रॉन = 11
+    </div>
+
+    <h4 class="green">द्रव्यमान संख्या (Mass Number – A)</h4>
+
+    <p>
+        परमाणु के नाभिक में उपस्थित प्रोटॉन और न्यूट्रॉन की कुल संख्या
+        द्रव्यमान संख्या कहलाती है।
+    </p>
+
+    <div class="formula">
+        A = प्रोटॉन + न्यूट्रॉन
+        <br><br>
+        A = Z + N
+        <br>
+        N = A − Z
+    </div>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        सोडियम का एक सामान्य परमाणु ²³₁₁Na है।
+        <br>
+        A = 23, Z = 11
+        <br>
+        न्यूट्रॉन = 23 − 11 = 12
+    </div>
+
+    <h4 class="green">आयन में इलेक्ट्रॉनों की संख्या</h4>
+
+    <p>
+        जब परमाणु इलेक्ट्रॉन खोता है तो धनायन (Cation) बनता है।
+        जब परमाणु इलेक्ट्रॉन ग्रहण करता है तो ऋणायन (Anion) बनता है।
+    </p>
+
+    <div class="example">
+        <b>Na⁺:</b> सोडियम ने एक इलेक्ट्रॉन खोया।
+        <br>
+        इलेक्ट्रॉन = 11 − 1 = 10
+        <br><br>
+        <b>Cl⁻:</b> क्लोरीन ने एक इलेक्ट्रॉन ग्रहण किया।
+        <br>
+        इलेक्ट्रॉन = 17 + 1 = 18
+    </div>
+
+    <h4 class="green">परमाणु संकेत (Atomic Symbol)</h4>
+
+    <div class="formula">
+        <sup>A</sup><sub>Z</sub>X
+        <br><br>
+        X = तत्व का प्रतीक
+        <br>
+        A = द्रव्यमान संख्या
+        <br>
+        Z = परमाणु क्रमांक
+    </div>
+
+    <!-- TOPIC 4 -->
+    <h3 class="yellow">4. समस्थानिक, समभारिक और समन्यूट्रॉनिक (Isotopes, Isobars and Isotones)</h3>
+
+    <h4 class="green">समस्थानिक (Isotopes)</h4>
+
+    <p>
+        एक ही तत्व के वे परमाणु जिनका परमाणु क्रमांक समान लेकिन
+        द्रव्यमान संख्या अलग-अलग होती है, समस्थानिक कहलाते हैं।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण – हाइड्रोजन के समस्थानिक:</b>
+        <ul>
+            <li>प्रोटियम – ¹₁H</li>
+            <li>ड्यूटेरियम – ²₁H</li>
+            <li>ट्रिटियम – ³₁H</li>
+        </ul>
+        तीनों का परमाणु क्रमांक 1 है, लेकिन न्यूट्रॉन की संख्या अलग है।
+    </div>
+
+    <h4 class="green">समभारिक (Isobars)</h4>
+
+    <p>
+        अलग-अलग तत्वों के वे परमाणु जिनकी द्रव्यमान संख्या समान
+        लेकिन परमाणु क्रमांक अलग होते हैं, समभारिक कहलाते हैं।
+    </p>
+
+    <div class="example">
+        उदाहरण:
+        <br>
+        ⁴⁰₁₈Ar और ⁴⁰₂₀Ca
+        <br>
+        दोनों की द्रव्यमान संख्या 40 है।
+    </div>
+
+    <h4 class="green">समन्यूट्रॉनिक (Isotones)</h4>
+
+    <p>
+        ऐसे परमाणु जिनमें न्यूट्रॉनों की संख्या समान लेकिन
+        परमाणु क्रमांक अलग-अलग होता है, समन्यूट्रॉनिक कहलाते हैं।
+    </p>
+
+    <div class="example">
+        उदाहरण:
+        <br>
+        ¹⁴₆C में न्यूट्रॉन = 14 − 6 = 8
+        <br>
+        ¹⁵₇N में न्यूट्रॉन = 15 − 7 = 8
+        <br>
+        इसलिए ये समन्यूट्रॉनिक हैं।
+    </div>
+
+    <table>
+        <tr>
+            <th>प्रकार</th>
+            <th>समान क्या होता है?</th>
+            <th>अलग क्या होता है?</th>
+        </tr>
+        <tr>
+            <td>Isotopes</td>
+            <td>परमाणु क्रमांक</td>
+            <td>द्रव्यमान संख्या</td>
+        </tr>
+        <tr>
+            <td>Isobars</td>
+            <td>द्रव्यमान संख्या</td>
+            <td>परमाणु क्रमांक</td>
+        </tr>
+        <tr>
+            <td>Isotones</td>
+            <td>न्यूट्रॉन संख्या</td>
+            <td>परमाणु क्रमांक</td>
+        </tr>
+    </table>
+
+    <!-- TOPIC 5 -->
+    <h3 class="yellow">5. थॉमसन का परमाणु मॉडल (Thomson's Atomic Model)</h3>
+
+    <p>
+        जे. जे. थॉमसन ने परमाणु की संरचना समझाने के लिए एक मॉडल प्रस्तुत किया।
+        इसे प्लम पुडिंग मॉडल (Plum Pudding Model) भी कहते हैं।
+    </p>
+
+    <h4 class="green">मॉडल की मुख्य बातें</h4>
+
+    <ul>
+        <li>परमाणु को धनावेशित गोले के रूप में माना गया।</li>
+        <li>ऋणावेशित इलेक्ट्रॉन इस गोले में धँसे हुए माने गए।</li>
+        <li>परमाणु का कुल धनावेश और ऋणावेश बराबर होने से परमाणु उदासीन होता है।</li>
+    </ul>
+
+    <div class="important">
+        <b>थॉमसन मॉडल की कमी:</b>
+        यह मॉडल रदरफोर्ड के अल्फा कण प्रकीर्णन प्रयोग के परिणामों को
+        सही ढंग से नहीं समझा सका।
+    </div>
+
+    <!-- TOPIC 6 -->
+    <h3 class="yellow">6. रदरफोर्ड का परमाणु मॉडल (Rutherford's Atomic Model)</h3>
+
+    <p>
+        रदरफोर्ड ने अपने प्रसिद्ध अल्फा-कण प्रकीर्णन प्रयोग से
+        परमाणु के नाभिक के अस्तित्व का प्रमाण दिया।
+    </p>
+
+    <h4 class="green">प्रयोग से प्राप्त मुख्य निष्कर्ष</h4>
+
+    <ol>
+        <li>अधिकांश अल्फा कण बिना किसी विशेष विचलन के निकल गए।</li>
+        <li>कुछ अल्फा कण थोड़े कोण से मुड़ गए।</li>
+        <li>बहुत कम कण बड़े कोण से मुड़े या वापस लौटे।</li>
+    </ol>
+
+    <h4 class="green">रदरफोर्ड मॉडल के निष्कर्ष</h4>
+
+    <div class="info">
+        <ul>
+            <li>परमाणु का अधिकांश भाग खाली स्थान होता है।</li>
+            <li>परमाणु के केंद्र में बहुत छोटा और धनावेशित नाभिक होता है।</li>
+            <li>परमाणु का लगभग पूरा द्रव्यमान नाभिक में केंद्रित होता है।</li>
+            <li>इलेक्ट्रॉन नाभिक के आसपास पाए जाते हैं।</li>
+        </ul>
+    </div>
+
+    <h4 class="green">रदरफोर्ड मॉडल की सीमाएँ</h4>
+
+    <p>
+        शास्त्रीय भौतिकी के अनुसार नाभिक के चारों ओर घूमता हुआ
+        त्वरित इलेक्ट्रॉन ऊर्जा विकिरित कर सकता है।
+        इससे परमाणु के अस्थिर होने की समस्या उत्पन्न होती है।
+        यह मॉडल परमाणुओं के रेखीय स्पेक्ट्रम की भी व्याख्या नहीं कर सका।
+    </p>
+
+    <!-- TOPIC 7 -->
+    <h3 class="yellow">7. बोर का परमाणु मॉडल (Bohr's Atomic Model)</h3>
+
+    <p>
+        नील्स बोर ने 1913 में हाइड्रोजन परमाणु के स्पेक्ट्रम को समझाने के लिए
+        अपना परमाणु मॉडल प्रस्तुत किया।
+    </p>
+
+    <h4 class="green">बोर के मुख्य सिद्धांत (Postulates)</h4>
+
+    <ol>
+        <li>इलेक्ट्रॉन कुछ निश्चित स्थिर ऊर्जा अवस्थाओं में रह सकता है।</li>
+        <li>स्थिर अवस्था में इलेक्ट्रॉन ऊर्जा का विकिरण नहीं करता।</li>
+        <li>एक ऊर्जा स्तर से दूसरे स्तर पर जाने पर ऊर्जा का अवशोषण या उत्सर्जन होता है।</li>
+        <li>इलेक्ट्रॉन का कोणीय संवेग निश्चित मानों में होता है।</li>
+    </ol>
+
+    <h4 class="green">कोणीय संवेग का क्वांटीकरण</h4>
+
+    <div class="formula">
+        mvr = nh/2π
+        <br><br>
+        जहाँ:
+        <br>
+        m = इलेक्ट्रॉन का द्रव्यमान
+        <br>
+        v = इलेक्ट्रॉन का वेग
+        <br>
+        r = कक्षा की त्रिज्या
+        <br>
+        n = मुख्य क्वांटम संख्या
+        <br>
+        h = प्लांक नियतांक
+    </div>
+
+    <h4 class="green">बोर मॉडल में ऊर्जा का सूत्र</h4>
+
+    <div class="formula">
+        Eₙ = −2.18 × 10⁻¹⁸ × Z²/n² J
+        <br><br>
+        जहाँ:
+        <br>
+        Z = परमाणु क्रमांक
+        <br>
+        n = ऊर्जा स्तर
+    </div>
+
+    <p>
+        यह सूत्र हाइड्रोजन जैसे एक-इलेक्ट्रॉन वाले आयनों के लिए लागू होता है,
+        जैसे H, He⁺ और Li²⁺।
+    </p>
+
+    <h4 class="green">बोर की त्रिज्या</h4>
+
+    <div class="formula">
+        rₙ = 0.529 × n²/Z Å
+    </div>
+
+    <p>
+        यहाँ Å (Angstrom) लंबाई की इकाई है और 1 Å = 10⁻¹⁰ m।
+    </p>
+
+    <h4 class="green">ऊर्जा का अवशोषण और उत्सर्जन</h4>
+
+    <div class="formula">
+        ΔE = E₂ − E₁ = hν
+        <br><br>
+        ν = ΔE/h
+    </div>
+
+    <p>
+        जब इलेक्ट्रॉन ऊँचे ऊर्जा स्तर पर जाता है तो ऊर्जा अवशोषित करता है।
+        जब वह ऊँचे स्तर से नीचे आता है तो ऊर्जा उत्सर्जित करता है।
+    </p>
+
+    <h4 class="green">बोर मॉडल की सीमाएँ</h4>
+
+    <ul>
+        <li>यह मुख्यतः हाइड्रोजन और हाइड्रोजन जैसे एक-इलेक्ट्रॉन वाले आयनों के लिए सफल है।</li>
+        <li>बहु-इलेक्ट्रॉन परमाणुओं के स्पेक्ट्रम की पूरी व्याख्या नहीं करता।</li>
+        <li>स्पेक्ट्रम की सूक्ष्म संरचना को पूरी तरह नहीं समझाता।</li>
+        <li>आधुनिक क्वांटम सिद्धांत में इलेक्ट्रॉन को निश्चित वृत्ताकार कक्षा में नहीं माना जाता।</li>
+    </ul>
+
+    <!-- TOPIC 8 -->
+    <h3 class="yellow">8. हाइड्रोजन का परमाणु स्पेक्ट्रम (Hydrogen Atomic Spectrum)</h3>
+
+    <p>
+        जब हाइड्रोजन परमाणु का इलेक्ट्रॉन उच्च ऊर्जा स्तर से निम्न ऊर्जा स्तर पर आता है,
+        तो निश्चित ऊर्जा का प्रकाश उत्सर्जित होता है।
+        इस प्रकाश को स्पेक्ट्रम के रूप में देखा जा सकता है।
+    </p>
+
+    <h4 class="green">स्पेक्ट्रम की प्रमुख श्रेणियाँ</h4>
+
+    <table>
+        <tr>
+            <th>श्रेणी</th>
+            <th>अंतिम ऊर्जा स्तर</th>
+            <th>क्षेत्र</th>
+        </tr>
+        <tr><td>Lyman</td><td>n = 1</td><td>पराबैंगनी (Ultraviolet)</td></tr>
+        <tr><td>Balmer</td><td>n = 2</td><td>मुख्यतः दृश्य (Visible)</td></tr>
+        <tr><td>Paschen</td><td>n = 3</td><td>अवरक्त (Infrared)</td></tr>
+        <tr><td>Brackett</td><td>n = 4</td><td>अवरक्त (Infrared)</td></tr>
+        <tr><td>Pfund</td><td>n = 5</td><td>अवरक्त (Infrared)</td></tr>
+    </table>
+
+    <h4 class="green">राइडबर्ग समीकरण (Rydberg Equation)</h4>
+
+    <div class="formula">
+        1/λ = RZ² (1/n₁² − 1/n₂²)
+        <br><br>
+        जहाँ n₂ &gt; n₁
+        <br>
+        R = राइडबर्ग नियतांक
+        <br>
+        λ = विकिरण की तरंगदैर्ध्य
+    </div>
+
+    <div class="important">
+        <b>याद रखें:</b>
+        <p>
+            उत्सर्जन के समय इलेक्ट्रॉन उच्च ऊर्जा स्तर से निम्न ऊर्जा स्तर पर आता है।
+            अवशोषण के समय इलेक्ट्रॉन निम्न ऊर्जा स्तर से उच्च ऊर्जा स्तर पर जाता है।
+        </p>
+    </div>
+
+    <!-- TOPIC 9 -->
+    <h3 class="yellow">9. पदार्थ और विकिरण की द्वैत प्रकृति (Dual Nature of Matter and Radiation)</h3>
+
+    <h4 class="green">प्रकाश की द्वैत प्रकृति (Dual Nature of Light)</h4>
+
+    <p>
+        प्रकाश कुछ प्रयोगों में तरंग की तरह और कुछ प्रयोगों में कण की तरह व्यवहार करता है।
+        प्रकाश के ऊर्जा पैकेट को फोटॉन (Photon) कहते हैं।
+    </p>
+
+    <div class="formula">
+        E = hν
+        <br>
+        c = νλ
+        <br>
+        E = hc/λ
+    </div>
+
+    <p>
+        यहाँ E = ऊर्जा, h = प्लांक नियतांक, ν = आवृत्ति,
+        c = प्रकाश की चाल और λ = तरंगदैर्ध्य है।
+    </p>
+
+    <h4 class="green">डी-ब्रॉग्ली सिद्धांत (de Broglie Hypothesis)</h4>
+
+    <p>
+        लुई डी-ब्रॉग्ली ने बताया कि गतिशील पदार्थ के कणों में भी
+        तरंग जैसा गुण पाया जा सकता है।
+    </p>
+
+    <div class="formula">
+        λ = h/p
+        <br><br>
+        λ = h/mv
+    </div>
+
+    <p>
+        यहाँ p = संवेग, m = द्रव्यमान और v = वेग है।
+    </p>
+
+    <h4 class="green">हल किया हुआ उदाहरण</h4>
+
+    <div class="example">
+        <b>प्रश्न:</b> किसी कण का संवेग p है। उसकी डी-ब्रॉग्ली तरंगदैर्ध्य क्या होगी?
+        <br><br>
+        सूत्र:
+        <br>
+        λ = h/p
+        <br><br>
+        अतः तरंगदैर्ध्य प्लांक नियतांक को संवेग से भाग देने पर प्राप्त होगी।
+    </div>
+
+    <!-- TOPIC 10 -->
+    <h3 class="yellow">10. हाइजेनबर्ग का अनिश्चितता सिद्धांत (Heisenberg Uncertainty Principle)</h3>
+
+    <p>
+        हाइजेनबर्ग के अनुसार किसी सूक्ष्म कण की स्थिति और संवेग को
+        एक ही समय पर पूर्ण सटीकता से ज्ञात नहीं किया जा सकता।
+    </p>
+
+    <div class="formula">
+        Δx × Δp ≥ h/4π
+    </div>
+
+    <p>
+        यहाँ:
+    </p>
+    <ul>
+        <li>Δx = स्थिति में अनिश्चितता</li>
+        <li>Δp = संवेग में अनिश्चितता</li>
+        <li>h = प्लांक नियतांक</li>
+    </ul>
+
+    <div class="important">
+        <b>मुख्य बात:</b>
+        यह मापन यंत्र की कमी नहीं, बल्कि सूक्ष्म कणों की प्रकृति से जुड़ा
+        मूलभूत सिद्धांत है।
+    </div>
+
+    <!-- TOPIC 11 -->
+    <h3 class="yellow">11. क्वांटम यांत्रिक मॉडल (Quantum Mechanical Model)</h3>
+
+    <p>
+        आधुनिक परमाणु मॉडल क्वांटम यांत्रिकी पर आधारित है।
+        इसमें इलेक्ट्रॉन को निश्चित वृत्ताकार कक्षा में घूमता हुआ नहीं माना जाता।
+        इसके बजाय किसी क्षेत्र में इलेक्ट्रॉन मिलने की प्रायिकता का वर्णन किया जाता है।
+    </p>
+
+    <h4 class="green">ऑर्बिटल क्या है? (What is Orbital?)</h4>
+
+    <p>
+        नाभिक के आसपास का वह त्रिविमीय क्षेत्र जहाँ इलेक्ट्रॉन मिलने की
+        प्रायिकता अधिक होती है, ऑर्बिटल कहलाता है।
+    </p>
+
+    <div class="important">
+        <b>Orbit और Orbital में अंतर:</b>
+        <ul>
+            <li>Orbit बोर मॉडल की निश्चित कक्षा की अवधारणा है।</li>
+            <li>Orbital क्वांटम मॉडल में इलेक्ट्रॉन मिलने की प्रायिकता से संबंधित क्षेत्र है।</li>
+        </ul>
+    </div>
+
+    <h4 class="green">श्रॉडिंगर तरंग समीकरण (Schrödinger Wave Equation)</h4>
+
+    <p>
+        श्रॉडिंगर ने इलेक्ट्रॉन की तरंग प्रकृति का गणितीय वर्णन करने के लिए
+        तरंग समीकरण प्रस्तुत किया।
+    </p>
+
+    <div class="formula">
+        Ĥψ = Eψ
+        <br><br>
+        ψ = तरंग फलन (Wave Function)
+        <br>
+        E = ऊर्जा
+        <br>
+        Ĥ = हैमिल्टोनियन ऑपरेटर
+    </div>
+
+    <p>
+        तरंग फलन ψ स्वयं सीधे प्रायिकता नहीं है।
+        |ψ|² किसी स्थान पर इलेक्ट्रॉन मिलने की प्रायिकता घनत्व बताता है।
+    </p>
+
+    <!-- TOPIC 12 -->
+    <h3 class="yellow">12. क्वांटम संख्याएँ (Quantum Numbers)</h3>
+
+    <p>
+        किसी परमाणु में इलेक्ट्रॉन की अवस्था का वर्णन करने के लिए
+        चार क्वांटम संख्याओं का उपयोग किया जाता है।
+    </p>
+
+    <h4 class="green">1. मुख्य क्वांटम संख्या (Principal Quantum Number – n)</h4>
+
+    <p>
+        यह मुख्य ऊर्जा स्तर और ऑर्बिटल के आकार से संबंधित है।
+        n के मान 1, 2, 3, 4 आदि होते हैं।
+    </p>
+
+    <div class="formula">
+        n = 1, 2, 3, 4, ...
+        <br>
+        किसी कोश की अधिकतम इलेक्ट्रॉन क्षमता = 2n²
+    </div>
+
+    <h4 class="green">2. दिगंशीय क्वांटम संख्या (Azimuthal Quantum Number – l)</h4>
+
+    <p>
+        यह उपकोश और ऑर्बिटल के आकार से संबंधित है।
+    </p>
+
+    <div class="formula">
+        l = 0 से (n − 1) तक
+        <br><br>
+        l = 0 → s
+        <br>
+        l = 1 → p
+        <br>
+        l = 2 → d
+        <br>
+        l = 3 → f
+    </div>
+
+    <h4 class="green">3. चुंबकीय क्वांटम संख्या (Magnetic Quantum Number – mₗ)</h4>
+
+    <p>
+        यह ऑर्बिटल के स्थानिक अभिविन्यास से संबंधित है।
+    </p>
+
+    <div class="formula">
+        mₗ = −l से +l तक
+        <br>
+        किसी उपकोश में ऑर्बिटल की संख्या = 2l + 1
+    </div>
+
+    <h4 class="green">4. स्पिन क्वांटम संख्या (Spin Quantum Number – mₛ)</h4>
+
+    <p>
+        यह इलेक्ट्रॉन की स्पिन अवस्था को दर्शाती है।
+    </p>
+
+    <div class="formula">
+        mₛ = +1/2 या −1/2
+    </div>
+
+    <table>
+        <tr>
+            <th>उपकोश</th>
+            <th>ऑर्बिटल की संख्या</th>
+            <th>अधिकतम इलेक्ट्रॉन</th>
+        </tr>
+        <tr><td>s</td><td>1</td><td>2</td></tr>
+        <tr><td>p</td><td>3</td><td>6</td></tr>
+        <tr><td>d</td><td>5</td><td>10</td></tr>
+        <tr><td>f</td><td>7</td><td>14</td></tr>
+    </table>
+
+    <!-- TOPIC 13 -->
+    <h3 class="yellow">13. ऑर्बिटल के आकार (Shapes of Orbitals)</h3>
+
+    <h4 class="green">s-Orbital</h4>
+    <p>
+        s-ऑर्बिटल का आकार गोलाकार (Spherical) होता है।
+        प्रत्येक s उपकोश में एक ऑर्बिटल और अधिकतम दो इलेक्ट्रॉन होते हैं।
+    </p>
+
+    <h4 class="green">p-Orbital</h4>
+    <p>
+        p-ऑर्बिटल सामान्यतः डम्बल के आकार (Dumbbell-shaped) के होते हैं।
+        इनके तीन अभिविन्यास होते हैं: pₓ, pᵧ और pᵤ।
+    </p>
+
+    <h4 class="green">d-Orbital</h4>
+    <p>
+        d-ऑर्बिटल में सामान्यतः चार पंखुड़ियों जैसा आकार पाया जाता है।
+        dᵤ² ऑर्बिटल का आकार अन्य d-ऑर्बिटल से अलग होता है।
+        d उपकोश में पाँच ऑर्बिटल होते हैं।
+    </p>
+
+    <h4 class="green">f-Orbital</h4>
+    <p>
+        f-ऑर्बिटल के आकार अधिक जटिल होते हैं।
+        इनमें सात ऑर्बिटल होते हैं।
+    </p>
+
+    <!-- TOPIC 14 -->
+    <h3 class="yellow">14. इलेक्ट्रॉनिक विन्यास (Electronic Configuration)</h3>
+
+    <p>
+        किसी परमाणु के विभिन्न ऊर्जा स्तरों और उपकोशों में इलेक्ट्रॉनों के
+        व्यवस्थित वितरण को इलेक्ट्रॉनिक विन्यास कहते हैं।
+    </p>
+
+    <h4 class="green">1. आफबाऊ सिद्धांत (Aufbau Principle)</h4>
+
+    <p>
+        इलेक्ट्रॉन सामान्यतः पहले कम ऊर्जा वाले ऑर्बिटल में भरते हैं,
+        फिर अधिक ऊर्जा वाले ऑर्बिटल में जाते हैं।
+    </p>
+
+    <div class="formula">
+        भरने का सामान्य क्रम:
+        <br><br>
+        1s → 2s → 2p → 3s → 3p → 4s
+        <br>
+        → 3d → 4p → 5s → 4d → 5p
+        <br>
+        → 6s → 4f → 5d → 6p
+    </div>
+
+    <h4 class="green">n + l नियम</h4>
+
+    <p>
+        सामान्यतः जिस उपकोश का n + l मान कम होता है,
+        उसकी ऊर्जा कम होती है और वह पहले भरता है।
+        यदि दो उपकोशों का n + l समान हो, तो कम n वाला पहले भरता है।
+    </p>
+
+    <h4 class="green">2. पाउली अपवर्जन सिद्धांत (Pauli Exclusion Principle)</h4>
+
+    <p>
+        किसी परमाणु में दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ
+        एक जैसी नहीं हो सकतीं।
+        इसलिए एक ऑर्बिटल में अधिकतम दो इलेक्ट्रॉन रह सकते हैं
+        और उनके स्पिन विपरीत होते हैं।
+    </p>
+
+    <h4 class="green">3. हुंड का नियम (Hund's Rule)</h4>
+
+    <p>
+        समान ऊर्जा वाले ऑर्बिटल में इलेक्ट्रॉन पहले अलग-अलग ऑर्बिटल में
+        समानांतर स्पिन के साथ भरते हैं। उसके बाद युग्मन शुरू होता है।
+    </p>
+
+    <h4 class="green">इलेक्ट्रॉनिक विन्यास के उदाहरण</h4>
+
+    <div class="example">
+        <b>हाइड्रोजन (Z = 1)</b>
+        <br>
+        1s¹
+        <br><br>
+
+        <b>हीलियम (Z = 2)</b>
+        <br>
+        1s²
+        <br><br>
+
+        <b>कार्बन (Z = 6)</b>
+        <br>
+        1s² 2s² 2p²
+        <br><br>
+
+        <b>ऑक्सीजन (Z = 8)</b>
+        <br>
+        1s² 2s² 2p⁴
+        <br><br>
+
+        <b>सोडियम (Z = 11)</b>
+        <br>
+        1s² 2s² 2p⁶ 3s¹
+        <br><br>
+
+        <b>क्लोरीन (Z = 17)</b>
+        <br>
+        1s² 2s² 2p⁶ 3s² 3p⁵
+    </div>
+
+    <h4 class="green">कुछ विशेष इलेक्ट्रॉनिक विन्यास</h4>
+
+    <p>
+        क्रोमियम और कॉपर के विन्यास सामान्य अनुमानित क्रम से अलग होते हैं।
+        इनकी स्थिरता में आधे भरे और पूर्ण भरे d-उपकोश की भूमिका होती है।
+    </p>
+
+    <div class="formula">
+        Cr (Z = 24) = [Ar] 3d⁵ 4s¹
+        <br><br>
+        Cu (Z = 29) = [Ar] 3d¹⁰ 4s¹
+    </div>
+
+    <!-- REVISION -->
+    <h3 class="yellow">15. Quick Revision – पूरे अध्याय का सार</h3>
+
+    <div class="important">
+        <ol>
+            <li>परमाणु में नाभिक और इलेक्ट्रॉन होते हैं।</li>
+            <li>इलेक्ट्रॉन की खोज जे. जे. थॉमसन ने की।</li>
+            <li>न्यूट्रॉन की खोज जेम्स चैडविक ने की।</li>
+            <li>परमाणु क्रमांक = प्रोटॉनों की संख्या।</li>
+            <li>द्रव्यमान संख्या = प्रोटॉन + न्यूट्रॉन।</li>
+            <li>समस्थानिकों का परमाणु क्रमांक समान होता है।</li>
+            <li>रदरफोर्ड ने नाभिक के अस्तित्व का प्रमाण दिया।</li>
+            <li>बोर ने निश्चित ऊर्जा अवस्थाओं की अवधारणा दी।</li>
+            <li>डी-ब्रॉग्ली ने पदार्थ की तरंग प्रकृति बताई।</li>
+            <li>हाइजेनबर्ग ने अनिश्चितता सिद्धांत दिया।</li>
+            <li>चार क्वांटम संख्याएँ n, l, mₗ और mₛ हैं।</li>
+            <li>आफबाऊ, पाउली और हुंड के नियम इलेक्ट्रॉनिक विन्यास समझाते हैं।</li>
+        </ol>
+    </div>
+
+    <h3 class="yellow">16. महत्वपूर्ण सूत्र (Important Formula Sheet)</h3>
+
+    <div class="formula">
+        <b>1. द्रव्यमान संख्या:</b>
+        <br>A = Z + N
+        <br><br>
+
+        <b>2. न्यूट्रॉन संख्या:</b>
+        <br>N = A − Z
+        <br><br>
+
+        <b>3. बोर का कोणीय संवेग:</b>
+        <br>mvr = nh/2π
+        <br><br>
+
+        <b>4. बोर की ऊर्जा:</b>
+        <br>Eₙ = −2.18 × 10⁻¹⁸ Z²/n² J
+        <br><br>
+
+        <b>5. डी-ब्रॉग्ली तरंगदैर्ध्य:</b>
+        <br>λ = h/mv
+        <br><br>
+
+        <b>6. अनिश्चितता सिद्धांत:</b>
+        <br>Δx Δp ≥ h/4π
+        <br><br>
+
+        <b>7. फोटॉन की ऊर्जा:</b>
+        <br>E = hν = hc/λ
+        <br><br>
+
+        <b>8. कोश की अधिकतम क्षमता:</b>
+        <br>2n²
+        <br><br>
+
+        <b>9. उपकोश में ऑर्बिटल:</b>
+        <br>2l + 1
+        <br><br>
+
+        <b>10. ऑर्बिटल की अधिकतम क्षमता:</b>
+        <br>2 इलेक्ट्रॉन
+    </div>
+
+    <!-- MCQ -->
+    <h3 class="yellow">17. Chapter 2 – अभ्यास परीक्षा (10 MCQs)</h3>
+
+    <div class="note">
+        <b>निर्देश:</b>
+        <p>
+            प्रत्येक प्रश्न का एक सही उत्तर चुनें।
+            सभी प्रश्न हल करने के बाद Submit Answer दबाएँ।
+            प्रत्येक उत्तर के साथ उसका Explanation भी देखें।
+        </p>
+    </div>
+
+    <div class="chapter-quiz">
+
+        <div class="quiz-question" data-answer="1" data-explain="जे. जे. थॉमसन ने 1897 में कैथोड किरणों के प्रयोग से इलेक्ट्रॉन की खोज की थी।">
+            <h3>Q1. इलेक्ट्रॉन की खोज किसने की?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q1" value="0"> A. रदरफोर्ड</label>
+            <label class="quiz-option"><input type="radio" name="ch2q1" value="1"> B. जे. जे. थॉमसन</label>
+            <label class="quiz-option"><input type="radio" name="ch2q1" value="2"> C. चैडविक</label>
+            <label class="quiz-option"><input type="radio" name="ch2q1" value="3"> D. बोर</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="न्यूट्रॉन की खोज जेम्स चैडविक ने 1932 में की थी।">
+            <h3>Q2. न्यूट्रॉन की खोज किसने की?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q2" value="0"> A. डाल्टन</label>
+            <label class="quiz-option"><input type="radio" name="ch2q2" value="1"> B. थॉमसन</label>
+            <label class="quiz-option"><input type="radio" name="ch2q2" value="2"> C. जेम्स चैडविक</label>
+            <label class="quiz-option"><input type="radio" name="ch2q2" value="3"> D. रदरफोर्ड</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="परमाणु क्रमांक नाभिक में उपस्थित प्रोटॉनों की संख्या के बराबर होता है।">
+            <h3>Q3. परमाणु क्रमांक किसके बराबर होता है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q3" value="0"> A. प्रोटॉनों की संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch2q3" value="1"> B. न्यूट्रॉनों की संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch2q3" value="2"> C. प्रोटॉन + न्यूट्रॉन</label>
+            <label class="quiz-option"><input type="radio" name="ch2q3" value="3"> D. केवल इलेक्ट्रॉन का द्रव्यमान</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="द्रव्यमान संख्या = प्रोटॉन की संख्या + न्यूट्रॉन की संख्या।">
+            <h3>Q4. द्रव्यमान संख्या का सही सूत्र क्या है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q4" value="0"> A. A = Z − N</label>
+            <label class="quiz-option"><input type="radio" name="ch2q4" value="1"> B. A = Z × N</label>
+            <label class="quiz-option"><input type="radio" name="ch2q4" value="2"> C. A = Z/N</label>
+            <label class="quiz-option"><input type="radio" name="ch2q4" value="3"> D. A = Z + N</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="समस्थानिकों में परमाणु क्रमांक समान और द्रव्यमान संख्या अलग होती है।">
+            <h3>Q5. समस्थानिकों में क्या समान होता है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q5" value="0"> A. द्रव्यमान संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch2q5" value="1"> B. परमाणु क्रमांक</label>
+            <label class="quiz-option"><input type="radio" name="ch2q5" value="2"> C. न्यूट्रॉन संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch2q5" value="3"> D. सभी संख्याएँ</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="रदरफोर्ड के अल्फा कण प्रकीर्णन प्रयोग से परमाणु के नाभिक का प्रमाण मिला।">
+            <h3>Q6. नाभिक के अस्तित्व का प्रमाण किसके प्रयोग से मिला?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q6" value="0"> A. कैथोड किरण प्रयोग</label>
+            <label class="quiz-option"><input type="radio" name="ch2q6" value="1"> B. तेल बूंद प्रयोग</label>
+            <label class="quiz-option"><input type="radio" name="ch2q6" value="2"> C. रदरफोर्ड का अल्फा कण प्रकीर्णन प्रयोग</label>
+            <label class="quiz-option"><input type="radio" name="ch2q6" value="3"> D. प्रकाश विद्युत प्रयोग</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="बोर मॉडल में कोणीय संवेग mvr = nh/2π होता है।">
+            <h3>Q7. बोर के अनुसार कोणीय संवेग का सूत्र क्या है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q7" value="0"> A. mvr = nh/2π</label>
+            <label class="quiz-option"><input type="radio" name="ch2q7" value="1"> B. E = mc²</label>
+            <label class="quiz-option"><input type="radio" name="ch2q7" value="2"> C. λ = mv/h</label>
+            <label class="quiz-option"><input type="radio" name="ch2q7" value="3"> D. F = ma</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="डी-ब्रॉग्ली तरंगदैर्ध्य λ = h/p = h/mv होती है।">
+            <h3>Q8. डी-ब्रॉग्ली तरंगदैर्ध्य का सूत्र क्या है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q8" value="0"> A. λ = mv/h</label>
+            <label class="quiz-option"><input type="radio" name="ch2q8" value="1"> B. λ = hν</label>
+            <label class="quiz-option"><input type="radio" name="ch2q8" value="2"> C. λ = mc²</label>
+            <label class="quiz-option"><input type="radio" name="ch2q8" value="3"> D. λ = h/mv</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="एक ऑर्बिटल में अधिकतम दो इलेक्ट्रॉन रह सकते हैं और उनके स्पिन विपरीत होते हैं।">
+            <h3>Q9. एक ऑर्बिटल में अधिकतम कितने इलेक्ट्रॉन रह सकते हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q9" value="0"> A. 1</label>
+            <label class="quiz-option"><input type="radio" name="ch2q9" value="1"> B. 2</label>
+            <label class="quiz-option"><input type="radio" name="ch2q9" value="2"> C. 6</label>
+            <label class="quiz-option"><input type="radio" name="ch2q9" value="3"> D. 8</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="हुंड के नियम के अनुसार समान ऊर्जा वाले ऑर्बिटल पहले एक-एक इलेक्ट्रॉन से भरते हैं।">
+            <h3>Q10. समान ऊर्जा वाले ऑर्बिटल में इलेक्ट्रॉन पहले अलग-अलग भरने का नियम कौन-सा है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch2q10" value="0"> A. पाउली सिद्धांत</label>
+            <label class="quiz-option"><input type="radio" name="ch2q10" value="1"> B. आफबाऊ सिद्धांत</label>
+            <label class="quiz-option"><input type="radio" name="ch2q10" value="2"> C. हुंड का नियम</label>
+            <label class="quiz-option"><input type="radio" name="ch2q10" value="3"> D. डाल्टन सिद्धांत</label>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <b>अध्याय 2 पूरा हुआ!</b>
+        <p>
+            अब आप परमाणु की मूल संरचना, परमाणु मॉडल, क्वांटम संख्याएँ
+            और इलेक्ट्रॉनिक विन्यास की आधारभूत अवधारणाएँ समझ चुके हैं।
+            आगे बढ़ने से पहले सभी सूत्र और MCQs दोहराएँ।
+        </p>
+    </div>
+
+</section>
+
+<section class="chapter" id="chapter3" data-title="Classification of Elements and Periodicity">
+
+    <h2 class="module-title">
+        Chapter 03 – Classification of Elements and Periodicity in Properties
+        <br>
+        <small>तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता</small>
+    </h2>
+
+    <div class="note">
+        <b>विद्यार्थियों का स्वागत है!</b>
+        <p>
+            हमारे आसपास अनेक प्रकार के तत्व पाए जाते हैं। वर्तमान में 118 तत्व ज्ञात हैं।
+            यदि हम सभी तत्वों का अलग-अलग अध्ययन करें तो यह कठिन हो सकता है।
+            इसलिए वैज्ञानिकों ने समान गुणों वाले तत्वों को व्यवस्थित रूप से
+            एक सारणी में रखा, जिसे आवर्त सारणी (Periodic Table) कहते हैं।
+        </p>
+        <p>
+            इस अध्याय में हम जानेंगे कि तत्वों का वर्गीकरण कैसे हुआ,
+            आधुनिक आवर्त नियम क्या है और परमाणु आकार, आयनन एन्थैल्पी,
+            इलेक्ट्रॉन ग्रहण एन्थैल्पी तथा विद्युतऋणात्मकता में आवर्तिता कैसे आती है।
+        </p>
+    </div>
+
+    <h3 class="yellow">अध्याय के अध्ययन उद्देश्य (Learning Objectives)</h3>
+    <div class="info">
+        इस अध्याय को पूरा करने के बाद आप:
+        <ol>
+            <li>तत्वों के वर्गीकरण का इतिहास समझ पाएँगे।</li>
+            <li>मेंडलीफ और आधुनिक आवर्त सारणी में अंतर बता पाएँगे।</li>
+            <li>आवर्त और समूह की पहचान कर पाएँगे।</li>
+            <li>इलेक्ट्रॉनिक विन्यास से तत्व का स्थान ज्ञात कर पाएँगे।</li>
+            <li>परमाणु और आयनिक त्रिज्या की तुलना कर पाएँगे।</li>
+            <li>आयनन एन्थैल्पी और इलेक्ट्रॉन ग्रहण एन्थैल्पी समझ पाएँगे।</li>
+            <li>विद्युतऋणात्मकता तथा धात्विक गुणों की आवर्तिता समझ पाएँगे।</li>
+        </ol>
+    </div>
+
+    <!-- TOPIC 1 -->
+    <h3 class="yellow">1. तत्वों का वर्गीकरण क्यों आवश्यक है? (Need for Classification)</h3>
+
+    <h4 class="green">तत्व क्या हैं?</h4>
+
+    <p>
+        तत्व (Element) वह शुद्ध पदार्थ है जिसे सामान्य रासायनिक विधियों द्वारा
+        और सरल पदार्थों में विभाजित नहीं किया जा सकता।
+        उदाहरण – हाइड्रोजन, ऑक्सीजन, कार्बन, लोहा, सोना आदि।
+    </p>
+
+    <h4 class="green">तत्वों का वर्गीकरण क्यों किया गया?</h4>
+
+    <p>
+        तत्वों की संख्या बहुत अधिक है और प्रत्येक तत्व के गुणों का अलग-अलग
+        अध्ययन करना कठिन होता है। इसलिए समान भौतिक और रासायनिक गुणों वाले
+        तत्वों को एक समूह में रखा गया।
+    </p>
+
+    <div class="info">
+        <b>वर्गीकरण के प्रमुख लाभ:</b>
+        <ul>
+            <li>तत्वों का अध्ययन सरल हो जाता है।</li>
+            <li>समान गुणों वाले तत्व एक साथ रखे जाते हैं।</li>
+            <li>तत्वों के गुणों की तुलना आसानी से की जा सकती है।</li>
+            <li>अज्ञात या नए तत्वों के गुणों का अनुमान लगाने में मदद मिलती है।</li>
+            <li>तत्वों के इलेक्ट्रॉनिक विन्यास और रासायनिक व्यवहार को समझना आसान होता है।</li>
+        </ul>
+    </div>
+
+    <!-- TOPIC 2 -->
+    <h3 class="yellow">2. तत्वों के वर्गीकरण का इतिहास (History of Classification)</h3>
+
+    <h4 class="green">1. डोबेरेनर के त्रिक (Dobereiner's Triads)</h4>
+
+    <p>
+        जर्मन वैज्ञानिक जोहान डोबेरेनर ने 1829 में कुछ तत्वों को तीन-तीन
+        के समूह में रखा। इन समूहों को त्रिक (Triads) कहा गया।
+    </p>
+
+    <p>
+        त्रिक के मध्य वाले तत्व का परमाणु द्रव्यमान लगभग पहले और तीसरे
+        तत्व के परमाणु द्रव्यमानों के औसत के बराबर होता था।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण: Li, Na और K</b>
+        <br><br>
+        Li का परमाणु द्रव्यमान ≈ 7
+        <br>
+        Na का परमाणु द्रव्यमान ≈ 23
+        <br>
+        K का परमाणु द्रव्यमान ≈ 39
+        <br><br>
+        औसत = (7 + 39)/2
+        <br>
+        = 23
+        <br><br>
+        यह सोडियम के परमाणु द्रव्यमान के लगभग बराबर है।
+    </div>
+
+    <h4 class="green">डोबेरेनर के नियम की सीमाएँ</h4>
+    <ul>
+        <li>उस समय ज्ञात सभी तत्वों को त्रिक में व्यवस्थित नहीं किया जा सका।</li>
+        <li>केवल कुछ तत्वों पर यह नियम लागू हुआ।</li>
+    </ul>
+
+    <h4 class="green">2. न्यूलैंड का अष्टक नियम (Newlands' Law of Octaves)</h4>
+
+    <p>
+        जॉन न्यूलैंड ने 1865 में तत्वों को बढ़ते परमाणु द्रव्यमान के क्रम में
+        व्यवस्थित किया। उन्होंने देखा कि प्रत्येक आठवें तत्व के गुण पहले
+        तत्व के गुणों से मिलते-जुलते हैं।
+    </p>
+
+    <div class="info">
+        <b>अष्टक नियम:</b>
+        <p>
+            यदि तत्वों को बढ़ते परमाणु द्रव्यमान के क्रम में रखा जाए,
+            तो प्रत्येक आठवें तत्व के गुण पहले तत्व के समान दिखाई देते हैं।
+        </p>
+    </div>
+
+    <h4 class="green">न्यूलैंड के नियम की सीमाएँ</h4>
+    <ul>
+        <li>यह नियम कैल्शियम तक के हल्के तत्वों के लिए अधिक उपयुक्त था।</li>
+        <li>नए खोजे गए तत्वों के लिए उचित स्थान नहीं था।</li>
+        <li>कुछ असमान गुणों वाले तत्वों को एक साथ रखा गया।</li>
+    </ul>
+
+    <h4 class="green">3. मेंडलीफ की आवर्त सारणी (Mendeleev's Periodic Table)</h4>
+
+    <p>
+        रूसी वैज्ञानिक दिमित्री मेंडलीफ ने 1869 में तत्वों को मुख्यतः
+        बढ़ते परमाणु द्रव्यमान के क्रम में व्यवस्थित किया।
+        उन्होंने समान रासायनिक गुणों वाले तत्वों को एक ही समूह में रखा।
+    </p>
+
+    <div class="important">
+        <b>मेंडलीफ का आवर्त नियम:</b>
+        <p>
+            तत्वों के भौतिक और रासायनिक गुण उनके परमाणु द्रव्यमानों के
+            आवर्ती फलन होते हैं।
+        </p>
+    </div>
+
+    <h4 class="green">मेंडलीफ की उपलब्धियाँ</h4>
+    <ol>
+        <li>उन्होंने तत्वों को व्यवस्थित रूप से सारणी में रखा।</li>
+        <li>कुछ अज्ञात तत्वों के लिए खाली स्थान छोड़े।</li>
+        <li>उन्होंने कुछ अज्ञात तत्वों के गुणों का अनुमान लगाया।</li>
+        <li>नए तत्वों की खोज होने पर सारणी में उन्हें स्थान दिया जा सका।</li>
+    </ol>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <p>
+            मेंडलीफ ने एका-एल्युमिनियम के नाम से एक अज्ञात तत्व के गुणों का
+            अनुमान लगाया। बाद में खोजे गए गैलियम के गुण उनके अनुमान से
+            काफी मेल खाते थे।
+        </p>
+    </div>
+
+    <h4 class="green">मेंडलीफ की आवर्त सारणी की सीमाएँ</h4>
+    <ul>
+        <li>हाइड्रोजन का निश्चित स्थान निर्धारित करना कठिन था।</li>
+        <li>कुछ तत्वों का क्रम परमाणु द्रव्यमान के बढ़ते क्रम से अलग रखना पड़ा।</li>
+        <li>समस्थानिकों (Isotopes) के लिए अलग-अलग स्थान की समस्या थी।</li>
+        <li>कुछ तत्वों के जोड़े जैसे Co-Ni और Te-I के क्रम को समझाना कठिन था।</li>
+    </ul>
+
+    <!-- TOPIC 3 -->
+    <h3 class="yellow">3. आधुनिक आवर्त नियम (Modern Periodic Law)</h3>
+
+    <h4 class="green">मोसले का योगदान (Moseley's Contribution)</h4>
+
+    <p>
+        हेनरी मोसले ने तत्वों के एक्स-किरण स्पेक्ट्रम के अध्ययन से
+        यह स्थापित किया कि तत्वों का परमाणु क्रमांक उनके मूलभूत
+        वर्गीकरण का आधार होना चाहिए।
+    </p>
+
+    <div class="important">
+        <b>आधुनिक आवर्त नियम:</b>
+        <p>
+            तत्वों के भौतिक और रासायनिक गुण उनके परमाणु क्रमांक के
+            आवर्ती फलन होते हैं।
+        </p>
+    </div>
+
+    <div class="formula">
+        आधुनिक आवर्त नियम:
+        <br>
+        Properties of Elements = Periodic Function of Atomic Number
+    </div>
+
+    <p>
+        इसका अर्थ है कि जब तत्वों को बढ़ते परमाणु क्रमांक के अनुसार
+        व्यवस्थित किया जाता है, तो उनके गुण नियमित अंतराल के बाद
+        दोबारा मिलते-जुलते दिखाई देते हैं।
+    </p>
+
+    <!-- TOPIC 4 -->
+    <h3 class="yellow">4. आधुनिक आवर्त सारणी की संरचना (Structure of Modern Periodic Table)</h3>
+
+    <h4 class="green">आधुनिक आवर्त सारणी में कुल कितने तत्व हैं?</h4>
+
+    <div class="info">
+        <ul>
+            <li>कुल तत्व – 118</li>
+            <li>कुल आवर्त (Periods) – 7</li>
+            <li>कुल समूह (Groups) – 18</li>
+            <li>ब्लॉक – 4 (s, p, d और f)</li>
+        </ul>
+    </div>
+
+    <h4 class="green">आवर्त (Periods)</h4>
+
+    <p>
+        आधुनिक आवर्त सारणी की क्षैतिज पंक्तियों को आवर्त कहते हैं।
+        इसमें कुल सात आवर्त होते हैं।
+    </p>
+
+    <table>
+        <tr>
+            <th>आवर्त</th>
+            <th>मुख्य जानकारी</th>
+        </tr>
+        <tr><td>पहला</td><td>2 तत्व</td></tr>
+        <tr><td>दूसरा</td><td>8 तत्व</td></tr>
+        <tr><td>तीसरा</td><td>8 तत्व</td></tr>
+        <tr><td>चौथा</td><td>18 तत्व</td></tr>
+        <tr><td>पाँचवाँ</td><td>18 तत्व</td></tr>
+        <tr><td>छठा</td><td>32 तत्व</td></tr>
+        <tr><td>सातवाँ</td><td>32 स्थान; इसमें ज्ञात 118 तत्वों तक के तत्व शामिल हैं</td></tr>
+    </table>
+
+    <h4 class="green">समूह (Groups)</h4>
+
+    <p>
+        आधुनिक आवर्त सारणी की ऊर्ध्वाधर स्तंभों को समूह कहते हैं।
+        इसमें कुल 18 समूह होते हैं।
+        एक ही समूह के तत्वों के बाहरी इलेक्ट्रॉनिक विन्यास में समानता
+        होने के कारण उनके रासायनिक गुणों में समानता दिखाई देती है।
+    </p>
+
+    <h4 class="green">कुछ महत्वपूर्ण समूहों के नाम</h4>
+
+    <table>
+        <tr>
+            <th>समूह</th>
+            <th>नाम</th>
+            <th>उदाहरण</th>
+        </tr>
+        <tr><td>1</td><td>क्षार धातु (Alkali Metals)</td><td>Li, Na, K</td></tr>
+        <tr><td>2</td><td>क्षारीय मृदा धातु (Alkaline Earth Metals)</td><td>Be, Mg, Ca</td></tr>
+        <tr><td>17</td><td>हैलोजन (Halogens)</td><td>F, Cl, Br</td></tr>
+        <tr><td>18</td><td>उत्कृष्ट गैसें (Noble Gases)</td><td>He, Ne, Ar</td></tr>
+    </table>
+
+    <h4 class="green">ब्लॉक (Blocks of Periodic Table)</h4>
+
+    <p>
+        तत्वों को उनके अंतिम इलेक्ट्रॉन के जिस उपकोश में प्रवेश करने के आधार पर
+        s, p, d और f ब्लॉक में बाँटा जाता है।
+    </p>
+
+    <div class="info">
+        <b>1. s-Block</b>
+        <p>समूह 1 और 2 के तत्व तथा हीलियम का इलेक्ट्रॉनिक विन्यास s उपकोश से संबंधित है।</p>
+        <b>उदाहरण:</b> Li, Na, Mg, Ca।
+    </div>
+
+    <div class="info">
+        <b>2. p-Block</b>
+        <p>समूह 13 से 18 तक के तत्व p-ब्लॉक में आते हैं, हीलियम इसका अपवाद है।</p>
+        <b>उदाहरण:</b> B, C, N, O, F, Ne।
+    </div>
+
+    <div class="info">
+        <b>3. d-Block</b>
+        <p>समूह 3 से 12 तक के तत्व d-ब्लॉक में आते हैं। इन्हें सामान्यतः संक्रमण तत्व कहा जाता है।</p>
+        <b>उदाहरण:</b> Fe, Cu, Zn, Cr।
+    </div>
+
+    <div class="info">
+        <b>4. f-Block</b>
+        <p>लैंथेनॉइड और ऐक्टिनॉइड श्रेणियाँ f-ब्लॉक में आती हैं।</p>
+        <b>उदाहरण:</b> Ce, Nd, U।
+    </div>
+
+    <!-- TOPIC 5 -->
+    <h3 class="yellow">5. तत्वों का इलेक्ट्रॉनिक विन्यास और आवर्त सारणी में स्थान</h3>
+
+    <p>
+        किसी तत्व का इलेक्ट्रॉनिक विन्यास उसकी आवर्त सारणी में स्थिति
+        जानने में सहायता करता है।
+    </p>
+
+    <h4 class="green">आवर्त संख्या कैसे ज्ञात करें?</h4>
+
+    <p>
+        सामान्य रूप से किसी तत्व के इलेक्ट्रॉनिक विन्यास में उपस्थित
+        सबसे बड़ा मुख्य क्वांटम संख्या n उसके आवर्त को बताता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण – सोडियम (Na), Z = 11</b>
+        <br>
+        इलेक्ट्रॉनिक विन्यास = 1s² 2s² 2p⁶ 3s¹
+        <br>
+        सबसे बड़ा n = 3
+        <br>
+        इसलिए सोडियम तीसरे आवर्त में है।
+    </div>
+
+    <h4 class="green">समूह संख्या कैसे ज्ञात करें?</h4>
+
+    <p>
+        s और p ब्लॉक के मुख्य समूह तत्वों में बाहरी कोश के इलेक्ट्रॉनों
+        की संख्या से समूह का पता लगाया जा सकता है।
+        d-ब्लॉक के लिए सामान्यतः (n−1)d और ns इलेक्ट्रॉनों का योग देखा जाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण – मैग्नीशियम (Mg), Z = 12</b>
+        <br>
+        इलेक्ट्रॉनिक विन्यास = 1s² 2s² 2p⁶ 3s²
+        <br>
+        बाहरी इलेक्ट्रॉन = 2
+        <br>
+        इसलिए Mg समूह 2 में है।
+    </div>
+
+    <div class="example">
+        <b>उदाहरण – क्लोरीन (Cl), Z = 17</b>
+        <br>
+        इलेक्ट्रॉनिक विन्यास = 1s² 2s² 2p⁶ 3s² 3p⁵
+        <br>
+        बाहरी इलेक्ट्रॉन = 7
+        <br>
+        इसलिए क्लोरीन समूह 17 में है।
+    </div>
+
+    <h4 class="green">ब्लॉक की पहचान</h4>
+
+    <div class="example">
+        यदि अंतिम इलेक्ट्रॉन:
+        <ul>
+            <li>s में प्रवेश करे → s-Block</li>
+            <li>p में प्रवेश करे → p-Block</li>
+            <li>d में प्रवेश करे → d-Block</li>
+            <li>f में प्रवेश करे → f-Block</li>
+        </ul>
+    </div>
+
+    <!-- TOPIC 6 -->
+    <h3 class="yellow">6. परमाणु त्रिज्या (Atomic Radius)</h3>
+
+    <p>
+        परमाणु का आकार बताने के लिए परमाणु त्रिज्या का उपयोग किया जाता है।
+        परमाणु की सीमा स्पष्ट नहीं होती, इसलिए इसे सामान्यतः दो बंधित
+        समान परमाणुओं के नाभिकों के बीच की दूरी के आधे के रूप में
+        परिभाषित किया जाता है।
+    </p>
+
+    <h4 class="green">परमाणु त्रिज्या के प्रकार</h4>
+
+    <div class="info">
+        <b>1. सहसंयोजक त्रिज्या (Covalent Radius)</b>
+        <p>समान परमाणुओं के बीच एकल सहसंयोजक बंध में नाभिकों के बीच की दूरी का आधा।</p>
+    </div>
+
+    <div class="info">
+        <b>2. धात्विक त्रिज्या (Metallic Radius)</b>
+        <p>धातु क्रिस्टल में पास-पास के दो धातु परमाणुओं के नाभिकों के बीच की दूरी का आधा।</p>
+    </div>
+
+    <div class="info">
+        <b>3. वान डर वाल्स त्रिज्या (van der Waals Radius)</b>
+        <p>दो असंबद्ध निकटतम समान परमाणुओं के बीच की दूरी का आधा।</p>
+    </div>
+
+    <h4 class="green">आवर्त में परमाणु त्रिज्या का परिवर्तन</h4>
+
+    <p>
+        बाएँ से दाएँ जाने पर सामान्यतः परमाणु त्रिज्या घटती है।
+        इसका मुख्य कारण प्रभावी नाभिकीय आवेश का बढ़ना है।
+        इलेक्ट्रॉन उसी मुख्य कोश में जुड़ते हैं, जबकि नाभिक का आकर्षण बढ़ता जाता है।
+    </p>
+
+    <h4 class="green">समूह में परमाणु त्रिज्या का परिवर्तन</h4>
+
+    <p>
+        ऊपर से नीचे जाने पर परमाणु त्रिज्या सामान्यतः बढ़ती है,
+        क्योंकि नए इलेक्ट्रॉन कोश जुड़ते जाते हैं।
+    </p>
+
+    <div class="important">
+        <b>याद रखने का नियम:</b>
+        <br>
+        आवर्त में बाएँ से दाएँ → सामान्यतः त्रिज्या घटती है।
+        <br>
+        समूह में ऊपर से नीचे → सामान्यतः त्रिज्या बढ़ती है।
+    </div>
+
+    <!-- TOPIC 7 -->
+    <h3 class="yellow">7. आयनिक त्रिज्या (Ionic Radius)</h3>
+
+    <p>
+        किसी आयन के आकार को आयनिक त्रिज्या कहते हैं।
+        जब परमाणु इलेक्ट्रॉन खोता या ग्रहण करता है तो उसके आकार में परिवर्तन होता है।
+    </p>
+
+    <h4 class="green">धनायन का आकार (Cation)</h4>
+
+    <p>
+        जब परमाणु इलेक्ट्रॉन खोकर धनायन बनाता है तो सामान्यतः उसका आकार
+        मूल परमाणु की तुलना में छोटा हो जाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        Na → Na⁺ + e⁻
+        <br>
+        Na⁺ का आकार Na परमाणु से छोटा होता है।
+    </div>
+
+    <h4 class="green">ऋणायन का आकार (Anion)</h4>
+
+    <p>
+        जब परमाणु इलेक्ट्रॉन ग्रहण करके ऋणायन बनाता है तो सामान्यतः
+        उसका आकार मूल परमाणु से बड़ा हो जाता है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        Cl + e⁻ → Cl⁻
+        <br>
+        Cl⁻ का आकार Cl परमाणु से बड़ा होता है।
+    </div>
+
+    <h4 class="green">समइलेक्ट्रॉनी कण (Isoelectronic Species)</h4>
+
+    <p>
+        ऐसे परमाणु या आयन जिनमें इलेक्ट्रॉनों की संख्या समान होती है,
+        समइलेक्ट्रॉनी कहलाते हैं।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        O²⁻, F⁻, Ne, Na⁺ और Mg²⁺ में प्रत्येक के 10 इलेक्ट्रॉन हैं।
+        <br><br>
+        इनमें नाभिकीय आवेश बढ़ने पर आकार सामान्यतः घटता है:
+        <br>
+        O²⁻ &gt; F⁻ &gt; Ne &gt; Na⁺ &gt; Mg²⁺
+    </div>
+
+    <!-- TOPIC 8 -->
+    <h3 class="yellow">8. आयनन एन्थैल्पी (Ionization Enthalpy)</h3>
+
+    <p>
+        गैसीय अवस्था में किसी पृथक उदासीन परमाणु से सबसे कमजोर बंधे
+        इलेक्ट्रॉन को निकालने के लिए आवश्यक न्यूनतम ऊर्जा को प्रथम
+        आयनन एन्थैल्पी कहते हैं।
+    </p>
+
+    <div class="formula">
+        X(g) → X⁺(g) + e⁻
+    </div>
+
+    <p>
+        आयनन एन्थैल्पी सामान्यतः kJ mol⁻¹ में व्यक्त की जाती है।
+    </p>
+
+    <h4 class="green">प्रथम और द्वितीय आयनन एन्थैल्पी</h4>
+
+    <div class="info">
+        <b>प्रथम आयनन एन्थैल्पी (First Ionization Enthalpy)</b>
+        <p>उदासीन गैसीय परमाणु से पहला इलेक्ट्रॉन निकालने के लिए आवश्यक ऊर्जा।</p>
+    </div>
+
+    <div class="info">
+        <b>द्वितीय आयनन एन्थैल्पी (Second Ionization Enthalpy)</b>
+        <p>एक धनावेशित गैसीय आयन से दूसरा इलेक्ट्रॉन निकालने के लिए आवश्यक ऊर्जा।</p>
+    </div>
+
+    <div class="formula">
+        X(g) → X⁺(g) + e⁻
+        <br>
+        X⁺(g) → X²⁺(g) + e⁻
+        <br><br>
+        सामान्यतः IE₂ &gt; IE₁
+    </div>
+
+    <h4 class="green">आयनन एन्थैल्पी को प्रभावित करने वाले कारक</h4>
+
+    <ol>
+        <li><b>परमाणु आकार:</b> आकार बढ़ने पर बाहरी इलेक्ट्रॉन निकालना सामान्यतः आसान होता है।</li>
+        <li><b>नाभिकीय आवेश:</b> प्रभावी नाभिकीय आकर्षण बढ़ने पर इलेक्ट्रॉन निकालना कठिन होता है।</li>
+        <li><b>परिरक्षण प्रभाव:</b> भीतरी इलेक्ट्रॉन बाहरी इलेक्ट्रॉन पर नाभिक के आकर्षण को कम करते हैं।</li>
+        <li><b>उपकोश की प्रकृति:</b> समान कोश में s इलेक्ट्रॉन सामान्यतः p इलेक्ट्रॉन से अधिक मजबूती से बँधे होते हैं।</li>
+        <li><b>इलेक्ट्रॉनिक स्थिरता:</b> पूर्ण भरे और अर्धभरे उपकोश कुछ अतिरिक्त स्थिरता दे सकते हैं।</li>
+    </ol>
+
+    <h4 class="green">आवर्त में परिवर्तन</h4>
+    <p>
+        सामान्यतः बाएँ से दाएँ जाने पर आयनन एन्थैल्पी बढ़ती है,
+        लेकिन कुछ अपवाद इलेक्ट्रॉनिक विन्यास की स्थिरता के कारण होते हैं।
+    </p>
+
+    <h4 class="green">समूह में परिवर्तन</h4>
+    <p>
+        सामान्यतः ऊपर से नीचे जाने पर परमाणु आकार और परिरक्षण प्रभाव बढ़ते हैं,
+        इसलिए आयनन एन्थैल्पी घटती है।
+    </p>
+
+    <div class="important">
+        <b>महत्वपूर्ण अपवाद:</b>
+        <p>
+            Be की प्रथम आयनन एन्थैल्पी B से अधिक होती है।
+            इसी प्रकार N की प्रथम आयनन एन्थैल्पी O से अधिक होती है।
+            इसके कारण उपकोश की ऊर्जा और इलेक्ट्रॉनिक विन्यास की स्थिरता हैं।
+        </p>
+    </div>
+
+    <!-- TOPIC 9 -->
+    <h3 class="yellow">9. इलेक्ट्रॉन ग्रहण एन्थैल्पी (Electron Gain Enthalpy)</h3>
+
+    <p>
+        गैसीय अवस्था में एक पृथक उदासीन परमाणु द्वारा एक इलेक्ट्रॉन ग्रहण
+        करने पर होने वाले एन्थैल्पी परिवर्तन को प्रथम इलेक्ट्रॉन ग्रहण
+        एन्थैल्पी कहते हैं।
+    </p>
+
+    <div class="formula">
+        X(g) + e⁻ → X⁻(g)
+    </div>
+
+    <p>
+        यदि प्रक्रिया में ऊर्जा निकलती है तो एन्थैल्पी परिवर्तन ऋणात्मक होता है।
+        यदि ऊर्जा लगती है तो यह धनात्मक हो सकता है।
+    </p>
+
+    <h4 class="green">आवर्त में परिवर्तन</h4>
+    <p>
+        सामान्यतः एक आवर्त में बाएँ से दाएँ जाने पर इलेक्ट्रॉन ग्रहण
+        एन्थैल्पी अधिक ऋणात्मक होने की प्रवृत्ति दिखाती है,
+        हालांकि इसमें कई अपवाद होते हैं।
+    </p>
+
+    <h4 class="green">समूह में परिवर्तन</h4>
+    <p>
+        सामान्यतः ऊपर से नीचे जाने पर इलेक्ट्रॉन ग्रहण एन्थैल्पी कम ऋणात्मक
+        होने की प्रवृत्ति दिखाती है, लेकिन यह नियम हर समूह पर समान रूप से लागू नहीं होता।
+    </p>
+
+    <div class="important">
+        <b>महत्वपूर्ण अपवाद:</b>
+        <p>
+            क्लोरीन की प्रथम इलेक्ट्रॉन ग्रहण एन्थैल्पी फ्लोरीन से अधिक ऋणात्मक होती है।
+            फ्लोरीन के छोटे आकार में इलेक्ट्रॉन-इलेक्ट्रॉन प्रतिकर्षण अधिक होने के
+            कारण ऐसा होता है।
+        </p>
+    </div>
+
+    <!-- TOPIC 10 -->
+    <h3 class="yellow">10. विद्युतऋणात्मकता (Electronegativity)</h3>
+
+    <p>
+        किसी अणु में बंधित परमाणु द्वारा साझा इलेक्ट्रॉन युग्म को अपनी ओर
+        आकर्षित करने की प्रवृत्ति को विद्युतऋणात्मकता कहते हैं।
+    </p>
+
+    <h4 class="green">विद्युतऋणात्मकता की विशेषताएँ</h4>
+    <ul>
+        <li>यह परमाणु का बंध में व्यवहार बताती है।</li>
+        <li>यह एक सापेक्ष मान है, इसकी कोई स्वतंत्र SI इकाई नहीं है।</li>
+        <li>फ्लोरीन सबसे अधिक विद्युतऋणात्मक तत्व है।</li>
+        <li>सीज़ियम और फ्रैंशियम जैसे भारी क्षार धातुओं की विद्युतऋणात्मकता कम होती है।</li>
+    </ul>
+
+    <h4 class="green">आवर्त में परिवर्तन</h4>
+    <p>
+        सामान्यतः बाएँ से दाएँ जाने पर विद्युतऋणात्मकता बढ़ती है।
+    </p>
+
+    <h4 class="green">समूह में परिवर्तन</h4>
+    <p>
+        सामान्यतः ऊपर से नीचे जाने पर विद्युतऋणात्मकता घटती है।
+    </p>
+
+    <div class="example">
+        <b>उदाहरण:</b>
+        <br>
+        HF में फ्लोरीन, हाइड्रोजन की तुलना में साझा इलेक्ट्रॉन युग्म को
+        अधिक आकर्षित करता है। इसलिए बंध ध्रुवीय होता है।
+    </div>
+
+    <!-- TOPIC 11 -->
+    <h3 class="yellow">11. संयोजकता (Valency)</h3>
+
+    <p>
+        किसी तत्व के परमाणु की अन्य परमाणुओं से संयोजन करने की क्षमता को
+        संयोजकता कहते हैं।
+        मुख्य समूह के तत्वों में सामान्यतः बाहरी कोश के इलेक्ट्रॉनों की
+        संख्या से संयोजकता का अनुमान लगाया जा सकता है।
+    </p>
+
+    <table>
+        <tr>
+            <th>बाहरी इलेक्ट्रॉन</th>
+            <th>सामान्य संयोजकता</th>
+            <th>उदाहरण</th>
+        </tr>
+        <tr><td>1</td><td>1</td><td>Na</td></tr>
+        <tr><td>2</td><td>2</td><td>Mg</td></tr>
+        <tr><td>3</td><td>3</td><td>Al</td></tr>
+        <tr><td>4</td><td>4</td><td>C</td></tr>
+        <tr><td>5</td><td>3</td><td>N</td></tr>
+        <tr><td>6</td><td>2</td><td>O</td></tr>
+        <tr><td>7</td><td>1</td><td>Cl</td></tr>
+        <tr><td>8</td><td>0</td><td>Ne</td></tr>
+    </table>
+
+    <div class="important">
+        <b>ध्यान दें:</b>
+        <p>
+            यह तालिका मुख्य समूह के तत्वों के सामान्य व्यवहार को दिखाती है।
+            कई तत्वों में परिवर्तनशील संयोजकता भी पाई जाती है।
+        </p>
+    </div>
+
+    <!-- TOPIC 12 -->
+    <h3 class="yellow">12. धात्विक और अधात्विक गुण (Metallic and Non-Metallic Character)</h3>
+
+    <h4 class="green">धात्विक गुण (Metallic Character)</h4>
+
+    <p>
+        इलेक्ट्रॉन खोकर धनायन बनाने की प्रवृत्ति धात्विक गुण से संबंधित है।
+        धातुएँ सामान्यतः ऊष्मा और विद्युत की अच्छी चालक होती हैं।
+    </p>
+
+    <h4 class="green">अधात्विक गुण (Non-Metallic Character)</h4>
+
+    <p>
+        इलेक्ट्रॉन ग्रहण करने या सहसंयोजक बंध बनाने की प्रवृत्ति
+        अधात्विक गुण से संबंधित है।
+    </p>
+
+    <h4 class="green">आवर्त में परिवर्तन</h4>
+    <p>
+        सामान्यतः बाएँ से दाएँ जाने पर धात्विक गुण घटता है
+        और अधात्विक गुण बढ़ता है।
+    </p>
+
+    <h4 class="green">समूह में परिवर्तन</h4>
+    <p>
+        सामान्यतः ऊपर से नीचे जाने पर धात्विक गुण बढ़ता है
+        और अधात्विक गुण घटता है।
+    </p>
+
+    <!-- TOPIC 13 -->
+    <h3 class="yellow">13. ऑक्साइडों की प्रकृति में आवर्तिता (Periodic Trends in Nature of Oxides)</h3>
+
+    <p>
+        तत्वों के ऑक्साइड अम्लीय, क्षारीय या उभयधर्मी हो सकते हैं।
+        आवर्त में बाएँ से दाएँ जाने पर सामान्यतः ऑक्साइडों का
+        क्षारीय गुण घटता और अम्लीय गुण बढ़ता है।
+    </p>
+
+    <div class="info">
+        <b>क्षारीय ऑक्साइड (Basic Oxides)</b>
+        <p>उदाहरण – Na₂O, MgO।</p>
+    </div>
+
+    <div class="info">
+        <b>अम्लीय ऑक्साइड (Acidic Oxides)</b>
+        <p>उदाहरण – SO₃, P₄O₁₀, CO₂।</p>
+    </div>
+
+    <div class="info">
+        <b>उभयधर्मी ऑक्साइड (Amphoteric Oxides)</b>
+        <p>उदाहरण – Al₂O₃, ZnO।</p>
+        <p>ये अम्ल और क्षार दोनों के साथ अभिक्रिया कर सकते हैं।</p>
+    </div>
+
+    <!-- TOPIC 14 -->
+    <h3 class="yellow">14. आवर्तीय गुणों का तुलनात्मक सार (Periodic Trends Summary)</h3>
+
+    <table>
+        <tr>
+            <th>गुण</th>
+            <th>आवर्त में बाएँ से दाएँ</th>
+            <th>समूह में ऊपर से नीचे</th>
+        </tr>
+        <tr>
+            <td>परमाणु त्रिज्या</td>
+            <td>सामान्यतः घटती है</td>
+            <td>बढ़ती है</td>
+        </tr>
+        <tr>
+            <td>आयनन एन्थैल्पी</td>
+            <td>सामान्यतः बढ़ती है</td>
+            <td>सामान्यतः घटती है</td>
+        </tr>
+        <tr>
+            <td>विद्युतऋणात्मकता</td>
+            <td>बढ़ती है</td>
+            <td>घटती है</td>
+        </tr>
+        <tr>
+            <td>धात्विक गुण</td>
+            <td>घटता है</td>
+            <td>बढ़ता है</td>
+        </tr>
+        <tr>
+            <td>अधात्विक गुण</td>
+            <td>बढ़ता है</td>
+            <td>घटता है</td>
+        </tr>
+        <tr>
+            <td>इलेक्ट्रॉन ग्रहण एन्थैल्पी</td>
+            <td>सामान्यतः अधिक ऋणात्मक होने की प्रवृत्ति</td>
+            <td>सामान्यतः कम ऋणात्मक होने की प्रवृत्ति</td>
+        </tr>
+    </table>
+
+    <!-- QUICK REVISION -->
+    <h3 class="yellow">15. Quick Revision – महत्वपूर्ण बिंदु</h3>
+
+    <div class="important">
+        <ol>
+            <li>डोबेरेनर ने तत्वों को त्रिक में व्यवस्थित किया।</li>
+            <li>न्यूलैंड ने अष्टक नियम दिया।</li>
+            <li>मेंडलीफ ने परमाणु द्रव्यमान के आधार पर आवर्त सारणी बनाई।</li>
+            <li>मोसले ने परमाणु क्रमांक को आधार बनाया।</li>
+            <li>आधुनिक आवर्त सारणी में 7 आवर्त और 18 समूह हैं।</li>
+            <li>आधुनिक आवर्त सारणी में s, p, d और f चार ब्लॉक हैं।</li>
+            <li>आवर्त में सामान्यतः परमाणु त्रिज्या घटती है।</li>
+            <li>समूह में सामान्यतः परमाणु त्रिज्या बढ़ती है।</li>
+            <li>धनायन अपने मूल परमाणु से छोटा होता है।</li>
+            <li>ऋणायन अपने मूल परमाणु से बड़ा होता है।</li>
+            <li>फ्लोरीन सबसे अधिक विद्युतऋणात्मक तत्व है।</li>
+            <li>धात्विक गुण आवर्त में घटता और समूह में बढ़ता है।</li>
+        </ol>
+    </div>
+
+    <h3 class="yellow">16. महत्वपूर्ण परिभाषाएँ और सूत्र</h3>
+
+    <div class="formula">
+        <b>1. आधुनिक आवर्त नियम:</b>
+        <br>
+        तत्वों के गुण उनके परमाणु क्रमांक के आवर्ती फलन होते हैं।
+        <br><br>
+
+        <b>2. डोबेरेनर त्रिक:</b>
+        <br>
+        मध्य तत्व का परमाणु द्रव्यमान लगभग अन्य दो का औसत।
+        <br><br>
+
+        <b>3. कोश की अधिकतम क्षमता:</b>
+        <br>
+        2n²
+        <br><br>
+
+        <b>4. समूह 1 और 2:</b>
+        <br>
+        s-Block
+        <br><br>
+
+        <b>5. समूह 13 से 18:</b>
+        <br>
+        p-Block
+        <br><br>
+
+        <b>6. समूह 3 से 12:</b>
+        <br>
+        d-Block
+    </div>
+
+    <!-- MCQ -->
+    <h3 class="yellow">17. Chapter 3 – अभ्यास परीक्षा (10 MCQs)</h3>
+
+    <div class="note">
+        <b>परीक्षा निर्देश:</b>
+        <p>
+            प्रत्येक प्रश्न के चार विकल्प हैं। सही उत्तर चुनें।
+            सभी प्रश्न हल करने के बाद Submit Answer दबाएँ।
+        </p>
+    </div>
+
+    <div class="chapter-quiz">
+
+        <div class="quiz-question" data-answer="1" data-explain="डोबेरेनर ने 1829 में समान गुणों वाले कुछ तत्वों को तीन-तीन के समूह में रखा था।">
+            <h3>Q1. डोबेरेनर ने तत्वों को किस रूप में व्यवस्थित किया?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q1" value="0"> A. अष्टक</label>
+            <label class="quiz-option"><input type="radio" name="ch3q1" value="1"> B. त्रिक</label>
+            <label class="quiz-option"><input type="radio" name="ch3q1" value="2"> C. आवर्त</label>
+            <label class="quiz-option"><input type="radio" name="ch3q1" value="3"> D. ब्लॉक</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="न्यूलैंड के अनुसार बढ़ते परमाणु द्रव्यमान के क्रम में प्रत्येक आठवें तत्व के गुण पहले से मिलते-जुलते हैं।">
+            <h3>Q2. अष्टक नियम किसने दिया?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q2" value="0"> A. मेंडलीफ</label>
+            <label class="quiz-option"><input type="radio" name="ch3q2" value="1"> B. मोसले</label>
+            <label class="quiz-option"><input type="radio" name="ch3q2" value="2"> C. न्यूलैंड</label>
+            <label class="quiz-option"><input type="radio" name="ch3q2" value="3"> D. डोबेरेनर</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="मेंडलीफ ने मुख्यतः बढ़ते परमाणु द्रव्यमान के आधार पर तत्वों को व्यवस्थित किया था।">
+            <h3>Q3. मेंडलीफ ने तत्वों का वर्गीकरण मुख्यतः किस आधार पर किया?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q3" value="0"> A. परमाणु द्रव्यमान</label>
+            <label class="quiz-option"><input type="radio" name="ch3q3" value="1"> B. परमाणु आकार</label>
+            <label class="quiz-option"><input type="radio" name="ch3q3" value="2"> C. न्यूट्रॉन संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch3q3" value="3"> D. घनत्व</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="आधुनिक आवर्त नियम के अनुसार तत्वों के गुण उनके परमाणु क्रमांक के आवर्ती फलन होते हैं।">
+            <h3>Q4. आधुनिक आवर्त नियम किस पर आधारित है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q4" value="0"> A. परमाणु द्रव्यमान</label>
+            <label class="quiz-option"><input type="radio" name="ch3q4" value="1"> B. न्यूट्रॉन संख्या</label>
+            <label class="quiz-option"><input type="radio" name="ch3q4" value="2"> C. परमाणु आयतन</label>
+            <label class="quiz-option"><input type="radio" name="ch3q4" value="3"> D. परमाणु क्रमांक</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="आधुनिक आवर्त सारणी में 18 समूह और 7 आवर्त होते हैं।">
+            <h3>Q5. आधुनिक आवर्त सारणी में कितने समूह हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q5" value="0"> A. 7</label>
+            <label class="quiz-option"><input type="radio" name="ch3q5" value="1"> B. 18</label>
+            <label class="quiz-option"><input type="radio" name="ch3q5" value="2"> C. 8</label>
+            <label class="quiz-option"><input type="radio" name="ch3q5" value="3"> D. 16</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="समूह 17 के तत्व हैलोजन कहलाते हैं।">
+            <h3>Q6. हैलोजन तत्व किस समूह में आते हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q6" value="0"> A. समूह 1</label>
+            <label class="quiz-option"><input type="radio" name="ch3q6" value="1"> B. समूह 2</label>
+            <label class="quiz-option"><input type="radio" name="ch3q6" value="2"> C. समूह 17</label>
+            <label class="quiz-option"><input type="radio" name="ch3q6" value="3"> D. समूह 18</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="आवर्त में बाएँ से दाएँ जाने पर प्रभावी नाभिकीय आवेश बढ़ने के कारण परमाणु त्रिज्या सामान्यतः घटती है।">
+            <h3>Q7. एक आवर्त में बाएँ से दाएँ जाने पर परमाणु त्रिज्या सामान्यतः क्या होती है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q7" value="0"> A. घटती है</label>
+            <label class="quiz-option"><input type="radio" name="ch3q7" value="1"> B. बढ़ती है</label>
+            <label class="quiz-option"><input type="radio" name="ch3q7" value="2"> C. समान रहती है</label>
+            <label class="quiz-option"><input type="radio" name="ch3q7" value="3"> D. शून्य हो जाती है</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="फ्लोरीन आवर्त सारणी का सबसे अधिक विद्युतऋणात्मक तत्व है।">
+            <h3>Q8. सबसे अधिक विद्युतऋणात्मक तत्व कौन-सा है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q8" value="0"> A. ऑक्सीजन</label>
+            <label class="quiz-option"><input type="radio" name="ch3q8" value="1"> B. क्लोरीन</label>
+            <label class="quiz-option"><input type="radio" name="ch3q8" value="2"> C. नाइट्रोजन</label>
+            <label class="quiz-option"><input type="radio" name="ch3q8" value="3"> D. फ्लोरीन</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="धनायन बनने पर इलेक्ट्रॉन खोने के कारण सामान्यतः आयन का आकार मूल परमाणु से छोटा हो जाता है।">
+            <h3>Q9. धनायन का आकार अपने मूल परमाणु की तुलना में कैसा होता है?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q9" value="0"> A. हमेशा बड़ा</label>
+            <label class="quiz-option"><input type="radio" name="ch3q9" value="1"> B. सामान्यतः छोटा</label>
+            <label class="quiz-option"><input type="radio" name="ch3q9" value="2"> C. हमेशा समान</label>
+            <label class="quiz-option"><input type="radio" name="ch3q9" value="3"> D. अनंत</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="समूह 18 के तत्व उत्कृष्ट गैसें कहलाते हैं।">
+            <h3>Q10. उत्कृष्ट गैसें किस समूह में पाई जाती हैं?</h3>
+            <label class="quiz-option"><input type="radio" name="ch3q10" value="0"> A. समूह 1</label>
+            <label class="quiz-option"><input type="radio" name="ch3q10" value="1"> B. समूह 17</label>
+            <label class="quiz-option"><input type="radio" name="ch3q10" value="2"> C. समूह 18</label>
+            <label class="quiz-option"><input type="radio" name="ch3q10" value="3"> D. समूह 2</label>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <b>Chapter 3 पूरा हुआ!</b>
+        <p>
+            अब आवर्त सारणी को देखकर अलग-अलग तत्वों का समूह, आवर्त और ब्लॉक पहचानने का
+            अभ्यास करें। विशेष रूप से परमाणु त्रिज्या, आयनन एन्थैल्पी और
+            विद्युतऋणात्मकता के आवर्तीय रुझानों को याद रखें।
+        </p>
+    </div>
+
+</section>
+
+<section class="chapter" id="chapter4" data-title="Chemical Bonding and Molecular Structure">
+
+    <h2 class="module-title">Chapter 4: Chemical Bonding and Molecular Structure</h2>
+
+    <div class="note">
+        <b>अध्याय परिचय:</b><br>
+        इस अध्याय में हम जानेंगे कि परमाणु आपस में क्यों जुड़ते हैं, रासायनिक बंध कैसे बनता है और अणुओं की संरचना कैसी होती है।
+        Chemical Bonding का अर्थ है दो या दो से अधिक परमाणुओं के बीच बनने वाला आकर्षण बल, जो उन्हें एक साथ बांधे रखता है।
+    </div>
+
+    <h3 class="yellow">1. रासायनिक बंध क्या है? (Chemical Bond)</h3>
+
+    <p>जब दो या दो से अधिक परमाणु आपस में जुड़कर अणु या यौगिक बनाते हैं, तो उनके बीच लगने वाले आकर्षण बल को रासायनिक बंध कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण:</b><br>
+        H + H → H₂<br>
+        दो हाइड्रोजन परमाणु इलेक्ट्रॉन साझा करके हाइड्रोजन अणु बनाते हैं।
+    </div>
+
+    <h3 class="green">परमाणु बंध क्यों बनाते हैं?</h3>
+    <p>परमाणु सामान्यतः अधिक स्थायी इलेक्ट्रॉनिक व्यवस्था प्राप्त करने के लिए बंध बनाते हैं। कई परमाणु निकटतम उत्कृष्ट गैस जैसी इलेक्ट्रॉनिक व्यवस्था प्राप्त करने की प्रवृत्ति रखते हैं।</p>
+
+    <ul>
+        <li>स्थायी अवस्था प्राप्त करना।</li>
+        <li>ऊर्जा को कम करना।</li>
+        <li>बाहरी कोश में उपयुक्त इलेक्ट्रॉनिक व्यवस्था प्राप्त करना।</li>
+    </ul>
+
+    <h3 class="yellow">2. अष्टक नियम (Octet Rule)</h3>
+
+    <p>अष्टक नियम के अनुसार परमाणु रासायनिक बंध बनाते समय अपने बाहरी कोश में आठ इलेक्ट्रॉन प्राप्त करने, खोने या साझा करने की प्रवृत्ति रखते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण – सोडियम क्लोराइड (NaCl)</b><br>
+        सोडियम (Na) अपना एक इलेक्ट्रॉन क्लोरीन (Cl) को देता है।<br>
+        Na → Na⁺ + e⁻<br>
+        Cl + e⁻ → Cl⁻<br>
+        इसके बाद Na⁺ और Cl⁻ के बीच आकर्षण से NaCl बनता है।
+    </div>
+
+    <div class="important">
+        <b>याद रखें:</b> अष्टक नियम उपयोगी है, लेकिन सभी अणु इसका पालन नहीं करते। कुछ अणुओं में अपूर्ण अष्टक, विषम इलेक्ट्रॉन या विस्तारित अष्टक पाया जाता है।
+    </div>
+
+    <h3 class="green">अष्टक नियम के अपवाद (Exceptions)</h3>
+
+    <table>
+        <tr><th>प्रकार</th><th>उदाहरण</th><th>विशेषता</th></tr>
+        <tr><td>अपूर्ण अष्टक</td><td>BeCl₂, BF₃</td><td>केंद्रीय परमाणु के पास 8 से कम इलेक्ट्रॉन</td></tr>
+        <tr><td>विषम इलेक्ट्रॉन</td><td>NO, NO₂</td><td>कुल इलेक्ट्रॉनों की संख्या विषम</td></tr>
+        <tr><td>विस्तारित अष्टक</td><td>PF₅, SF₆</td><td>केंद्रीय परमाणु के आसपास 8 से अधिक इलेक्ट्रॉन</td></tr>
+    </table>
+
+    <h3 class="yellow">3. आयनिक बंध (Ionic Bond)</h3>
+
+    <p>जब एक परमाणु से दूसरे परमाणु में इलेक्ट्रॉन का स्थानांतरण होता है और बने हुए विपरीत आवेश वाले आयनों के बीच विद्युत आकर्षण होता है, तो उसे आयनिक बंध कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण: NaCl</b><br>
+        सोडियम एक इलेक्ट्रॉन खोकर Na⁺ बनाता है।<br>
+        क्लोरीन एक इलेक्ट्रॉन ग्रहण करके Cl⁻ बनाता है।<br>
+        Na⁺ + Cl⁻ → NaCl
+    </div>
+
+    <h3 class="green">आयनिक यौगिकों के गुण</h3>
+    <ul>
+        <li>सामान्यतः इनके गलनांक और क्वथनांक अधिक होते हैं।</li>
+        <li>ठोस अवस्था में विद्युत का संचालन सामान्यतः नहीं करते।</li>
+        <li>गलित अवस्था या जलीय विलयन में विद्युत का संचालन करते हैं।</li>
+        <li>कई आयनिक यौगिक जल में घुलनशील होते हैं, लेकिन सभी नहीं।</li>
+        <li>ये सामान्यतः कठोर और भंगुर ठोस होते हैं।</li>
+    </ul>
+
+    <h3 class="yellow">4. सहसंयोजक बंध (Covalent Bond)</h3>
+
+    <p>जब दो परमाणु इलेक्ट्रॉन के एक या अधिक युग्मों को आपस में साझा करते हैं, तो उनके बीच बनने वाला बंध सहसंयोजक बंध कहलाता है।</p>
+
+    <div class="example">
+        <b>उदाहरण – H₂</b><br>
+        प्रत्येक हाइड्रोजन परमाणु एक इलेक्ट्रॉन साझा करता है। इस प्रकार दोनों के बीच एक साझा इलेक्ट्रॉन युग्म बनता है।
+    </div>
+
+    <h3 class="green">सहसंयोजक बंध के प्रकार</h3>
+
+    <table>
+        <tr><th>बंध</th><th>साझा इलेक्ट्रॉन युग्म</th><th>उदाहरण</th></tr>
+        <tr><td>एकल बंध (Single)</td><td>1</td><td>H–H, Cl–Cl</td></tr>
+        <tr><td>द्विबंध (Double)</td><td>2</td><td>O=O, CO₂ में C=O</td></tr>
+        <tr><td>त्रिबंध (Triple)</td><td>3</td><td>N≡N</td></tr>
+    </table>
+
+    <h3 class="green">सहसंयोजक यौगिकों के सामान्य गुण</h3>
+    <ul>
+        <li>इनमें इलेक्ट्रॉन साझा किए जाते हैं।</li>
+        <li>इनके गलनांक और क्वथनांक सामान्यतः कम हो सकते हैं।</li>
+        <li>अनेक सहसंयोजक पदार्थ विद्युत के कुचालक होते हैं।</li>
+        <li>इनके गुण आणविक संरचना और अंतराआणविक बलों पर निर्भर करते हैं।</li>
+    </ul>
+
+    <h3 class="yellow">5. उपसहसंयोजक बंध (Coordinate Bond)</h3>
+
+    <p>जब साझा इलेक्ट्रॉन युग्म के दोनों इलेक्ट्रॉन एक ही परमाणु द्वारा दिए जाते हैं, तो बनने वाला बंध उपसहसंयोजक बंध कहलाता है। इसे दाता-ग्राही बंध (Dative Bond) भी कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण:</b> NH₄⁺ आयन का निर्माण।<br>
+        NH₃ में नाइट्रोजन के पास एक एकाकी इलेक्ट्रॉन युग्म होता है। वह H⁺ को यह युग्म प्रदान करता है और NH₄⁺ बनता है।
+    </div>
+
+    <h3 class="yellow">6. लुईस संरचना (Lewis Structure)</h3>
+
+    <p>किसी अणु में संयोजकता इलेक्ट्रॉनों (Valence Electrons) को बिंदुओं द्वारा दिखाने वाली संरचना लुईस संरचना कहलाती है।</p>
+
+    <h3 class="green">लुईस संरचना बनाने के चरण</h3>
+    <ol>
+        <li>सभी परमाणुओं के संयोजकता इलेक्ट्रॉनों की संख्या ज्ञात करें।</li>
+        <li>कुल संयोजकता इलेक्ट्रॉनों की गणना करें।</li>
+        <li>केंद्रीय परमाणु का चुनाव करें। सामान्यतः कम विद्युतऋणात्मक परमाणु केंद्रीय होता है; हाइड्रोजन कभी केंद्रीय नहीं होता।</li>
+        <li>परमाणुओं को एकल बंध से जोड़ें।</li>
+        <li>बाहरी परमाणुओं का अष्टक पूरा करें।</li>
+        <li>बचे हुए इलेक्ट्रॉन केंद्रीय परमाणु पर रखें और आवश्यक होने पर बहुबंध बनाएं।</li>
+        <li>औपचारिक आवेश की जांच करें।</li>
+    </ol>
+
+    <div class="formula">
+        <b>औपचारिक आवेश (Formal Charge):</b><br>
+        FC = V − L − ½B<br>
+        V = मुक्त परमाणु के संयोजकता इलेक्ट्रॉन<br>
+        L = एकाकी इलेक्ट्रॉन<br>
+        B = बंधों में शामिल कुल इलेक्ट्रॉन
+    </div>
+
+    <div class="example">
+        <b>उदाहरण – H₂O:</b><br>
+        ऑक्सीजन के 6 संयोजकता इलेक्ट्रॉन और प्रत्येक हाइड्रोजन का 1 इलेक्ट्रॉन होता है। ऑक्सीजन दो एकल बंध बनाता है और उस पर दो lone pairs रहते हैं।
+    </div>
+
+    <h3 class="yellow">7. अनुनाद (Resonance)</h3>
+
+    <p>जब किसी अणु या आयन की वास्तविक इलेक्ट्रॉनिक संरचना को एक ही लुईस संरचना से ठीक से व्यक्त नहीं किया जा सकता, तब उसे कई संभावित संरचनाओं द्वारा दर्शाया जाता है। इस घटना को अनुनाद कहते हैं।</p>
+
+    <div class="example">
+        <b>उदाहरण:</b> O₃ (ओजोन), CO₃²⁻ (कार्बोनेट आयन), बेंजीन (C₆H₆)।<br>
+        वास्तविक संरचना अनुनाद संरचनाओं का संकर (Resonance Hybrid) होती है।
+    </div>
+
+    <h3 class="yellow">8. बंध लंबाई, बंध कोण और बंध ऊर्जा</h3>
+
+    <h3 class="green">बंध लंबाई (Bond Length)</h3>
+    <p>बंधित दो परमाणुओं के नाभिकों के बीच की संतुलन दूरी को बंध लंबाई कहते हैं। इसे सामान्यतः pm या Å में मापा जाता है।</p>
+
+    <h3 class="green">बंध कोण (Bond Angle)</h3>
+    <p>एक ही केंद्रीय परमाणु से जुड़े दो बंधों के बीच बनने वाले कोण को बंध कोण कहते हैं।</p>
+
+    <h3 class="green">बंध ऊर्जा (Bond Enthalpy)</h3>
+    <p>गैसीय अवस्था में किसी विशेष बंध के एक मोल को तोड़ने के लिए आवश्यक ऊर्जा को बंध एन्थैल्पी कहते हैं। इसकी इकाई kJ mol⁻¹ है।</p>
+
+    <div class="important">
+        सामान्यतः समान परमाणुओं के बीच बंध क्रम बढ़ने पर बंध लंबाई घटती है और बंध की मजबूती बढ़ती है। जैसे: C–C, C=C, C≡C।
+    </div>
+
+    <h3 class="yellow">9. बंध क्रम (Bond Order)</h3>
+
+    <p>दो परमाणुओं के बीच साझा इलेक्ट्रॉन युग्मों की संख्या को सामान्य सहसंयोजक बंधों में बंध क्रम के रूप में समझ सकते हैं। आणविक कक्षक सिद्धांत में बंध क्रम की गणना अलग सूत्र से की जाती है।</p>
+
+    <div class="formula">
+        <b>MO सिद्धांत में बंध क्रम:</b><br>
+        Bond Order = ½ (Nᵦ − Nₐ)<br>
+        Nᵦ = बंधी कक्षक में इलेक्ट्रॉनों की संख्या<br>
+        Nₐ = प्रतिबंधी कक्षक में इलेक्ट्रॉनों की संख्या
+    </div>
+
+    <h3 class="yellow">10. VSEPR सिद्धांत</h3>
+
+    <p>VSEPR का पूरा नाम Valence Shell Electron Pair Repulsion Theory है। इस सिद्धांत के अनुसार केंद्रीय परमाणु के संयोजकता कोश में उपस्थित इलेक्ट्रॉन युग्म एक-दूसरे को प्रतिकर्षित करते हैं और ऐसी व्यवस्था अपनाते हैं जिसमें प्रतिकर्षण न्यूनतम हो।</p>
+
+    <h3 class="green">इलेक्ट्रॉन युग्मों के प्रतिकर्षण का क्रम</h3>
+
+    <div class="formula">
+        Lone Pair – Lone Pair (LP–LP)<br>
+        > Lone Pair – Bond Pair (LP–BP)<br>
+        > Bond Pair – Bond Pair (BP–BP)
+    </div>
+
+    <p>अर्थात lone pair का प्रतिकर्षण bond pair की तुलना में अधिक होता है। इसलिए lone pair होने पर बंध कोण प्रभावित होता है।</p>
+
+    <h3 class="green">आणविक आकृतियाँ (Molecular Shapes)</h3>
+
+    <table>
+        <tr><th>अणु</th><th>आकृति</th><th>बंध कोण (लगभग)</th></tr>
+        <tr><td>BeCl₂</td><td>रैखिक (Linear)</td><td>180°</td></tr>
+        <tr><td>BF₃</td><td>त्रिकोणीय समतलीय</td><td>120°</td></tr>
+        <tr><td>CH₄</td><td>चतुष्फलकीय (Tetrahedral)</td><td>109.5°</td></tr>
+        <tr><td>NH₃</td><td>त्रिकोणीय पिरामिडीय</td><td>लगभग 107°</td></tr>
+        <tr><td>H₂O</td><td>V-आकार / Bent</td><td>लगभग 104.5°</td></tr>
+        <tr><td>PCl₅</td><td>त्रिकोणीय द्विपिरामिडीय</td><td>90°, 120°, 180°</td></tr>
+        <tr><td>SF₆</td><td>अष्टफलकीय (Octahedral)</td><td>90°, 180°</td></tr>
+    </table>
+
+    <h3 class="yellow">11. संकरण (Hybridisation)</h3>
+
+    <p>लगभग समान ऊर्जा वाले एक ही परमाणु के परमाणु कक्षकों के आपस में मिलकर समान ऊर्जा और निश्चित दिशा वाले नए कक्षक बनाने की प्रक्रिया संकरण कहलाती है। इन नए कक्षकों को संकर कक्षक कहते हैं।</p>
+
+    <table>
+        <tr><th>संकरण</th><th>संकर कक्षकों की संख्या</th><th>आकृति</th><th>उदाहरण</th></tr>
+        <tr><td>sp</td><td>2</td><td>Linear</td><td>BeCl₂</td></tr>
+        <tr><td>sp²</td><td>3</td><td>Trigonal Planar</td><td>BF₃</td></tr>
+        <tr><td>sp³</td><td>4</td><td>Tetrahedral arrangement</td><td>CH₄</td></tr>
+        <tr><td>sp³d</td><td>5</td><td>Trigonal Bipyramidal</td><td>PCl₅</td></tr>
+        <tr><td>sp³d²</td><td>6</td><td>Octahedral</td><td>SF₆</td></tr>
+    </table>
+
+    <div class="note">
+        <b>महत्वपूर्ण अंतर:</b><br>
+        CH₄ में चार bond pairs होने से आकृति tetrahedral है। NH₃ में एक lone pair होने से आकृति trigonal pyramidal है। H₂O में दो lone pairs होने से आकृति bent होती है।
+    </div>
+
+    <h3 class="yellow">12. सिग्मा और पाई बंध (Sigma and Pi Bond)</h3>
+
+    <h3 class="green">सिग्मा बंध (σ Bond)</h3>
+    <p>जब दो परमाणु कक्षक नाभिकों को जोड़ने वाली अक्ष के अनुदिश सीधे आमने-सामने अतिव्यापन करते हैं, तो सिग्मा बंध बनता है।</p>
+
+    <h3 class="green">पाई बंध (π Bond)</h3>
+    <p>जब दो समानांतर p-कक्षक पार्श्व दिशा में अतिव्यापन करते हैं, तो पाई बंध बनता है।</p>
+
+    <table>
+        <tr><th>बंध</th><th>विशेषता</th></tr>
+        <tr><td>एकल बंध</td><td>1 σ</td></tr>
+        <tr><td>द्विबंध</td><td>1 σ + 1 π</td></tr>
+        <tr><td>त्रिबंध</td><td>1 σ + 2 π</td></tr>
+    </table>
+
+    <h3 class="yellow">13. आणविक कक्षक सिद्धांत (Molecular Orbital Theory)</h3>
+
+    <p>इस सिद्धांत के अनुसार परमाणु कक्षक मिलकर आणविक कक्षक बनाते हैं। आणविक कक्षक पूरे अणु में फैले होते हैं और इलेक्ट्रॉन इनमें पाए जाते हैं।</p>
+
+    <h3 class="green">आणविक कक्षक के प्रकार</h3>
+    <ul>
+        <li><b>Bonding Molecular Orbital:</b> इसमें इलेक्ट्रॉन होने से अणु की स्थिरता बढ़ती है।</li>
+        <li><b>Antibonding Molecular Orbital:</b> इसमें इलेक्ट्रॉन होने से अणु की स्थिरता घटती है। इसे * से दर्शाते हैं, जैसे σ* और π*।</li>
+    </ul>
+
+    <h3 class="green">आणविक कक्षकों में इलेक्ट्रॉन भरने के नियम</h3>
+    <ul>
+        <li>Aufbau Principle: कम ऊर्जा वाले कक्षक पहले भरते हैं।</li>
+        <li>Pauli Exclusion Principle: एक कक्षक में अधिकतम दो विपरीत स्पिन वाले इलेक्ट्रॉन रहते हैं।</li>
+        <li>Hund's Rule: समान ऊर्जा वाले कक्षकों में इलेक्ट्रॉन पहले अलग-अलग भरते हैं।</li>
+    </ul>
+
+    <h3 class="yellow">14. चुंबकीय गुण (Magnetic Properties)</h3>
+
+    <ul>
+        <li><b>प्रतिचुंबकीय (Diamagnetic):</b> जब सभी इलेक्ट्रॉन युग्मित होते हैं।</li>
+        <li><b>अनुचुंबकीय (Paramagnetic):</b> जब एक या अधिक अयुग्मित इलेक्ट्रॉन उपस्थित होते हैं।</li>
+    </ul>
+
+    <div class="example">
+        <b>उदाहरण:</b><br>
+        N₂ में सभी इलेक्ट्रॉन युग्मित होते हैं, इसलिए यह diamagnetic है।<br>
+        O₂ में दो अयुग्मित इलेक्ट्रॉन होते हैं, इसलिए यह paramagnetic है।
+    </div>
+
+    <h3 class="yellow">15. हाइड्रोजन बंध (Hydrogen Bonding)</h3>
+
+    <p>जब हाइड्रोजन परमाणु किसी अत्यधिक विद्युतऋणात्मक परमाणु जैसे F, O या N से जुड़ा होता है और दूसरे विद्युतऋणात्मक परमाणु के lone pair से आकर्षित होता है, तो इस आकर्षण को हाइड्रोजन बंध कहते हैं।</p>
+
+    <h3 class="green">हाइड्रोजन बंध के प्रकार</h3>
+    <ul>
+        <li><b>अंतराअणुक (Intermolecular):</b> दो अलग-अलग अणुओं के बीच। उदाहरण: जल के अणुओं के बीच।</li>
+        <li><b>अंतःअणुक (Intramolecular):</b> एक ही अणु के अंदर। उदाहरण: कुछ ऑर्थो-प्रतिस्थापित यौगिक।</li>
+    </ul>
+
+    <div class="important">
+        <b>हाइड्रोजन बंध का महत्व:</b><br>
+        जल के असामान्य रूप से उच्च क्वथनांक और बर्फ की खुली संरचना के कारणों में हाइड्रोजन बंध महत्वपूर्ण है।
+    </div>
+
+    <h3 class="yellow">16. Quick Revision – त्वरित पुनरावृत्ति</h3>
+
+    <ul>
+        <li>रासायनिक बंध परमाणुओं को एक साथ बांधता है।</li>
+        <li>आयनिक बंध में इलेक्ट्रॉन का स्थानांतरण होता है।</li>
+        <li>सहसंयोजक बंध में इलेक्ट्रॉन साझा होते हैं।</li>
+        <li>Coordinate bond में साझा युग्म के दोनों इलेक्ट्रॉन एक ही परमाणु देता है।</li>
+        <li>VSEPR सिद्धांत इलेक्ट्रॉन युग्मों के प्रतिकर्षण पर आधारित है।</li>
+        <li>CH₄ की आकृति tetrahedral होती है।</li>
+        <li>NH₃ की आकृति trigonal pyramidal होती है।</li>
+        <li>H₂O की आकृति bent होती है।</li>
+        <li>एकल बंध में 1 σ, द्विबंध में 1 σ + 1 π और त्रिबंध में 1 σ + 2 π होते हैं।</li>
+        <li>O₂ अनुचुंबकीय (Paramagnetic) है।</li>
+    </ul>
+
+    <h3 class="yellow">17. अभ्यास प्रश्न – MCQ Test</h3>
+
+    <div class="chapter-quiz">
+
+        <div class="quiz-question" data-answer="1" data-explain="आयनिक बंध में इलेक्ट्रॉन का स्थानांतरण होता है।">
+            <p><b>Q1. आयनिक बंध में क्या होता है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q1"> इलेक्ट्रॉन साझा होते हैं</label>
+            <label class="quiz-option"><input type="radio" name="c4q1"> इलेक्ट्रॉन का स्थानांतरण होता है</label>
+            <label class="quiz-option"><input type="radio" name="c4q1"> प्रोटॉन का स्थानांतरण होता है</label>
+            <label class="quiz-option"><input type="radio" name="c4q1"> न्यूट्रॉन साझा होते हैं</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="CH₄ में चार bond pairs होते हैं और इसकी आकृति tetrahedral होती है।">
+            <p><b>Q2. CH₄ की आणविक आकृति क्या है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q2"> Linear</label>
+            <label class="quiz-option"><input type="radio" name="c4q2"> Bent</label>
+            <label class="quiz-option"><input type="radio" name="c4q2"> Tetrahedral</label>
+            <label class="quiz-option"><input type="radio" name="c4q2"> Trigonal Planar</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="अष्टक नियम के अनुसार परमाणु बाहरी कोश में आठ इलेक्ट्रॉन प्राप्त करने की प्रवृत्ति रखते हैं।">
+            <p><b>Q3. अष्टक नियम में कितने इलेक्ट्रॉन की बात की जाती है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q3"> 8</label>
+            <label class="quiz-option"><input type="radio" name="c4q3"> 2</label>
+            <label class="quiz-option"><input type="radio" name="c4q3"> 6</label>
+            <label class="quiz-option"><input type="radio" name="c4q3"> 10</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="NH₃ की आकृति trigonal pyramidal होती है।">
+            <p><b>Q4. NH₃ की आकृति क्या है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q4"> Linear</label>
+            <label class="quiz-option"><input type="radio" name="c4q4"> Tetrahedral</label>
+            <label class="quiz-option"><input type="radio" name="c4q4"> Octahedral</label>
+            <label class="quiz-option"><input type="radio" name="c4q4"> Trigonal Pyramidal</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="एक द्विबंध में एक सिग्मा और एक पाई बंध होता है।">
+            <p><b>Q5. द्विबंध में कितने π बंध होते हैं?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q5"> 0</label>
+            <label class="quiz-option"><input type="radio" name="c4q5"> 1</label>
+            <label class="quiz-option"><input type="radio" name="c4q5"> 2</label>
+            <label class="quiz-option"><input type="radio" name="c4q5"> 3</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="O₂ में दो अयुग्मित इलेक्ट्रॉन होते हैं, इसलिए यह paramagnetic है।">
+            <p><b>Q6. इनमें से कौन अनुचुंबकीय है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q6"> N₂</label>
+            <label class="quiz-option"><input type="radio" name="c4q6"> H₂</label>
+            <label class="quiz-option"><input type="radio" name="c4q6"> O₂</label>
+            <label class="quiz-option"><input type="radio" name="c4q6"> Ne</label>
+        </div>
+
+        <div class="quiz-question" data-answer="0" data-explain="VSEPR सिद्धांत के अनुसार LP–LP प्रतिकर्षण सबसे अधिक होता है।">
+            <p><b>Q7. सबसे अधिक प्रतिकर्षण किसके बीच होता है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q7"> LP–LP</label>
+            <label class="quiz-option"><input type="radio" name="c4q7"> BP–BP</label>
+            <label class="quiz-option"><input type="radio" name="c4q7"> LP–BP</label>
+            <label class="quiz-option"><input type="radio" name="c4q7"> इनमें से कोई नहीं</label>
+        </div>
+
+        <div class="quiz-question" data-answer="3" data-explain="sp संकरण में दो संकर कक्षक बनते हैं और व्यवस्था linear होती है।">
+            <p><b>Q8. sp संकरण में कितने संकर कक्षक बनते हैं?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q8"> 4</label>
+            <label class="quiz-option"><input type="radio" name="c4q8"> 3</label>
+            <label class="quiz-option"><input type="radio" name="c4q8"> 5</label>
+            <label class="quiz-option"><input type="radio" name="c4q8"> 2</label>
+        </div>
+
+        <div class="quiz-question" data-answer="1" data-explain="हाइड्रोजन बंध सामान्यतः F, O या N से जुड़े हाइड्रोजन के कारण बनता है।">
+            <p><b>Q9. हाइड्रोजन बंध बनने में कौन-सा परमाणु महत्वपूर्ण है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q9"> Na</label>
+            <label class="quiz-option"><input type="radio" name="c4q9"> F, O या N</label>
+            <label class="quiz-option"><input type="radio" name="c4q9"> K</label>
+            <label class="quiz-option"><input type="radio" name="c4q9"> Mg</label>
+        </div>
+
+        <div class="quiz-question" data-answer="2" data-explain="MO सिद्धांत में Bond Order = ½ (Nb − Na) होता है।">
+            <p><b>Q10. आणविक कक्षक सिद्धांत में बंध क्रम का सूत्र क्या है?</b></p>
+            <label class="quiz-option"><input type="radio" name="c4q10"> Nb + Na</label>
+            <label class="quiz-option"><input type="radio" name="c4q10"> Nb − Na</label>
+            <label class="quiz-option"><input type="radio" name="c4q10"> ½ (Nb − Na)</label>
+            <label class="quiz-option"><input type="radio" name="c4q10"> ½ (Nb + Na)</label>
+        </div>
+
+        <button type="button" class="check-quiz-btn" onclick="checkChapterQuiz(this)">Submit Answers</button>
+        <div class="quiz-result"></div>
+
+    </div>
+
+</section>
+
+    <!-- APNE CHAPTERS KA CODE YAHAN ADD KARNA HAI -->
+
+</main>
+
+<footer class="footer">
+    <h3>NRT Study Zone</h3>
     <p>Learn Today, Lead Tomorrow</p>
-    <p>Class 11 Chemistry | Hindi + English Notes</p>
+    <p>Class 11 Chemistry Self Study Notes</p>
 </footer>
+
+<script>
+
+/* CHAPTER LIST */
+const chapterNames = [
+"Some Basic Concepts of Chemistry",
+"Structure of Atom",
+"Classification of Elements and Periodicity",
+"Chemical Bonding and Molecular Structure",
+"States of Matter",
+"Thermodynamics",
+"Equilibrium",
+"Redox Reactions",
+"Hydrogen",
+"s-Block Elements",
+"p-Block Elements",
+"Organic Chemistry: Basic Principles",
+"Hydrocarbons",
+"Environmental Chemistry"
+];
+
+/* SIDEBAR AUTOMATIC */
+const menu = document.getElementById("chapterMenu");
+
+function buildMenu(){
+    menu.innerHTML="";
+
+    document.querySelectorAll(".chapter").forEach((chapter,index)=>{
+        let button=document.createElement("button");
+
+        button.textContent=
+            String(index+1).padStart(2,"0")+" : "+
+            (chapter.dataset.title || chapterNames[index]);
+
+        button.onclick=()=>showChapter(index+1);
+        button.id="menuChapter"+(index+1);
+
+        menu.appendChild(button);
+    });
+}
+
+/* SIDEBAR OPEN/CLOSE */
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+/* CHAPTER NAVIGATION */
+function showChapter(number){
+    const chapters=[...document.querySelectorAll(".chapter")];
+
+    if(number<1 || number>chapters.length) return;
+
+    chapters.forEach((chapter,index)=>{
+        chapter.classList.toggle("active",index===number-1);
+
+        const menuButton=document.getElementById("menuChapter"+(index+1));
+
+        if(menuButton){
+            menuButton.classList.toggle("active",index===number-1);
+        }
+    });
+
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("overlay").classList.remove("show");
+
+    const current=chapters[number-1];
+
+    current.querySelectorAll(".chapter-navigation button").forEach(button=>{
+        if(button.dataset.direction==="previous"){
+            button.disabled=number===1;
+        }
+        if(button.dataset.direction==="next"){
+            button.disabled=number===chapters.length;
+        }
+    });
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* AUTOMATIC PREVIOUS/NEXT BUTTONS */
+function buildNavigation(){
+    const chapters=[...document.querySelectorAll(".chapter")];
+
+    chapters.forEach((chapter,index)=>{
+        if(chapter.querySelector(".chapter-navigation")) return;
+
+        const nav=document.createElement("div");
+        nav.className="chapter-navigation";
+
+        nav.innerHTML=`
+            <button data-direction="previous"
+            onclick="showChapter(${index})">
+            ⬅ Previous Chapter
+            </button>
+
+            <button data-direction="next"
+            onclick="showChapter(${index+2})">
+            Next Chapter ➜
+            </button>
+        `;
+
+        chapter.appendChild(nav);
+    });
+}
+
+/* COMMON MCQ SYSTEM */
+function setupQuizzes(){
+
+    document.querySelectorAll(".chapter").forEach((chapter,index)=>{
+
+        const questions=chapter.querySelectorAll(".quiz-question");
+
+        questions.forEach((question,qIndex)=>{
+
+            question.dataset.questionIndex=qIndex;
+
+            const options=question.querySelectorAll(".quiz-option");
+
+            options.forEach((option,optionIndex)=>{
+                option.dataset.optionIndex=optionIndex;
+            });
+
+            if(!question.querySelector(".quiz-explanation")){
+                const explanation=document.createElement("div");
+                explanation.className="quiz-explanation";
+                question.appendChild(explanation);
+            }
+        });
+
+        const quiz=chapter.querySelector(".chapter-quiz");
+
+        if(!quiz || quiz.dataset.ready==="true") return;
+
+        quiz.dataset.ready="true";
+
+        const submit=document.createElement("button");
+        submit.className="quiz-submit";
+        submit.textContent="Submit Answer";
+
+        const result=document.createElement("div");
+        result.className="quiz-result";
+
+        submit.onclick=()=>checkChapterQuiz(chapter,questions,result);
+
+        quiz.appendChild(submit);
+        quiz.appendChild(result);
+    });
+}
+
+function checkChapterQuiz(chapter,questions,result){
+
+    let score=0;
+    let attempted=0;
+
+    questions.forEach(question=>{
+
+        const answer=Number(question.dataset.answer);
+        const options=question.querySelectorAll(".quiz-option");
+        const selected=question.querySelector("input:checked");
+        const explanation=question.querySelector(".quiz-explanation");
+
+        options.forEach(option=>{
+            option.classList.remove("correct","wrong");
+        });
+
+        if(selected){
+            attempted++;
+
+            const selectedIndex=Number(selected.value);
+
+            if(selectedIndex===answer){
+                score++;
+                options[selectedIndex].classList.add("correct");
+            }else{
+                options[selectedIndex].classList.add("wrong");
+                options[answer].classList.add("correct");
+            }
+        }else{
+            options[answer].classList.add("correct");
+        }
+
+        explanation.style.display="block";
+
+        explanation.innerHTML=
+            "<b>सही उत्तर:</b> "+
+            options[answer].textContent+
+            "<br><b>Explanation:</b> "+
+            question.dataset.explain;
+    });
+
+    result.style.display="block";
+
+    result.innerHTML=`
+        <h3>🎯 आपका परिणाम</h3>
+        <p>कुल प्रश्न: ${questions.length}</p>
+        <p>हल किए गए: ${attempted}</p>
+        <p>सही उत्तर: ${score}</p>
+        <p>गलत या छोड़े गए: ${questions.length-score}</p>
+        <h2>Score: ${score}/${questions.length}</h2>
+    `;
+}
+
+/* INITIALIZE WEBSITE */
+buildMenu();
+buildNavigation();
+setupQuizzes();
+showChapter(1);
+
+</script>
 
 </body>
 </html>
